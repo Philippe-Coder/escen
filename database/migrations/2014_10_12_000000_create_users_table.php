@@ -18,7 +18,7 @@ return new class extends Migration {
 			$table->string('password');
 			$table->string('phone');
 			$table->timestamp('validated_at')->nullable();
-			$table->foreignIdFor(User::class)->nullable();
+			$table->foreignIdFor(User::class)->nullable(); //l'utilisateur ayant validé la création de son compte
 			$table->rememberToken();
 			$table->timestamps();
 		});
