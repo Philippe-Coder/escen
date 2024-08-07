@@ -10,15 +10,15 @@
 <link rel="icon" href="{{ asset('assets/images/favicon.svg') }}" type="image/x-icon"> <!-- [Font] Family -->
 <link rel="stylesheet" href="{{asset('assets/fonts/inter/inter.css') }}" id="main-font-link">
 <!-- [Tabler Icons] https://tablericons.com -->
-<link rel="stylesheet" href="{{asset ('assets/fonts/tabler-icons.min.css')}}" >
+<link rel="stylesheet" href="{{asset ('assets/fonts/tabler-icons.min.css')}}">
 <!-- [Feather Icons] https://feathericons.com -->
 <link rel="stylesheet" href=" {{asset ('assets/fonts/feather.css')}}">
 <!-- [Font Awesome Icons] https://fontawesome.com/icons -->
 <link rel="stylesheet" href="{{asset ('assets/fonts/fontawesome.css')}}">
 <!-- [Material Icons] https://fonts.google.com/icons -->
-<link rel="stylesheet" href="{{asset ('assets/fonts/material.css')}}" >
+<link rel="stylesheet" href="{{asset ('assets/fonts/material.css')}}">
 <!-- [Template CSS Files] -->
-<link rel="stylesheet" href="{{asset ('assets/css/style.css')}}" id="main-style-link" >
-<link rel="stylesheet" href="{{asset('assets/css/style-preset.css') }}" >
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-14K1GBX9FG"></script>
+<link rel="stylesheet" href="{{asset ('assets/css/style.css')}}" id="main-style-link">
+<link rel="stylesheet" href="{{asset('assets/css/style-preset.css') }}">
+
+@yield('style')
