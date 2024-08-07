@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\TypeImage;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -15,6 +16,7 @@ return new class extends Migration
             $table->id();
             $table->string('image_path');
             $table->morphs('imageable');
+            $table->enum('type', TypeImage::values())->nullable()->default(TypeImage::IMAGE);
             $table->timestamps();
         });
     }
