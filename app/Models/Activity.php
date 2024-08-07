@@ -10,7 +10,7 @@ class Activity extends Model
 {
 	public function programme(): BelongsTo
 	{
-		return $this->belongsTo(Programme::class);
+		return $this->belongsTo(Program::class);
 	}
 
 	public function trajets(): HasMany

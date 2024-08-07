@@ -5,10 +5,10 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-class TypeProgramme extends Model
+class ProgramType extends Model
 {
-	public function programmes(): HasMany
+	public function programs(): HasMany
 	{
-		return $this->hasMany(Programme::class);
+		return $this->hasMany(Program::class);
 	}
 }

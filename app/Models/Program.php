@@ -7,11 +7,11 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-class Programme extends Model
+class Program extends Model
 {
     public function typeProgramme(): BelongsTo
     {
-			return $this->belongsTo(TypeProgramme::class);
+			return $this->belongsTo(ProgramType::class);
     }
 
 		public function activities(): HasMany

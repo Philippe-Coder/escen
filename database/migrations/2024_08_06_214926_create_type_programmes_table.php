@@ -8,7 +8,7 @@ return new class extends Migration {
 
 	public function up(): void
 	{
-		Schema::create('type_programmes', function (Blueprint $table) {
+		Schema::create('program_types', function (Blueprint $table) {
 			$table->id();
 			$table->string('name');
 			$table->timestamps();
@@ -18,6 +18,6 @@ return new class extends Migration {
 
 	public function down(): void
 	{
-		Schema::dropIfExists('type_programmes');
+		Schema::dropIfExists('program_types');
 	}
 };
