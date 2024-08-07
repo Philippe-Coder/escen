@@ -3,7 +3,7 @@ namespace App\Enums;
 
 use App\Traits\EnumValuesTrait;
 
-enum TypeImage:string{
+enum TypeImageEnum:string{
 
     use EnumValuesTrait;
     

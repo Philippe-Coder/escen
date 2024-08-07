@@ -1,31 +1,25 @@
 <?php
 
-use App\Enums\TypeImage;
+use App\Enums\TypeImageEnum;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration
-{
-    /**
-     * Run the migrations.
-     */
-    public function up(): void
-    {
-        Schema::create('images', function (Blueprint $table) {
-            $table->id();
-            $table->string('image_path');
-            $table->morphs('imageable');
-            $table->enum('type', TypeImage::values())->nullable()->default(TypeImage::IMAGE);
-            $table->timestamps();
-        });
-    }
+return new class extends Migration {
 
-    /**
-     * Reverse the migrations.
-     */
-    public function down(): void
-    {
-        Schema::dropIfExists('images');
-    }
+	public function up(): void
+	{
+		Schema::create('images', function (Blueprint $table) {
+			$table->id();
+			$table->string('image_path');
+			$table->morphs('imageable');
+			$table->enum('type', TypeImageEnum::values())->nullable()->default(TypeImageEnum::IMAGE);
+			$table->timestamps();
+		});
+	}
+
+	public function down(): void
+	{
+		Schema::dropIfExists('images');
+	}
 };
