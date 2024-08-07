@@ -25,7 +25,6 @@
 		<div class="row">
 			<div class="col-sm-12">
 				@yield('content')
-				<button class="btn btn-primary">Lorem ipsum dolor sit amet.</button>
 			</div>
 		</div>
 

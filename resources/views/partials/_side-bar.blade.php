@@ -2,7 +2,7 @@
 	<div class="navbar-wrapper">
 		<div class="m-header">
 			<a href="{{asset('dashboard/index.html')}}" class="b-brand text-primary">
-				<!-- ========   Change your logo from here   ============ -->
+
 				<img src="{{asset('assets/images/logo-dark.svg')}}" class="img-fluid logo-lg" alt="logo">
 				<span class="badge bg-light-success rounded-pill ms-2 theme-version">v9.0</span>
 			</a>
@@ -55,17 +55,14 @@
 				<li class="pc-item pc-hasmenu">
 					<a href="#!" class="pc-link">
             <span class="pc-micon">
-              <svg class="pc-icon">
-                <use xlink:href="#custom-status-up"></use>
-              </svg>
+              <i class="material-icons-two-tone"> calendar_today</i>
             </span>
-						<span class="pc-mtext">Dashboard</span>
+						<span class="pc-mtext">Programmes</span>
 						<span class="pc-arrow"><i data-feather="chevron-right"></i></span>
-						<span class="pc-badge">2</span>
 					</a>
 					<ul class="pc-submenu">
-						<li class="pc-item"><a class="pc-link" href="../dashboard/index.html">Default</a></li>
-						<li class="pc-item"><a class="pc-link" href="../dashboard/analytics.html">Analytics</a></li>
+						<li class="pc-item"><a class="pc-link" href="{{ route('programs.index') }}">Lister</a></li>
+						<li class="pc-item"><a class="pc-link" href="{{ route('programs.create') }}">Ajouter</a></li>
 					</ul>
 				</li>
 
@@ -690,16 +687,15 @@
 						</li>
 					</ul>
 				</li>
-				<li class="pc-item"
-				><a href="../other/sample-page.html" class="pc-link">
+				<li class="pc-item">
+					<a href="../other/sample-page.html" class="pc-link">
             <span class="pc-micon">
               <svg class="pc-icon">
                 <use xlink:href="#custom-notification-status"></use>
               </svg>
             </span>
-						<span class="pc-mtext">Sample page</span></a
-					></li
-				>
+						<span class="pc-mtext">Sample page</span></a>
+				</li>
 
 			</ul>
 		</div>
