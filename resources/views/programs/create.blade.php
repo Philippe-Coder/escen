@@ -2,7 +2,10 @@
 	'title' => 'Ajouter un programme',
 	'page_name' => 'Ajouter un programme',
 	'breadcrumbs' => [
-		'Programmes',
+				[
+			'text' =>'Programmes',
+			'url' => route('programs.index')
+    ],
 		'Ajouter'
 	]
 ])

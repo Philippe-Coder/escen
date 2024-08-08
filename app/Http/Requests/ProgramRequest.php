@@ -17,7 +17,7 @@ class ProgramRequest extends FormRequest
 	public function rules(): array
 	{
 		return [
-			'name' => ['required', Rule::unique('program_types')->ignore($this->route()->parameter('programType'))],
+			'name' => ['required', Rule::unique('program_types')->ignore($this->route()->parameter('program'))],
 			'theme' => ['required'],
 			'type' => ['required', Rule::enum(ProgramTypeEnum::class)]
 		];

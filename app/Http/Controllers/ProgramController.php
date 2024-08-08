@@ -50,6 +50,11 @@ class ProgramController extends Controller
 
 	public function destroy(Program $program): RedirectResponse
 	{
+
+		if($program->activities->isNotEmpty()) {
+			// TODO Notifier l'utilisateur qu'il ne peut pas supprimer l'activité
+		}
+
 		foreach ($program->images as $image) {
 			$this->deleteFile($image->getAttribute('image_path'));
 		}

@@ -35,6 +35,9 @@
 
 @include('partials._scripts')
 
+@include('partials._deleteScript')
+
+@include('partials._notifications')
 {{--@include('partials._off-canvas')--}}
 </body>
 

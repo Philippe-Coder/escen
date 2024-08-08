@@ -9,9 +9,12 @@ class DropdownItem extends Component
 {
 	public ?string $route;
 
-	public function __construct(public string $content, public string $icon, string $route)
+	public ?string $onclick;
+
+	public function __construct(public string $content, public string $icon, string $route = null, string $onclick = null)
 	{
 		$this->route = $route ?? 'javascript:void(0);';
+		$this->onclick = $onclick;
 	}
 
 	public function render(): View

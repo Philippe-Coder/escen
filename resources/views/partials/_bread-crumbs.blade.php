@@ -5,6 +5,7 @@
 				<ul class="breadcrumb">
 					<li class="breadcrumb-item"><a href="">Accueil</a></li>
 					@foreach($breadcrumbs as $breadcrumb)
+{{--						@dd($breadcrumbs)--}}
 						@if($loop->last)
 							<li class="breadcrumb-item" aria-current="page">{{ $breadcrumb }}</li>
 						@else

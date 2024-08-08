@@ -31,7 +31,7 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 
   document.querySelector('#btn-success-i').addEventListener('click', function () {
-    notifier.show('Well Done!', 'You just submit your resume successfully.', 'success', '../assets/images/notification/ok-48.png', 0);
+    notifier.show('Well Done!', 'You just submit your resume successfully.', 'success', '../assets/images/notification/success.png', 0);
   });
 
   document.querySelector('#btn-warning-i').addEventListener('click', function () {
@@ -57,7 +57,7 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 
   document.querySelector('#btn-success-ac').addEventListener('click', function () {
-    notifier.show('Well Done!', 'You just submit your resume successfully.', 'success', '../assets/images/notification/ok-48.png', 4000);
+    notifier.show('Well Done!', 'You just submit your resume successfully.', 'success', '../assets/images/notification/success.png', 4000);
   });
 
   document.querySelector('#btn-warning-ac').addEventListener('click', function () {

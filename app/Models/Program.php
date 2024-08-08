@@ -13,6 +13,7 @@ use Illuminate\Database\Eloquent\Relations\MorphMany;
 
 /**
  * @property Collection<array-key, Image> $images
+ * @property Collection<array-key, Activity> $activities;
  */
 class Program extends Model
 {

@@ -5,8 +5,11 @@ namespace App\View\Components;
 class DeleteDropdownItem extends DropdownItem
 {
 
-	public function __construct(string $route)
+	public ?string $onclick;
+
+	public function __construct(string $onclick)
 	{
-		parent::__construct('Supprimer', 'ph-duotone ph-trash', $route);
+		$this->onclick = $onclick;
+		parent::__construct('Supprimer', 'ph-duotone ph-trash', onclick: $onclick);
 	}
 }
