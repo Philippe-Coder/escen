@@ -1,0 +1,1 @@
+<a class="dropdown-item" href="{{ $route }}"> <i class="{{ $icon }}"></i> {{ $content }}</a>

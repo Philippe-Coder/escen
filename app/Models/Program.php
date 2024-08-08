@@ -2,6 +2,9 @@
 
 namespace App\Models;
 
+use App\Enums\ProgramTypeEnum;
+use App\Traits\Routing\GenerateUniqueSlugTrait;
+use App\Traits\Routing\ModelsSlugKeyTrait;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -13,6 +16,24 @@ use Illuminate\Database\Eloquent\Relations\MorphMany;
  */
 class Program extends Model
 {
+
+	use GenerateUniqueSlugTrait, ModelsSlugKeyTrait;
+
+	protected $fillable = [
+		'name',
+		'theme',
+		'type'
+	];
+
+	protected $casts = [
+		'type' => ProgramTypeEnum::class
+	];
+
+	public function hasComplexSlug(): bool
+	{
+		return true;
+	}
+
 	public function typeProgramme(): BelongsTo
 	{
 		return $this->belongsTo(ProgramType::class);

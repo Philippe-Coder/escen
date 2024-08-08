@@ -1,6 +1,6 @@
 <?php
 
-use App\Models\ProgramType;
+use App\Enums\ProgramTypeEnum;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -13,7 +13,8 @@ return new class extends Migration {
 			$table->id();
 			$table->string('name');
 			$table->string('theme');
-			$table->foreignIdFor(ProgramType::class);
+//			$table->foreignIdFor(ProgramType::class);
+			$table->enum('type', ProgramTypeEnum::values());
 			$table->timestamps();
 		});
 	}

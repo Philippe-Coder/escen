@@ -8,6 +8,26 @@
 		"pageLength": 50
 	});
 
+	let table = $('#data-table').DataTable({
+		"pageLength": 25,
+		"responsive": true
+	});
+
+	$('#colum-render').DataTable({
+		columnDefs: [
+			{
+				render: function (data, type, row) {
+					return data + ' (' + row[3] + ')';
+				},
+				targets: 0
+			},
+			{
+				visible: false,
+				targets: [3]
+			}
+		]
+	});
+
 	$('#colum-render').DataTable({
 		columnDefs: [
 			{

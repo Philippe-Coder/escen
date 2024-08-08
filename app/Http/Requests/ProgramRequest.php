@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Enums\ProgramTypeEnum;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -18,14 +19,21 @@ class ProgramRequest extends FormRequest
 		return [
 			'name' => ['required', Rule::unique('program_types')->ignore($this->route()->parameter('programType'))],
 			'theme' => ['required'],
-			'type' => ['required']
+			'type' => ['required', Rule::enum(ProgramTypeEnum::class)]
 		];
 	}
 
 	public function attributes(): array
 	{
 		return [
-			'name' => 'Le nom du type de problème'
+			'name' => 'Le nom du type du programme',
+			'theme' => 'Le thème du programme',
+			'type' => 'Le type du programme',
 		];
+	}
+
+	protected function passedValidation()
+	{
+		$this->merge(['program_type_id' => $this->input('type')]);
 	}
 }

@@ -6,5 +6,5 @@ use Illuminate\Support\Facades\Route;
 Route::view('', 'base');
 
 Route::resource('programmes', ProgramController::class)
-	->parameter('programmes', 'programs')
+	->parameter('programmes', 'program')
 	->names('programs');

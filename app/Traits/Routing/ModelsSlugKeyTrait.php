@@ -11,7 +11,7 @@ trait ModelsSlugKeyTrait
 
 	public function getSlugBaseKeyName(): string
 	{
-		return "nom";
+		return "name";
 	}
 
 	public function hasSlugBaseKeyProvider(): bool

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\ProgramTypeEnum;
 use App\Http\Requests\ProgramRequest;
 use App\Models\Program;
 use App\Traits\File\FileManagementTrait;
@@ -19,7 +20,9 @@ class ProgramController extends Controller
 
 	public function create(): View
 	{
-		return view('programs.create')->with('program', new Program());
+		return view('programs.create')
+			->with('program', new Program())
+			->with('types', ProgramTypeEnum::cases());
 	}
 
 	public function store(ProgramRequest $request): RedirectResponse
@@ -28,30 +31,31 @@ class ProgramController extends Controller
 		return to_route('programs.index');
 	}
 
-	public function show(Program $programType): View
+	public function show(Program $program): View
 	{
-		return view('programs.show', compact('programType'));
+		return view('programs.show', compact('program'));
 	}
 
-	public function edit(Program $programType): View
+	public function edit(Program $program): View
 	{
-		return view('programs.edit')->with('type', $programType);
+		return view('programs.edit')->with('program', $program)
+			->with('types', ProgramTypeEnum::cases());
 	}
 
-	public function update(ProgramRequest $request, Program $programType): RedirectResponse
+	public function update(ProgramRequest $request, Program $program): RedirectResponse
 	{
-		$programType->update($request->all());
-		return to_route('programs.create')->with('type', new Program());
+		$program->update($request->all());
+		return to_route('programs.index')->with('type', new Program());
 	}
 
-	public function destroy(Program $programType): RedirectResponse
+	public function destroy(Program $program): RedirectResponse
 	{
-		foreach ($programType->images as $image) {
+		foreach ($program->images as $image) {
 			$this->deleteFile($image->getAttribute('image_path'));
 		}
 
-		$programType->images()->delete();
-		$programType->delete();
+		$program->images()->delete();
+		$program->delete();
 		return to_route('programs.create')->with('type', new Program());
 	}
 }

@@ -16,13 +16,13 @@
 		</div>
 		<div class="card-body">
 			<div class="dt-responsive">
-				<table id="colum-render" class="table table-striped table-bordered nowrap">
+				<table id="data-table" class="table table-striped table-bordered nowrap">
 					<thead>
 					<tr>
 						<th>#</th>
 						<th>Nom</th>
-						<th>Date de début</th>
-						<th>Date de fin</th>
+						<th>Thème</th>
+						<th>Type</th>
 						<th>Activités</th>
 						<th></th>
 					</tr>
@@ -30,12 +30,23 @@
 					<tbody>
 					@foreach($programs as $key => $program)
 						<tr>
-							<td>{{ $program->name }}</td>
-							<td>{{ $program->theme }}</td>
-							<td>{{ $program->type->name }}</td>
-							<td>{{ $program->created_at->translatedFormt('d F Y') }}</td>
-							<td>2011/04/25</td>
-							<td>$320,800</td>
+							<td class="text-wrap">{{ ++$key }}</td>
+							<td class="text-wrap">{{ $program->name }}</td>
+							<td class="text-wrap">{{ $program->theme }}</td>
+							<td>{{ $program->type->value }}</td>
+							<td>0 Activités</td>
+							<td>
+
+								<span id="btnGroupDrop1" type="button" class=""
+											data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+									<i class="fas fa-ellipsis-h pointer-event"></i>
+								</span>
+								<div class="dropdown-menu" aria-labelledby="btnGroupDrop1">
+									<x-show-dropdown-item route="{{ route('programs.show', $program) }}"/>
+									<x-edit-dropdown-item route="{{ route('programs.edit', $program) }}"/>
+									<x-delete-dropdown-item route="{{ route('programs.destroy', $program) }}"/>
+								</div>
+							</td>
 						</tr>
 					@endforeach
 					</tbody>
@@ -43,8 +54,8 @@
 					<tr>
 						<th>#</th>
 						<th>Nom</th>
-						<th>Date de début</th>
-						<th>Date de fin</th>
+						<th>Thème</th>
+						<th>Type</th>
 						<th>Activités</th>
 						<th></th>
 					</tr>
