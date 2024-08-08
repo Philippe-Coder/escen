@@ -8,7 +8,7 @@
 		"pageLength": 50
 	});
 
-	let table = $('#data-table').DataTable({
+	table = $('#data-table').DataTable({
 		"pageLength": 25,
 		"responsive": true
 	});
