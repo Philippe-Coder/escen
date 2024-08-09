@@ -19,7 +19,8 @@ class ProgramRequest extends FormRequest
 		return [
 			'name' => ['required', Rule::unique('program_types')->ignore($this->route()->parameter('program'))],
 			'theme' => ['required'],
-			'type' => ['required', Rule::enum(ProgramTypeEnum::class)]
+			'type' => ['required', Rule::enum(ProgramTypeEnum::class)],
+			'church' => ['required', 'exists:churches,id']
 		];
 	}
 
@@ -35,5 +36,6 @@ class ProgramRequest extends FormRequest
 	protected function passedValidation()
 	{
 		$this->merge(['program_type_id' => $this->input('type')]);
+		$this->merge(['church_id' => $this->input('church')]);
 	}
 }

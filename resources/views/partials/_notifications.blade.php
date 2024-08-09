@@ -3,7 +3,7 @@
 <script>
 
 	@if(session()->has('error'))
-	notify('Oups !', '{{ session()->pull('error') }}', 'danger', '{{ asset("assets/images/notification/danger.png") }}',)
+	notify('Oups !', '{{ session()->pull('error') }}', 'danger', '{{ asset("assets/images/notification/danger.png") }}')
 	@endif
 
 	@if(session()->has('warning'))
@@ -15,11 +15,11 @@
 	@endif
 
 	@if(session()->has('success'))
-	notify('Tiens donc !', '{{ session()->pull('info') }}', 'info', '{{ asset("assets/images/notification/success.png") }}')
+	notify('Super !', '{{ session()->pull('success') }}', 'success', '{{ asset("assets/images/notification/success.png") }}')
 	@endif
 
 	@foreach($errors->all() as $error)
-	notify('Oups !', '{{ $error }}', 'danger', '{{ asset("assets/images/notification/danger.png") }}', 0)
+	notify('Oups !', '{{ $message }}', 'danger', '{{ asset("assets/images/notification/danger.png") }}', 0)
 	@endforeach
 
 	function notify(title, content, color = 'info', image = '{{ asset("assets/images/notification/info.png") }}', duration = 4000) {

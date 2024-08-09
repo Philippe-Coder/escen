@@ -43,6 +43,8 @@
 									<x-edit-dropdown-item route="{{ route('churches.edit', $church) }}"/>
 									<x-delete-dropdown-item
 										onclick="showDeleteModal('{{ route('churches.destroy', $church) }}')"/>
+									<x-dropdown-item content="Ajouter un programme" icon="ph-duotone ph-list-plus"
+																	 route="{{ route('programs.create', ['church' => $church]) }}"/>
 								</div>
 							</td>
 						</tr>

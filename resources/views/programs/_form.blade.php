@@ -33,6 +33,19 @@
 			</select>
 			<x-forms.error key="type"/>
 		</div>
+
+		<div class="form-group">
+			<x-forms.label content="Église" for="church"/>
+			<select class="form-control" id="church" name="church">
+				@forelse($churches as $church)
+					<option
+						value="{{ $church->id }}" @selected(old('church', $program->church_id ?? $defaultChurch) === $church->value)>{{ $church->name }}</option>
+				@empty
+					<option value>Aucune église n'a encore été enregistrée</option>
+				@endforelse
+			</select>
+			<x-forms.error key="church"/>
+		</div>
 	</div>
 	<div class="card-footer text-end">
 		<button class="btn btn-primary">
