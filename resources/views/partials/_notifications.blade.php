@@ -19,7 +19,7 @@
 	@endif
 
 	@foreach($errors->all() as $error)
-	notify('Oups !', '{{ $message }}', 'danger', '{{ asset("assets/images/notification/danger.png") }}', 0)
+	notify('Oups !', '{{ $error }}', 'danger', '{{ asset("assets/images/notification/danger.png") }}', 0)
 	@endforeach
 
 	function notify(title, content, color = 'info', image = '{{ asset("assets/images/notification/info.png") }}', duration = 4000) {

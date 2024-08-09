@@ -1,9 +1,9 @@
 @extends('base', [
-	'title' => 'Liste des églises',
-	'page_name' => 'Liste des églises',
+	'title' => __('Liste des églises'),
+	'page_name' => __('Liste des églises'),
 	'breadcrumbs' => [
-		'Églises',
-		'Liste'
+		__('Églises'),
+		__('Liste')
 	]
 ])
 
@@ -11,7 +11,7 @@
 	<div class="card">
 		<div class="card-header text-end">
 			<a href="{{ route('churches.create') }}" class="btn btn-primary">
-				Ajouter une église
+				{{ __('Ajouter une église') }}
 			</a>
 		</div>
 		<div class="card-body">
@@ -20,9 +20,9 @@
 					<thead>
 					<tr>
 						<th>#</th>
-						<th>Nom</th>
-						<th>Responsable</th>
-						<th>Activités</th>
+						<th>{{ __('Nom') }}</th>
+						<th>{{ __('Responsable') }}</th>
+						<th>{{ __('Activités') }}</th>
 						<th></th>
 					</tr>
 					</thead>
@@ -53,9 +53,9 @@
 					<tfoot>
 					<tr>
 						<th>#</th>
-						<th>Nom</th>
-						<th>Responsable</th>
-						<th>Activités</th>
+						<th>{{ __('Nom') }}</th>
+						<th>{{ __('Responsable') }}</th>
+						<th>{{ __('Activités') }}</th>
 						<th></th>
 					</tr>
 					</tfoot>

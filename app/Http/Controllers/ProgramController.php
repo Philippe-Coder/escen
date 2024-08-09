@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Enums\ProgramTypeEnum;
 use App\Http\Requests\ProgramRequest;
 use App\Models\Church;
+use App\Models\Location;
 use App\Models\Program;
 use App\Traits\File\FileManagementTrait;
 use Illuminate\Http\RedirectResponse;
@@ -23,7 +24,7 @@ class ProgramController extends Controller
 	{
 		return view('programs.create')
 			->with('program', new Program())
-			->with('defaultChurch', Church::query()->firstWhere('slug', request()->query('church'))->getAttribute('id'))
+			->with('defaultChurch', Church::query()->firstWhere('slug', request()->query('church'))?->getAttribute('id'))
 			->with('churches', Church::all())
 			->with('types', ProgramTypeEnum::cases());
 	}
@@ -31,7 +32,7 @@ class ProgramController extends Controller
 	public function store(ProgramRequest $request): RedirectResponse
 	{
 		Program::query()->create($request->all());
-		return to_route('programs.index')->with('success', 'Programme enregistré avec succès');
+		return to_route('programs.index')->with('success', __('Programme enregistré avec succès'));
 	}
 
 	public function show(Program $program): View
@@ -49,14 +50,14 @@ class ProgramController extends Controller
 	public function update(ProgramRequest $request, Program $program): RedirectResponse
 	{
 		$program->update($request->all());
-		return to_route('programs.index')->with('success', 'Programme mis à jour avec succès');
+		return to_route('programs.index')->with('success', __('Programme mis à jour avec succès'));
 	}
 
 	public function destroy(Program $program): RedirectResponse
 	{
 
 		if ($program->activities->isNotEmpty()) {
-			// TODO Notifier l'utilisateur qu'il ne peut pas supprimer l'activité
+			return back()->with('warning', __('Impossible de supprimer cette ressource car l\'existence d\'autres ressources dépendent de son existence'));
 		}
 
 		foreach ($program->images as $image) {
@@ -65,6 +66,6 @@ class ProgramController extends Controller
 
 		$program->images()->delete();
 		$program->delete();
-		return to_route('programs.create')->with('type', new Program());
+		return to_route('programs.index')->with('success', __('Programme supprimé avec succès'));
 	}
 }

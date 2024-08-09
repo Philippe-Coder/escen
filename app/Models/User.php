@@ -3,8 +3,9 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Traits\Routing\GenerateUniqueSlugTrait;
+use App\Traits\Routing\ModelsSlugKeyTrait;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -14,6 +15,8 @@ use Laravel\Sanctum\HasApiTokens;
 class User extends Authenticatable
 {
 	use HasApiTokens, HasFactory, Notifiable;
+
+	use ModelsSlugKeyTrait, GenerateUniqueSlugTrait;
 
 	/**
 	 * The attributes that are mass assignable.
@@ -45,7 +48,7 @@ class User extends Authenticatable
 		'email_verified_at' => 'datetime',
 	];
 
-	public function vehicles():HasMany
+	public function vehicles(): HasMany
 	{
 		return $this->hasMany(Vehicle::class);
 	}
