@@ -9,11 +9,12 @@
 		</button>
 	</div>
 	<div class="card-body">
+
 		<div class="form-group">
-			<x-forms.label :content="__('Nom de l\'activité')" for="name"/>
-			<input class="form-control" name="name" id="name" placeholder="{{ __('ICC LOMÉ') }}"
-						 value="{{ old('name', $activity->name) }}">
-			<x-forms.error key="name"/>
+			<x-forms.label :content="__('Description l\'activité')" for="content"/>
+			<textarea class="form-control" name="content" id="content" placeholder="{{ __('') }}"
+			>{{old('content', $activity->content)}}</textarea>
+			<x-forms.error key="content"/>
 		</div>
 
 		<div class="form-group">

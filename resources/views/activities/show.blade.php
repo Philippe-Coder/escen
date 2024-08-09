@@ -1,0 +1,68 @@
+@extends('base', [
+	'title' => __("Détails d'une activité"),
+	'page_name' => __("Détails d'une activité"),
+	'breadcrumbs' => [
+		__('Activités') => [
+			'url' => route('activities.index'),
+			'text' => __('Activités')
+		],
+		$activity->name,
+		__('Détails')
+	]
+])
+
+@section('content')
+
+	<div class="card">
+		<div class="card-header text-end">
+			<a href="{{ route('activities.edit', $activity) }}" class="btn btn-primary">
+				Modifier
+			</a>
+
+			<button class="btn btn-danger" onclick="showDeleteModal('{{ route('activities.destroy', $activity  ) }}')">
+				Supprimer
+			</button>
+		</div>
+
+		<div class="card-body">
+			<div class="form-group">
+				<x-forms.label :content="__('Nom de l\'activité')" for="name" required="0"/>
+				<input class="form-control" name="name" id="name" placeholder="{{ __('ICC LOMÉ') }}"
+							 value="{{ old('name', $activity->name) }}" readonly>
+				<x-forms.error key="name"/>
+			</div>
+
+			<div class="form-group">
+				<x-forms.label :content="__('Description l\'activité')" for="content" required="0"/>
+				<textarea class="form-control" name="content" id="content" placeholder="{{ __('') }}"
+				 readonly>{{old('content', $activity->content)}}</textarea>
+				<x-forms.error key="content"/>
+			</div>
+
+			<div class="form-group">
+				<x-forms.label :content="__('Lieu de tenu l\'activité')" for="location" required="0"/>
+				<input class="form-control" name="location" id="location" placeholder="{{ __('') }}"
+							 value="{{ old('location', $activity->location->name) }}" readonly>
+				<x-forms.error key="location"/>
+			</div>
+
+			<div class="form-group">
+				<x-forms.label :content="__('localisation GOOGLE MAP du lieu de tenu de l\'activité')" for="maps_location" required="0"/>
+				<input class="form-control" name="maps_location" id="maps_location" placeholder="{{ __('https://...') }}"
+							 value="{{ old('maps_location', $activity->maps_location) }}" readonly>
+				<x-forms.error key="maps_location"/>
+			</div>
+
+		</div>
+		<div class="card-footer text-end">
+			<a href="{{ route('activities.edit', $activity) }}" class="btn btn-primary">
+				Modifier
+			</a>
+
+			<button class="btn btn-danger" onclick="showDeleteModal('{{ route('activities.destroy', $activity  ) }}')">
+				Supprimer
+			</button>
+		</div>
+	</div>
+@endsection
+

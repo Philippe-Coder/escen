@@ -1,20 +1,20 @@
 @extends('base', [
-	'title' => 'Modifier une église',
-	'page_name' => 'Modifier une église',
+	'title' => 'Modifier un programme',
+	'page_name' => 'Modifier un programme',
 	'breadcrumbs' => [
 		[
-			'text' => 'Églises',
-			'url' => route('churches.index')
+			'text' => 'Programmes',
+			'url' => route('activities.index')
 		],
-		$church->name,
+		$activity->name,
 		'Modifier'
 	]
 ])
 
 @section('content')
 	<div class="card">
-		@include('churches._form', [
-		'action' => route('churches.update', $church),
+		@include('activities._form', [
+		'action' => route('activities.update', $activity),
 		'method' => true,
 		])
 	</div>

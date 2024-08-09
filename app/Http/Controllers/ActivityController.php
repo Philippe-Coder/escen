@@ -48,6 +48,7 @@ class ActivityController extends Controller
 	{
 		return view('activities.edit')
 			->with('programs', Program::all())
+			->with('locations', Location::query()->pluck('name'))
 			->with('activity', $activity);
 	}
 
