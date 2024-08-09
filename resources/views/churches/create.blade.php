@@ -1,9 +1,9 @@
 @extends('base', [
-	'title' => 'Ajouter un programme',
-	'page_name' => 'Ajouter un programme',
+	'title' => 'Ajouter une église',
+	'page_name' => 'Ajouter une église',
 	'breadcrumbs' => [
 				[
-			'text' =>'Programmes',
+			'text' =>'Églises',
 			'url' => route('churches.index')
     ],
 		'Ajouter'

@@ -29,8 +29,6 @@ class ChurchController extends Controller
 			'user_id' => $request->input('responsable')
 		]);
 
-		/*		 to_route('churches.index')->with('success', 'Église ajoutée avec succès');
-				 dd(session()->all());*/
 		return to_route('churches.index')->with('success', 'Église ajoutée avec succès');
 	}
 
@@ -41,7 +39,9 @@ class ChurchController extends Controller
 
 	public function edit(Church $church): View
 	{
-		return view('churches.edit')->with('church', $church);
+		return view('churches.edit')
+			->with('responsables', User::all())
+			->with('church', $church);
 	}
 
 	public function update(ChurchRequest $request, Church $church): RedirectResponse
@@ -52,9 +52,9 @@ class ChurchController extends Controller
 
 	public function destroy(Church $church): RedirectResponse
 	{
-		if ($church->programs->isNotEmpty()) {
+//		if ($church->programs->isNotEmpty()) {
 			return back()->with('warning', "Impossible de supprimer cette données car d'autres dépendent de son existence");
-		}
+//		}
 
 		$church->delete();
 		return back()->with('success', 'Église supprimée avec succès');

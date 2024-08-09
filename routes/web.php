@@ -11,5 +11,5 @@ Route::resource('programmes', ProgramController::class)
 
 
 Route::resource('eglises', ChurchController::class)
-	->parameter('eglieses', 'church')
+	->parameter('eglises', 'church')
 	->names('churches');

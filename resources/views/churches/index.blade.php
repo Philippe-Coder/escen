@@ -1,8 +1,8 @@
 @extends('base', [
-	'title' => 'Liste des programmes',
-	'page_name' => 'Liste des programmes',
+	'title' => 'Liste des églises',
+	'page_name' => 'Liste des églises',
 	'breadcrumbs' => [
-		'Programmes',
+		'Églises',
 		'Liste'
 	]
 ])
@@ -65,6 +65,9 @@
 
 @section('script')
 	@include('partials._dt-scripts')
+	<script>
+		notify('test', 'test')
+	</script>
 @endsection
 
 @section('style')

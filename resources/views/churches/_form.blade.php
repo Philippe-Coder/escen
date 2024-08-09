@@ -1,4 +1,4 @@
-<form action="{{ route('churches.store') }}" method="post">
+<form action="{{ $action }}" method="post">
 	@csrf
 	<div class="card-header text-end">
 		<button class="btn btn-primary">
