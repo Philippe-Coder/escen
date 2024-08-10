@@ -3,7 +3,7 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
-use App\Enums\LangueEnum;
+use App\Enums\LocaleEnum;
 use App\Traits\Routing\GenerateUniqueSlugTrait;
 use App\Traits\Routing\ModelsSlugKeyTrait;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -14,7 +14,7 @@ use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 
 /**
- * @property LangueEnum $locale
+ * @property LocaleEnum $locale
  */
 class User extends Authenticatable
 {
@@ -53,7 +53,7 @@ class User extends Authenticatable
 	 */
 	protected $casts = [
 		'email_verified_at' => 'datetime',
-		'locale' => LangueEnum::class
+		'locale' => LocaleEnum::class
 	];
 
 	public function vehicles(): HasMany

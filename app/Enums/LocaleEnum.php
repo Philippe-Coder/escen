@@ -4,7 +4,7 @@ namespace App\Enums;
 
 use App\Traits\EnumValuesTrait;
 
-enum LangueEnum: string
+enum LocaleEnum: string
 {
 
 	use EnumValuesTrait;
