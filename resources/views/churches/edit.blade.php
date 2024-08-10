@@ -1,13 +1,13 @@
 @extends('base', [
-	'title' => 'Modifier une église',
-	'page_name' => 'Modifier une église',
+	'title' => __('Modifier une église'),
+	'page_name' => __('Modifier une église'),
 	'breadcrumbs' => [
 		[
-			'text' => 'Églises',
+			'text' => __('Églises'),
 			'url' => route('churches.index')
 		],
 		$church->name,
-		'Modifier'
+		__('Modifier')
 	]
 ])
 

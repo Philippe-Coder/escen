@@ -16,7 +16,7 @@
 									 class="user-avtar wid-45 rounded-circle"/>
 						</div>
 						<div class="flex-grow-1 ms-3 me-2">
-							<h6 class="mb-0">Jonh Smith</h6>
+							<h6 class="mb-0">{{ $authenticatedUser->lastname. ' ' . $authenticatedUser->firstname }}</h6>
 							<small>Administrator</small>
 						</div>
 						<a class="btn btn-icon btn-link-secondary avtar" data-bs-toggle="collapse" href="#pc_sidebar_userlink">
@@ -39,9 +39,9 @@
 								<i class="ti ti-lock"></i>
 								<span>Lock Screen</span>
 							</a>
-							<a href="#!">
+							<a href="javascript:void(0)" onclick="logout()">
 								<i class="ti ti-power"></i>
-								<span>Logout</span>
+								<span>{{__('Me déconnecte')}}</span>
 							</a>
 						</div>
 					</div>

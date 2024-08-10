@@ -1,19 +1,45 @@
 <?php
 
-use App\Http\Controllers\{ActivityController, ChurchController, ProgramController};
+use App\Http\Controllers\{ActivityController,
+	ChurchController,
+	ProfileController,
+	ProgramController,
+	SetLocaleController
+};
 use Illuminate\Support\Facades\Route;
 
-Route::get('', fn() => to_route('programs.index'));
+Route::get('/', function () {
+	return view('welcome');
+});
 
-Route::resource('programmes', ProgramController::class)
-	->parameter('programmes', 'program')
-	->names('programs');
+Route::post('set-locale', SetLocaleController::class)->name('set-locale');
+
+Route::middleware('set-locale')->group(function () {
+
+	Route::get('/dashboard', function () {
+		return view('dashboard');
+	})->middleware(['auth', 'verified'])->name('dashboard');
+
+	Route::middleware('auth')->group(function () {
+		Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+		Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+		Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+	});
+
+	Route::middleware('auth')->group(function () {
+		Route::resource('programmes', ProgramController::class)
+			->parameter('programmes', 'program')
+			->names('programs');
+
+		Route::resource('eglises', ChurchController::class)
+			->parameter('eglises', 'church')
+			->names('churches');
 
 
-Route::resource('eglises', ChurchController::class)
-	->parameter('eglises', 'church')
-	->names('churches');
+		Route::resource('activites', ActivityController::class)
+			->parameter('activites', 'activity')
+			->names('activities');
+	});
 
-Route::resource('activites', ActivityController::class)
-	->parameter('activites', 'activity')
-	->names('activities');
+	require __DIR__ . '/auth.php';
+});

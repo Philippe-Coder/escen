@@ -24,8 +24,10 @@ class User extends Authenticatable
 	 * @var array<int, string>
 	 */
 	protected $fillable = [
-		'name',
+		'firstname',
+		'lastname',
 		'email',
+		'phone',
 		'password',
 	];
 
@@ -56,6 +58,11 @@ class User extends Authenticatable
 	public function trajets(): BelongsToMany
 	{
 		return $this->belongsToMany(Trajet::class);
+	}
+
+	public function getUserFullName(): string
+	{
+		return $this->getAttribute('lastname') . ' ' . $this->getAttribute('firstname');
 	}
 }
 

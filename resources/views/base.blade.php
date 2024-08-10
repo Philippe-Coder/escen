@@ -1,6 +1,8 @@
-<!DOCTYPE html>
+@php use Illuminate\Support\Facades\Auth; @endphp
+	<!DOCTYPE html>
 <html lang="{{ app()->getLocale() }}">
 
+@php($authenticatedUser = Auth::user())
 <head>
 	<title> {{ $title ?? 'Title' }} |{{ env('APP_NAME') }}</title>
 	@include('partials._head')
@@ -38,6 +40,7 @@
 @include('partials._deleteScript')
 
 @include('partials._notifications')
+@include('partials._logout-form')
 {{--@include('partials._off-canvas')--}}
 </body>
 
