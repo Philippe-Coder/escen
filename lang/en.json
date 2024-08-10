@@ -33,5 +33,12 @@
   "Modifier une église": "Modify a church",
   "Modifier": "Modify",
   "Enregistrer": "Save",
-  "Nom de l'église": "Church name"
+  "Nom de l'église": "Church name",
+  "Aucun utilisateur n'a encore été enregistré": "No user has been registered yet",
+  "Accueil": "Home",
+  "Responsable de l'église": "Church leader",
+  "Le nom de l'église": "Church name",
+  "Détails": "Details",
+  "Supprimer": "Delete",
+  "Lister": "List"
 }

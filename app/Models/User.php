@@ -3,6 +3,7 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Enums\LangueEnum;
 use App\Traits\Routing\GenerateUniqueSlugTrait;
 use App\Traits\Routing\ModelsSlugKeyTrait;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -12,6 +13,9 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 
+/**
+ * @property LangueEnum $locale
+ */
 class User extends Authenticatable
 {
 	use HasApiTokens, HasFactory, Notifiable;
@@ -29,6 +33,7 @@ class User extends Authenticatable
 		'email',
 		'phone',
 		'password',
+		'locale'
 	];
 
 	/**
@@ -48,6 +53,7 @@ class User extends Authenticatable
 	 */
 	protected $casts = [
 		'email_verified_at' => 'datetime',
+		'locale' => LangueEnum::class
 	];
 
 	public function vehicles(): HasMany

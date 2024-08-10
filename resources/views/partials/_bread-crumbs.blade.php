@@ -3,9 +3,8 @@
 		<div class="row align-items-center">
 			<div class="col-md-12">
 				<ul class="breadcrumb">
-					<li class="breadcrumb-item"><a href="">Accueil</a></li>
+					<li class="breadcrumb-item"><a href="">{{ __('Accueil') }}</a></li>
 					@foreach($breadcrumbs as $breadcrumb)
-{{--						@dd($breadcrumbs)--}}
 						@if($loop->last)
 							<li class="breadcrumb-item" aria-current="page">{{ $breadcrumb }}</li>
 						@else

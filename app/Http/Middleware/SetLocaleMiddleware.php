@@ -2,9 +2,11 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\User;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\{App, Auth, Session};
+use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\Response;
 
 class SetLocaleMiddleware
@@ -22,8 +24,12 @@ class SetLocaleMiddleware
 		$locale = Session::get('locale', 'fr');
 
 		if (Auth::check()) {
+			/**
+			 * @var User $user
+			 */
+			$user = Auth::user();
 
-			$locale = Auth::user()->locale;
+			$locale = Str::lower($user->locale->name);
 		}
 
 		App::setLocale($locale);
