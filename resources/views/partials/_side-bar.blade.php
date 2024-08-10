@@ -41,7 +41,7 @@
 							</a>
 							<a href="javascript:void(0)" onclick="logout()">
 								<i class="ti ti-power"></i>
-								<span>{{__('Me déconnecte')}}</span>
+								<span>{{__('Me déconnecter')}}</span>
 							</a>
 						</div>
 					</div>

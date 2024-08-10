@@ -55,15 +55,7 @@
 </head>
 <body>
 
-<div class="language-select">
-	<form action="{{ route('set-locale') }}" method="POST">
-		@csrf
-		<select name="locale" onchange="this.form.submit()">
-			<option value="en" {{ app()->getLocale() == 'en' ? 'selected' : '' }}>English</option>
-			<option value="fr" {{ app()->getLocale() == 'fr' ? 'selected' : '' }}>Français</option>
-		</select>
-	</form>
-</div>
+@include('auth._locale-select')
 
 @yield('content')
 
