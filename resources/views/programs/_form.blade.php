@@ -5,7 +5,7 @@
 	@endisset
 	<div class="card-header text-end">
 		<button class="btn btn-primary">
-			Enregistrer
+			{{ __('Enregistrer') }}
 		</button>
 	</div>
 	<div class="card-body">
@@ -41,7 +41,7 @@
 					<option
 						value="{{ $church->id }}" @selected(old('church', $program->church_id ?? $defaultChurch) === $church->value)>{{ $church->name }}</option>
 				@empty
-					<option value>Aucune église n'a encore été enregistrée</option>
+					<option value>{{ __("Aucune église n'a encore été enregistrée") }}</option>
 				@endforelse
 			</select>
 			<x-forms.error key="church"/>
@@ -49,7 +49,7 @@
 	</div>
 	<div class="card-footer text-end">
 		<button class="btn btn-primary">
-			Enregistrer
+			{{ __('Enregistrer') }}
 		</button>
 	</div>
 </form>

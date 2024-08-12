@@ -74,7 +74,7 @@
             <span class="pc-micon">
               <i class="material-icons-two-tone"> calendar_today</i>
             </span>
-						<span class="pc-mtext">Programmes</span>
+						<span class="pc-mtext">{{__('Programmes')}}</span>
 						<span class="pc-arrow"><i data-feather="chevron-right"></i></span>
 					</a>
 					<ul class="pc-submenu">

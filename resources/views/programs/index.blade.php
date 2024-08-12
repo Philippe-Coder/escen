@@ -1,9 +1,9 @@
 @extends('base', [
-	'title' => 'Liste des programmes',
-	'page_name' => 'Liste des programmes',
+	'title' => __('Liste des programmes'),
+	'page_name' => __('Liste des programmes'),
 	'breadcrumbs' => [
-		'Programmes',
-		'Liste'
+		__('Programmes'),
+		__('Liste')
 	]
 ])
 
@@ -11,7 +11,7 @@
 	<div class="card">
 		<div class="card-header text-end">
 			<a href="{{ route('programs.create') }}" class="btn btn-primary">
-				Ajouter un programme
+				{{ __('Ajouter un programme') }}
 			</a>
 		</div>
 		<div class="card-body">
@@ -20,10 +20,10 @@
 					<thead>
 					<tr>
 						<th>#</th>
-						<th>Nom</th>
-						<th>Thème</th>
-						<th>Type</th>
-						<th>Activités</th>
+						<th>{{ __('Nom') }}</th>
+						<th>{{ __('Thème') }}</th>
+						<th>{{ __('Type') }}</th>
+						<th>{{ __('Activités') }}</th>
 						<th></th>
 					</tr>
 					</thead>
@@ -34,7 +34,7 @@
 							<td class="text-wrap">{{ $program->name }}</td>
 							<td class="text-wrap">{{ $program->theme }}</td>
 							<td>{{ $program->type->value }}</td>
-							<td>0 Activités</td>
+							<td>{{ __('0 Activités') }}</td>
 							<td class="text-center">
 
 								<span id="btnGroupDrop1" type="button" class=""
@@ -53,11 +53,11 @@
 					</tbody>
 					<tfoot>
 					<tr>
-						<th>#</th>
-						<th>Nom</th>
-						<th>Thème</th>
-						<th>Type</th>
-						<th>Activités</th>
+						<th>{{ __('#') }}</th>
+						<th>{{ __('Nom') }}</th>
+						<th>{{ __('Thème') }}</th>
+						<th>{{ __('Type') }}</th>
+						<th>{{ __('Activités') }}</th>
 						<th></th>
 					</tr>
 					</tfoot>

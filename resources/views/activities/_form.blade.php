@@ -5,7 +5,7 @@
 	@endisset
 	<div class="card-header text-end">
 		<button class="btn btn-primary">
-			Enregistrer
+			{{ __('Enregistrer') }}
 		</button>
 	</div>
 	<div class="card-body">
@@ -54,7 +54,7 @@
 	</div>
 	<div class="card-footer text-end">
 		<button class="btn btn-primary">
-			Enregistrer
+			{{ __('Enregistrer') }}
 		</button>
 	</div>
 </form>
