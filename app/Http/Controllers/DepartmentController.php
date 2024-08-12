@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\DepartmentRequest;
 use App\Models\Department;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class DepartmentController extends Controller
@@ -23,8 +23,9 @@ class DepartmentController extends Controller
 			->with('responsables', User::all());
 	}
 
-	public function store(Request $request): RedirectResponse
+	public function store(DepartmentRequest $request): RedirectResponse
 	{
+		Department::query()->create($request->only('name', 'user_id'));
 		return to_route('departments.index')->with('success', __('Département ajouté avec succès'));
 	}
 
@@ -40,8 +41,9 @@ class DepartmentController extends Controller
 			->with('responsables', User::all());
 	}
 
-	public function update(Request $request, Department $department): RedirectResponse
+	public function update(DepartmentRequest $request, Department $department): RedirectResponse
 	{
+		$department->update($request->all());
 		return to_route('departments.index')->with('success', __('Département modifié avec succès'));
 	}
 

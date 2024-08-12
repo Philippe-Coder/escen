@@ -2,10 +2,10 @@
 
 use App\Http\Controllers\{ActivityController,
 	ChurchController,
+	DepartmentController,
 	ProfileController,
 	ProgramController,
-	SetLocaleController
-};
+	SetLocaleController};
 use Illuminate\Support\Facades\Route;
 
 Route::get('', fn() => to_route('login'));
@@ -38,7 +38,7 @@ Route::middleware('set-locale')->group(function () {
 			->names('activities');
 
 
-		Route::resource('departements', ActivityController::class)
+		Route::resource('departements', DepartmentController::class)
 			->parameter('departements', 'department')
 			->names('departments');
 	});
