@@ -25,7 +25,10 @@ class DepartmentController extends Controller
 
 	public function store(DepartmentRequest $request): RedirectResponse
 	{
-		Department::query()->create($request->only('name', 'user_id'));
+		Department::query()->create([
+			...$request->only('name', 'user_id'),
+			'church_id' => 1
+		]);
 		return to_route('departments.index')->with('success', __('Département ajouté avec succès'));
 	}
 
@@ -49,9 +52,9 @@ class DepartmentController extends Controller
 
 	public function destroy(Department $department): RedirectResponse
 	{
-//		if ($department->stars->isNotEmpty()) {
-//			return back()->with('warning', __(config('sentences.non-deletable-resource')));
-//		}
+		//		if ($department->stars->isNotEmpty()) {
+		//			return back()->with('warning', __(config('sentences.non-deletable-resource')));
+		//		}
 
 		$department->delete();
 		return to_route('departments.index')->with('success', __('Département supprimé avec succès'));
