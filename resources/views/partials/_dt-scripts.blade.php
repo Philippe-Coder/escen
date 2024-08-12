@@ -1,3 +1,4 @@
+@php use App\Enums\LocaleEnum; @endphp
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
 <script src="{{ asset('assets/js/plugins/jquery.dataTables.min.js') }}"></script>
 <script src="{{ asset('assets/js/plugins/dataTables.bootstrap5.min.js') }}"></script>
@@ -5,12 +6,16 @@
 
 	let total, pageTotal;
 	let table = $('#dom-jquery').DataTable({
-		"pageLength": 50
+		"pageLength": 50,
+		"locale": "fr"
 	});
 
 	table = $('#data-table').DataTable({
 		"pageLength": 25,
-		"responsive": true
+		"responsive": true,
+		language: {
+			url: "https://cdn.datatables.net/plug-ins/9dcbecd42ad/i18n/{{LocaleEnum::getLocaleFile(auth()->user()->locale)}}.json"
+		}
 	});
 
 	$('#colum-render').DataTable({

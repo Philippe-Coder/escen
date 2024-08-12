@@ -8,9 +8,7 @@ use App\Http\Controllers\{ActivityController,
 };
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-	return view('welcome');
-});
+Route::get('/', fn() => to_route('login'));
 
 Route::post('set-locale', SetLocaleController::class)->name('set-locale');
 
