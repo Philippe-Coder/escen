@@ -3,7 +3,7 @@
 	'page_name' => __('Liste des programmes'),
 	'breadcrumbs' => [
 		__('Programmes'),
-		__('Liste')
+		__()'Liste'
 	]
 ])
 
