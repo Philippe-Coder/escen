@@ -49,9 +49,9 @@ class DepartmentController extends Controller
 
 	public function destroy(Department $department): RedirectResponse
 	{
-		if ($department->stars->isNotEmpty()) {
-			return back()->with('warning', __(config('sentences.non-deletable-resource')));
-		}
+//		if ($department->stars->isNotEmpty()) {
+//			return back()->with('warning', __(config('sentences.non-deletable-resource')));
+//		}
 
 		$department->delete();
 		return to_route('departments.index')->with('success', __('Département supprimé avec succès'));
