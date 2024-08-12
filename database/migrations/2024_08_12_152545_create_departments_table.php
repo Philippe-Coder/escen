@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Church;
 use App\Models\User;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
@@ -13,6 +14,7 @@ return new class extends Migration {
 			$table->id();
 			$table->string('name');
 			$table->foreignIdFor(User::class)->nullable();
+			$table->foreignIdFor(Church::class);
 		});
 	}
 
