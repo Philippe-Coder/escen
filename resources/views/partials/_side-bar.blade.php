@@ -105,15 +105,12 @@
                 <use xlink:href="#custom-document"></use>
               </svg>
             </span>
-						<span class="pc-mtext">Layouts</span>
+						<span class="pc-mtext">{{ __('Départements') }}</span>
 						<span class="pc-arrow"><i data-feather="chevron-right"></i></span>
 					</a>
 					<ul class="pc-submenu">
-						<li class="pc-item"><a class="pc-link" href="../demo/layout-vertical.html">Vertical</a></li>
-						<li class="pc-item"><a class="pc-link" href="../demo/layout-horizontal.html">Horizontal</a></li>
-						<li class="pc-item"><a class="pc-link" href="../demo/layout-2.html">Layouts 2</a></li>
-						<li class="pc-item"><a class="pc-link" href="../demo/layout-compact.html">Compact</a></li>
-						<li class="pc-item"><a class="pc-link" href="../demo/layout-tab.html">Tab</a></li>
+						<li class="pc-item"><a class="pc-link" href="{{ route('departments.index') }}">{{__('Lister')}}</a></li>
+						<li class="pc-item"><a class="pc-link" href="{{ route('departments.create') }}">{{__('Ajouter')}}</a></li>
 					</ul>
 				</li>
 

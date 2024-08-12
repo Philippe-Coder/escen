@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Enums\ProgramTypeEnum;
 use App\Http\Requests\ProgramRequest;
 use App\Models\Church;
-use App\Models\Location;
 use App\Models\Program;
 use App\Traits\File\FileManagementTrait;
 use Illuminate\Http\RedirectResponse;
@@ -57,7 +56,7 @@ class ProgramController extends Controller
 	{
 
 		if ($program->activities->isNotEmpty()) {
-			return back()->with('warning', __('Impossible de supprimer cette ressource car l\'existence d\'autres ressources dépendent de son existence'));
+			return back()->with('warning', __(config('sentences.non-deletable-resource')));
 		}
 
 		foreach ($program->images as $image) {

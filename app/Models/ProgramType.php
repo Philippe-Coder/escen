@@ -3,7 +3,6 @@
 namespace App\Models;
 
 use App\Traits\Routing\GenerateUniqueSlugTrait;
-use App\Traits\Routing\ModelsSlugKeyTrait;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -14,7 +13,7 @@ use Illuminate\Database\Eloquent\Relations\MorphMany;
  */
 class ProgramType extends Model
 {
-	use ModelsSlugKeyTrait, GenerateUniqueSlugTrait;
+	use GenerateUniqueSlugTrait;
 
 	public function hasSlugBaseKeyProvider(): bool
 	{

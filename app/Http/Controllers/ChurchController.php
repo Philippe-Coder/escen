@@ -53,7 +53,7 @@ class ChurchController extends Controller
 	public function destroy(Church $church): RedirectResponse
 	{
 		if ($church->programs->isNotEmpty()) {
-			return back()->with('warning', __("Impossible de supprimer cette données car d'autres dépendent de son existence"));
+			return back()->with('warning', __(config('sentences.non-deletable-resource')));
 		}
 
 		$church->delete();

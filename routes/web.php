@@ -8,7 +8,7 @@ use App\Http\Controllers\{ActivityController,
 };
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', fn() => to_route('login'));
+Route::get('', fn() => to_route('login'));
 
 Route::post('set-locale', SetLocaleController::class)->name('set-locale');
 
@@ -33,10 +33,14 @@ Route::middleware('set-locale')->group(function () {
 			->parameter('eglises', 'church')
 			->names('churches');
 
-
 		Route::resource('activites', ActivityController::class)
 			->parameter('activites', 'activity')
 			->names('activities');
+
+
+		Route::resource('departements', ActivityController::class)
+			->parameter('departements', 'department')
+			->names('departments');
 	});
 
 	require __DIR__ . '/auth.php';

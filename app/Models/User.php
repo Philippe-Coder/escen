@@ -5,7 +5,6 @@ namespace App\Models;
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use App\Enums\LocaleEnum;
 use App\Traits\Routing\GenerateUniqueSlugTrait;
-use App\Traits\Routing\ModelsSlugKeyTrait;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -20,7 +19,7 @@ class User extends Authenticatable
 {
 	use HasApiTokens, HasFactory, Notifiable;
 
-	use ModelsSlugKeyTrait, GenerateUniqueSlugTrait;
+	use GenerateUniqueSlugTrait;
 
 	/**
 	 * The attributes that are mass assignable.

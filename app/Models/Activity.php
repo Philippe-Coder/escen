@@ -2,7 +2,7 @@
 
 namespace App\Models;
 
-use App\Traits\Routing\{GenerateUniqueSlugTrait, ModelsSlugKeyTrait};
+use App\Traits\Routing\GenerateUniqueSlugTrait;
 use Illuminate\Database\Eloquent\{Collection, Model};
 use Illuminate\Database\Eloquent\Relations\{BelongsTo, HasMany, MorphMany};
 
@@ -14,7 +14,7 @@ use Illuminate\Database\Eloquent\Relations\{BelongsTo, HasMany, MorphMany};
  */
 class Activity extends Model
 {
-	use ModelsSlugKeyTrait, GenerateUniqueSlugTrait;
+	use GenerateUniqueSlugTrait;
 
 	protected $fillable = [
 		'name',

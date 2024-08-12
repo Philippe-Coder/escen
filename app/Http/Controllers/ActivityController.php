@@ -61,7 +61,7 @@ class ActivityController extends Controller
 	public function destroy(Activity $activity): RedirectResponse
 	{
 		if ($activity->trajets->isNotEmpty()) {
-			return back()->with('warning', __('Cette ressource ne peut être supprimée'));
+			return back()->with('warning', __(config('sentences.non-deletable-resource')));
 		}
 
 		$activity->images->each(fn(Image $image) => $this->deleteFile($image->getAttribute('image_path')));

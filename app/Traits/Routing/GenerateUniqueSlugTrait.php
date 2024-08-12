@@ -14,15 +14,17 @@ trait GenerateUniqueSlugTrait
 			if (!$model->hasSlugBaseKeyProvider()) {
 				$model->slug = uniqid();
 			} else {
-				$slug = $model->generateUniqueSlug(Str::slug($model->{$model->getSlugBaseKeyName()}));
-				if ($model->hasComplexSlug()) {
-					$slug = uniqid($slug . '-');
+				if($model->isDirty($model->getSlugBaseKeyName())) {
+					$slug = $model->generateUniqueSlug(Str::slug($model->{$model->getSlugBaseKeyName()}));
+					if ($model->hasComplexSlug()) {
+						$slug = uniqid($slug . '-');
+					}
+					$model->slug = $slug;
 				}
-				$model->slug = $slug;
 			}
 		};
 
-		static::creating($callback);
+		static::saving($callback);
 	}
 
 	public function generateUniqueSlug(string $slug): string
