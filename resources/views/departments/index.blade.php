@@ -31,7 +31,7 @@
 						<tr>
 							<td class="text-wrap">{{ ++$key }}</td>
 							<td class="text-wrap">{{ $department->name }}</td>
-							<td class="text-wrap">{{ $department->responsable->lastname . ' ' . $department->responsable->firstname }}</td>
+							<td class="text-wrap">{{ $department->responsable-> getUserFullName()}}</td>
 							<td>0 </td>
 							<td class="text-center">
 								<span id="btnGroupDrop1" type="button" class=""
@@ -39,10 +39,10 @@
 									<i class="fas fa-ellipsis-h pointer-event"></i>
 								</span>
 								<div class="dropdown-menu" aria-labelledby="btnGroupDrop1">
-									<x-show-dropdown-item route="{{ route('departments.show', $church) }}"/>
-									<x-edit-dropdown-item route="{{ route('departments.edit', $church) }}"/>
+									<x-show-dropdown-item route="{{ route('departments.show', $department) }}"/>
+									<x-edit-dropdown-item route="{{ route('departments.edit', $department) }}"/>
 									<x-delete-dropdown-item
-										onclick="showDeleteModal('{{ route('department.destroy', $church) }}')"/>
+										onclick="showDeleteModal('{{ route('departments.destroy', $department) }}')"/>
 									<x-dropdown-item :content="__('Ajouter un département')" icon="ph-duotone ph-list-plus"
 																	 route="{{ route('programs.create', ['department' => $department]) }}"/>
 								</div>

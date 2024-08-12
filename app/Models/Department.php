@@ -15,17 +15,17 @@ class Department extends Model
 {
 	use GenerateUniqueSlugTrait;
 
-	protected $fillable = ['name', 'user_id'];
+	protected $fillable = ['name', 'user_id', 'church_id'];
 
 	public $timestamps = false;
 
 	public function responsable(): BelongsTo
 	{
-		return $this->belongsTo(User::class);
+		return $this->belongsTo(User::class, 'user_id');
 	}
 
-//	public function stars(): HasMany
-//	{
-//		return $this->hasMany(User::class);
-//	}
+	//	public function stars(): HasMany
+	//	{
+	//		return $this->hasMany(User::class);
+	//	}
 }
