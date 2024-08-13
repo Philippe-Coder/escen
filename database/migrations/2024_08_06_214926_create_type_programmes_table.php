@@ -11,7 +11,6 @@ return new class extends Migration {
 		Schema::create('program_types', function (Blueprint $table) {
 			$table->id();
 			$table->string('name');
-			$table->timestamps();
 		});
 	}
 

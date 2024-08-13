@@ -11,7 +11,6 @@ return new class extends Migration {
 	{
 		Schema::create('churches', function (Blueprint $table) {
 			$table->id();
-			$table->foreignIdFor(User::class);
 			$table->string('name');
 			$table->string('slug');
 			$table->timestamps();

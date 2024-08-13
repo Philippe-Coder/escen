@@ -1,13 +1,19 @@
 <?php
+
 namespace App\Enums;
 
 use App\Traits\EnumValuesTrait;
 
-enum TypeImageEnum:string{
+enum TypeImageEnum: string
+{
 
-    use EnumValuesTrait;
-    
-    case IMAGE = 'default';
-    case PERMIS = 'permis';
-    case CARTE_GRISE = 'carte-grise';
+	use EnumValuesTrait;
+
+	case IMAGE = 'default';
+
+	case PERMIS = 'Permis';
+
+	case CARTE_GRISE = 'Carte grise';
+
+	case IDENTITE = "CNI";
 }

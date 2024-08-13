@@ -13,7 +13,6 @@ return new class extends Migration {
 		Schema::create('trajets', function (Blueprint $table) {
 			$table->id();
 			$table->string('departure');
-			$table->string('arrival');
 			$table->timestamp('departure_time');
 			$table->integer('places');
 			$table->enum('type', TypeTrajetEnum::values());
