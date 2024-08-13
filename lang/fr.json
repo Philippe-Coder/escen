@@ -47,5 +47,16 @@
   "Lieu": "Lieu",
   "Ajouter une activité": "Ajouter une activité",
   "Liste des activités": "Liste des activités",
-  "Liste des programmes": "Liste des programmes"
+  "Liste des programmes": "Liste des programmes",
+  "Liste des départements":"Liste des départements",
+  "Départements":"Départements",
+  "Ajouter un département": "Ajouter un département",
+  "Nombre des membres du département": "Nombre des membres du département",
+  "Nom du departement": "Nom du departement",
+  "Responsable du departement": "Responsable du departement",
+  "Voulez vous supprimer cet élément?": "Voulez vous supprimer cet élément?",
+   "Cette action sera irreversible !!!":"Cette action sera irreversible !!!", 
+  "Oui, supprimer!": "Oui, supprimer!",
+  "Non, annuler!": "Non, annuler!"
+
 }

@@ -22,7 +22,7 @@
 						<th>#</th>
 						<th>{{ __('Nom') }}</th>
 						<th>{{ __('Responsable') }}</th>
-						<th>{{ __('Nombre des membres du département ') }}</th>
+						<th>{{ __('Nombre des membres du département') }}</th>
 						<th></th>
 					</tr>
 					</thead>
@@ -55,7 +55,7 @@
 						<th>#</th>
 						<th>{{ __('Nom') }}</th>
 						<th>{{ __('Responsable') }}</th>
-						<th>{{ __('Nombre des membres du département ') }}</th>
+						<th>{{ __('Nombre des membres du département') }}</th>
 						<th></th>
 					</tr>
 					</tfoot>

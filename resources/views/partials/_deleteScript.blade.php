@@ -11,12 +11,12 @@
 	function showDeleteModal(action) {
 		swalWithBootstrapButtons
 			.fire({
-				title: 'Voulez vous supprimer cet élément ?',
-				text: "Cette action sera irreversible !!!",
+				title: "{{ __('Voulez vous supprimer cet élément?')}}",
+				text: "{{__("Cette action sera irreversible !!!")}}",
 				icon: 'warning',
 				showCancelButton: true,
-				confirmButtonText: 'Oui, supprimer!',
-				cancelButtonText: 'Non, annuler!',
+				confirmButtonText: "{{__('Oui, supprimer!')}}",
+				cancelButtonText: "{{__('Non, annuler!')}}",
 				reverseButtons: true
 			})
 			.then((result) => {
