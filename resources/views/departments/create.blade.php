@@ -11,7 +11,7 @@
 ])
 
 @section('content')
-	<div class="card">
+	<div >
 		@include('departments._form', ['action' => route('departments.store')])
 	</div>
 @endsection
