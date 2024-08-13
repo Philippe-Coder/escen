@@ -2,14 +2,15 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Enums\LocaleEnum;
+use App\Enums\{LocaleEnum, TypeImageEnum};
 use App\Http\Controllers\Controller;
+use App\Http\Resources\UserResource;
+use App\Models\Department;
 use App\Models\User;
 use App\Traits\File\FileManagementTrait;
-use Illuminate\Http\Request;
-use Illuminate\Http\Response;
-use Illuminate\Support\Facades\App;
-use Illuminate\Support\Facades\Hash;
+use Illuminate\Http\{Request, Response};
+use Illuminate\Support\Facades\{App, Hash};
+use Illuminate\Support\Str;
 use Throwable;
 
 class UserApiController extends Controller
@@ -19,10 +20,12 @@ class UserApiController extends Controller
 
 	private const FOLDER = 'users_id_cards';
 
-	public function register(Request $request): Response
+	public function register(Request $request): Response|UserResource
 	{
+		$locale = $request->enum('locale', LocaleEnum::class) ?? LocaleEnum::FR;
 
-		App::setLocale($locale = $request->input('locale', 'fr'));
+		App::setLocale(Str::lower($locale->name)); // fr/en
+
 		$locale = LocaleEnum::tryFrom("Français");
 
 		$attributes = [
@@ -41,14 +44,14 @@ class UserApiController extends Controller
 		];
 
 		$validator = validator($request->all(), [
-			'last_name' => ['required'],
-			'first_name' => ['required'],
+			'lastName' => ['required'],
+			'firstName' => ['required'],
 			'phone' => ['required'],
 			'email' => ['nullable', 'email', 'unique:users'],
 			'password' => ['required'],
 			'gender' => ['required', 'in:M,F'],
-			'id_card' => ['required', 'image'],
-			'department_id' => ['required', 'exists:departments,id']
+			'idCard' => ['required', 'image'],
+			'departmentId' => ['required', 'exists:departments,id']
 		], $messages, $attributes);
 
 
@@ -58,26 +61,33 @@ class UserApiController extends Controller
 
 		try {
 
+			$churchId = Department::query()->find($request->input('departmentId'))->getAttribute('church_id');
+
 			/**
 			 * @var User $user
 			 */
 			$user = User::query()->create([
 				'locale' => $locale,
-				'firstname' => $request->input('first_name'),
-				'lastname' => $request->input('last_name'),
+				'firstname' => $request->input('firstName'),
+				'lastname' => $request->input('lastName'),
 				'phone' => $request->input('phone'),
 				'email' => $request->input('email'),
 				'password' => Hash::make($request->input('password')),
-//				'' => $request->input('firs_name'),
+				'department_id' => $request->input('departmentId'),
+				'church_id' => $churchId
 			]);
 
+			$user->images()->create([
+				'image_path' => $this->storeFile($request, 'idCard', static::FOLDER),
+				'type' => TypeImageEnum::CNI
+			]);
 
-			$user->images()->create(['']);
+			$user->setAttribute('token', $user->createToken('auth-token')->plainTextToken);
 
 		} catch (Throwable $exception) {
 			return __500($exception->getMessage());
 		}
 
-		return __200();
+		return new UserResource($user->load('department', 'church'));
 	}
 }

@@ -3,7 +3,7 @@
 	'page_name' => __("Détails d'un STAR"),
 	'breadcrumbs' => [
 				[
-			'text' =>'STARs',
+			'text' => __('STARs'),
 			'url' => route('stars.index')
     ],
 		__('Détails')

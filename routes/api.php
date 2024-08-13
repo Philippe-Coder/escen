@@ -17,3 +17,5 @@ Route::get('churches', ChurchApiController::class);
 Route::controller(UserApiController::class)->prefix('users')->group(function () {
 	Route::post('register', 'register');
 });
+
+Route::middleware('auth:sanctum')->get('test', fn() => request()->user());

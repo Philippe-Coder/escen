@@ -2,10 +2,23 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
+use App\Traits\Routing\GenerateUniqueSlugTrait;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
 
 class Image extends Model
 {
-    use HasFactory;
+	use GenerateUniqueSlugTrait;
+
+	protected $fillable = [
+		'image_path',
+		'imageable_type',
+		'imageable_id',
+		'type'
+	];
+
+	public function imageable(): MorphTo
+	{
+		return $this->morphTo();
+	}
 }

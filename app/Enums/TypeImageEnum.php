@@ -15,5 +15,5 @@ enum TypeImageEnum: string
 
 	case CARTE_GRISE = 'Carte grise';
 
-	case IDENTITE = "CNI";
+	case CNI = "CNI";
 }
