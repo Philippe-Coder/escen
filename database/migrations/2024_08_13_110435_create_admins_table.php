@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\LocaleEnum;
 use App\Models\{Church, Department};
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
@@ -18,9 +19,9 @@ return new class extends Migration {
 			$table->string('password');
 			$table->string('slug');
 			$table->string('phone')->nullable();
-			$table->timestamp('validated_at')->nullable();
+			$table->enum('locale', LocaleEnum::values())->default(LocaleEnum::FR);
 			$table->foreignIdFor(Department::class)->nullable();
-			$table->foreignIdFor(Church::class);
+			$table->foreignIdFor(Church::class)->nullable();
 			$table->rememberToken();
 			$table->timestamps();
 		});

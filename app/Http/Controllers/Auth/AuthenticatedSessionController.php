@@ -35,7 +35,7 @@ class AuthenticatedSessionController extends Controller
 		 */
 		$user = $request->user();
 
-		return redirect()->intended(RouteServiceProvider::HOME)->with('success', __('Ravi de vous revoir') . ' ' . $user->getUserFullName());
+		return redirect()->intended(RouteServiceProvider::HOME)->with('success', __('Ravi de vous revoir') . ' ' . $user->getFullName());
 	}
 
 	public function destroy(Request $request): RedirectResponse

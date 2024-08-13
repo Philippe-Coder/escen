@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\ChurchRequest;
-use App\Models\{Church, User};
+use App\Models\{Admin, Church, User};
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
@@ -18,7 +18,7 @@ class ChurchController extends Controller
 	public function create(): View
 	{
 		return view('churches.create')
-			->with('responsables', User::all())
+			->with('responsables', Admin::all())
 			->with('church', new Church);
 	}
 
@@ -26,7 +26,7 @@ class ChurchController extends Controller
 	{
 		Church::query()->create([
 			...$request->only('name'),
-			'user_id' => $request->input('responsable')
+			'admin_id' => $request->input('responsable')
 		]);
 
 		return to_route('churches.index')->with('success', __('Église ajoutée avec succès'));

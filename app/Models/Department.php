@@ -6,26 +6,27 @@ use App\Traits\Routing\GenerateUniqueSlugTrait;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
  * @property Collection<array-key, User> $stars
- * @property User $responsable
+ * @property User $admin
  */
 class Department extends Model
 {
 	use GenerateUniqueSlugTrait;
 
-	protected $fillable = ['name', 'user_id', 'church_id'];
+	protected $fillable = ['name', 'admin_id', 'church_id'];
 
 	public $timestamps = false;
 
-	public function responsable(): BelongsTo
+	public function admin(): BelongsTo
 	{
-		return $this->belongsTo(User::class, 'user_id');
+		return $this->belongsTo(Admin::class);
 	}
 
-	//	public function stars(): HasMany
-	//	{
-	//		return $this->hasMany(User::class);
-	//	}
+	public function stars(): HasMany
+	{
+		return $this->hasMany(Admin::class, 'department_id');
+	}
 }

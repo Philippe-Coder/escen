@@ -66,7 +66,7 @@ class User extends Authenticatable
 		return $this->belongsToMany(Trajet::class);
 	}
 
-	public function getUserFullName(): string
+	public function getFullName(): string
 	{
 		return $this->getAttribute('lastname') . ' ' . $this->getAttribute('firstname');
 	}

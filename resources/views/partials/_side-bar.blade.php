@@ -1,10 +1,8 @@
 <nav class="pc-sidebar">
 	<div class="navbar-wrapper">
-		<div class="m-header">
+		<div class="m-header mt-3">
 			<a href="{{asset('dashboard/index.html')}}" class="b-brand text-primary">
-
-				<img src="{{asset('assets/images/logo-dark.svg')}}" class="img-fluid logo-lg" alt="logo">
-				<span class="badge bg-light-success rounded-pill ms-2 theme-version">v9.0</span>
+				<img src="{{asset('assets/images/logo-left.png')}}" class="img-fluid logo-lg" alt="logo">
 			</a>
 		</div>
 		<div class="navbar-content">
@@ -16,7 +14,7 @@
 									 class="user-avtar wid-45 rounded-circle"/>
 						</div>
 						<div class="flex-grow-1 ms-3 me-2">
-							<h6 class="mb-0">{{ $authenticatedUser->lastname. ' ' . $authenticatedUser->firstname }}</h6>
+							<h6 class="mb-0">{{ $authenticatedUser->getFullName() }}</h6>
 							<small>Administrator</small>
 						</div>
 						<a class="btn btn-icon btn-link-secondary avtar" data-bs-toggle="collapse" href="#pc_sidebar_userlink">
@@ -78,8 +76,8 @@
 						<span class="pc-arrow"><i data-feather="chevron-right"></i></span>
 					</a>
 					<ul class="pc-submenu">
-						<li class="pc-item"><a class="pc-link" href="{{ route('programs.index') }}">Lister</a></li>
-						<li class="pc-item"><a class="pc-link" href="{{ route('programs.create') }}">Ajouter</a></li>
+						<li class="pc-item"><a class="pc-link" href="{{ route('programs.index') }}">{{ __('Lister') }}</a></li>
+						<li class="pc-item"><a class="pc-link" href="{{ route('programs.create') }}">{{ __('Ajouter') }}</a></li>
 					</ul>
 				</li>
 
@@ -111,6 +109,22 @@
 					<ul class="pc-submenu">
 						<li class="pc-item"><a class="pc-link" href="{{ route('departments.index') }}">{{__('Lister')}}</a></li>
 						<li class="pc-item"><a class="pc-link" href="{{ route('departments.create') }}">{{__('Ajouter')}}</a></li>
+					</ul>
+				</li>
+
+				<li class="pc-item pc-hasmenu">
+					<a href="#!" class="pc-link">
+            <span class="pc-micon">
+              <svg class="pc-icon">
+                <use xlink:href="#custom-document"></use>
+              </svg>
+            </span>
+						<span class="pc-mtext">{{ __('Stars') }}</span>
+						<span class="pc-arrow"><i data-feather="chevron-right"></i></span>
+					</a>
+					<ul class="pc-submenu">
+						<li class="pc-item"><a class="pc-link" href="{{ route('stars.index') }}">{{__('Lister')}}</a></li>
+						<li class="pc-item"><a class="pc-link" href="{{ route('stars.create') }}">{{__('Ajouter')}}</a></li>
 					</ul>
 				</li>
 

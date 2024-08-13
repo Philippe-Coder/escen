@@ -12,10 +12,8 @@
 ])
 
 @section('content')
-	<div class="card">
-		@include('departments._form', [
-		'action' => route('departments.update', $department),
-		'method' => true,
-		])
-	</div>
+	@include('departments._form', [
+	'action' => route('departments.update', $department),
+	'method' => true,
+	])
 @endsection

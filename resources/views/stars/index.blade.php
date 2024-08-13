@@ -1,0 +1,72 @@
+@extends('base', [
+	'title' => __('Liste des Stars'),
+	'page_name' => __('Liste des Stars'),
+	'breadcrumbs' => [
+		__('Stars'),
+		__('Liste')
+	]
+])
+
+@section('content')
+	<div class="card">
+		<div class="card-header text-end">
+			<a href="{{ route('stars.create') }}" class="btn btn-primary">
+				{{ __('Ajouter un Star') }}
+			</a>
+		</div>
+		<div class="card-body">
+			<div class="dt-responsive">
+				<table id="data-table" class="table table-striped table-bordered nowrap">
+					<thead>
+					<tr>
+						<th>#</th>
+						<th>{{ __('Nom & prénom') }}</th>
+						<th>{{ __('Département') }}</th>
+						<th>{{ __('Nombre de confirmations') }}</th>
+						<th></th>
+					</tr>
+					</thead>
+					<tbody>
+					@foreach($stars as $key => $star)
+						<tr>
+							<td class="text-wrap">{{ ++$key }}</td>
+							<td class="text-wrap">{{ $star->getFullName() }}</td>
+							<td class="text-wrap">{{ $star->department?->name ?? __('Non assigné') }}</td>
+							<td>{{$star->validated_count. ' ' . __(($star->validated_count <= 1 ? 'Confirmation' : 'Confirmations'))}}</td>
+							<td class="text-center">
+								<span id="btnGroupDrop1" type="button" class=""
+											data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+									<i class="ph-duotone ph-dots-three-outline"></i>
+								</span>
+								<div class="dropdown-menu" aria-labelledby="btnGroupDrop1">
+									<x-show-dropdown-item route="{{ route('stars.show', $star) }}"/>
+									<x-edit-dropdown-item route="{{ route('stars.edit', $star) }}"/>
+									<x-delete-dropdown-item
+										onclick="showDeleteModal('{{ route('stars.destroy', $star) }}')"/>
+								</div>
+							</td>
+						</tr>
+					@endforeach
+					</tbody>
+					<tfoot>
+					<tr>
+						<th>{{ __('#') }}</th>
+						<th>{{ __('Nom & prénoms') }}</th>
+						<th>{{ __('Département') }}</th>
+						<th>{{ __('Nombre de confirmations') }}</th>
+						<th></th>
+					</tr>
+					</tfoot>
+				</table>
+			</div>
+		</div>
+	</div>
+@endsection
+
+@section('script')
+	@include('partials._dt-scripts')
+@endsection
+
+@section('style')
+	<link rel="stylesheet" href="{{ asset('assets/css/plugins/dataTables.bootstrap5.min.css') }}">
+@endsection

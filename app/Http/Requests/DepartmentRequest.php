@@ -16,7 +16,7 @@ class DepartmentRequest extends FormRequest
 	{
 		return [
 			'name' => ['required'],
-			'responsable_id' => ['required', 'exists:users,id']
+			'responsable_id' => ['required', 'exists:admins,id']
 		];
 	}
 
@@ -30,6 +30,6 @@ class DepartmentRequest extends FormRequest
 
 	protected function passedValidation()
 	{
-		$this->merge(['user_id' => $this->input('responsable_id')]);
+		$this->merge(['admin_id' => $this->input('responsable_id')]);
 	}
 }

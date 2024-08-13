@@ -11,7 +11,5 @@
 ])
 
 @section('content')
-	<div >
-		@include('departments._form', ['action' => route('departments.store')])
-	</div>
+	@include('departments._form', ['action' => route('departments.store')])
 @endsection

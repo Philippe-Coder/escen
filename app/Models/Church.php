@@ -10,17 +10,17 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
  * @property Collection<array-key, Program> $programs
- * @property User $responsable
+ * @property Admin $responsable
  */
 class Church extends Model
 {
 	use GenerateUniqueSlugTrait;
 
-	protected $fillable = ['user_id', 'name'];
+	protected $fillable = ['admin_id', 'name'];
 
 	public function responsable(): BelongsTo
 	{
-		return $this->belongsTo(User::class, 'user_id');
+		return $this->belongsTo(Admin::class, 'admin_id');
 	}
 
 	public function programs(): HasMany

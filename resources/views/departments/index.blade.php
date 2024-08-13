@@ -31,8 +31,8 @@
 						<tr>
 							<td class="text-wrap">{{ ++$key }}</td>
 							<td class="text-wrap">{{ $department->name }}</td>
-							<td class="text-wrap">{{ $department->responsable-> getUserFullName()}}</td>
-							<td>0 </td>
+							<td class="text-wrap">{{ $department->admin?->getFullName() ?? __('Non assigné')}}</td>
+							<td>{{ $department->stars_count }} </td>
 							<td class="text-center">
 								<span id="btnGroupDrop1" type="button" class=""
 											data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
@@ -43,8 +43,6 @@
 									<x-edit-dropdown-item route="{{ route('departments.edit', $department) }}"/>
 									<x-delete-dropdown-item
 										onclick="showDeleteModal('{{ route('departments.destroy', $department) }}')"/>
-									<x-dropdown-item :content="__('Ajouter un département')" icon="ph-duotone ph-list-plus"
-																	 route="{{ route('programs.create', ['department' => $department]) }}"/>
 								</div>
 							</td>
 						</tr>

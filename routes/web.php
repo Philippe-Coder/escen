@@ -1,11 +1,13 @@
 <?php
 
 use App\Http\Controllers\{ActivityController,
+	AdminController,
 	ChurchController,
 	DepartmentController,
 	ProfileController,
 	ProgramController,
-	SetLocaleController};
+	SetLocaleController
+};
 use Illuminate\Support\Facades\Route;
 
 Route::get('', fn() => to_route('login'));
@@ -37,10 +39,11 @@ Route::middleware('set-locale')->group(function () {
 			->parameter('activites', 'activity')
 			->names('activities');
 
-
 		Route::resource('departements', DepartmentController::class)
 			->parameter('departements', 'department')
 			->names('departments');
+
+		Route::resource('stars', AdminController::class);
 	});
 
 	require __DIR__ . '/auth.php';
