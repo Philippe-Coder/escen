@@ -1,13 +1,120 @@
+@php use Illuminate\Support\Facades\Storage; @endphp
 @extends('base', [
-	'title' => __('Liste des programmes'),
-	'page_name' => __('Liste des programmes'),
+	'title' => __('Valider une création de compte'),
+	'page_name' => __('Valider une création de compte'),
 	'breadcrumbs' => [
-		__('Programmes'),
-		__('Liste')
+		__('Validation des comptes'),
+		$user->getFullName(),
+		__('Valider')
 	]
 ])
 
-
 @section('content')
-	@dd($users)
+	<form action="{{ route('users.store-validation', $user) }}" method="post" class="card">
+		@csrf @method('patch')
+		<input type="hidden" name="decision" id="decision">
+		<div class="card-header text-end">
+			<button class="btn btn-success" data-pc-animate="blur" type="button" data-bs-toggle="modal"
+							data-bs-target="#decision-modal" onclick="validate();">
+				<i class="ph-duotone ph-circle-wavy-check"></i> {{ __('Valider') }}
+			</button>
+			<button class="btn btn-danger" type="button" data-pc-animate="blur" type="button" data-bs-toggle="modal"
+							data-bs-target="#decision-modal" onclick="unValidate();">
+				<i class="ph-duotone ph-circle-wavy-warning"></i> {{ __('Invalider') }}
+			</button>
+		</div>
+
+		<div class="card-body row">
+			<div class="form-group col-md-6">
+				<x-forms.label :content="__('Nom & prénoms')" for="name" required="0"/>
+				<input type="text" id="name" class="form-control" value="{{ $user->getFullName() }}" readonly>
+			</div>
+
+			<div class="form-group col-md-6">
+				<x-forms.label :content="__('Adresse mail')" for="name" required="0"/>
+				<input type="text" id="name" class="form-control" value="{{ $user->email }}" readonly>
+			</div>
+
+			<div class="form-group col-md-6">
+				<x-forms.label :content="__('Téléphone')" for="name" required="0"/>
+				<input type="text" id="name" class="form-control" value="{{ $user->phone }}" readonly>
+			</div>
+
+			<div class="form-group col-md-6">
+				<x-forms.label :content="__('Département')" for="name" required="0"/>
+				<input type="text" id="name" class="form-control" value="{{ $user->department?->name ?? __('Non assigné') }}"
+							 readonly>
+			</div>
+
+			<div class="form-group col-md-6">
+				<x-forms.label :content="__('Genre')" for="name" required="0"/>
+				<input type="text" id="name" class="form-control" value="{{ 'Bisexuel'  }}" readonly>
+			</div>
+
+			<div class="form-group col-md-6">
+				<x-forms.label :content="__('Photo d\'identité')" for="name" required="0"/>
+				<button type="button" id="name" class="btn btn-primary col-12" data-pc-animate="blur" data-bs-toggle="modal"
+								data-bs-target="#previewer"
+								onclick='feelPreviewer("{{ Storage::url($user->getIdCardImage()) }}", "CNI")'>
+					<i class="ph-duotone ph-eye"></i> {{ __("Voir la photo d'identité") }}
+				</button>
+			</div>
+
+			<div class="card-footer text-end">
+				<button class="btn btn-success" data-pc-animate="blur" type="button" data-bs-toggle="modal"
+								data-bs-target="#decision-modal" onclick="validate();">
+					<i class="ph-duotone ph-circle-wavy-check"></i> {{ __('Valider') }}
+				</button>
+				<button class="btn btn-danger" type="button" data-pc-animate="blur" type="button" data-bs-toggle="modal"
+								data-bs-target="#decision-modal" onclick="unValidate();">
+					<i class="ph-duotone ph-circle-wavy-warning"></i> {{ __('Invalider') }}
+				</button>
+			</div>
+		</div>
+
+		<div class="modal fade modal-animate" id="decision-modal" tabindex="-1"
+				 aria-hidden="true">
+			<div class="modal-dialog">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h5 class="modal-title">Confirmation de Création de Compte</h5>
+						<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+					</div>
+					<div class="modal-body">
+						<h5 id="decision-title"></h5>
+						<p id="decision-text"></p>
+					</div>
+					<div class="modal-footer">
+						<button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">{{ _('Fermer') }}</button>
+						<button type="submit" class="btn btn-primary shadow-2">{{ __('Appliquer ma décision') }}</button>
+					</div>
+				</div>
+			</div>
+		</div>
+
+	</form>
+	@include('partials._previewer')
+@endsection
+
+@section('script')
+	<script>
+		let decisionInput = document.getElementById('decision');
+		let decisionText = document.getElementById('decision-text');
+		let decisionTitle = document.getElementById('decision-title');
+
+		function validate() {
+			decisionInput.value = "1";
+			decisionText.innerText = "Cela activera immédiatement le compte de l'utilisateur, lui permettant" +
+				"d\'accéder à toutes les fonctionnalités de l'application mobile";
+			decisionTitle.innerText = "Confirmer la création du compte :";
+		}
+
+		function unValidate() {
+			decisionInput.value = "0";
+			decisionText.innerText = "Cette action empêchera la création du compte et l'utilisateur recevra une notification" +
+				"l'informant que sa demande a été rejetée.";
+			decisionTitle.innerText = "Refuser la création du compte :";
+		}
+
+	</script>
 @endsection

@@ -51,7 +51,7 @@ Route::middleware('set-locale')->group(function () {
 		Route::get('nouvelles-demandes', 'unverified')->name('unverified');
 		Route::get('', 'verified')->name('verified');
 		Route::get('{user}/valider', 'showValidation')->name('show-validation');
-		Route::post('{user}/valider', 'storeValidation')->name('store-validation');
+		Route::patch('{user}/valider', 'storeValidation')->name('store-validation');
 	});
 
 	require __DIR__ . '/auth.php';

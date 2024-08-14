@@ -30,6 +30,8 @@ class User extends Authenticatable
 		'locale',
 		'department_id',
 		'church_id',
+		'validated_at',
+		'admin_id'
 	];
 
 	protected $hidden = [

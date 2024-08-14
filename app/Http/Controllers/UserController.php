@@ -27,7 +27,7 @@ class UserController extends Controller
 
 	public function showValidation(User $user): View
 	{
-		return view('user.validate')->with('user', $user);
+		return view('users.validate')->with('user', $user);
 	}
 
 	public function storeValidation(Request $request, User $user): RedirectResponse
