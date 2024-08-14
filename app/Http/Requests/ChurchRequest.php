@@ -17,7 +17,7 @@ class ChurchRequest extends FormRequest
 	{
 		return [
 			'name' => ['required', Rule::unique('churches')->ignore(($church = $this->route()->parameter('church'))?->name, 'name')],
-			'responsable' => ['required', 'exists:stars,id']
+			'responsable' => ['required', 'exists:admins,id']
 		];
 	}
 
