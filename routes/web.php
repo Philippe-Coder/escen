@@ -48,11 +48,12 @@ Route::middleware('set-locale')->group(function () {
 	});
 
 	Route::controller(UserController::class)->prefix('utilisateurs')->name('users.')->group(function () {
-		Route::get('nouvelles-demandes', '1')->name('new-accounts');
-		Route::get('', '2')->name('index');
-		Route::get('{user}/valider', '3')->name('validate-account-show');
-		Route::post('{user}/valider', '4')->name('validate-account-store');
+		Route::get('nouvelles-demandes', '1')->name('unverifiedUsers');
+		Route::get('', '2')->name('verifiedUsers');
+		Route::get('{user}/valider', '3')->name('ShowValidation');
+		Route::post('{user}/valider', '4')->name('storeValidation');
 	});
 
 	require __DIR__ . '/auth.php';
 });
+
