@@ -21,9 +21,6 @@ class UserApiController extends Controller
 
 	public function register(Request $request): Response|UserResource
 	{
-//		dd($request->file());
-//		return __200(data: $request->file());
-
 		$locale = $request->enum('locale', LocaleEnum::class) ?? LocaleEnum::FR;
 
 		App::setLocale(Str::lower($locale->name)); // fr/en
@@ -97,8 +94,12 @@ class UserApiController extends Controller
 
 	public function login(Request $request): Response|UserResource
 	{
+		$locale = $request->enum('locale', LocaleEnum::class) ?? LocaleEnum::FR;
+
+		App::setLocale(Str::lower($locale->name)); // fr/en
+
 		$validator = validator($request->all(), [
-			'email' => ['required', 'email', 'exists:users'],
+			'phone' => ['required'],
 			'password' => ['required']
 		]);
 
@@ -110,7 +111,7 @@ class UserApiController extends Controller
 			/**
 			 * @var User $user
 			 */
-			$user = User::query()->firstWhere('email', $request->input('email'));
+			$user = User::query()->firstWhere('phone', $request->input('phone'));
 			if (!$user or !Hash::check($request->input('password'), $user->getAttribute('password'))) {
 				return __422(trans('auth.failed'));
 			}
