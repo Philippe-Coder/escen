@@ -52,6 +52,7 @@ Route::middleware('set-locale')->group(function () {
 		Route::get('', 'verified')->name('verified');
 		Route::get('{user}/valider', 'showValidation')->name('show-validation');
 		Route::patch('{user}/valider', 'storeValidation')->name('store-validation');
+		Route::get('{user}/details', 'show')->name('show');
 	});
 
 	require __DIR__ . '/auth.php';
