@@ -3,6 +3,8 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Models\Scopes\UserChurchDataOnly;
+use Illuminate\Database\Eloquent\Attributes\ScopedBy;
 use App\Enums\{LocaleEnum, TypeImageEnum};
 use App\Traits\Routing\GenerateUniqueSlugTrait;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -15,6 +17,7 @@ use Laravel\Sanctum\HasApiTokens;
 /**
  * @property LocaleEnum $locale
  */
+#[ScopedBy(UserChurchDataOnly::class)]
 class User extends Authenticatable
 {
 	use HasApiTokens, HasFactory, Notifiable;

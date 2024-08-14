@@ -3,7 +3,9 @@
 namespace App\Models;
 
 use App\Enums\ProgramTypeEnum;
+use App\Models\Scopes\UserChurchDataOnly;
 use App\Traits\Routing\GenerateUniqueSlugTrait;
+use Illuminate\Database\Eloquent\Attributes\ScopedBy;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -14,6 +16,7 @@ use Illuminate\Database\Eloquent\Relations\MorphMany;
  * @property Collection<array-key, Image> $images
  * @property Collection<array-key, Activity> $activities;
  */
+#[ScopedBy(UserChurchDataOnly::class)]
 class Program extends Model
 {
 
@@ -22,7 +25,8 @@ class Program extends Model
 	protected $fillable = [
 		'name',
 		'theme',
-		'type'
+		'type',
+		'church_id'
 	];
 
 	protected $casts = [

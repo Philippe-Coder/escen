@@ -2,8 +2,9 @@
 
 namespace App\Models;
 
+use App\Models\Scopes\UserChurchDataOnly;
 use App\Traits\Routing\GenerateUniqueSlugTrait;
-use Illuminate\Database\Eloquent\{Collection, Model};
+use Illuminate\Database\Eloquent\{Attributes\ScopedBy, Collection, Model};
 use Illuminate\Database\Eloquent\Relations\{BelongsTo, HasMany, MorphMany};
 
 /**
@@ -12,6 +13,7 @@ use Illuminate\Database\Eloquent\Relations\{BelongsTo, HasMany, MorphMany};
  * @property Collection<array-key, Trajet> $trajets
  * @property Collection<array-key, Image> $images
  */
+#[ScopedBy(UserChurchDataOnly::class)]
 class Activity extends Model
 {
 	use GenerateUniqueSlugTrait;

@@ -10,7 +10,7 @@
 ])
 
 @section('content')
-	<form action="{{ route('users.store-validation', $user) }}" method="post" class="card">
+	<form action="{{ route('users.store-verification', $user) }}" method="post" class="card">
 		@csrf @method('patch')
 		<input type="hidden" name="decision" id="decision">
 		<div class="card-header text-end">
