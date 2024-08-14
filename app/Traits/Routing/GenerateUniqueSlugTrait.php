@@ -11,7 +11,7 @@ trait GenerateUniqueSlugTrait
 	public static function bootGenerateUniqueSlugTrait(): void
 	{
 		$callback = function ($model) {
-			if (!$model->hasSlugBaseKeyProvider()) {
+			if (!$model->hasSlugBaseKeyProvider() && !$model->slug) {
 				$model->slug = uniqid();
 			} else {
 				if($model->isDirty($model->getSlugBaseKeyName())) {

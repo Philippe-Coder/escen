@@ -15,7 +15,7 @@
 						</div>
 						<div class="flex-grow-1 ms-3 me-2">
 							<h6 class="mb-0">{{ $authenticatedUser->getFullName() }}</h6>
-							<small>Administrator</small>
+							<small>{{ $authenticatedUser->church->name }}</small>
 						</div>
 						<a class="btn btn-icon btn-link-secondary avtar" data-bs-toggle="collapse" href="#pc_sidebar_userlink">
 							<svg class="pc-icon">

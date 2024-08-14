@@ -15,6 +15,7 @@ use Illuminate\Notifications\Notifiable;
  * @property Collection<array-key, User> $validated
  * @property Department $department
  * @property Department $leadOf
+ * @property Church $church
  */
 class Admin extends Authenticatable
 {
@@ -59,5 +60,10 @@ class Admin extends Authenticatable
 	public function leadOf(): HasOne
 	{
 		return $this->hasOne(Department::class, 'admin_id');
+	}
+
+	public function church(): BelongsTo
+	{
+		return $this->belongsTo(Church::class);
 	}
 }
