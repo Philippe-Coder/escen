@@ -31,8 +31,8 @@
 						 value="{{ ($church->name) }}"readonly> 
 			<x-forms.error key="name"/>
         </div>
-
         
+
     </div>
     
 </div>

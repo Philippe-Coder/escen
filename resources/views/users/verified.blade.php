@@ -19,6 +19,7 @@
                 <th>{{ __('Nom & prénom') }}</th>
 				<th>{{ __('Département') }}</th>
                 <th>{{__('Date de validation')}}</th>
+                <th></th>
             </tr>
         </thead>
         <tbody>

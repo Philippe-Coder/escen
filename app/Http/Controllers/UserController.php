@@ -40,8 +40,8 @@ class UserController extends Controller
 		return to_route('users.unverified')->with('success', __("L'identité de l'utilisateur a été validée."));
 	}
 
-	public function show(User $user)
+	public function show(User $user): View
 	{
-		return $user;
+		return view('users.show')->with('user', $user);
 	}
 }
