@@ -28,28 +28,28 @@
 			<div class="form-group">
 				<x-forms.label :content="__('Nom de l\'activité')" for="name" required="0"/>
 				<input class="form-control" name="name" id="name" placeholder="{{ __('ICC LOMÉ') }}"
-							 value="{{ old('name', $activity->name) }}" readonly>
+							 value="{{ ( $activity->name) }}" readonly>
 				<x-forms.error key="name"/>
 			</div>
 
 			<div class="form-group">
 				<x-forms.label :content="__('Description l\'activité')" for="content" required="0"/>
 				<textarea class="form-control" name="content" id="content" placeholder="{{ __('') }}"
-				 readonly>{{old('content', $activity->content)}}</textarea>
+				 readonly>{{( $activity->content)}}</textarea>
 				<x-forms.error key="content"/>
 			</div>
 
 			<div class="form-group">
 				<x-forms.label :content="__('Lieu de tenu l\'activité')" for="location" required="0"/>
 				<input class="form-control" name="location" id="location" placeholder="{{ __('') }}"
-							 value="{{ old('location', $activity->location->name) }}" readonly>
+							 value="{{ ( $activity->location->name) }}" readonly>
 				<x-forms.error key="location"/>
 			</div>
 
 			<div class="form-group">
 				<x-forms.label :content="__('localisation GOOGLE MAP du lieu de tenu de l\'activité')" for="maps_location" required="0"/>
 				<input class="form-control" name="maps_location" id="maps_location" placeholder="{{ __('https://...') }}"
-							 value="{{ old('maps_location', $activity->maps_location) }}" readonly>
+							 value="{{ ($activity->maps_location) }}" readonly>
 				<x-forms.error key="maps_location"/>
 			</div>
 

@@ -40,7 +40,7 @@ class ChurchController extends Controller
 	public function edit(Church $church): View
 	{
 		return view('churches.edit')
-			->with('responsables', User::all())
+			->with('responsables', Admin::all())
 			->with('church', $church);
 	}
 

@@ -1,5 +1,8 @@
 <form action="{{ $action }}" method="post">
 	@csrf
+	@isset($method)
+		@method('put')
+	@endisset
 	<div class="card-header text-end">
 		<button class="btn btn-primary">
 			{{ __('Enregistrer') }}

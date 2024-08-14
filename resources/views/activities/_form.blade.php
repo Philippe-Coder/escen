@@ -11,6 +11,13 @@
 	<div class="card-body">
 
 		<div class="form-group">
+			<x-forms.label :content="__('Le nom de l\'activité')" for="name"/>
+			<input class="form-control" name="name" id="name" placeholder="{{ __('Le nom de l\'activité') }}"
+						 value="{{ old('name', $activity->name) }}">
+			<x-forms.error key="name"/>
+		</div>
+
+		<div class="form-group">
 			<x-forms.label :content="__('Description l\'activité')" for="content"/>
 			<textarea class="form-control" name="content" id="content" placeholder="{{ __('') }}"
 			>{{old('content', $activity->content)}}</textarea>
@@ -28,13 +35,6 @@
 				@endforelse
 			</select>
 			<x-forms.error key="program"/>
-		</div>
-
-		<div class="form-group">
-			<x-forms.label :content="__('Description l\'activité')" for="content"/>
-			<textarea class="form-control" name="content" id="content" placeholder="{{ __('') }}"
-			>{{old('content', $activity->content)}}</textarea>
-			<x-forms.error key="content"/>
 		</div>
 
 		<div class="form-group">
