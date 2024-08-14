@@ -28,4 +28,9 @@ class ChurchRequest extends FormRequest
 			'responsable' => "Le responsable de l'église"
 		];
 	}
+
+	protected function passedValidation()
+	{
+		$this->merge(['admin_id' => $this->input('responsable')]);
+	}
 }

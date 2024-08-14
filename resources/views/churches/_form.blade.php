@@ -22,7 +22,7 @@
 			<select class="form-control" id="responsable" name="responsable">
 				@forelse($responsables as $responsable)
 					<option
-						value="{{ $responsable->id }}" @selected(old('responsable', $church->user_id) === $responsable->id)>{{ $responsable->lastname . ' ' . $responsable->firstname}}</option>
+						value="{{ $responsable->id }}" @selected(old('responsable', $church->admin_id) === $responsable->id)>{{ $responsable->getFullName()}}</option>
 				@empty
 					<option value>Aucun utilisateur n'a encore été enregistré</option>
 				@endforelse
