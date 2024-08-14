@@ -50,9 +50,10 @@ Route::middleware('set-locale')->group(function () {
 	Route::controller(UserController::class)->prefix('utilisateurs')->name('users.')->group(function () {
 		Route::get('nouvelles-demandes', 'unverified')->name('unverified');
 		Route::get('', 'verified')->name('verified');
-		Route::get('{user}/valider', 'showValidation')->name('show-validation');
-		Route::patch('{user}/valider', 'storeValidation')->name('store-validation');
+		Route::get('{user}/valider', 'showValidation')->name('show-verification');
+		Route::patch('{user}/valider', 'storeValidation')->name('store-verification');
 		Route::get('{user}/details', 'show')->name('show');
+		Route::get('mes-validation', 'myValidations')->name('my-verifications');
 	});
 
 	require __DIR__ . '/auth.php';

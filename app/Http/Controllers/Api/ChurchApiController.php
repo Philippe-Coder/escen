@@ -11,6 +11,9 @@ class ChurchApiController extends Controller
 {
 	public function __invoke(): AnonymousResourceCollection
 	{
-		return ChurchResource::collection(Church::query()->with('departments')->get());
+		return ChurchResource::collection(Church::query()
+			->with('departments')
+			->whereHas('departments')
+			->get());
 	}
 }

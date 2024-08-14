@@ -29,7 +29,7 @@
 							<td class="text-wrap">{{ $user->created_at->translatedFormat('d F Y') }}</td>
 							<td>{{ $user->department->name }}</td>
 							<td class="text-center">
-								<a href="{{ route('users.show-validation', $user) }}" class="btn btn-primary">
+								<a href="{{ route('users.show-verification', $user) }}" class="btn btn-primary">
 									{{ __('Traiter') }}
 								</a>
 							</td>

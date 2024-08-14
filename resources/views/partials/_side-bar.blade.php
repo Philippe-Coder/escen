@@ -142,6 +142,32 @@
 					<ul class="pc-submenu">
 						<li class="pc-item"><a class="pc-link"
 																	 href="{{ route('users.unverified') }}">{{__('Nouvelles demandes')}}</a></li>
+						<li class="pc-item">
+							<a class="pc-link" href="{{ route('users.verified') }}">
+								{{ __('Demandes annulée') }}
+							</a>
+						</li>
+						<li class="pc-item">
+							<a class="pc-link" href="{{ route('users.my-verifications') }}">
+								{{ __('Mes validations') }}
+							</a>
+						</li>
+					</ul>
+				</li>
+
+				<li class="pc-item pc-hasmenu">
+					<a href="#!" class="pc-link">
+            <span class="pc-micon">
+              <svg class="pc-icon">
+                <use xlink:href="#custom-add-item"></use>
+              </svg>
+            </span>
+						<span class="pc-mtext">{{ __('Utilisateurs') }}</span><span class="pc-arrow"><i
+								data-feather="chevron-right"></i></span
+						></a>
+					<ul class="pc-submenu">
+						<li class="pc-item"><a class="pc-link"
+																	 href="{{ route('users.unverified') }}">{{__('Nouvelles demandes')}}</a></li>
 						<li class="pc-item"><a class="pc-link"
 																	 href="{{ route('users.verified') }}">{{ __('Liste des utilisateurs') }}</a></li>
 					</ul>
