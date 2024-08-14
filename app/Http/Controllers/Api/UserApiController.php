@@ -21,6 +21,9 @@ class UserApiController extends Controller
 
 	public function register(Request $request): Response|UserResource
 	{
+//		dd($request->file());
+//		return __200(data: $request->file());
+
 		$locale = $request->enum('locale', LocaleEnum::class) ?? LocaleEnum::FR;
 
 		App::setLocale(Str::lower($locale->name)); // fr/en
@@ -48,8 +51,8 @@ class UserApiController extends Controller
 			'phone' => ['required'],
 			'email' => ['nullable', 'email', 'unique:users'],
 			'password' => ['required'],
-			'gender' => ['required', 'in:M,F'],
-			'idCard' => ['required', 'image'],
+//			'gender' => ['required', 'in:M,F'],
+			'idCard' => ['nullable', 'image'],
 			'departmentId' => ['required', 'exists:departments,id']
 		], $messages, $attributes);
 
@@ -76,10 +79,41 @@ class UserApiController extends Controller
 				'church_id' => $churchId
 			]);
 
-			$user->images()->create([
-				'image_path' => $this->storeFile($request, 'idCard', static::FOLDER),
-				'type' => TypeImageEnum::CNI
-			]);
+			if ($request->hasFile('idCard')) {
+				$user->images()->create([
+					'image_path' => $this->storeFile($request, 'idCard', static::FOLDER),
+					'type' => TypeImageEnum::CNI
+				]);
+			}
+
+			$user->setAttribute('token', $user->createToken('auth-token')->plainTextToken);
+
+		} catch (Throwable $exception) {
+			return __500($exception->getMessage());
+		}
+
+		return new UserResource($user->load('department', 'church'));
+	}
+
+	public function login(Request $request): Response|UserResource
+	{
+		$validator = validator($request->all(), [
+			'email' => ['required', 'email', 'exists:users'],
+			'password' => ['required']
+		]);
+
+		if ($validator->fails()) {
+			return __422(trans('auth.failed'));
+		}
+
+		try {
+			/**
+			 * @var User $user
+			 */
+			$user = User::query()->firstWhere('email', $request->input('email'));
+			if (!$user or !Hash::check($request->input('password'), $user->getAttribute('password'))) {
+				return __422(trans('auth.failed'));
+			}
 
 			$user->setAttribute('token', $user->createToken('auth-token')->plainTextToken);
 

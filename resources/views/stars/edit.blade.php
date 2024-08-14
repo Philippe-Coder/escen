@@ -12,8 +12,8 @@
 ])
 
 @section('content')
-		@include('stars._form', [
-		'action' => route('stars.update', $star),
-		'method' => true,
-		])
+	@include('stars._form', [
+	'action' => route('stars.update', $star),
+	'method' => true,
+	])
 @endsection
