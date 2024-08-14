@@ -41,6 +41,7 @@ class User extends Authenticatable
 
 	protected $casts = [
 		'email_verified_at' => 'datetime',
+		'validated_at' => 'datetime',
 		'locale' => LocaleEnum::class
 	];
 

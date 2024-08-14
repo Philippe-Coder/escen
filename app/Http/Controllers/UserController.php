@@ -21,7 +21,7 @@ class UserController extends Controller
 	{
 		return view('users.verified')->with('users', User::query()
 			->whereNotNull('validated_at')
-			->with('cardImage')
+			->with('images')
 			->get());
 	}
 
