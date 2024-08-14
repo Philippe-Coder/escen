@@ -6,7 +6,8 @@ use App\Http\Controllers\{ActivityController,
 	DepartmentController,
 	ProfileController,
 	ProgramController,
-	SetLocaleController
+	SetLocaleController,
+	UserController
 };
 use Illuminate\Support\Facades\Route;
 
@@ -44,6 +45,13 @@ Route::middleware('set-locale')->group(function () {
 			->names('departments');
 
 		Route::resource('stars', AdminController::class);
+	});
+
+	Route::controller(UserController::class)->prefix('utilisateurs')->name('users.')->group(function () {
+		Route::get('nouvelles-demandes', '1')->name('new-accounts');
+		Route::get('', '2')->name('index');
+		Route::get('{user}/valider', '3')->name('validate-account-show');
+		Route::post('{user}/valider', '4')->name('validate-account-store');
 	});
 
 	require __DIR__ . '/auth.php';

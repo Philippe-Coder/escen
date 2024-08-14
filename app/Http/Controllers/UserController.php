@@ -4,12 +4,11 @@ namespace App\Http\Controllers;
 
 class UserController extends Controller
 {
-	// Liste des utilisateurs dont le compte n'a pas encore été validé
+	// 1 - Liste des utilisateurs dont le compte n'a pas encore été validé
 
-	// Liste des utilisateurs dont les comptes ont été validés
+	// 2 - Liste des utilisateurs dont les comptes ont été validés
 
-	// Interface de validation de l'identité
+	// 3 - Interface de validation de l'identité
 
-	// Logique de validation d'identité
-
+	// 4 - Logique de validation d'identité
 }
