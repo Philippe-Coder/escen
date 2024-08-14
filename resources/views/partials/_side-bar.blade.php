@@ -128,7 +128,23 @@
 					</ul>
 				</li>
 
-				<li class="pc-item pc-caption">
+				<li class="pc-item pc-hasmenu">
+					<a href="#!" class="pc-link">
+            <span class="pc-micon">
+              <svg class="pc-icon">
+                <use xlink:href="#custom-add-item"></use>
+              </svg>
+            </span>
+						<span class="pc-mtext">Validations</span><span class="pc-arrow"><i data-feather="chevron-right"></i></span
+						></a>
+					<ul class="pc-submenu">
+						<li class="pc-item"><a class="pc-link" href="../table/dt_ext_autofill.html">Nouvelles demandes</a></li>
+						<li class="pc-item"><a class="pc-link" href="../table/dt_ext_col_reorder.html">Col reorder</a></li>
+						<li class="pc-item"><a class="pc-link" href="../table/dt_ext_fixed_columns.html">Fixed columns</a></li>
+					</ul>
+				</li>
+
+				{{--<li class="pc-item pc-caption">
 					<label>Widget</label>
 					<svg class="pc-icon">
 						<use xlink:href="#custom-presentation-chart"></use>
@@ -739,7 +755,7 @@
             </span>
 						<span class="pc-mtext">Sample page</span></a>
 				</li>
-
+--}}
 			</ul>
 		</div>
 	</div>
