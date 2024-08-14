@@ -47,7 +47,7 @@ class ChurchController extends Controller
 	public function update(ChurchRequest $request, Church $church): RedirectResponse
 	{
 		$church->update($request->all());
-		return back()->with('success', __('Église modifiée avec succès'));
+		return to_route('churches.edit', $church)->with('success', __('Église modifiée avec succès'));
 	}
 
 	public function destroy(Church $church): RedirectResponse
