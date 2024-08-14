@@ -77,12 +77,12 @@ class User extends Authenticatable
 
 	public function cardImage(): null|Model|MorphMany
 	{
-		return $this->images()->firstWhere('type', TypeImageEnum::CNI);
+		return $this->images()->where('type', TypeImageEnum::CNI)->limit(1);
 	}
 
 	public function getIdCardImage(): null|string
 	{
-		return $this->cardImage()?->getAttribute('image_path');
+		return $this->cardImage()->first()?->getAttribute('image_path');
 	}
 }
 
