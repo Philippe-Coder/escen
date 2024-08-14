@@ -6,28 +6,26 @@ use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Redirect;
+use Illuminate\View\View;
 
 class UserController extends Controller
 {
-	public function unverifiedUsers()
+	public function unverifiedUsers(): View
 	{
-			return view('users.unverified')
-			->with('users', User::query()->whereNull('validated_at')->get());
+			return view('users.unverified')->with('users', User::query()->whereNull('validated_at')->get());
 	}
 
-	public function verifiedUsers()
+	public function verifiedUsers(): View
 	{		
 		return view('users.verified')
 			->with('users', User::query()->whereNotNull('validated_at')->get());
 	}
 
-	// 3 - Interface de validation de l'identité
-	public function ShowValidation(User $user)
+	public function ShowValidation(User $user): View
 	{
 		return view('user.validate')->with('user', $user);
 	}
 
-	// 4 - Logique de validation d'identité
 	public function storeValidation(Request $request, User $user): RedirectResponse
 	{
 		$user->update([
