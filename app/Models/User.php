@@ -6,6 +6,7 @@ namespace App\Models;
 use App\Enums\{LocaleEnum, TypeImageEnum};
 use App\Traits\Routing\GenerateUniqueSlugTrait;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\{BelongsTo, BelongsToMany, HasMany, MorphMany};
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -71,9 +72,14 @@ class User extends Authenticatable
 		return $this->belongsTo(Church::class, 'church_id');
 	}
 
+	public function cardImage(): null|Model|MorphMany
+	{
+		return $this->images()->firstWhere('type', TypeImageEnum::CNI);
+	}
+
 	public function getIdCardImage(): null|string
 	{
-		return $this->images()->firstWhere('type', TypeImageEnum::CNI)?->getAttribute('image_path');
+		return $this->cardImage()?->getAttribute('image_path');
 	}
 }
 

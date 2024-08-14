@@ -5,23 +5,27 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Redirect;
 use Illuminate\View\View;
 
 class UserController extends Controller
 {
-	public function unverifiedUsers(): View
+	public function unverified(): View
 	{
-			return view('users.unverified')->with('users', User::query()->whereNull('validated_at')->get());
+		return view('users.unverified')->with('users', User::query()
+			->whereNull('validated_at')
+			->with('images')
+			->get());
 	}
 
-	public function verifiedUsers(): View
-	{		
-		return view('users.verified')
-			->with('users', User::query()->whereNotNull('validated_at')->get());
+	public function verified(): View
+	{
+		return view('users.verified')->with('users', User::query()
+			->whereNotNull('validated_at')
+			->with('cardImage')
+			->get());
 	}
 
-	public function ShowValidation(User $user): View
+	public function showValidation(User $user): View
 	{
 		return view('user.validate')->with('user', $user);
 	}

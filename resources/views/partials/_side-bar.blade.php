@@ -81,7 +81,7 @@
 					</ul>
 				</li>
 
-				{{-- Programmes	--}}
+				{{-- Activités	--}}
 				<li class="pc-item pc-hasmenu">
 					<a href="#!" class="pc-link">
             <span class="pc-micon">
@@ -96,6 +96,7 @@
 					</ul>
 				</li>
 
+				{{-- Pépartements --}}
 				<li class="pc-item pc-hasmenu">
 					<a href="#!" class="pc-link">
             <span class="pc-micon">
@@ -135,12 +136,14 @@
                 <use xlink:href="#custom-add-item"></use>
               </svg>
             </span>
-						<span class="pc-mtext">Validations</span><span class="pc-arrow"><i data-feather="chevron-right"></i></span
+						<span class="pc-mtext">{{ __('Validations') }}</span><span class="pc-arrow"><i
+								data-feather="chevron-right"></i></span
 						></a>
 					<ul class="pc-submenu">
-						<li class="pc-item"><a class="pc-link" href="../table/dt_ext_autofill.html">Nouvelles demandes</a></li>
-						<li class="pc-item"><a class="pc-link" href="../table/dt_ext_col_reorder.html">Col reorder</a></li>
-						<li class="pc-item"><a class="pc-link" href="../table/dt_ext_fixed_columns.html">Fixed columns</a></li>
+						<li class="pc-item"><a class="pc-link"
+																	 href="{{ route('users.unverified') }}">{{__('Nouvelles demandes')}}</a></li>
+						<li class="pc-item"><a class="pc-link"
+																	 href="{{ route('users.verified') }}">{{ __('Liste des utilisateurs') }}</a></li>
 					</ul>
 				</li>
 
