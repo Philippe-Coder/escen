@@ -74,7 +74,7 @@ class UserApiController extends Controller
 				'password' => Hash::make($request->input('password')),
 				'department_id' => $request->input('departmentId'),
 				'church_id' => $churchId,
-				'status' => UserValidationStatutEnum::
+				'status' => UserValidationStatutEnum::PENDING
 			]);
 
 			if ($request->hasFile('idCard')) {
