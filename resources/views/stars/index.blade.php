@@ -11,7 +11,7 @@
 	<div class="card">
 		<div class="card-header text-end">
 			<a href="{{ route('stars.create') }}" class="btn btn-primary">
-				{{ __('Ajouter un Star') }}
+				{{ __('Ajouter une Star') }}
 			</a>
 		</div>
 		<div class="card-body">
@@ -32,7 +32,7 @@
 							<td class="text-wrap">{{ ++$key }}</td>
 							<td class="text-wrap">{{ $star->getFullName() }}</td>
 							<td class="text-wrap">{{ $star->department?->name ?? __('Non assigné') }}</td>
-							<td>{{$star->validated_count. ' ' . __(($star->validated_count <= 1 ? 'Confirmation' : 'Confirmations'))}}</td>
+							<td>{{$star->validated_count. ' ' . __(($star->validated_count <= 1 ? __('Confirmation') : __('Confirmations')))}}</td>
 							<td class="text-center">
 								<span id="btnGroupDrop1" type="button" class=""
 											data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
@@ -51,7 +51,7 @@
 					<tfoot>
 					<tr>
 						<th>{{ __('#') }}</th>
-						<th>{{ __('Nom & prénoms') }}</th>
+						<th>{{ __('Nom & prénom') }}</th>
 						<th>{{ __('Département') }}</th>
 						<th>{{ __('Nombre de confirmations') }}</th>
 						<th></th>

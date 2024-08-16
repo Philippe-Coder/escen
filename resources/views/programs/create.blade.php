@@ -1,12 +1,12 @@
 @extends('base', [
-	'title' => 'Ajouter un programme',
-	'page_name' => 'Ajouter un programme',
+	'title' => __ ('Ajouter un programme'),
+	'page_name' => __ ('Ajouter un programme'),
 	'breadcrumbs' => [
 				[
-			'text' =>'Programmes',
+			'text' =>__ ('Programmes'),
 			'url' => route('programs.index')
     ],
-		'Ajouter'
+		__ ('Ajouter')
 	]
 ])
 

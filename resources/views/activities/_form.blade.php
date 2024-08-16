@@ -18,14 +18,14 @@
 		</div>
 
 		<div class="form-group">
-			<x-forms.label :content="__('Description l\'activité')" for="content"/>
+			<x-forms.label :content="__('Description de l\'activité')" for="content"/>
 			<textarea class="form-control" name="content" id="content" placeholder="{{ __('') }}"
 			>{{old('content', $activity->content)}}</textarea>
 			<x-forms.error key="content"/>
 		</div>
 
 		<div class="form-group">
-			<x-forms.label content="{{ __('Programme') }}" for="program"/>
+			<x-forms.label :content="__('Programme')" for="program"/>
 			<select class="form-control" id="program" name="program">
 				@forelse($programs as $program)
 					<option

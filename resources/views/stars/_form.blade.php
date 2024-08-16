@@ -11,14 +11,14 @@
 		</div>
 		<div class="card-body row">
 			<div class="form-group col-md-6">
-				<x-forms.label content="Nom du STAR" for="lastname"/>
+				<x-forms.label :content="__('Nom du STAR')" for="lastname"/>
 				<input class="form-control" type="text" name="lastname" id="lastname" placeholder="{{ __('Nom') }}"
 							 value="{{ old('lastname', $star->lastname) }}">
 				<x-forms.error key="lastname"/>
 			</div>
 
 			<div class="form-group col-md-6">
-				<x-forms.label :content="__('Thème du STAR')" for="firstname"/>
+				<x-forms.label :content="__('Prénoms du STAR')" for="firstname"/>
 				<input class="form-control" type="text" name="firstname" id="firstname" placeholder="{{ __("Prénom") }}"
 							 value="{{ old('firstname', $star->firstname) }}">
 				<x-forms.error key="firstname"/>

@@ -44,4 +44,9 @@ class UserController extends Controller
 	{
 		return view('users.show')->with('user', $user);
 	}
+
+	public function myValidations(): View
+	{
+		return view('users.verified')->with('users', request()->user()->validated()->with('image')->get());
+	}
 }

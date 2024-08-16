@@ -3,7 +3,7 @@
 	'page_name' => __("Détails d'un STAR"),
 	'breadcrumbs' => [
 				[
-			'text' => __('STARs'),
+			'text' => __('STARS'),
 			'url' => route('stars.index')
     ],
 		__('Détails')
@@ -19,13 +19,13 @@
 		</div>
 		<div class="card-body row">
 			<div class="form-group col-md-6">
-				<x-forms.label content="Nom du STAR" for="lastname" required="0"/>
+				<x-forms.label :content="__('Nom du STAR')" for="lastname" required="0"/>
 				<input class="form-control" type="text" name="lastname" id="lastname" placeholder="{{ __('Nom') }}"
 							 value="{{ old('lastname', $star->lastname) }}" readonly>
 			</div>
 
 			<div class="form-group col-md-6">
-				<x-forms.label :content="__('Thème du STAR')" for="firstname" required="0"/>
+				<x-forms.label :content="__('Prénoms du STAR')" for="firstname" required="0"/>
 				<input class="form-control" type="text" name="firstname" id="firstname" placeholder="{{ __("Prénom") }}"
 							 value="{{ old('firstname', $star->firstname) }}" readonly>
 			</div>
@@ -44,7 +44,7 @@
 
 			<div class="form-group col-md-6">
 				<x-forms.label :content="__('Département du STAR')" for="department_id" required="0"/>
-				<input type="text" class="form-control" id="department_id" value="{{ $star->department->name }}" readonly>
+				<input type="text" class="form-control" id="department_id" value="{{ $star->department?->name }}" readonly>
 			</div>
 
 

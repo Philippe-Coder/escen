@@ -1,13 +1,13 @@
 @extends('base', [
-	'title' => 'Modifier un STAR',
-	'page_name' => 'Modifier un STAR',
+	'title' => __('Modifier un STAR'),
+	'page_name' => __('Modifier un STAR'),
 	'breadcrumbs' => [
 		[
-			'text' => 'STARs',
+			'text' => 'STARS',
 			'url' => route('stars.index')
 		],
 		$star->getFullName(),
-		'Modifier'
+		__('Modifier')
 	]
 ])
 

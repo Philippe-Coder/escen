@@ -15,7 +15,7 @@
 						</div>
 						<div class="flex-grow-1 ms-3 me-2">
 							<h6 class="mb-0">{{ $authenticatedUser->getFullName() }}</h6>
-							<small>{{ $authenticatedUser->church->name }}</small>
+							<small>{{ $authenticatedUser->church?->name??'Aucune église associé' }}</small>
 						</div>
 						<a class="btn btn-icon btn-link-secondary avtar" data-bs-toggle="collapse" href="#pc_sidebar_userlink">
 							<svg class="pc-icon">
@@ -96,7 +96,7 @@
 					</ul>
 				</li>
 
-				{{-- Pépartements --}}
+				{{-- Départements --}}
 				<li class="pc-item pc-hasmenu">
 					<a href="#!" class="pc-link">
             <span class="pc-micon">

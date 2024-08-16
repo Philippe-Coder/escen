@@ -58,5 +58,47 @@
   "Cette action sera irreversible !!!": "Cette action sera irreversible !!!",
   "Oui, supprimer!": "Oui, supprimer!",
   "Non, annuler!": "Non, annuler!",
-  "Programmes": "Programmes"
+  "Programmes": "Programmes",
+  "Détails d'une église": "Details d'une église",
+  "Nom du programme": "Nom du programme",
+  "Type du programme": "Type du programme",
+  "Thème du programme": "Thème du programme",
+  "Église": "Église",
+  "Programme": "Programme",
+  "Le nom de l'activité": "Le nom de l'activité",
+  "Description de l'activité": "Description de l'activité",
+  "Aucun programme n'a encore été enregistré": "Aucun programme n'a encore été enregistré",
+  "Lieu de tenu l'activité": "Lieu de tenu l'activité",
+  "localisation GOOGLE MAP du lieu de tenu de l'activité": "localisation GOOGLE MAP du lieu de tenu de l'activité",
+  "Nom & prénom": "Nom & prénom",
+  "Département": "Département",
+  "Nombre de confirmations": "Nombre de confirmations",
+  "Ajouter une Star": "Ajouter une Star",
+  "Liste des Stars": "Liste des Stars",
+  "Non assigné": "Non assigné",
+  "Confirmations": "Confirmations",
+  "Confirmation": "Confirmation",
+  "Détails d'un STAR":"Détails d'un STAR",
+  "Nom du STAR": "Nom du STAR",
+  "Prénoms du STAR":"Prénoms du STAR",
+  "Adresse email du STAR":"Adresse email du STAR",
+  "Numéro de téléphone":"Numéro de téléphone",
+  "Département du STAR":"Département du STAR",
+  "Département supervisé par le STAR":"Département supervisé par le STAR",
+  "Prénom": "Prénom",
+  "Aucun département n'a encore été enregistré": "Aucun département n'a encore été enregistré",
+  "Modifier un STAR":"Modifier un STAR",
+  "Demandes de confirmation":"Demandes de confirmation",
+  "Date de soumission":"Date de soumission",
+  "Liste des utilisateurs": "Liste des utilisateurs",
+  "Date de validation": "Date de validation",
+  "Utilisateurs": "Utilisateurs",
+  "Nouvelles demandes":"Nouvelles demandes",
+  "Demandes annulée": "Demandes annulée",
+  "Mes validations": "Mes validations"
+  
+  
+  
+  
+
 }

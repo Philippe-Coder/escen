@@ -32,7 +32,7 @@
 							<td class="text-wrap">{{ ++$key }}</td>
 							<td class="text-wrap">{{ $church->name }}</td>
 							<td class="text-wrap">{{ $church->responsable?->getFullName() }}</td>
-							<td>0 Activités</td>
+							<td> 0 {{ __('Activités')}}</td>
 							<td class="text-center">
 								<span id="btnGroupDrop1" type="button" class=""
 											data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">

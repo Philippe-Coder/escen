@@ -1,12 +1,12 @@
 @extends('base', [
-	'title' => 'Ajouter un STAR',
-	'page_name' => 'Ajouter un STAR',
+	'title' => __('Ajouter une Star'),
+	'page_name' => __('Ajouter une Star'),
 	'breadcrumbs' => [
 				[
-			'text' =>'STARs',
+			'text' =>'STARS',
 			'url' => route('stars.index')
     ],
-		'Ajouter'
+		__('Ajouter')
 	]
 ])
 

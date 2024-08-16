@@ -29,7 +29,8 @@ class Admin extends Authenticatable
 		'phone',
 		'password',
 		'locale',
-		'department_id'
+		'department_id',
+        'church_id'
 	];
 
 	protected $hidden = [

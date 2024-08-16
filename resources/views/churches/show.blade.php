@@ -2,9 +2,9 @@
 	'title' => __("Détails d'une église"),
 	'page_name' => __("Détails d'une église"),
 	'breadcrumbs' => [
-		__('Eglises') => [
+		__('Églises') => [
 			'url' => route('churches.index'),
-			'text' => __('Eglises')
+			'text' => __('Églises')
 		],
 		$church->name,
 		__('Détails')
@@ -16,11 +16,11 @@
 <div class="card">
     <div class="card-header text-end">
         <a href="{{ route('churches.edit', $church) }}" class="btn btn-primary">
-            Modifier
+            {{ __('Modifier')}}
         </a>
 
         <button class="btn btn-danger" onclick="showDeleteModal('{{ route('churches.destroy', $church  ) }}')">
-            Supprimer
+           {{ __('Supprimer')}}
         </button>
     </div>
 
@@ -31,7 +31,14 @@
 						 value="{{ ($church->name) }}"readonly> 
 			<x-forms.error key="name"/>
         </div>
-        
+
+        <div class="form-group">
+            <x-forms.label :content="__('Nom du Responsable')" for="name" required="0"/>
+			<input class="form-control" name="name" id="name" placeholder="{{ __('') }}"
+						 value="{{ ($church->responsable?->getFullName()) }}"readonly> 
+			<x-forms.error key="name"/>
+        </div>
+
 
     </div>
     

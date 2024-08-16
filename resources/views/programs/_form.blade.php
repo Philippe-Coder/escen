@@ -9,22 +9,22 @@
 		</button>
 	</div>
 	<div class="card-body">
-		<div class="form-group">
-			<x-forms.label content="Nom du programme" for="name"/>
-			<input class="form-control" name="name" id="name" placeholder="Nom du programme"
+		<div class="form-group"> 
+			<x-forms.label :content="__('Nom du programme')" for="name"/>
+			<input class="form-control" name="name" id="name" placeholder="{{__('Nom du programme')}}"
 						 value="{{ old('name', $program->name) }}">
 			<x-forms.error key="name"/>
 		</div>
 
 		<div class="form-group">
-			<x-forms.label content="Thème du programme" for="theme"/>
-			<input class="form-control" name="theme" id="theme" placeholder="Thème du programme"
+			<x-forms.label :content="__('Thème du programme')" for="theme"/>
+			<input class="form-control" name="theme" id="theme" placeholder="{{__('Thème du programme')}}"
 						 value="{{ old('theme', $program->theme) }}">
 			<x-forms.error key="theme"/>
 		</div>
 
 		<div class="form-group">
-			<x-forms.label content="Type du programme" for="type"/>
+			<x-forms.label :content="__('Type du programme')" for="type"/>
 			<select class="form-control" id="type" name="type">
 				@foreach($types as $type)
 					<option
@@ -35,7 +35,7 @@
 		</div>
 
 		<div class="form-group">
-			<x-forms.label content="Église" for="church"/>
+			<x-forms.label :content="__('Église')" for="church"/>
 			<select class="form-control" id="church" name="church">
 				@forelse($churches as $church)
 					<option
