@@ -15,5 +15,7 @@ enum TypeImageEnum: string
 
 	case CARTE_GRISE = 'Carte grise';
 
-	case CNI = "CNI";
+	case ASSURANCE = "Assurance";
+
+	case TVM = "Taxe sur les Véhicules à moteur";
 }
