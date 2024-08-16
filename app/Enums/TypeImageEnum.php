@@ -13,6 +13,8 @@ enum TypeImageEnum: string
 
 	case PERMIS = 'Permis';
 
+	case CNI = 'CNI';
+
 	case CARTE_GRISE = 'Carte grise';
 
 	case ASSURANCE = "Assurance";
