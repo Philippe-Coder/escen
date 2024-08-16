@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Enums\{LocaleEnum, TypeImageEnum};
+use App\Enums\{LocaleEnum, TypeImageEnum, UserValidationStatutEnum};
 use App\Http\Controllers\Controller;
 use App\Http\Resources\UserResource;
 use App\Models\{Department, User};
@@ -73,7 +73,8 @@ class UserApiController extends Controller
 				'email' => $request->input('email'),
 				'password' => Hash::make($request->input('password')),
 				'department_id' => $request->input('departmentId'),
-				'church_id' => $churchId
+				'church_id' => $churchId,
+				'status' => UserValidationStatutEnum::
 			]);
 
 			if ($request->hasFile('idCard')) {

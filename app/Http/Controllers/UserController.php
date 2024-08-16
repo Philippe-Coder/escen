@@ -25,6 +25,12 @@ class UserController extends Controller
 			->get());
 	}
 
+	public function rejected(): View
+	{
+		return view('users.rejected')
+			->with('users', User::query()->where(''));
+	}
+
 	public function showValidation(User $user): View
 	{
 		return view('users.validate')->with('user', $user);
