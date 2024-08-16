@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Enums\{LocaleEnum, TypeImageEnum, UserValidationStatutEnum};
+use App\Enums\{GenderEnum, LocaleEnum, TypeImageEnum, UserValidationStatutEnum};
 use App\Http\Controllers\Controller;
 use App\Http\Resources\UserResource;
 use App\Models\{Department, User};
@@ -10,6 +10,7 @@ use App\Traits\File\FileManagementTrait;
 use Illuminate\Http\{Request, Response};
 use Illuminate\Support\Facades\{App, Hash};
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 use Throwable;
 
 class UserApiController extends Controller
@@ -48,8 +49,8 @@ class UserApiController extends Controller
 			'phone' => ['required'],
 			'email' => ['nullable', 'email', 'unique:users'],
 			'password' => ['required'],
-//			'gender' => ['required', 'in:M,F'],
-			'idCard' => ['nullable', 'image'],
+			'gender' => ['required', Rule::enum(GenderEnum::class)],
+			'idCard' => ['required', 'image'],
 			'departmentId' => ['required', 'exists:departments,id']
 		], $messages, $attributes);
 
@@ -74,7 +75,9 @@ class UserApiController extends Controller
 				'password' => Hash::make($request->input('password')),
 				'department_id' => $request->input('departmentId'),
 				'church_id' => $churchId,
-				'status' => UserValidationStatutEnum::PENDING
+				'status' => UserValidationStatutEnum::PENDING,
+				'gender' => $request->enum('gender', GenderEnum::class),
+				'can_update_profile' => false,
 			]);
 
 			if ($request->hasFile('idCard')) {

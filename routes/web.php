@@ -54,6 +54,7 @@ Route::middleware('set-locale')->group(function () {
 		Route::patch('{user}/valider', 'storeValidation')->name('store-verification');
 		Route::get('{user}/details', 'show')->name('show');
 		Route::get('mes-validation', 'myValidations')->name('my-verifications');
+		Route::get('en-attente-de-correction', 'temporallyRejected')->name('temporally-rejected');
 	});
 
 	require __DIR__ . '/auth.php';

@@ -48,7 +48,7 @@
 
 			<div class="form-group col-md-6">
 				<x-forms.label :content="__('Genre')" for="name" required="0"/>
-				<input type="text" id="name" class="form-control" value="{{ 'Bisexuel'  }}" readonly>
+				<input type="text" id="name" class="form-control" value="{{ __($user->gender->value)  }}" readonly>
 			</div>
 
 			<div class="form-group col-md-6">
@@ -77,15 +77,31 @@
 			<div class="modal-dialog">
 				<div class="modal-content">
 					<div class="modal-header">
-						<h5 class="modal-title">Confirmation de Création de Compte</h5>
+						<h5 class="modal-title">{{ __('Confirmation de Création de Compte') }}</h5>
 						<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 					</div>
 					<div class="modal-body">
 						<h5 id="decision-title"></h5>
 						<p id="decision-text"></p>
+						<div id="decision-group">
+							<div class="form-group">
+								<x-forms.label :content="__('Type de rejet')" for="decision-type"/>
+								<select class="form-select" name="type" id="decision-type">
+									<option value>{{ __('Choisissez un type de décision') }}</option>
+									@foreach($types as $type)
+										<option value="{{ __($type->value) }}">{{ $type->value }}</option>
+									@endforeach
+								</select>
+							</div>
+							<div class="form-group">
+								<x-forms.label :content="__('Motif de rejet du compte')" for="decision-motif"/>
+								<span class="text-sm text-warning">{{ __("Ce motif sera envoyé à l'utilisateur") }}</span>
+								<textarea name="motif" id="decision-motif" class="form-control">{{ old('motif') }}</textarea>
+							</div>
+						</div>
 					</div>
 					<div class="modal-footer">
-						<button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">{{ _('Fermer') }}</button>
+						<button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">{{ __('Fermer') }}</button>
 						<button type="submit" class="btn btn-primary shadow-2">{{ __('Appliquer ma décision') }}</button>
 					</div>
 				</div>
@@ -101,12 +117,18 @@
 		let decisionInput = document.getElementById('decision');
 		let decisionText = document.getElementById('decision-text');
 		let decisionTitle = document.getElementById('decision-title');
+		let decisionGroup = document.getElementById('decision-group');
+		let decisionType = document.getElementById('decision-type');
+		let decisionMotif = document.getElementById('decision-motif');
 
 		function validate() {
 			decisionInput.value = "1";
 			decisionText.innerText = "Cela activera immédiatement le compte de l'utilisateur, lui permettant" +
 				"d\'accéder à toutes les fonctionnalités de l'application mobile";
 			decisionTitle.innerText = "Confirmer la création du compte :";
+			decisionGroup.style.display = 'none';
+			decisionType.selectedIndex = 0;
+			decisionMotif.value = null;
 		}
 
 		function unValidate() {
@@ -114,6 +136,7 @@
 			decisionText.innerText = "Cette action empêchera la création du compte et l'utilisateur recevra une notification" +
 				"l'informant que sa demande a été rejetée.";
 			decisionTitle.innerText = "Refuser la création du compte :";
+			decisionGroup.style.display = 'block';
 		}
 
 	</script>

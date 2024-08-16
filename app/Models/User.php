@@ -3,10 +3,10 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Enums\{GenderEnum, LocaleEnum, TypeImageEnum, UserValidationStatutEnum};
 use App\Models\Scopes\UserChurchDataOnly;
-use Illuminate\Database\Eloquent\Attributes\ScopedBy;
-use App\Enums\{LocaleEnum, TypeImageEnum};
 use App\Traits\Routing\GenerateUniqueSlugTrait;
+use Illuminate\Database\Eloquent\Attributes\ScopedBy;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\{BelongsTo, BelongsToMany, HasMany, MorphMany};
@@ -24,18 +24,7 @@ class User extends Authenticatable
 
 	use GenerateUniqueSlugTrait;
 
-	protected $fillable = [
-		'firstname',
-		'lastname',
-		'email',
-		'phone',
-		'password',
-		'locale',
-		'department_id',
-		'church_id',
-		'validated_at',
-		'admin_id'
-	];
+	protected $guarded = ['id', 'slug', 'created_at', 'updated_at'];
 
 	protected $hidden = [
 		'password',
@@ -45,7 +34,9 @@ class User extends Authenticatable
 	protected $casts = [
 		'email_verified_at' => 'datetime',
 		'validated_at' => 'datetime',
-		'locale' => LocaleEnum::class
+		'locale' => LocaleEnum::class,
+		'gender' => GenderEnum::class,
+		'status' => UserValidationStatutEnum::class,
 	];
 
 	public function vehicles(): HasMany
@@ -86,6 +77,11 @@ class User extends Authenticatable
 	public function getIdCardImage(): null|string
 	{
 		return $this->cardImage()->first()?->getAttribute('image_path');
+	}
+
+	public function validator(): BelongsTo
+	{
+		return $this->belongsTo(Admin::class, 'admin_id');
 	}
 }
 

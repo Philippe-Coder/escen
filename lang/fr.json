@@ -78,27 +78,23 @@
   "Non assigné": "Non assigné",
   "Confirmations": "Confirmations",
   "Confirmation": "Confirmation",
-  "Détails d'un STAR":"Détails d'un STAR",
+  "Détails d'un STAR": "Détails d'un STAR",
   "Nom du STAR": "Nom du STAR",
-  "Prénoms du STAR":"Prénoms du STAR",
-  "Adresse email du STAR":"Adresse email du STAR",
-  "Numéro de téléphone":"Numéro de téléphone",
-  "Département du STAR":"Département du STAR",
-  "Département supervisé par le STAR":"Département supervisé par le STAR",
+  "Prénoms du STAR": "Prénoms du STAR",
+  "Adresse email du STAR": "Adresse email du STAR",
+  "Numéro de téléphone": "Numéro de téléphone",
+  "Département du STAR": "Département du STAR",
+  "Département supervisé par le STAR": "Département supervisé par le STAR",
   "Prénom": "Prénom",
   "Aucun département n'a encore été enregistré": "Aucun département n'a encore été enregistré",
-  "Modifier un STAR":"Modifier un STAR",
-  "Demandes de confirmation":"Demandes de confirmation",
-  "Date de soumission":"Date de soumission",
+  "Modifier un STAR": "Modifier un STAR",
+  "Demandes de confirmation": "Demandes de confirmation",
+  "Date de soumission": "Date de soumission",
   "Liste des utilisateurs": "Liste des utilisateurs",
   "Date de validation": "Date de validation",
   "Utilisateurs": "Utilisateurs",
-  "Nouvelles demandes":"Nouvelles demandes",
-  "Demandes annulée": "Demandes annulée",
-  "Mes validations": "Mes validations"
-  
-  
-  
-  
-
+  "Nouvelles demandes": "Nouvelles demandes",
+  "Mes validations": "Mes validations",
+  "Masculin": "Masculin",
+  "Féminin": "Féminin"
 }

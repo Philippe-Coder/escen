@@ -140,16 +140,25 @@
 								data-feather="chevron-right"></i></span
 						></a>
 					<ul class="pc-submenu">
-						<li class="pc-item"><a class="pc-link"
-																	 href="{{ route('users.unverified') }}">{{__('Nouvelles demandes')}}</a></li>
 						<li class="pc-item">
-							<a class="pc-link" href="{{ route('users.verified') }}">
-								{{ __('Demandes annulée') }}
+							<a class="pc-link" href="{{ route('users.unverified') }}">
+								{{__('Nouvelles demandes')}}
 							</a>
 						</li>
+
 						<li class="pc-item">
 							<a class="pc-link" href="{{ route('users.my-verifications') }}">
 								{{ __('Mes validations') }}
+							</a>
+						</li>
+						<li class="pc-item">
+							<a class="pc-link" href="{{ route('users.temporally-rejected') }}">
+								{{ __('Demandes à corriger') }}
+							</a>
+						</li>
+						<li class="pc-item">
+							<a class="pc-link" href="{{ route('users.verified') }}">
+								{{ __('Rejets catégoriques') }}
 							</a>
 						</li>
 					</ul>
@@ -166,10 +175,16 @@
 								data-feather="chevron-right"></i></span
 						></a>
 					<ul class="pc-submenu">
-						<li class="pc-item"><a class="pc-link"
-																	 href="{{ route('users.unverified') }}">{{__('Nouvelles demandes')}}</a></li>
-						<li class="pc-item"><a class="pc-link"
-																	 href="{{ route('users.verified') }}">{{ __('Liste des utilisateurs') }}</a></li>
+						<li class="pc-item">
+							<a class="pc-link" href="{{ route('users.unverified') }}">
+								{{__('Nouvelles demandes')}}
+							</a>
+						</li>
+						<li class="pc-item">
+							<a class="pc-link" href="{{ route('users.verified') }}">
+								{{ __('Liste des utilisateurs') }}
+							</a>
+						</li>
 					</ul>
 				</li>
 

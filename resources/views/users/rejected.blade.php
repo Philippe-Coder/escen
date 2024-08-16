@@ -1,3 +1,4 @@
+@php  @endphp
 @extends('base', [
 	'title' => __('Demandes de confirmation'),
 	'page_name' => __('Demandes de confirmation'),
@@ -8,6 +9,7 @@
 ])
 
 @section('content')
+	{{--	@dd($type === UserValidationStatutEnum::TEMPORALLY_REFUSED)--}}
 	<div class="card">
 		<div class="card-body">
 			<div class="dt-responsive">
@@ -15,9 +17,9 @@
 					<thead>
 					<tr>
 						<th>#</th>
-						<th>{{ __('Nom') }}</th>
-						<th>{{ __('Date de soumission') }}</th>
-						<th>{{ __('Département') }}</th>
+						<th>{{ __('Identité') }}</th>
+						<th>{{ __('Vérification') }}</th>
+						<th>{{ __('Motif') }}</th>
 						<th></th>
 					</tr>
 					</thead>
@@ -25,9 +27,16 @@
 					@foreach($users as $key => $user)
 						<tr>
 							<td class="text-wrap">{{ ++$key }}</td>
-							<td class="text-wrap">{{ $user->getFullName() }}</td>
-							<td class="text-wrap">{{ $user->created_at->translatedFormat('d F Y') }}</td>
-							<td>{{ $user->department->name }}</td>
+							<td class="text-wrap">
+								{{__('Nom & prénoms')}}: {{ $user->getFullName() }} <br>
+								{{__('Département')}}: {{ $user->department->name }} <br>
+							</td>
+							<td class="text-wrap">
+								{{ __('Date de soumission') }}: {{ $user->created_at->translatedFormat('d F Y') }} <br>
+								{{ __('Date de rejet') }}: {{ $user->validated_at->translatedFormat('d F Y') }} <br>
+								{{ __('Par') }}: {{ $user->validator->getFullName() }} <br>
+							</td>
+							<td>{{ $user->motif }}</td>
 							<td class="text-center">
 								<a href="{{ route('users.show-verification', $user) }}" class="btn btn-primary">
 									{{ __('Traiter') }}

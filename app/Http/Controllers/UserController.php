@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\UserValidationStatutEnum;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class UserController extends Controller
@@ -19,31 +21,57 @@ class UserController extends Controller
 
 	public function verified(): View
 	{
-		return view('users.verified')->with('users', User::query()
-			->whereNotNull('validated_at')
-			->with('images')
-			->get());
+		return view('users.verified')
+			->with('users', User::query()
+				->whereNotNull('validated_at')
+				->with('images')
+				->get()
+			);
 	}
 
-	public function rejected(): View
+	public function temporallyRejected(): View
 	{
 		return view('users.rejected')
-			->with('users', User::query()->where(''));
+			->with('users', User::query()->with('validator:id,lastname,firstname')
+				->with('images')
+				->with('department:id,name')
+				->where('status', UserValidationStatutEnum::TEMPORALLY_REFUSED)
+				->orderBy('validated_at')
+				->get()
+			);
 	}
 
 	public function showValidation(User $user): View
 	{
-		return view('users.validate')->with('user', $user);
+		return view('users.validate')
+			->with('user', $user)
+			->with('types', UserValidationStatutEnum::only([2, 3]));
 	}
 
 	public function storeValidation(Request $request, User $user): RedirectResponse
 	{
+		$request->validate([
+			'decision' => ['required', 'in:1,0'],
+			'type' => ['nullable', 'required_if:decision,0', Rule::enum(UserValidationStatutEnum::class)],
+			'motif' => ['nullable', 'required_if:decision,0', 'string']
+		], [
+			'decision.in' => __("Une erreur s'est produite. Veuillez rafraîchir la page et réessayez"),
+			'required_if' => __("Le motif et le type de décision sont obligatoires dans le cas d'une invalidation")
+		]);
+
+		$decision = $request->boolean('decision') === true ? UserValidationStatutEnum::ACCEPTED : $request->enum('type', UserValidationStatutEnum::class);
+
 		$user->update([
 			'validated_at' => now(),
 			'admin_id' => $request->user()->id,
+			'status' => $decision,
+			'motif' => $request->input('motif'),
+			'can_update_profile' => $request->input('motif') !== null
 		]);
 
-		return to_route('users.unverified')->with('success', __("L'identité de l'utilisateur a été validée."));
+		//TODO Notifier l'utilisateur par FCM de la décision qui a été prise
+
+		return to_route('users.unverified')->with('success', __("L'identité de l'utilisateur a été " . $decision->value));
 	}
 
 	public function show(User $user): View

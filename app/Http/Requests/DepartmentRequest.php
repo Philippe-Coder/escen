@@ -16,7 +16,7 @@ class DepartmentRequest extends FormRequest
 	{
 		return [
 			'name' => ['required'],
-			'responsable_id' => ['required', 'exists:admins,id']
+			'responsable' => ['required', 'exists:admins,id']
 		];
 	}
 
@@ -24,12 +24,12 @@ class DepartmentRequest extends FormRequest
 	{
 		return [
 			'name' => __('Le nom du département'),
-			'responsable_id' => __('Le responsable du département')
+			'responsable' => __('Le responsable du département')
 		];
 	}
 
 	protected function passedValidation()
 	{
-		$this->merge(['admin_id' => $this->input('responsable_id')]);
+		$this->merge(['admin_id' => $this->input('responsable')]);
 	}
 }
