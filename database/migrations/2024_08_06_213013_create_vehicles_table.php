@@ -14,7 +14,7 @@ return new class extends Migration {
 			$table->string('brand');
 			$table->string('model');
 			$table->string('immatriculation');
-			$table->string('couleur');
+			$table->string('color');
 			$table->foreignIdFor(User::class);
 			$table->timestamps();
 		});

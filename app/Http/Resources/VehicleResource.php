@@ -19,7 +19,7 @@ class VehicleResource extends JsonResource
             'model' => $this->resource->model,
             'user' => new UserResource($this->whenLoaded('user')),
             'immatriculation' => $this->resource->immatriculation,
-            'color' => $this->resource->color,
+            'couleur' => $this->resource->couleur,
             'images' => ImageResource::collection($this->whenLoaded('images')),
             'created_at' => $this->resource->created_at->format(' j F Y '),
 
