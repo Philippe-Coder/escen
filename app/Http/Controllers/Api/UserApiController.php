@@ -36,7 +36,7 @@ class UserApiController extends Controller
 			'password' => __('Votre mot de passe'),
 			'gender' => __('Votre genre'),
 			'id_card' => __("Votre photo d'identité"),
-			'department_id' => __('Votre département')
+			'department_id' => __('Votre département'),
 		];
 
 		$messages = [
@@ -49,9 +49,10 @@ class UserApiController extends Controller
 			'phone' => ['required'],
 			'email' => ['nullable', 'email', 'unique:users'],
 			'password' => ['required'],
-			'gender' => ['required', Rule::enum(GenderEnum::class)],
+//			'gender' => ['required', Rule::enum(GenderEnum::class)],
 			'idCard' => ['required', 'image'],
-			'departmentId' => ['required', 'exists:departments,id']
+			'departmentId' => ['required', 'exists:departments,id'],
+			'deviceToken' => ['required']
 		], $messages, $attributes);
 
 
@@ -75,17 +76,17 @@ class UserApiController extends Controller
 				'password' => Hash::make($request->input('password')),
 				'department_id' => $request->input('departmentId'),
 				'church_id' => $churchId,
+				'device_token' => $request->input('deviceToken'),
 				'status' => UserValidationStatutEnum::PENDING,
-				'gender' => $request->enum('gender', GenderEnum::class),
+				'gender' => GenderEnum::MALE,
+//				'gender' => $request->enum('gender', GenderEnum::class),
 				'can_update_profile' => false,
 			]);
 
-			if ($request->hasFile('idCard')) {
-				$user->images()->create([
-					'image_path' => $this->storeFile($request, 'idCard', static::FOLDER),
-					'type' => TypeImageEnum::CNI
-				]);
-			}
+			$user->images()->create([
+				'image_path' => $this->storeFile($request, 'idCard', static::FOLDER),
+				'type' => TypeImageEnum::CNI
+			]);
 
 			$user->setAttribute('token', $user->createToken('auth-token')->plainTextToken);
 
@@ -96,7 +97,8 @@ class UserApiController extends Controller
 		return new UserResource($user->load('department', 'church'));
 	}
 
-	public function login(Request $request): Response|UserResource
+	public
+	function login(Request $request): Response|UserResource
 	{
 		$locale = $request->enum('locale', LocaleEnum::class) ?? LocaleEnum::FR;
 
@@ -104,7 +106,8 @@ class UserApiController extends Controller
 
 		$validator = validator($request->all(), [
 			'phone' => ['required'],
-			'password' => ['required']
+			'password' => ['required'],
+			'deviceToken' => ['required']
 		]);
 
 		if ($validator->fails()) {
@@ -121,6 +124,7 @@ class UserApiController extends Controller
 			}
 
 			$user->setAttribute('token', $user->createToken('auth-token')->plainTextToken);
+			$user->update(['device_token' => $request->input('deviceToken')]);
 
 		} catch (Throwable $exception) {
 			return __500($exception->getMessage());

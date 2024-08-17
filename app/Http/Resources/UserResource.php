@@ -17,11 +17,12 @@ class UserResource extends JsonResource
 			'firstName' => $this->resource->firstname,
 			'email' => $this->resource->email,
 			'phone' => $this->resource->phone,
-			'church' => new ChurchResource($this->whenLoaded('church')),
 			'locale' => $this->resource->locale,
+			'deviceToken' => $this->resource->device_token,
+			'church' => new ChurchResource($this->whenLoaded('church')),
 			'department' => new DepartmentResource($this->whenLoaded('department')),
 			'idCard' => $this->getFileUrl($this->resource->getIdCardImage() ?? ''),
-			'token' => $this->resource->token
+			'token' => $this->resource->token,
 		];
 	}
 }
