@@ -4,9 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Enums\UserValidationStatutEnum;
 use App\Models\User;
-use App\Notifications\AccountVerifiedNotification;
-use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Request;
+use App\Notifications\Users\Validations\{AccountVerificationSuspendedNotification, AccountVerifiedNotification};
+use Illuminate\Http\{RedirectResponse, Request};
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
@@ -68,10 +67,14 @@ class UserController extends Controller
 			'admin_id' => $request->user()->id,
 			'status' => $decision,
 			'motif' => $request->input('motif'),
-			'can_update_profile' => $request->input('motif') !== null
+			'can_update_profile' => $request->enum('type', UserValidationStatutEnum::class) === UserValidationStatutEnum::TEMPORALLY_REFUSED
 		]);
 
-		$user->notify(new AccountVerifiedNotification(Str::lower($user->locale->name)));
+		if ($decision === UserValidationStatutEnum::ACCEPTED) {
+			$user->notify(new AccountVerifiedNotification(Str::lower($user->locale->name)));
+		} elseif ($decision === UserValidationStatutEnum::TEMPORALLY_REFUSED) {
+			$user->notify(new AccountVerificationSuspendedNotification(Str::lower($user->locale->name)));
+		}
 
 		return to_route('users.unverified')->with('success', __("L'identité de l'utilisateur a été " . $decision->value));
 	}
@@ -83,6 +86,6 @@ class UserController extends Controller
 
 	public function myValidations(): View
 	{
-		return view('users.verified')->with('users', request()->user()->validated()->with('image')->get());
+		return view('users.verified')->with('users', request()->user()->validated()->with('images')->get());
 	}
 }

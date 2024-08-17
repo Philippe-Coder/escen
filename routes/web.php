@@ -9,7 +9,23 @@ use App\Http\Controllers\{ActivityController,
 	SetLocaleController,
 	UserController
 };
+use App\Models\User;
+use App\Notifications\FcmNotification;
+use App\Notifications\Users\Validations\AccountVerificationSuspendedNotification;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Str;
+
+
+Route::get('test', function () {
+	/**
+	 * @var User $user
+	 */
+	$user = User::query()->firstWhere('email', 'j.doe@test.dev');
+
+	$user->notify(new AccountVerificationSuspendedNotification(Str::lower($user->locale->name)));
+
+//	$user->notify(new FcmNotification('Salut', 'Ceci est un test', 'Ceci est le contenu de ma notification'));
+});
 
 Route::get('', fn() => to_route('login'));
 

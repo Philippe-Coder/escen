@@ -1,6 +1,8 @@
 <?php
 
-namespace App\Notifications;
+namespace App\Notifications\Users\Validations;
+
+use App\Notifications\FcmNotification;
 
 class AccountVerifiedNotification extends FcmNotification
 {

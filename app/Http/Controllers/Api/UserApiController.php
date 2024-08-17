@@ -97,8 +97,7 @@ class UserApiController extends Controller
 		return new UserResource($user->load('department', 'church'));
 	}
 
-	public
-	function login(Request $request): Response|UserResource
+	public function login(Request $request): Response|UserResource
 	{
 		$locale = $request->enum('locale', LocaleEnum::class) ?? LocaleEnum::FR;
 
@@ -123,8 +122,8 @@ class UserApiController extends Controller
 				return __422(trans('auth.failed'));
 			}
 
-			$user->setAttribute('token', $user->createToken('auth-token')->plainTextToken);
 			$user->update(['device_token' => $request->input('deviceToken')]);
+			$user->setAttribute('token', $user->createToken('auth-token')->plainTextToken);
 
 		} catch (Throwable $exception) {
 			return __500($exception->getMessage());

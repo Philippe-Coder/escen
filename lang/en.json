@@ -97,5 +97,6 @@
   "Non, annuler!": "No, cancel!",
   "Masculin": "Male",
   "Féminin": "Female",
-  "Identité validée avec succès": "Identity successfully verified"
+  "Identité validée avec succès": "Identity successfully verified",
+  "Validation d'identité suspendue": "Identity verification suspended"
 }
