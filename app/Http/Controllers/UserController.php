@@ -4,8 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Enums\UserValidationStatutEnum;
 use App\Models\User;
+use App\Notifications\AccountVerifiedNotification;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
@@ -69,7 +71,7 @@ class UserController extends Controller
 			'can_update_profile' => $request->input('motif') !== null
 		]);
 
-		//TODO Notifier l'utilisateur par FCM de la décision qui a été prise
+		$user->notify(new AccountVerifiedNotification(Str::lower($user->locale->name)));
 
 		return to_route('users.unverified')->with('success', __("L'identité de l'utilisateur a été " . $decision->value));
 	}

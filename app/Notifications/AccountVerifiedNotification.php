@@ -4,12 +4,14 @@ namespace App\Notifications;
 
 class AccountVerifiedNotification extends FcmNotification
 {
-	public function __construct()
+	public function __construct(string $locale)
 	{
+		$this->locale = $locale;
+
 		parent::__construct(
-			__('Bonne nouvelle'),
-			__("Validation d'identité"),
-			''
+			__('Identité validée avec succès', locale:  $this->locale),
+			config("sentences.{$this->locale}-account-verified-notification-title"),
+			config("sentences.{$this->locale}-account-verified-notification-content"),
 		);
 	}
 }
