@@ -56,7 +56,7 @@
 				<button type="button" id="name" class="btn btn-primary col-12" data-pc-animate="blur" data-bs-toggle="modal"
 								data-bs-target="#previewer"
 								onclick='feelPreviewer("{{ Storage::url($user->getIdCardImage()) }}", "CNI")'>
-					<i class="ph-duotone ph-eye"></i> {{ __("Voir la photo d'identité") }}
+					<i class="ph-duotone ph-eye"></i> {{ __("Voir la pièce d'identité") }}
 				</button>
 			</div>
 

@@ -14,6 +14,15 @@ class VehicleResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        return parent::toArray($request);
+        return [
+            'brand' => $this->resource->brand,
+            'model' => $this->resource->model,
+            'user' => new UserResource($this->whenLoaded('user')),
+            'immatriculation' => $this->resource->immatriculation,
+            'color' => $this->resource->color,
+            'images' => ImageResource::collection($this->whenLoaded('images')),
+            'created_at' => $this->resource->created_at->format(' j F Y '),
+
+        ];
     }
 }
