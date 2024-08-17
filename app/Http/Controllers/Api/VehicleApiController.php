@@ -10,6 +10,7 @@ use GuzzleHttp\Promise\Create;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Throwable;
+use Illuminate\Support\Str;
 
 
 class VehicleApiController extends Controller
@@ -20,7 +21,7 @@ class VehicleApiController extends Controller
 			'brand' => ['required'],
 			'model' => ['required'],
 			'immatriculation' => ['required'],
-			'color' => ['required']
+			'couleur' => ['required']
 		]);
 
 		if ($validator->fails()) {
@@ -28,7 +29,9 @@ class VehicleApiController extends Controller
 		}
 
 		try {
-
+			$user = $request->user();
+			
+			$slug = Str::slug($request->input('model') . '-' . $request->input('immatriculation'));
 			/**
 			 * @var Vehicle $vehicle
 			 */
@@ -37,7 +40,10 @@ class VehicleApiController extends Controller
 				'brand' => $request->input('brand'),
 				'model' => $request->input('model'),
 				'immatriculation' => $request->input('immatriculation'),
-				'color' => $request->input('color'),
+				'couleur' => $request->input('couleur'),
+				'user_id' => $user->id,
+				'slug' => $slug,
+
 			]);
 			if ($request->hasFile('images')) {
 				$vehicle->images()->create([]);
@@ -50,7 +56,7 @@ class VehicleApiController extends Controller
 		return new VehicleResource($vehicle->load('images'));
 	}
 
-	public function getAllVehicle(): AnonymousResourceCollection
+	public function index(): AnonymousResourceCollection
 	{
 		return VehicleResource::collection(request()->user()->vehicles()->with('images')->get());
 	}

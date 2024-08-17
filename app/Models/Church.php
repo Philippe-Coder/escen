@@ -32,4 +32,8 @@ class Church extends Model
 	{
 		return $this->hasMany(Department::class);
 	}
+	public function activities(): HasMany
+	{
+		return $this->hasMany(Activity::class);
+	}
 }

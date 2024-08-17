@@ -1,8 +1,11 @@
 <?php
 
 use App\Http\Controllers\Api\{
+	ActivityApiController,
 	ChurchApiController,
-	UserApiController
+	TrajetApiController,
+	UserApiController,
+	VehicleApiController
 };
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -19,4 +22,20 @@ Route::controller(UserApiController::class)->prefix('users')->group(function () 
 	Route::post('login', 'login');
 });
 
-Route::middleware('auth:sanctum')->get('test', fn() => request()->user());
+Route::middleware('auth:sanctum')->group(function () {
+	Route::controller(ActivityApiController::class)->prefix('activities')->group(function () {
+		Route::get('', 'index');
+	});
+
+	Route::controller(VehicleApiController::class)->prefix('vehicles')->group(function () {
+		Route::post('store', 'store');  
+		Route::get('index', 'index');   
+	});
+
+	Route::controller(TrajetApiController::class)->prefix('trajets')->group(function () {
+		Route::post('', 'store');
+	});
+});
+
+
+
