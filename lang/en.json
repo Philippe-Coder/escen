@@ -98,5 +98,10 @@
   "Masculin": "Male",
   "Féminin": "Female",
   "Identité validée avec succès": "Identity successfully verified",
-  "Validation d'identité suspendue": "Identity verification suspended"
+  "Validation d'identité suspendue": "Identity validation suspended",
+  "Le lieu de départ": "Departure location",
+  "La date et l'heure de départ": "Departure date and time",
+  "Le nombre de place": "Number of seats",
+  "Le type de trajet": "Type of trip",
+  "L'activité concernée par le trajet": "Activity concerned by the trip"
 }

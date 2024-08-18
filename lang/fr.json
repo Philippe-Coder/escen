@@ -98,5 +98,10 @@
   "Masculin": "Masculin",
   "Féminin": "Féminin",
   "Identité validée avec succès": "Identité validée avec succès",
-  "Validation d'identité suspendue": "Validation d'identité suspendue"
+  "Validation d'identité suspendue": "Validation d'identité suspendue",
+  "Le lieu de départ": "Le lieu de départ",
+  "La date et l'heure de départ": "La date et l'heure de départ",
+  "Le nombre de place": "Le nombre de place",
+  "Le type de trajet": "Le type de trajet",
+  "L'activité concernée par le trajet": "L'activité concernée par le trajet"
 }
