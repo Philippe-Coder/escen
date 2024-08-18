@@ -103,5 +103,10 @@
   "La date et l'heure de départ": "La date et l'heure de départ",
   "Le nombre de place": "Le nombre de place",
   "Le type de trajet": "Le type de trajet",
-  "L'activité concernée par le trajet": "L'activité concernée par le trajet"
+  "L'activité concernée par le trajet": "L'activité concernée par le trajet",
+  "La marque du véhicule": "La marque du véhicule",
+  "Le modèle du véhicule": "Le modèle du véhicule",
+  "L'immatriculation du véhicule": "L'immatriculation du véhicule",
+  "La couleur du véhicule": "La couleur du véhicule",
+  "Les pièces de votre véhicule sont obligatoires": "Les pièces de votre véhicule sont obligatoires"
 }

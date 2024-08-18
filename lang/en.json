@@ -103,5 +103,10 @@
   "La date et l'heure de départ": "Departure date and time",
   "Le nombre de place": "Number of seats",
   "Le type de trajet": "Type of trip",
-  "L'activité concernée par le trajet": "Activity concerned by the trip"
+  "L'activité concernée par le trajet": "Activity concerned by the trip",
+  "La marque du véhicule": "Vehicle brand",
+  "Le modèle du véhicule": "Vehicle model",
+  "L'immatriculation du véhicule": "Vehicle registration",
+  "La couleur du véhicule": "Vehicle color",
+  "Les pièces de votre véhicule sont obligatoires": "Vehicle documents are required"
 }
