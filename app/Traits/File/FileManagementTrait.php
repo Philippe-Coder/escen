@@ -20,7 +20,7 @@ trait FileManagementTrait
 	private function storeFile(Request $request, string $fileKey, string $folderName, string $fileName = null): string
 	{
 		$file = $request->file($fileKey);
-		$fileFullName = uniqid($fileName ?? '') . '.' . $file->getClientOriginalExtension();
+		$fileFullName = uniqid($fileName ? $fileName . '_' : '') . '.' . $file->getClientOriginalExtension();
 		return Storage::disk(static::$disk)->putFileAs($folderName, $file, $fileFullName);
 	}
 
@@ -56,16 +56,19 @@ trait FileManagementTrait
 	/**
 	 * Retourne l'Url d'accès à un fichier sur le disque 'public' depuis le serveur
 	 *
-	 * @param string $file_name
+	 * @param string|null $file_name
 	 * @return string
 	 */
-	private function getFileUrl(string $file_name): string
+	private function getFileUrl(?string $file_name): string
 	{
-		$path =  str(Storage::disk(static::$disk)->url($file_name));
-		if(app()->isLocal()) {
-			$path = $path->replace('localhost', '192.168.1.72:8000');
+		if ($file_name) {
+			$path = str(Storage::disk(static::$disk)->url($file_name));
+			if (app()->isLocal()) {
+				$path = $path->replace('localhost', '192.168.1.68:8000');
+			}
+			return $path;
 		}
-		return $path;
+		return '';
 	}
 
 	/**

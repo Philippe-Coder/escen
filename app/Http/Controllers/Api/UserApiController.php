@@ -49,10 +49,10 @@ class UserApiController extends Controller
 			'phone' => ['required'],
 			'email' => ['nullable', 'email', 'unique:users'],
 			'password' => ['required'],
-//			'gender' => ['required', Rule::enum(GenderEnum::class)],
+			// 'gender' => ['required', Rule::enum(GenderEnum::class)],
 			'idCard' => ['required', 'image'],
 			'departmentId' => ['required', 'exists:departments,id'],
-			'deviceToken' => ['required']
+			// 'deviceToken' => ['required']
 		], $messages, $attributes);
 
 
@@ -79,7 +79,7 @@ class UserApiController extends Controller
 				'device_token' => $request->input('deviceToken'),
 				'status' => UserValidationStatutEnum::PENDING,
 				'gender' => GenderEnum::MALE,
-//				'gender' => $request->enum('gender', GenderEnum::class),
+				//				'gender' => $request->enum('gender', GenderEnum::class),
 				'can_update_profile' => false,
 			]);
 
@@ -89,7 +89,6 @@ class UserApiController extends Controller
 			]);
 
 			$user->setAttribute('token', $user->createToken('auth-token')->plainTextToken);
-
 		} catch (Throwable $exception) {
 			return __500($exception->getMessage());
 		}
@@ -106,7 +105,7 @@ class UserApiController extends Controller
 		$validator = validator($request->all(), [
 			'phone' => ['required'],
 			'password' => ['required'],
-			'deviceToken' => ['required']
+			// 'deviceToken' => ['required']
 		]);
 
 		if ($validator->fails()) {
@@ -124,7 +123,6 @@ class UserApiController extends Controller
 
 			$user->update(['device_token' => $request->input('deviceToken')]);
 			$user->setAttribute('token', $user->createToken('auth-token')->plainTextToken);
-
 		} catch (Throwable $exception) {
 			return __500($exception->getMessage());
 		}

@@ -17,9 +17,4 @@ enum UserValidationStatutEnum: string
 	case REFUSED = 'Catégoriquement Refusée';
 
 	case BANED = 'Bani';
-
-	public static function only(iterable|int $keys): iterable
-	{
-		return collect(self::cases())->only($keys);
-	}
 }

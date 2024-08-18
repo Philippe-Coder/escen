@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\TypeImageEnum;
 use App\Traits\Routing\GenerateUniqueSlugTrait;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
@@ -15,6 +16,10 @@ class Image extends Model
 		'imageable_type',
 		'imageable_id',
 		'type'
+	];
+
+	protected $casts = [
+		'type' => TypeImageEnum::class
 	];
 
 	public function imageable(): MorphTo
