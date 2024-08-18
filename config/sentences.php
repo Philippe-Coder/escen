@@ -3,6 +3,17 @@
 return [
 	"non-deletable-resource" => "Impossible de supprimer cette données car d'autres dépendent de son existence",
 
+	// Messages envoyés à Javascript : Ne surtout pas aller à la ligne
+	"fr-account-validation-confirm-message" => "Cela activera immédiatement le compte de l'utilisateur, lui permettant d'accéder à toutes les fonctionnalités de l'application mobile.",
+
+	"en-account-validation-confirm-message" => "This will immediately activate the user's account, allowing them to access all features of the mobile application.",
+
+	"fr-account-unValidation-confirm-message" => "Cette action empêchera la création du compte et l'utilisateur recevra une notification l'informant que sa demande a été rejetée.",
+
+	"en-account-unValidation-confirm-message" => "This action will prevent the account from being created, and the user will receive a notification informing them that their request has been rejected.",
+
+	// Fin de Messages envoyés à Javascript : Ne surtout pas aller à la ligne
+
 	// Validation avec succès en français
 	"fr-account-verified-notification-content" => "Nous sommes ravis de te compter parmi nous. Que cette application soit 
 		pour toi un moyen pratique et agréable de voyager en toute fraternité. Nous prions que chaque trajet soit béni et 

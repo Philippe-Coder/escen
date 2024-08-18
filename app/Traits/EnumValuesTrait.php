@@ -2,6 +2,7 @@
 
 namespace App\Traits;
 
+use App\Enums\LocaleEnum;
 use Illuminate\Support\Collection;
 
 trait EnumValuesTrait
@@ -31,5 +32,10 @@ trait EnumValuesTrait
 	public function camelLowerName(): string
 	{
 		return str($this->name)->lower()->camel()->toString();
+	}
+
+	public function translated(?LocaleEnum $locale = null): string
+	{
+		return __($this->value, locale: ($locale ?? getLocale())->camelLowerName());
 	}
 }

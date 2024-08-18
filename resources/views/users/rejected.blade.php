@@ -9,7 +9,6 @@
 ])
 
 @section('content')
-	{{--	@dd($type === UserValidationStatutEnum::TEMPORALLY_REFUSED)--}}
 	<div class="card">
 		<div class="card-body">
 			<div class="dt-responsive">
@@ -18,8 +17,8 @@
 					<tr>
 						<th>#</th>
 						<th>{{ __('Identité') }}</th>
-						<th>{{ __('Vérification') }}</th>
-						<th>{{ __('Motif') }}</th>
+						<th>{{ __('Informations') }}</th>
+						<th>{{ __('Motifs') }}</th>
 						<th></th>
 					</tr>
 					</thead>
@@ -28,15 +27,15 @@
 						<tr>
 							<td class="text-wrap">{{ ++$key }}</td>
 							<td class="text-wrap">
-								{{__('Nom & prénoms')}}: {{ $user->getFullName() }} <br>
-								{{__('Département')}}: {{ $user->department->name }} <br>
+								<b>{{__('Nom & prénoms')}}</b>: {{ $user->getFullName() }} <br>
+								<b>{{__('Département')}}</b>: {{ $user->department->name }} <br>
 							</td>
 							<td class="text-wrap">
-								{{ __('Date de soumission') }}: {{ $user->created_at->translatedFormat('d F Y') }} <br>
-								{{ __('Date de rejet') }}: {{ $user->validated_at->translatedFormat('d F Y') }} <br>
-								{{ __('Par') }}: {{ $user->validator->getFullName() }} <br>
+								<b>{{ __('Date de soumission') }}</b>: {{ $user->created_at->translatedFormat('d-m-Y H:i') }} <br>
+								<b>{{ __('Date de rejet') }}</b>: {{ $user->validated_at->translatedFormat('d-m-Y H:i') }} <br>
+								<b>{{ __('Par') }}</b>: {{ $user->validator->getFullName() }} <br>
 							</td>
-							<td>{{ $user->motif }}</td>
+							<td class="text-wrap">{{ $user->motif }}</td>
 							<td class="text-center">
 								<a href="{{ route('users.show-verification', $user) }}" class="btn btn-primary">
 									{{ __('Traiter') }}
@@ -48,9 +47,9 @@
 					<tfoot>
 					<tr>
 						<th>#</th>
-						<th>{{ __('Nom') }}</th>
-						<th>{{ __('Date de soumission') }}</th>
-						<th>{{ __('Département') }}</th>
+						<th>{{ __('Identité') }}</th>
+						<th>{{ __('Informations') }}</th>
+						<th>{{ __('Motifs') }}</th>
 						<th></th>
 					</tr>
 					</tfoot>

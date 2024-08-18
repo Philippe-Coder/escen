@@ -31,7 +31,7 @@
 			</div>
 
 			<div class="form-group col-md-6">
-				<x-forms.label :content="__('Adresse mail')" for="name" required="0"/>
+				<x-forms.label :content="__('Adresse email')" for="name" required="0"/>
 				<input type="text" id="name" class="form-control" value="{{ $user->email }}" readonly>
 			</div>
 
@@ -55,7 +55,7 @@
 				<x-forms.label :content="__('Photo d\'identité')" for="name" required="0"/>
 				<button type="button" id="name" class="btn btn-primary col-12" data-pc-animate="blur" data-bs-toggle="modal"
 								data-bs-target="#previewer"
-								onclick='feelPreviewer("{{ Storage::url($user->getIdCardImage()) }}", "CNI")'>
+								onclick='feelPreviewer("{{ Storage::url($user->getIdCardImage()) }}", "{{ __("Carte Nationale d'Identité") }}")'>
 					<i class="ph-duotone ph-eye"></i> {{ __("Voir la pièce d'identité") }}
 				</button>
 			</div>
@@ -89,14 +89,14 @@
 								<select class="form-select" name="type" id="decision-type">
 									<option value>{{ __('Choisissez un type de décision') }}</option>
 									@foreach($types as $type)
-										<option value="{{ __($type->value) }}">{{ $type->value }}</option>
+										<option value="{{ __($type->value) }}">{{ $type->translated() }}</option>
 									@endforeach
 								</select>
 							</div>
 							<div class="form-group">
 								<x-forms.label :content="__('Motif de rejet du compte')" for="decision-motif"/>
 								<span class="text-sm text-warning">{{ __("Ce motif sera envoyé à l'utilisateur") }}</span>
-								<textarea name="motif" id="decision-motif" class="form-control">{{ old('motif') }}</textarea>
+								<textarea name="motif" id="decision-motif" class="form-control" placeholder="{{ __("Motifs") }}">{{ old('motif') }}</textarea>
 							</div>
 						</div>
 					</div>
@@ -114,6 +114,9 @@
 
 @section('script')
 	<script>
+		const validationText = "{!! getSentence("account-validation-confirm-message") !!}";
+		const unValidationText = "{!! getSentence("account-unValidation-confirm-message")  !!}";
+
 		let decisionInput = document.getElementById('decision');
 		let decisionText = document.getElementById('decision-text');
 		let decisionTitle = document.getElementById('decision-title');
@@ -123,9 +126,8 @@
 
 		function validate() {
 			decisionInput.value = "1";
-			decisionText.innerText = "Cela activera immédiatement le compte de l'utilisateur, lui permettant" +
-				"d\'accéder à toutes les fonctionnalités de l'application mobile";
-			decisionTitle.innerText = "Confirmer la création du compte :";
+			decisionText.innerText = validationText;
+			decisionTitle.innerText = '{{ __("Confirmer la création du compte") }}' + " :";
 			decisionGroup.style.display = 'none';
 			decisionType.selectedIndex = 0;
 			decisionMotif.value = null;
@@ -133,9 +135,8 @@
 
 		function unValidate() {
 			decisionInput.value = "0";
-			decisionText.innerText = "Cette action empêchera la création du compte et l'utilisateur recevra une notification" +
-				"l'informant que sa demande a été rejetée.";
-			decisionTitle.innerText = "Refuser la création du compte :";
+			decisionText.innerText = unValidationText;
+			decisionTitle.innerText = '{{__("Refuser la création du compte")}}' + " :";
 			decisionGroup.style.display = 'block';
 		}
 
