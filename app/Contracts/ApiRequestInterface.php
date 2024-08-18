@@ -2,13 +2,14 @@
 
 namespace App\Contracts;
 
+use Illuminate\Validation\Validator;
+
 /**
+ * Interface ApiRequestInterface
  *
  * @author SOSSOU-GAH Ézéchiel
  * @package Covoiturage
  * @created 2024-08-18
- *
- * Interface ApiRequestInterface
  *
  * Cette interface définit un contrat pour la gestion des règles de validation,
  * des messages d'erreur et des noms d'attributs pour une requête API.
@@ -25,7 +26,7 @@ interface ApiRequestInterface
 	 * Cette méthode doit retourner un tableau associatif où les clés sont les
 	 * champs de la requête et les valeurs sont les règles de validation associées.
 	 *
-	 * @return array
+	 * @return array Les règles de validation pour les champs de la requête.
 	 */
 	public static function rules(): array;
 
@@ -37,7 +38,7 @@ interface ApiRequestInterface
 	 *
 	 * Les clés doivent correspondre à des identifiants de règles spécifiques.
 	 *
-	 * @return array
+	 * @return array Les messages personnalisés pour la validation.
 	 */
 	public static function messages(): array;
 
@@ -48,7 +49,7 @@ interface ApiRequestInterface
 	 * des noms personnalisés pour les champs de la requête afin d'améliorer
 	 * la lisibilité des messages d'erreur lors de la validation.
 	 *
-	 * @return array
+	 * @return array Les noms personnalisés des attributs de la requête.
 	 */
 	public static function attributes(): array;
 
@@ -59,7 +60,18 @@ interface ApiRequestInterface
 	 * et `attributes()` dans un seul tableau afin de faciliter la gestion globale
 	 * des outils de validation pour la requête.
 	 *
-	 * @return array
+	 * @return array Un tableau contenant les règles, messages et attributs pour la validation.
 	 */
-	public static function validationTools(): array;
+	public static function validationConfigs(): array;
+
+	/**
+	 * Valide la requête en appliquant les règles définies, les messages d'erreur personnalisés et les attributs.
+	 *
+	 * Cette méthode doit retourner une instance de l'objet `Validator` qui peut être utilisé pour
+	 * exécuter la validation de la requête. Elle s'appuie sur les configurations de validation définies
+	 * par les autres méthodes de l'interface.
+	 *
+	 * @return Validator L'instance du validateur après application des règles.
+	 */
+	public static function validate(): Validator;
 }

@@ -4,24 +4,19 @@ namespace App\Http\Controllers\Api;
 
 use App\Enums\TypeTrajetEnum;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Api\TrajetApiRequest;
 use App\Http\Resources\TrajetResource;
 use App\Models\Trajet;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
-use Illuminate\Validation\Rule;
-use Throwable;
 use Illuminate\Support\Str;
+use Throwable;
 
 class TrajetApiController extends Controller
 {
-	public function store(Request $request)
+	public function store(Request $request): Response|TrajetResource
 	{
-		$validator = validator($request->all(), [
-			'departure' => ['required'],
-			'departure_time' => ['required', 'date_format:Y-m-d H:i:s'],
-			'places' => ['required', 'integer'],
-			'type' => ['required', Rule::enum(TypeTrajetEnum::class)]
-		]);
+		$validator = validator($request->all(), ...TrajetApiRequest::validationConfigs());
 
 		if ($validator->fails()) {
 			return __422($validator->errors()->first());
