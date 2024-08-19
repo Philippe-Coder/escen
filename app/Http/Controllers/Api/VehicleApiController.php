@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Enums\TypeImageEnum;
+use App\Enums\{TypeImageEnum, TypeVehicleEnum};
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\VehicleApiRequest;
 use App\Http\Resources\VehicleResource;
@@ -58,10 +58,11 @@ class VehicleApiController extends Controller
 				'immatriculation' => $request->input('immatriculation'),
 				'color' => $request->input('color'),
 				'user_id' => auth()->id(),
+				'type' => $request->enum('type', TypeVehicleEnum::class)
 			]);
 
 			// Prépare les images à associer au véhicule
-			$images = TypeImageEnum::only([1, 2, 3, 4, 5])->map(function (TypeImageEnum $enum) use ($request) {
+			$images = TypeImageEnum::all()->map(function (TypeImageEnum $enum) use ($request) {
 				// Crée un préfixe de nom d'image basé sur le nom complet de l'utilisateur et le type d'image
 				$namePrefix = Str::slug($request->user()->getFullName() . '_' . $enum->camelLowerName(), '_');
 

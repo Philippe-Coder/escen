@@ -5,6 +5,7 @@ use Illuminate\Contracts\Routing\ResponseFactory;
 use Illuminate\Http\Response;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\Response as ResponseAlias;
 
 if (!function_exists('__200')) {
@@ -158,5 +159,26 @@ if (!function_exists('setAppLocale')) {
 			request()->enum('locale', LocaleEnum::class)?->camelLowerName() ?? env('APP_FALLBACK_LOCALE')
 		);
 	}
+}
 
+
+if (!function_exists('setAppLocaleForUser')) {
+
+	/**
+	 * Définit la langue (locale) de l'application en fonction de la requête entrante.
+	 *
+	 * Cette fonction tente de récupérer le paramètre `locale` de la requête HTTP et de
+	 * l'associer à une valeur d'énumération définie dans "LocaleEnum". Si une valeur
+	 * valide est trouvée, elle est convertie au format camelCase et utilisée pour
+	 * définir la locale de l'application. Si aucun paramètre `locale` n'est fourni ou
+	 * s'il n'est pas valide, la locale par défaut de l'application, définie dans
+	 * l'environnement ("APP_FALLBACK_LOCALE"), sera utilisée.
+	 *
+	 * @param LocaleEnum|string $userLocale
+	 * @return void
+	 */
+	function setAppLocaleForUser(LocaleEnum|string $userLocale): void
+	{
+		app()->setLocale(is_string($userLocale) ? Str::lower($userLocale) : $userLocale->camelLowerName());
+	}
 }

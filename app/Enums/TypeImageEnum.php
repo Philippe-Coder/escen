@@ -25,7 +25,7 @@ enum TypeImageEnum: string
 	{
 		$rules = [];
 
-		foreach (self::only([1, 2, 3, 4, 5]) as $case) {
+		foreach (self::cases() as $case) {
 			$rules[str($case->name)->lower()->camel()->toString()] = ['required', 'image', 'mimes:jpeg,png,jpg', 'max:5120'];
 		}
 

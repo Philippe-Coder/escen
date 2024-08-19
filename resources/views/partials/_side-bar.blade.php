@@ -1,231 +1,239 @@
 <nav class="pc-sidebar">
-	<div class="navbar-wrapper">
-		<div class="m-header mt-3">
-			<a href="{{asset('dashboard/index.html')}}" class="b-brand text-primary">
-				<img src="{{asset('assets/images/logo-left.png')}}" class="img-fluid logo-lg" alt="logo">
-			</a>
-		</div>
-		<div class="navbar-content">
-			<div class="card pc-user-card">
-				<div class="card-body">
-					<div class="d-flex align-items-center">
-						<div class="flex-shrink-0">
-							<img src="{{asset('assets/images/user/avatar-1.jpg')}}" alt="user-image"
-									 class="user-avtar wid-45 rounded-circle"/>
-						</div>
-						<div class="flex-grow-1 ms-3 me-2">
-							<h6 class="mb-0">{{ $authenticatedUser->getFullName() }}</h6>
-							<small>{{ $authenticatedUser->church?->name??'Aucune église associé' }}</small>
-						</div>
-						<a class="btn btn-icon btn-link-secondary avtar" data-bs-toggle="collapse" href="#pc_sidebar_userlink">
-							<svg class="pc-icon">
-								<use xlink:href="#custom-sort-outline"></use>
-							</svg>
-						</a>
-					</div>
-					<div class="collapse pc-user-links" id="pc_sidebar_userlink">
-						<div class="pt-3">
-							<a href="#!">
-								<i class="ti ti-user"></i>
-								<span>My Account</span>
-							</a>
-							<a href="#!">
-								<i class="ti ti-settings"></i>
-								<span>Settings</span>
-							</a>
-							<a href="#!">
-								<i class="ti ti-lock"></i>
-								<span>Lock Screen</span>
-							</a>
-							<a href="javascript:void(0)" onclick="logout()">
-								<i class="ti ti-power"></i>
-								<span>{{__('Me déconnecter')}}</span>
-							</a>
-						</div>
-					</div>
-				</div>
-			</div>
+    <div class="navbar-wrapper">
+        <div class="m-header mt-3">
+            <a href="{{ asset('dashboard/index.html') }}" class="b-brand text-primary">
+                <img src="{{ asset('assets/images/logo-left.png') }}" class="img-fluid logo-lg" alt="logo">
+            </a>
+        </div>
+        <div class="navbar-content">
+            <div class="card pc-user-card">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="flex-shrink-0">
+                            <img src="{{ asset('assets/images/user/avatar-1.jpg') }}" alt="user-image"
+                                class="user-avtar wid-45 rounded-circle" />
+                        </div>
+                        <div class="flex-grow-1 ms-3 me-2">
+                            <h6 class="mb-0">{{ $authenticatedUser->getFullName() }}</h6>
+                            <small>{{ $authenticatedUser->church?->name ?? 'Aucune église associé' }}</small>
+                        </div>
+                        <a class="btn btn-icon btn-link-secondary avtar" data-bs-toggle="collapse"
+                            href="#pc_sidebar_userlink">
+                            <svg class="pc-icon">
+                                <use xlink:href="#custom-sort-outline"></use>
+                            </svg>
+                        </a>
+                    </div>
+                    <div class="collapse pc-user-links" id="pc_sidebar_userlink">
+                        <div class="pt-3">
+                            <a href="#!">
+                                <i class="ti ti-user"></i>
+                                <span>My Account</span>
+                            </a>
+                            <a href="#!">
+                                <i class="ti ti-settings"></i>
+                                <span>Settings</span>
+                            </a>
+                            <a href="#!">
+                                <i class="ti ti-lock"></i>
+                                <span>Lock Screen</span>
+                            </a>
+                            <a href="javascript:void(0)" onclick="logout()">
+                                <i class="ti ti-power"></i>
+                                <span>{{ __('Me déconnecter') }}</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-			<ul class="pc-navbar">
-				<li class="pc-item pc-caption">
-					<label>Structure</label>
-				</li>
+            <ul class="pc-navbar">
+                <li class="pc-item pc-caption">
+                    <label>Structure</label>
+                </li>
 
-				{{-- Églises	--}}
-				<li class="pc-item pc-hasmenu">
-					<a href="#!" class="pc-link">
-            <span class="pc-micon">
-              <i class="material-icons-two-tone"> home</i>
-            </span>
-						<span class="pc-mtext">{{ __('Églises') }}</span>
-						<span class="pc-arrow"><i data-feather="chevron-right"></i></span>
-					</a>
-					<ul class="pc-submenu">
-						<li class="pc-item"><a class="pc-link" href="{{ route('churches.index') }}">{{ __('Lister') }}</a></li>
-						<li class="pc-item"><a class="pc-link" href="{{ route('churches.create') }}">{{ __('Ajouter') }}</a></li>
-					</ul>
-				</li>
+                {{-- Églises	--}}
+                <li class="pc-item pc-hasmenu">
+                    <a href="#!" class="pc-link">
+                        <span class="pc-micon">
+                            <i class="material-icons-two-tone"> home</i>
+                        </span>
+                        <span class="pc-mtext">{{ __('Églises') }}</span>
+                        <span class="pc-arrow"><i data-feather="chevron-right"></i></span>
+                    </a>
+                    <ul class="pc-submenu">
+                        <li class="pc-item"><a class="pc-link"
+                                href="{{ route('churches.index') }}">{{ __('Lister') }}</a></li>
+                        <li class="pc-item"><a class="pc-link"
+                                href="{{ route('churches.create') }}">{{ __('Ajouter') }}</a></li>
+                    </ul>
+                </li>
 
-				{{-- Programmes	--}}
-				<li class="pc-item pc-hasmenu">
-					<a href="#!" class="pc-link">
-            <span class="pc-micon">
-              <i class="material-icons-two-tone"> calendar_today</i>
-            </span>
-						<span class="pc-mtext">{{__('Programmes')}}</span>
-						<span class="pc-arrow"><i data-feather="chevron-right"></i></span>
-					</a>
-					<ul class="pc-submenu">
-						<li class="pc-item"><a class="pc-link" href="{{ route('programs.index') }}">{{ __('Lister') }}</a></li>
-						<li class="pc-item"><a class="pc-link" href="{{ route('programs.create') }}">{{ __('Ajouter') }}</a></li>
-					</ul>
-				</li>
+                {{-- Programmes	--}}
+                <li class="pc-item pc-hasmenu">
+                    <a href="#!" class="pc-link">
+                        <span class="pc-micon">
+                            <i class="material-icons-two-tone"> calendar_today</i>
+                        </span>
+                        <span class="pc-mtext">{{ __('Programmes') }}</span>
+                        <span class="pc-arrow"><i data-feather="chevron-right"></i></span>
+                    </a>
+                    <ul class="pc-submenu">
+                        <li class="pc-item"><a class="pc-link"
+                                href="{{ route('programs.index') }}">{{ __('Lister') }}</a></li>
+                        <li class="pc-item"><a class="pc-link"
+                                href="{{ route('programs.create') }}">{{ __('Ajouter') }}</a></li>
+                    </ul>
+                </li>
 
-				{{-- Activités	--}}
-				<li class="pc-item pc-hasmenu">
-					<a href="#!" class="pc-link">
-            <span class="pc-micon">
-              <i class="ph-duotone ph-tree-structure"></i>
-            </span>
-						<span class="pc-mtext">{{ __('Activités') }}</span>
-						<span class="pc-arrow"><i data-feather="chevron-right"></i></span>
-					</a>
-					<ul class="pc-submenu">
-						<li class="pc-item"><a class="pc-link" href="{{ route('activities.index') }}">{{ __('Lister') }}</a></li>
-						<li class="pc-item"><a class="pc-link" href="{{ route('activities.create') }}">{{ __('Ajouter') }}</a></li>
-					</ul>
-				</li>
+                {{-- Activités	--}}
+                <li class="pc-item pc-hasmenu">
+                    <a href="#!" class="pc-link">
+                        <span class="pc-micon">
+                            <i class="ph-duotone ph-tree-structure"></i>
+                        </span>
+                        <span class="pc-mtext">{{ __('Activités') }}</span>
+                        <span class="pc-arrow"><i data-feather="chevron-right"></i></span>
+                    </a>
+                    <ul class="pc-submenu">
+                        <li class="pc-item"><a class="pc-link"
+                                href="{{ route('activities.index') }}">{{ __('Lister') }}</a></li>
+                        <li class="pc-item"><a class="pc-link"
+                                href="{{ route('activities.create') }}">{{ __('Ajouter') }}</a></li>
+                    </ul>
+                </li>
 
-				{{-- Départements --}}
-				<li class="pc-item pc-hasmenu">
-					<a href="#!" class="pc-link">
-            <span class="pc-micon">
-              <svg class="pc-icon">
-                <use xlink:href="#custom-document"></use>
-              </svg>
-            </span>
-						<span class="pc-mtext">{{ __('Départements') }}</span>
-						<span class="pc-arrow"><i data-feather="chevron-right"></i></span>
-					</a>
-					<ul class="pc-submenu">
-						<li class="pc-item"><a class="pc-link" href="{{ route('departments.index') }}">{{__('Lister')}}</a></li>
-						<li class="pc-item"><a class="pc-link" href="{{ route('departments.create') }}">{{__('Ajouter')}}</a></li>
-					</ul>
-				</li>
+                {{-- Départements --}}
+                <li class="pc-item pc-hasmenu">
+                    <a href="#!" class="pc-link">
+                        <span class="pc-micon">
+                            <svg class="pc-icon">
+                                <use xlink:href="#custom-document"></use>
+                            </svg>
+                        </span>
+                        <span class="pc-mtext">{{ __('Départements') }}</span>
+                        <span class="pc-arrow"><i data-feather="chevron-right"></i></span>
+                    </a>
+                    <ul class="pc-submenu">
+                        <li class="pc-item"><a class="pc-link"
+                                href="{{ route('departments.index') }}">{{ __('Lister') }}</a></li>
+                        <li class="pc-item"><a class="pc-link"
+                                href="{{ route('departments.create') }}">{{ __('Ajouter') }}</a></li>
+                    </ul>
+                </li>
 
-				{{--	Stars	--}}
-				<li class="pc-item pc-hasmenu">
-					<a href="#!" class="pc-link">
-            <span class="pc-micon">
-              <svg class="pc-icon">
-                <use xlink:href="#custom-document"></use>
-              </svg>
-            </span>
-						<span class="pc-mtext">{{ __('Stars') }}</span>
-						<span class="pc-arrow"><i data-feather="chevron-right"></i></span>
-					</a>
-					<ul class="pc-submenu">
-						<li class="pc-item"><a class="pc-link" href="{{ route('stars.index') }}">{{__('Lister')}}</a></li>
-						<li class="pc-item"><a class="pc-link" href="{{ route('stars.create') }}">{{__('Ajouter')}}</a></li>
-					</ul>
-				</li>
+                {{--	Stars	--}}
+                <li class="pc-item pc-hasmenu">
+                    <a href="#!" class="pc-link">
+                        <span class="pc-micon">
+                            <svg class="pc-icon">
+                                <use xlink:href="#custom-document"></use>
+                            </svg>
+                        </span>
+                        <span class="pc-mtext">{{ __('Stars') }}</span>
+                        <span class="pc-arrow"><i data-feather="chevron-right"></i></span>
+                    </a>
+                    <ul class="pc-submenu">
+                        <li class="pc-item"><a class="pc-link"
+                                href="{{ route('stars.index') }}">{{ __('Lister') }}</a></li>
+                        <li class="pc-item"><a class="pc-link"
+                                href="{{ route('stars.create') }}">{{ __('Ajouter') }}</a></li>
+                    </ul>
+                </li>
 
                 <ul class="pc-navbar">
-					<li class="pc-item pc-caption">
-						<label>Validation</label>
-					</li>
-			
-				<li class="pc-item pc-hasmenu">
-					<a href="#!" class="pc-link">
-            <span class="pc-micon">
-              <svg class="pc-icon">
-                <use xlink:href="#custom-add-item"></use>
-              </svg>
-            </span>
-						<span class="pc-mtext">{{ __('Comptes') }}</span><span class="pc-arrow"><i
-								data-feather="chevron-right"></i></span
-						></a>
-					<ul class="pc-submenu">
-						<li class="pc-item">
-							<a class="pc-link" href="{{ route('users.unverified') }}">
-								{{__('Nouvelles demandes')}}
-							</a>
-						</li>
+                    <li class="pc-item pc-caption">
+                        <label>Validation</label>
+                    </li>
 
-						<li class="pc-item">
-							<a class="pc-link" href="{{ route('users.my-verifications') }}">
-								{{ __('Mes validations') }}
-							</a>
-						</li>
-						<li class="pc-item">
-							<a class="pc-link" href="{{ route('users.temporally-rejected') }}">
-								{{ __('Demandes à corriger') }}
-							</a>
-						</li>
-						<li class="pc-item">
-							<a class="pc-link" href="{{ route('users.verified') }}">
-								{{ __('Rejets catégoriques') }}
-							</a>
-						</li>
-					</ul>
-				</li>
+                    <li class="pc-item pc-hasmenu">
+                        <a href="#!" class="pc-link">
+                            <span class="pc-micon">
+                                <svg class="pc-icon">
+                                    <use xlink:href="#custom-add-item"></use>
+                                </svg>
+                            </span>
+                            <span class="pc-mtext">{{ __('Comptes') }}</span><span class="pc-arrow"><i
+                                    data-feather="chevron-right"></i></span></a>
+                        <ul class="pc-submenu">
+                            <li class="pc-item">
+                                <a class="pc-link" href="{{ route('users.unverified') }}">
+                                    {{ __('Nouvelles demandes') }}
+                                </a>
+                            </li>
 
-                <li class="pc-item pc-hasmenu">
-					<a href="#!" class="pc-link">
-            <span class="pc-micon">
-              <svg class="pc-icon">
-                <use xlink:href="#custom-add-item"></use>
-              </svg>
-            </span>
-						<span class="pc-mtext">{{ __('Vehicules') }}</span><span class="pc-arrow"><i
-								data-feather="chevron-right"></i></span
-						></a>
-					<ul class="pc-submenu">
-						<li class="pc-item">
-							<a class="pc-link" href="{{ route('users.my-verifications') }}">
-								{{__('Nouvelles demandes')}}
-							</a>
-						</li>
-						<li class="pc-item">
-							<a class="pc-link" href="{{ route('users.my-verifications') }}">
-								{{ __('Liste des véhicules') }}
-							</a>
-						</li>
-					</ul>
-				</li>
+                            <li class="pc-item">
+                                <a class="pc-link" href="{{ route('users.my-verifications') }}">
+                                    {{ __('Mes validations') }}
+                                </a>
+                            </li>
+                            <li class="pc-item">
+                                <a class="pc-link" href="{{ route('users.temporally-rejected') }}">
+                                    {{ __('Demandes à corriger') }}
+                                </a>
+                            </li>
+                            <li class="pc-item">
+                                <a class="pc-link" href="{{ route('users.verified') }}">
+                                    {{ __('Rejets catégoriques') }}
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <li class="pc-item pc-hasmenu">
+                        <a href="#!" class="pc-link">
+                            <span class="pc-micon">
+                                <svg class="pc-icon">
+                                    <use xlink:href="#custom-add-item"></use>
+                                </svg>
+                            </span>
+                            <span class="pc-mtext">{{ __('Vehicules') }}</span><span class="pc-arrow"><i
+                                    data-feather="chevron-right"></i></span></a>
+                        <ul class="pc-submenu">
+                            <li class="pc-item">
+                                <a class="pc-link" href="{{ route('vehicules.unverified') }}">
+                                    {{ __('Nouvelles demandes') }}
+                                </a>
+                            </li>
+                            <li class="pc-item">
+                                <a class="pc-link" href="{{ route('vehicules.verified') }}">
+                                    {{ __('Liste des véhicules') }}
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
 
 
-				<li class="pc-item pc-hasmenu">
-					<a href="#!" class="pc-link">
-            <span class="pc-micon">
-              <svg class="pc-icon">
-                <use xlink:href="#custom-add-item"></use>
-              </svg>
-            </span>
-						<span class="pc-mtext">{{ __('Utilisateurs') }}</span><span class="pc-arrow"><i
-								data-feather="chevron-right"></i></span
-						></a>
-					<ul class="pc-submenu">
-						<li class="pc-item">
-							<a class="pc-link" href="{{ route('users.unverified') }}">
-								{{__('Nouvelles demandes')}}
-							</a>
-						</li>
-						<li class="pc-item">
-							<a class="pc-link" href="{{ route('users.verified') }}">
-								{{ __('Liste des utilisateurs') }}
-							</a>
-						</li>
-					</ul>
-				</li>
+                    <li class="pc-item pc-hasmenu">
+                        <a href="#!" class="pc-link">
+                            <span class="pc-micon">
+                                <svg class="pc-icon">
+                                    <use xlink:href="#custom-add-item"></use>
+                                </svg>
+                            </span>
+                            <span class="pc-mtext">{{ __('Utilisateurs') }}</span><span class="pc-arrow"><i
+                                    data-feather="chevron-right"></i></span></a>
+                        <ul class="pc-submenu">
+                            <li class="pc-item">
+                                <a class="pc-link" href="{{ route('users.unverified') }}">
+                                    {{ __('Nouvelles demandes') }}
+                                </a>
+                            </li>
+                            <li class="pc-item">
+                                <a class="pc-link" href="{{ route('users.verified') }}">
+                                    {{ __('Liste des utilisateurs') }}
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
 
 
 
-			    </ul>
+                </ul>
 
-				
 
-				{{--<li class="pc-item pc-caption">
+
+                {{-- <li class="pc-item pc-caption">
 					<label>Widget</label>
 					<svg class="pc-icon">
 						<use xlink:href="#custom-presentation-chart"></use>
@@ -837,7 +845,7 @@
 						<span class="pc-mtext">Sample page</span></a>
 				</li>
 --}}
-			</ul>
-		</div>
-	</div>
+            </ul>
+        </div>
+    </div>
 </nav>

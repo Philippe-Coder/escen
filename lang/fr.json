@@ -153,5 +153,8 @@
   "Bus": "Bus",
   "Voiture": "Voiture",
   "Moto": "Moto",
-  "Tricycle": "Tricycle"
+  "Tricycle": "Tricycle",
+  "Le type du véhicule": "Le type du véhicule",
+  "Aujourd'hui": "Aujourd'hui",
+  "Hier": "Hier"
 }
