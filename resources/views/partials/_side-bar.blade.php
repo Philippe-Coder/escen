@@ -182,7 +182,7 @@
 						></a>
 					<ul class="pc-submenu">
 						<li class="pc-item">
-							<a class="pc-link" href="{{ route('users.my-verifications') }}">
+							<a class="pc-link" href="{{ route('vehicules.verifications') }}">
 								{{__('Nouvelles demandes')}}
 							</a>
 						</li>
