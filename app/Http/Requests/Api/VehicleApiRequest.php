@@ -4,6 +4,8 @@ namespace App\Http\Requests\Api;
 
 use App\Decorators\ApiRequestDecorator;
 use App\Enums\TypeImageEnum;
+use App\Enums\TypeVehicleEnum;
+use Illuminate\Validation\Rule;
 
 class VehicleApiRequest extends ApiRequestDecorator
 {
@@ -14,7 +16,8 @@ class VehicleApiRequest extends ApiRequestDecorator
 			'model' => ['required'],
 			'immatriculation' => ['required'],
 			'color' => ['required'],
-			...TypeImageEnum::getRules()
+			...TypeImageEnum::getRules(),
+			'type' => ['required', Rule::enum(TypeVehicleEnum::class)]
 		];
 	}
 
@@ -25,7 +28,9 @@ class VehicleApiRequest extends ApiRequestDecorator
 			'model' => __("Le modèle du véhicule"),
 			'immatriculation' => __("L'immatriculation du véhicule"),
 			'color' => __("La couleur du véhicule"),
-			'images.*' => __("Les pièces de votre véhicule sont obligatoires")
+			'images.*' => __("Les pièces de votre véhicule sont obligatoires"),
+			'type' => __('Le type du véhicule'),
+//			...TypeImageEnum::all()->map(fn())->toArray()
 		];
 	}
 }

@@ -152,5 +152,6 @@
   "Bus": "Bus",
   "Voiture": "Car",
   "Moto": "Motorcycle",
-  "Tricycle": "Tricycle"
+  "Tricycle": "Tricycle",
+  "Le type du véhicule": "The type of the vehicle"
 }
