@@ -85,5 +85,12 @@ class User extends Authenticatable
 	{
 		return $this->belongsTo(Admin::class, 'admin_id');
 	}
+
+	public function trajetUsers(): HasMany
+	{
+        return $this->hasMany(TrajetUser::class);
+	}
+
+	
 }
 
