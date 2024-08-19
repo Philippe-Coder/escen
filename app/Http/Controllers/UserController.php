@@ -42,6 +42,18 @@ class UserController extends Controller
 			);
 	}
 
+	public function categoricallyRejected(): View
+	{
+		return view('users.rejected')
+			->with('users', User::query()->with('validator:id,lastname,firstname')
+				->with('images')
+				->with('department:id,name')
+				->where('status', UserValidationStatutEnum::REFUSED)
+				->orderBy('validated_at')
+				->get()
+			);
+	}
+
 	public function showValidation(User $user): View
 	{
 		return view('users.validate')

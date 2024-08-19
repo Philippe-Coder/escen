@@ -10,7 +10,6 @@ use App\Http\Controllers\{ActivityController,
 	UserController
 };
 use App\Models\User;
-use App\Notifications\FcmNotification;
 use App\Notifications\Users\Validations\AccountVerificationSuspendedNotification;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Str;

@@ -27,7 +27,7 @@ trait FcmNotificationTrait
 		]);
 
 		$response = $request->post(env('FIREBASE_API_URL'), $data);
-//		echo($response->body());
+		echo($response->body());
 		return $response->body();
 	}
 }

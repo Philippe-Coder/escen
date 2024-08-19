@@ -2,15 +2,16 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Enums\{GenderEnum, LocaleEnum, TypeImageEnum, UserValidationStatutEnum};
+use App\Enums\{GenderEnum, TypeImageEnum, UserValidationStatutEnum};
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Api\UserApiRequest;
+use App\Http\Requests\Api\UserDeviceTokenUpdateRequest;
 use App\Http\Resources\UserResource;
 use App\Models\{Department, User};
+use App\Notifications\FcmNotification;
 use App\Traits\File\FileManagementTrait;
 use Illuminate\Http\{Request, Response};
-use Illuminate\Support\Facades\{App, Hash};
-use Illuminate\Support\Str;
-use Illuminate\Validation\Rule;
+use Illuminate\Support\Facades\{Hash};
 use Throwable;
 
 class UserApiController extends Controller
@@ -22,53 +23,20 @@ class UserApiController extends Controller
 
 	public function register(Request $request): Response|UserResource
 	{
-		$locale = $request->enum('locale', LocaleEnum::class) ?? LocaleEnum::FR;
+		setAppLocale();
 
-		App::setLocale(Str::lower($locale->name)); // fr/en
-
-		$locale = LocaleEnum::tryFrom("Français");
-
-		$attributes = [
-			'last_name' => __('Votre nom'),
-			'first_name' => __('Votre prénom'),
-			'phone' => __('Votre numero de téléphone'),
-			'email' => __('Votre adresse mail'),
-			'password' => __('Votre mot de passe'),
-			'gender' => __('Votre genre'),
-			'id_card' => __("Votre photo d'identité"),
-			'department_id' => __('Votre département'),
-		];
-
-		$messages = [
-			'email.unique' => 'Cette adresse email est déjà prise'
-		];
-
-		$validator = validator($request->all(), [
-			'lastName' => ['required'],
-			'firstName' => ['required'],
-			'phone' => ['required'],
-			'email' => ['nullable', 'email', 'unique:users'],
-			'password' => ['required'],
-			// 'gender' => ['required', Rule::enum(GenderEnum::class)],
-			'idCard' => ['required', 'image'],
-			'departmentId' => ['required', 'exists:departments,id'],
-			// 'deviceToken' => ['required']
-		], $messages, $attributes);
-
-
-		if ($validator->fails()) {
+		if (($validator = UserApiRequest::validate())->fails()) {
 			return __422($validator->errors()->first());
 		}
 
 		try {
-
 			$churchId = Department::query()->find($request->input('departmentId'))->getAttribute('church_id');
 
 			/**
 			 * @var User $user
 			 */
 			$user = User::query()->create([
-				'locale' => $locale,
+				'locale' => getLocale(),
 				'firstname' => $request->input('firstName'),
 				'lastname' => $request->input('lastName'),
 				'phone' => $request->input('phone'),
@@ -98,14 +66,11 @@ class UserApiController extends Controller
 
 	public function login(Request $request): Response|UserResource
 	{
-		$locale = $request->enum('locale', LocaleEnum::class) ?? LocaleEnum::FR;
-
-		App::setLocale(Str::lower($locale->name)); // fr/en
+		setAppLocale();
 
 		$validator = validator($request->all(), [
 			'phone' => ['required'],
 			'password' => ['required'],
-			// 'deviceToken' => ['required']
 		]);
 
 		if ($validator->fails()) {
@@ -128,5 +93,26 @@ class UserApiController extends Controller
 		}
 
 		return new UserResource($user->load('department', 'church'));
+	}
+
+	public function logout(Request $request): Response
+	{
+		/**
+		 * @var User $user
+		 */
+		$user = $request->user();
+
+		$user->tokens()->delete();
+		return __200();
+	}
+
+	public function updateDeviceToken(Request $request): Response
+	{
+		if (UserDeviceTokenUpdateRequest::validate()->fails()) {
+			return __422("Le token est obligatoire");
+		}
+
+		$request->user()->setAttribute('device_token', $request->input('deviceToken'));
+		return __200();
 	}
 }
