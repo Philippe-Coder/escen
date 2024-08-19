@@ -16,4 +16,9 @@ enum TypeVehicleEnum: string
 	case TRICYCLE = 'Tricycle';
 
 	case BUS = 'Bus';
+
+	public function getImage(): string
+	{
+		return "images/vehicle-type/" . $this->camelLowerName() . '.jpg';
+	}
 }
