@@ -33,14 +33,14 @@ return [
 	// Validation en attente de correction en français
 	"fr-account-suspended-notification-title" => "Validation d'identité suspendue",
 	"fr-account-suspended-notification-content" => "La validation de ton compte a été suspendue pour le motif suivant : <br>
-    <p><b>:motif</b></p>Nous t'invitons à nous contacter pour toute aide ou information supplémentaire. Merci pour ta 
+    <p style='font-weight: bold'><b>:motif</b></p>Nous t'invitons à nous contacter pour toute aide ou information supplémentaire. Merci pour ta 
     compréhension et que Dieu te bénisse. <br>
 		Fraternellement.",
 
 	"en-account-suspended-notification-title" => "Validation d'identité suspendue",
-	"en-account-suspended-notification-content" => "The validation of your account has been suspended for the following 
-	reason: <p><b>:motif</b></p>. Please feel free to contact us for any assistance or additional information.
-	Thank you for your understanding, and may God bless you. <br>
+	"en-account-suspended-notification-content" => "The validation of your account has been suspended for the following reason: 
+	<p><strong>:motif</strong></p>. 
+	Please feel free to contact us for any assistance or additional information. Thank you for your understanding, and may God bless you. <br>
 	In Christ."
 
 ];

@@ -12,6 +12,6 @@ final class NotificationListMapper
 	{
 		$this->dailyNotifications = $notifications->map(function ($notificationsPerDay, $day) use ($locale) {
 			return new NotificationPerDay($day, $notificationsPerDay, $locale);
-		});
+		})->values();
 	}
 }
