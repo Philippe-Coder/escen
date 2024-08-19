@@ -7,7 +7,8 @@ use App\Http\Controllers\{ActivityController,
 	ProfileController,
 	ProgramController,
 	SetLocaleController,
-	UserController
+	UserController,
+    VehicleController
 };
 use App\Models\User;
 use App\Notifications\Users\Validations\AccountVerificationSuspendedNotification;
@@ -72,5 +73,16 @@ Route::middleware('set-locale')->group(function () {
 		Route::get('en-attente-de-correction', 'temporallyRejected')->name('temporally-rejected');
 	});
 
+	Route::controller(VehicleController::class)->prefix('vehicules')->name('vehicules.')->group(function () {
+		Route::get('nouvelles-demandes', 'unverified')->name('unverified');
+		Route::get('', 'verified')->name('verified');
+		Route::get('{user}/valider', 'showValidation')->name('show-verification');
+		Route::patch('{user}/valider', 'storeValidation')->name('store-verification');
+		Route::get('{user}/details', 'show')->name('show');
+		Route::get('mes-validation', 'myValidations')->name('my-verifications');
+		Route::get('en-attente-de-correction', 'temporallyRejected')->name('temporally-rejected');
+	});
+
+	
 	require __DIR__ . '/auth.php';
 });

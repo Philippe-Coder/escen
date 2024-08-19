@@ -8,13 +8,14 @@
     <div class="col-12 file-manger-wrapper">
         <div class="tab-content" id="pills-tabContent">
             <div class="tab-pane fade show active" id="pills-home" role="tabpanel" tabindex="0">
-                <div class="row doc-list-card">
-                    @foreach ($blogs as $blog)
-                        <doc-card class="col-sm-6 col-xl-4" href="#">
+                <div class="row vehicle-list-card">
+                    @dd($vehicle)
+                    {{-- @foreach ($vehicle as $vehicle)
+                        <vehicle-card class="col-sm-6 col-xl-4" href="#">
                             <div class="card product-card">
                                 <div class="card-img-top position-relative">
-                                    <a href="{{ route('admin.blog.show', $blog) }}">
-                                        <img src="{{ Storage::url($blog->images()->first()->url ?? '') }}"
+                                    <a href="">
+                                        <img src="{{ Storage::url($vehicle->images()->first()->url ?? '') }}"
                                             alt="{{ $blog->titre }}" class="img-prod img-fluid lazyload"
                                             style="width: 100%; height: 259px; object-fit: cover" />
                                         <div class="overlay">
@@ -58,10 +59,9 @@
                                     </div>
                                 </div>
                             </div>
-                        </doc-card>
-                    @endforeach
+                        </vehicle-card>
+                    @endforeach --}}
                 </div>
-                {{ $blogs->links() }}
             </div>
         </div>
     </div>

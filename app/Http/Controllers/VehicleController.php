@@ -11,19 +11,21 @@ class VehicleController extends Controller
 {
     public function unverified(): View
     {
-        return view('vehicules.unverified')->with('users', Vehicle::query()
+        return view('vehicules.unverified')->with('vehicle', Vehicle::query()
             ->whereNull('validated_at')
-            ->with('images')
+            ->with('images', 'user')
             ->get());
     }
 
     public function verified(): View
-	{
-		return view('vehicules.verified')
-			->with('users', Vehicle::query()
-				->whereNotNull('validated_at')
-				->with('images')
-				->get()
-			);
-	}
+    {
+        return view('vehicules.verified')
+            ->with(
+                'vehicle',
+                Vehicle::query()
+                    ->whereNotNull('validated_at')
+                    ->with('images', 'user')
+                    ->get()
+            );
+    }
 }
