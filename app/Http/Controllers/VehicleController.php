@@ -13,7 +13,7 @@ class VehicleController extends Controller
     {
         return view('vehicules.unverified')->with('vehicle', Vehicle::query()
             ->whereNull('validated_at')
-            ->with('images', 'user')
+            ->with('images:type,imageable_id,imageable_type,image_path', 'user')
             ->get());
     }
 
@@ -24,7 +24,7 @@ class VehicleController extends Controller
                 'vehicle',
                 Vehicle::query()
                     ->whereNotNull('validated_at')
-                    ->with('images', 'user')
+                    ->with('images:type,imageable_id,imageable_type,image_path', 'user')
                     ->get()
             );
     }
