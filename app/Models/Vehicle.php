@@ -2,7 +2,7 @@
 
 namespace App\Models;
 
-use App\Enums\TypeImageEnum;
+use App\Enums\TypeVehicleEnum;
 use App\Traits\Routing\GenerateUniqueSlugTrait;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -14,6 +14,10 @@ class Vehicle extends Model
 	use GenerateUniqueSlugTrait;
 
 	protected $guarded = ['id', 'slug', 'created_at', 'updated_at'];
+
+	protected $casts = [
+		'type' => TypeVehicleEnum::class
+	];
 
 	public function user(): BelongsTo
 	{

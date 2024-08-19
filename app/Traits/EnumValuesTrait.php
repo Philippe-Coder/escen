@@ -22,7 +22,12 @@ trait EnumValuesTrait
 	 */
 	public static function only(iterable|int $keys): Collection
 	{
-		return collect(self::cases())->only($keys);
+		return self::all()->only($keys);
+	}
+
+	public static function all(): Collection
+	{
+		return collect(self::cases());
 	}
 
 	/**
