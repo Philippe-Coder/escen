@@ -19,7 +19,8 @@ class ActivityResource extends JsonResource
             'name'=>$this->resource->name,
             'content'=>$this->resource->content,
             'maps_location' =>$this->resource->maps_location,
-            'programs' => ProgramResource::collection($this->whenLoaded('programs'))
+            'program' => ProgramResource::collection($this->whenLoaded('program')),
+            'trajets' => TrajetResource::collection($this->whenLoaded('trajets'))
         ];
     }
 }

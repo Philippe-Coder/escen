@@ -8,6 +8,7 @@ use App\Http\Requests\Api\TrajetApiRequest;
 use App\Http\Resources\TrajetResource;
 use App\Models\Trajet;
 use Illuminate\Http\{Request, Response};
+use LDAP\Result;
 use Throwable;
 
 class TrajetApiController extends Controller
@@ -44,4 +45,5 @@ class TrajetApiController extends Controller
 
 		return new TrajetResource($trajet->load('activity'));
 	}
+
 }
