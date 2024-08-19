@@ -83,4 +83,13 @@ class VehicleApiController extends Controller
 		// Retourne une ressource VehicleResource contenant le véhicule avec ses images chargées
 		return new VehicleResource($vehicle->load('images'));
 	}
+
+	public function get(string $slug): Response|VehicleResource
+	{
+		if (!$vehicle = Vehicle::query()->firstWhere('slug', $slug)) {
+			return __404();
+		}
+
+		return new VehicleResource($vehicle->load('trajets'));
+	}
 }
