@@ -48,7 +48,7 @@
 
 			<ul class="pc-navbar">
 				<li class="pc-item pc-caption">
-					<label>Navigation</label>
+					<label>Structure</label>
 				</li>
 
 				{{-- Églises	--}}
@@ -130,6 +130,11 @@
 					</ul>
 				</li>
 
+                <ul class="pc-navbar">
+					<li class="pc-item pc-caption">
+						<label>Validation</label>
+					</li>
+			
 				<li class="pc-item pc-hasmenu">
 					<a href="#!" class="pc-link">
             <span class="pc-micon">
@@ -137,7 +142,7 @@
                 <use xlink:href="#custom-add-item"></use>
               </svg>
             </span>
-						<span class="pc-mtext">{{ __('Validations') }}</span><span class="pc-arrow"><i
+						<span class="pc-mtext">{{ __('Comptes') }}</span><span class="pc-arrow"><i
 								data-feather="chevron-right"></i></span
 						></a>
 					<ul class="pc-submenu">
@@ -165,6 +170,31 @@
 					</ul>
 				</li>
 
+                <li class="pc-item pc-hasmenu">
+					<a href="#!" class="pc-link">
+            <span class="pc-micon">
+              <svg class="pc-icon">
+                <use xlink:href="#custom-add-item"></use>
+              </svg>
+            </span>
+						<span class="pc-mtext">{{ __('Vehicules') }}</span><span class="pc-arrow"><i
+								data-feather="chevron-right"></i></span
+						></a>
+					<ul class="pc-submenu">
+						<li class="pc-item">
+							<a class="pc-link" href="{{ route('users.my-verifications') }}">
+								{{__('Nouvelles demandes')}}
+							</a>
+						</li>
+						<li class="pc-item">
+							<a class="pc-link" href="{{ route('users.my-verifications') }}">
+								{{ __('Liste des véhicules') }}
+							</a>
+						</li>
+					</ul>
+				</li>
+
+
 				<li class="pc-item pc-hasmenu">
 					<a href="#!" class="pc-link">
             <span class="pc-micon">
@@ -188,6 +218,12 @@
 						</li>
 					</ul>
 				</li>
+
+
+
+			    </ul>
+
+				
 
 				{{--<li class="pc-item pc-caption">
 					<label>Widget</label>

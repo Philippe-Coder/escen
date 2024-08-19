@@ -1,8 +1,8 @@
 @extends('base', [
-	'title' => __('Liste des utilisateurs'),
-	'page_name' => __('Liste des utilisateurs'),
+	'title' => __('Rejets catégoriques'),
+	'page_name' => __('Rejets catégoriques'),
 	'breadcrumbs' => [
-		__('Utilisateurs'),
+		__('Rejets catégoriques'),
 		__('Liste')
 	]
 ])
@@ -10,40 +10,46 @@
 
 @section('content')
 <div class="card">
-	<div class="card-body">
+    <div class="card-body">
         <div class="dt-responsive">
             <table id="data-table" class="table table-striped table-bordered nowrap">
                 <thead>
-            <tr>
-                <th>#</th>
-                <th>{{ __('Nom & prénom') }}</th>
-				<th>{{ __('Département') }}</th>
-                <th>{{__('Date de validation')}}</th>
-                <th></th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach ($users as $key => $user)
                 <tr>
-                    <td>{{ ++$key }}</td>
-                    <td>{{ $user->getFullName() }}</td>
-                    <td>{{ $user->department?->name ?? __('Non assigné') }}</td>
-                    <td>{{ $user->validated_at->format(' j F Y ')}}</td>
-                    <td class="text-center">
-                        <span id="btnGroupDrop1" type="button" class=""
-                                    data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                            <i class="ph-duotone ph-dots-three-outline"></i>
-                        </span>
-                        <div class="dropdown-menu" aria-labelledby="btnGroupDrop1">
-                            <x-show-dropdown-item route="{{ route('users.show', $user) }}"/>
-                        </div>
-                    </td>
+                    <th>#</th>
+                    <th>{{ __('Identité') }}</th>
+                    <th>{{ __('Informations') }}</th>
+                    <th>{{ __('Motifs') }}</th>
+                    <th></th>
                 </tr>
-
-            @endforeach
+                </thead>
+                <tbody>
+                @foreach($users as $key => $user)
+                    <tr>
+                        <td class="text-wrap">{{ ++$key }}</td>
+                        <td class="text-wrap">
+                            <b>{{__('Nom & prénoms')}}</b>: {{ $user->getFullName() }} <br>
+                            <b>{{__('Département')}}</b>: {{ $user->department->name }} <br>
+                        </td>
+                        <td class="text-wrap">
+                            <b>{{ __('Date de soumission') }}</b>: {{ $user->created_at->translatedFormat('d-m-Y H:i') }} <br>
+                            <b>{{ __('Date de rejet') }}</b>: {{ $user->validated_at->translatedFormat('d-m-Y H:i') }} <br>
+                            <b>{{ __('Par') }}</b>: {{ $user->validator->getFullName() }} <br>
+                        </td>
+                        <td class="text-wrap">{{ $user->motif }}</td>
+                        
+                    </tr>
+                @endforeach
+                </tbody>
+                <tfoot>
+                <tr>
+                    <th>#</th>
+                    <th>{{ __('Identité') }}</th>
+                    <th>{{ __('Informations') }}</th>
+                    <th>{{ __('Motifs') }}</th>
+                    <th></th>
+                </tr>
+                </tfoot>
             </table>
-        </tbody>
-    </table>
         </div>
     </div>
 </div>

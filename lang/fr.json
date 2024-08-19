@@ -142,5 +142,10 @@
   "Bani": "Bani",
   "Une erreur s'est produite. Veuillez rafraîchir la page et réessayez": "Une erreur s'est produite. Veuillez rafraîchir la page et réessayez",
   "Le motif et le type de décision sont obligatoires dans le cas d'une invalidation": "Le motif et le type de décision sont obligatoires dans le cas d'une invalidation",
-  "L'identité de l'utilisateur a été ": "L'identité de l'utilisateur a été "
+  "L'identité de l'utilisateur a été ": "L'identité de l'utilisateur a été ",
+  "Page de connexion":"Page de connexion",
+  "Rejets catégoriques": "Rejets catégoriques",
+  "Comptes": "Comptes",
+  "Liste des véhicules": "Liste des véhicules",
+  "Demandes à corriger" : "Demandes à corriger"
 }
