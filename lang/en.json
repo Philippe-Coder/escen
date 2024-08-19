@@ -138,5 +138,8 @@
   "Acceptée": "Accepted",
   "En attente de corrections": "Pending corrections",
   "Catégoriquement Refusée": "Categorically Rejected",
-  "Bani": "Banned"
+  "Bani": "Banned",
+  "Une erreur s'est produite. Veuillez rafraîchir la page et réessayez": "An error occurred. Please refresh the page and try again.",
+  "Le motif et le type de décision sont obligatoires dans le cas d'une invalidation": "The reason and decision type are mandatory in the case of an invalidation.",
+  "L'identité de l'utilisateur a été ": "The user's identity has been "
 }

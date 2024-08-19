@@ -139,5 +139,8 @@
   "Acceptée": "Acceptée",
   "En attente de corrections": "En attente de corrections",
   "Catégoriquement Refusée": "Catégoriquement Refusée",
-  "Bani": "Bani"
+  "Bani": "Bani",
+  "Une erreur s'est produite. Veuillez rafraîchir la page et réessayez": "Une erreur s'est produite. Veuillez rafraîchir la page et réessayez",
+  "Le motif et le type de décision sont obligatoires dans le cas d'une invalidation": "Le motif et le type de décision sont obligatoires dans le cas d'une invalidation",
+  "L'identité de l'utilisateur a été ": "L'identité de l'utilisateur a été "
 }
