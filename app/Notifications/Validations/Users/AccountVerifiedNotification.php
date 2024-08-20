@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Notifications\Users\Validations;
+namespace App\Notifications\Validations\Users;
 
 use App\Notifications\FcmNotification;
 
