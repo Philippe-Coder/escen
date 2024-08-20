@@ -85,12 +85,22 @@
 
                                 <hr class="my-3 border border-secondary-subtle">
                                 <h5 class="mt-4 mb-3 f-w-500">{{ __('Information supplémentaire') }}</h5>
-                                <ul>
-                                    <li class="mb-2">{{ __('Reference') }}&nbsp;: {{ $vehicule->brand }} </li>
-                                    <li class="mb-2">{{ __('Date délivrance') }}&nbsp;: {{ $vehicule->model }}</li>
-                                    <li class="mb-2">{{ __('Date expiration') }}&nbsp;:
-                                        {{ $vehicule->immatriculation }}</li>
-                                </ul>
+                                <div class="d-inline-flex align-items-center justify-content-start w-100 mb-3">
+                                    <i class="fas fa-venus-mars me-2"></i>
+                                    <p class="mb-0">{{ __('Reference') }}&nbsp;: {{ $vehicule->brand }} </p>
+                                </div>
+
+                                <div class="d-inline-flex align-items-center justify-content-start w-100 mb-3">
+                                    <i class="fas fa-venus-mars me-2"></i>
+                                    <p class="mb-0">{{ __('Date délivrance') }}&nbsp;: {{ $vehicule->model }}</p>
+                                </div>
+
+                                <div class="d-inline-flex align-items-center justify-content-start w-100 mb-3">
+                                    <i class="fas fa-venus-mars me-2"></i>
+                                    <p class="mb-0">{{ __('Date expiration') }}&nbsp;:
+                                        {{ $vehicule->immatriculation }}</p>
+                                </div>
+
                             </div>
                         </div>
                     </div>
