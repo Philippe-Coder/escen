@@ -26,6 +26,8 @@ Route::middleware('auth:sanctum')->group(function () {
 	Route::controller(VehicleApiController::class)->prefix('vehicles')->group(function () {
 		Route::post('', 'store');
 		Route::get('', 'index');
+		Route::get('{slug}', 'get');
+		Route::get('{slug}/trajets', 'getTrajets');
 	});
 
 	Route::controller(TrajetApiController::class)->prefix('trajets')->group(function () {
