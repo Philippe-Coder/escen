@@ -7,7 +7,6 @@ use App\Mappers\NotificationListMapper;
 use App\Models\User;
 use Illuminate\Http\Response;
 use Illuminate\Notifications\DatabaseNotification;
-use Illuminate\Support\Facades\Auth;
 
 class UserNotificationApiController extends Controller
 {
