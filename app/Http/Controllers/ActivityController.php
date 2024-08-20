@@ -13,6 +13,8 @@ class ActivityController extends Controller
 
 	use FileManagementTrait;
 
+	private const FOLDER = 'activities';
+
 	public function index(): View
 	{
 		return view('activities.index')->with('activities', Activity::query()->with('program')->get());
@@ -31,10 +33,19 @@ class ActivityController extends Controller
 	{
 		$location = Location::query()->firstOrCreate(['name' => $request->input('location')]);
 
-		Activity::query()->create([
+		/**
+		 * @var Activity $activity
+		 */
+		$activity = Activity::query()->create([
 			...$request->only(['name', 'program_id', 'content', 'maps_location']),
 			'location_id' => $location->getAttribute('id')
 		]);
+
+		foreach ($request->file('images') as $key => $image) {
+			$activity->images()->create([
+				'image_path' => $this->storeFile($request, 'images.' . $key, self::FOLDER)
+			]);
+		}
 
 		return to_route('activities.index')->with('success', __('Activité ajoutée avec succès'));
 	}
@@ -66,6 +77,7 @@ class ActivityController extends Controller
 
 		$activity->images->each(fn(Image $image) => $this->deleteFile($image->getAttribute('image_path')));
 
+		$activity->images()->delete();
 		$activity->delete();
 		return to_route('activities.index')->with('success', __('Activité supprimée avec succès'));
 	}
