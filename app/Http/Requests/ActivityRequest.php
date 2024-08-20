@@ -20,6 +20,7 @@ class ActivityRequest extends FormRequest
 			'content' => ['required'],
 			'location' => ['required'],
 			'maps_location' => ['required', 'url'],
+			'images' => ['required']
 		];
 	}
 
@@ -31,6 +32,7 @@ class ActivityRequest extends FormRequest
 			'content' => "Le contenu de l'activité",
 			'location' => "Le lieu de tenu de l'activité",
 			'maps_location' => "La géo-localisation de l'activité",
+			'images' => "Il faut au moins une image à l'activité"
 		];
 	}
 
