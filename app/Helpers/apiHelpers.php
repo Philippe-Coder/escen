@@ -174,7 +174,7 @@ if (!function_exists('setAppLocale')) {
 	 * s'il n'est pas valide, la locale par défaut de l'application, définie dans
 	 * l'environnement ("APP_FALLBACK_LOCALE"), sera utilisée.
 	 *
-	 * @param $request
+	 * @param Illuminate\Http\Request|mixed $request
 	 * @return void
 	 */
 	function setAppLocale($request = null): void
@@ -183,6 +183,22 @@ if (!function_exists('setAppLocale')) {
 		app()->setLocale($locale);
 		request()->setLocale($locale);
 		$request?->setLocale($locale);
+	}
+}
+
+if (!function_exists('getAppLocale')) {
+
+	/**
+	 * Récupère la locale actuelle de l'application.
+	 *
+	 * Cette fonction récupère la locale actuellement utilisée par l'application. La locale est déterminée
+	 * par le mécanisme interne du framework Laravel, qui utilise généralement la valeur 'locale' des en-têtes de la requête ou la configuration de l'application.
+	 *
+	 * @return string La locale actuelle de l'application.
+	 */
+	function getAppLocale(): string
+	{
+		return app()->getLocale();
 	}
 }
 

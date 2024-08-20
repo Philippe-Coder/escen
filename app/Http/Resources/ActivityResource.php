@@ -29,6 +29,9 @@ class ActivityResource extends JsonResource
 	 */
 	public function toArray(Request $request): array
 	{
+		dump(app()->getLocale());
+		setAppLocale();
+		dd(app()->getLocale());
 		return [
 			'slug' => $this->resource->slug,
 			'name' => $this->resource->name,
@@ -36,6 +39,7 @@ class ActivityResource extends JsonResource
 			'church' => new ChurchResource($this->whenLoaded('church')),
 			'mapsLocation' => $this->resource->maps_location,
 			'date' => formatDateBasedOnLocale($this->resource->date),
+			'time' => $this->resource->date->format('H\H:i'),
 			'program' => ProgramResource::collection($this->whenLoaded('program')),
 			'trajets' => TrajetResource::collection($this->whenLoaded('trajets', $this->resource->trajets()->paginate(15)))
 		];
