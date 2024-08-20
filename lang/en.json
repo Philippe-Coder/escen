@@ -171,5 +171,7 @@
   "Controle technique": "Technical control",
   "Propriétaire ": "Owner",
   "Validation des pieces de la voiture": "Certification of auto parts",
-  "Rejeter la demande de validation des pieces de la voiture": "Reject Certification of Automotive Parts"
+  "Rejeter la demande de validation des pieces de la voiture": "Reject Certification of Automotive Parts",
+  "piece automobile validé": "Auto parts confirmed", 
+  "piece automobile suspendue": "Hanging auto parts"
 }

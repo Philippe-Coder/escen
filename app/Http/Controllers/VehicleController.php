@@ -5,8 +5,12 @@ namespace App\Http\Controllers;
 use App\Enums\VehicleValidationStatutEnum;
 use App\Http\Controllers\Controller;
 use App\Models\Vehicle;
-use Illuminate\Http\Request;
+use App\Notifications\Validations\Vehicles\VehicleVerificationSuspendedNotification;
+use App\Notifications\Validations\Vehicles\VehicleVerifiedNotification;
+use Illuminate\Http\{RedirectResponse, Request};
 use Illuminate\View\View;
+use Illuminate\Validation\Rule;
+use Illuminate\Support\Str;
 
 class VehicleController extends Controller
 {
@@ -39,6 +43,36 @@ class VehicleController extends Controller
                 VehicleValidationStatutEnum::only([2, 3])
 
             );
+    }
+
+    public function storeValidation(Request $request, Vehicle $vehicule): RedirectResponse
+    {
+        $request->validate([
+            'decision' => ['required', 'in:1,0'],
+            'type' => ['nullable', 'required_if:decision,0', Rule::enum(VehicleValidationStatutEnum::class)],
+            'motif' => ['nullable', 'required_if:decision,0', 'string']
+        ], [
+            'decision.in' => __("Une erreur s'est produite. Veuillez rafraîchir la page et réessayez"),
+            'required_if' => __("Le motif et le type de décision sont obligatoires dans le cas d'une invalidation")
+        ]);
+
+        $decision = $request->boolean('decision') === true ? VehicleValidationStatutEnum::ACCEPTED : $request->enum('type', VehicleValidationStatutEnum::class);
+
+        $vehicule->update([
+            'validated_at' => now(),
+            'admin_id' => $request->user()->id,
+            'status' => $decision,
+            'motif' => $request->input('motif'),
+            'can_update_profile' => $request->enum('type', VehicleValidationStatutEnum::class) === VehicleValidationStatutEnum::TEMPORALLY_REFUSED
+        ]);
+
+        if ($decision === VehicleValidationStatutEnum::ACCEPTED) {
+            ($user = $vehicule->user)->notify(new VehicleVerifiedNotification(Str::lower($user->locale->name)));
+        } elseif ($decision === VehicleValidationStatutEnum::TEMPORALLY_REFUSED) {
+            ($user = $vehicule->user)->notify(new VehicleVerificationSuspendedNotification(Str::lower($user->locale->name)));
+        }
+
+        return to_route('users.unverified')->with('success', __("L'identité de l'utilisateur a été " . $decision->value));
     }
 
 

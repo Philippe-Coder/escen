@@ -172,5 +172,7 @@
   "Controle technique": "Visite technique",
   "Propriétaire ": "Propriétaire",
   "Validation des pieces de la voiture": "Certification des pièces automobiles", 
-  "Rejeter la demande de validation des pieces de la voiture": "Rejeter la certification des pièces automobiles" 
+  "Rejeter la demande de validation des pieces de la voiture": "Rejeter la certification des pièces automobiles",
+  "piece automobile validé": "Certification des pièces automobiles validé avec succès", 
+  "piece automobile suspendu": "Certification des pièces automobiles suspendue" 
 }
