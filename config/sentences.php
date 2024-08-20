@@ -5,8 +5,10 @@ return [
 
 	// Messages envoyés à Javascript : Ne surtout pas aller à la ligne
 	"fr-account-validation-confirm-message" => "Cela activera immédiatement le compte de l'utilisateur, lui permettant d'accéder à toutes les fonctionnalités de l'application mobile.",
+	"fr-vehicle-validation-confirm-message" => "Cette voiture sera automatique mis ajouter à la liste des voitures pouvant effectuer leurs courses.",
 
 	"en-account-validation-confirm-message" => "This will immediately activate the user's account, allowing them to access all features of the mobile application.",
+	"en-vehicle-validation-confirm-message" => "This car will automatically be put on the list of cars that can perform their races",
 
 	"fr-account-unValidation-confirm-message" => "Cette action empêchera la création du compte et l'utilisateur recevra une notification l'informant que sa demande a été rejetée.",
 

@@ -169,5 +169,8 @@
   "Date expiration": "Date d'expiration",
   "Permis de conduire": "Permis de conduire",
   "Assurance": "Assurance",
-  "Controle technique": "Visite technique"
+  "Controle technique": "Visite technique",
+  "Propriétaire ": "Propriétaire",
+  "Validation des pieces de la voiture": "Certification des pièces automobiles", 
+  "Rejeter la demande de validation des pieces de la voiture": "Rejeter la certification des pièces automobiles" 
 }
