@@ -5,7 +5,7 @@ namespace App\Mappers;
 use Carbon\Carbon;
 use Illuminate\Support\Collection;
 
-class NotificationPerDay
+final class NotificationPerDay
 {
 	public string $date;
 

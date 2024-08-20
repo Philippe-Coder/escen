@@ -4,7 +4,7 @@ namespace App\Mappers;
 
 use Carbon\Carbon;
 
-class SimpleNotification
+final class SimpleNotification
 {
 	public string $date;
 
