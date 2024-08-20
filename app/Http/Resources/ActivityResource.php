@@ -2,9 +2,9 @@
 
 namespace App\Http\Resources;
 
-use App\Models\Program;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
+use OpenApi\Annotations as OA;
 
 /**
  * @OA\Schema(
@@ -17,24 +17,27 @@ use Illuminate\Http\Resources\Json\JsonResource;
  *     @OA\Property( property="maps_location", type="string",  example="https://maps.example.com/location?lat=48.8566&lon=2.3522"),
  *     @OA\Property( property="program", type="array", @OA\Items(ref="#/components/schemas/ProgramResource")),
  *     @OA\Property( property="trajets", type="array", @OA\Items(ref="#/components/schemas/TrajetResource")),
- *  
+ *
  * )
  */
 class ActivityResource extends JsonResource
 {
-    /**
-     * Transform the resource into an array.
-     *
-     * @return array<string, mixed>
-     */
-    public function toArray(Request $request): array
-    {
-        return [
-            'name'=>$this->resource->name,
-            'content'=>$this->resource->content,
-            'maps_location' =>$this->resource->maps_location,
-            'program' => ProgramResource::collection($this->whenLoaded('program')),
-            'trajets' => TrajetResource::collection($this->whenLoaded('trajets', $this->resource->trajets()->paginate(15)))
-        ];
-    }
+	/**
+	 * Transform the resource into an array.
+	 *
+	 * @return array<string, mixed>
+	 */
+	public function toArray(Request $request): array
+	{
+		return [
+			'slug' => $this->resource->slug,
+			'name' => $this->resource->name,
+			'content' => $this->resource->content,
+			'church' => new ChurchResource($this->whenLoaded('church')),
+			'mapsLocation' => $this->resource->maps_location,
+			'date' => formatDateBasedOnLocale($this->resource->date),
+			'program' => ProgramResource::collection($this->whenLoaded('program')),
+			'trajets' => TrajetResource::collection($this->whenLoaded('trajets', $this->resource->trajets()->paginate(15)))
+		];
+	}
 }

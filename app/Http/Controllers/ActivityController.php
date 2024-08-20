@@ -38,7 +38,8 @@ class ActivityController extends Controller
 		 */
 		$activity = Activity::query()->create([
 			...$request->only(['name', 'program_id', 'content', 'maps_location']),
-			'location_id' => $location->getAttribute('id')
+			'location_id' => $location->getAttribute('id'),
+			'date' => now()->addDay()
 		]);
 
 		foreach ($request->file('images') as $key => $image) {

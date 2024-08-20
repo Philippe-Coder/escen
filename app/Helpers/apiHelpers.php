@@ -174,13 +174,15 @@ if (!function_exists('setAppLocale')) {
 	 * s'il n'est pas valide, la locale par défaut de l'application, définie dans
 	 * l'environnement ("APP_FALLBACK_LOCALE"), sera utilisée.
 	 *
+	 * @param $request
 	 * @return void
 	 */
-	function setAppLocale(): void
+	function setAppLocale($request = null): void
 	{
-		app()->setLocale(
-			request()->enum('locale', LocaleEnum::class)?->camelLowerName() ?? env('APP_FALLBACK_LOCALE')
-		);
+		$locale = getUserLocale()?->camelLowerName() ?? env('APP_FALLBACK_LOCALE');
+		app()->setLocale($locale);
+		request()->setLocale($locale);
+		$request?->setLocale($locale);
 	}
 }
 

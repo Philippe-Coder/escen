@@ -8,7 +8,7 @@ use App\Http\Requests\Api\VehicleApiRequest;
 use App\Http\Resources\VehicleResource;
 use App\Models\{Image, Vehicle};
 use App\Traits\File\FileManagementTrait;
-use Illuminate\Http\{Request, Response};
+use Illuminate\Http\{Request, Resources\Json\AnonymousResourceCollection, Response};
 use Illuminate\Support\Str;
 use Throwable;
 
@@ -85,12 +85,15 @@ class VehicleApiController extends Controller
 		return new VehicleResource($vehicle->load('images'));
 	}
 
-	public function index(string $slug): Response|VehicleResource
+	public function index(): AnonymousResourceCollection
 	{
-		if (!$vehicle = Vehicle::query()->firstWhere('slug', $slug)) {
-			return __404();
-		}
+		return VehicleResource::collection(request()->user()->vehicles);
+	}
 
-		return new VehicleResource($vehicle->load('trajets'));
+	public function get(string $slug): Response|VehicleResource
+	{
+		if (!$vehicle = Vehicle::query()->firstWhere('slug', $slug))
+			return __404();
+		return new VehicleResource($vehicle->load('images'));
 	}
 }

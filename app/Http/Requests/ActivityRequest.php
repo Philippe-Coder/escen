@@ -20,19 +20,21 @@ class ActivityRequest extends FormRequest
 			'content' => ['required'],
 			'location' => ['required'],
 			'maps_location' => ['required', 'url'],
-			'images' => ['required']
+			'images' => ['required'],
+//			'date' => ['required']
 		];
 	}
 
 	public function attributes(): array
 	{
 		return [
-			'name' => "Le nom de l'activité",
-			'program' => "Le programme auquel est lié l'activité",
-			'content' => "Le contenu de l'activité",
-			'location' => "Le lieu de tenu de l'activité",
-			'maps_location' => "La géo-localisation de l'activité",
-			'images' => "Il faut au moins une image à l'activité"
+			'name' => __("Le nom de l'activité"),
+			'program' => __("Le programme auquel est lié l'activité"),
+			'content' => __("Le contenu de l'activité"),
+			'location' => __("Le lieu de tenu de l'activité"),
+			'maps_location' => __("La géo-localisation de l'activité"),
+			'images' => __("Il faut au moins une image à l'activité"),
+			'date' => __("La date de tenue de l'activité")
 		];
 	}
 

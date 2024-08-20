@@ -25,7 +25,12 @@ class Activity extends Model
 		'content',
 		'location_id',
 		'maps_location',
-		'video'
+		'video',
+		'date'
+	];
+
+	protected $casts = [
+		'date' => 'datetime'
 	];
 
 	public function program(): BelongsTo
@@ -40,12 +45,17 @@ class Activity extends Model
 
 	public function images(): MorphMany
 	{
-		return $this->morphMany(Image::class, 'owner');
+		return $this->morphMany(Image::class, 'imageable');
 	}
 
 	public function location(): BelongsTo
 	{
 		return $this->belongsTo(Location::class);
+	}
+
+	public function church(): BelongsTo
+	{
+		return $this->belongsTo(Church::class);
 	}
 
 }

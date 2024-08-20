@@ -38,6 +38,13 @@
 		</div>
 
 		<div class="form-group">
+			<x-forms.label :content="__('Date et heure de tenue de l\'activité')" for="date"/>
+			<input class="form-control" type="datetime-local" name="date" id="date"
+						 value="{{ old('date', $activity->date?->format('Y-m-d H:i')) }}">
+			<x-forms.error key="date"/>
+		</div>
+
+		<div class="form-group">
 			<x-forms.label :content="__('Lieu de tenu l\'activité')" for="location"/>
 			<input class="form-control" name="location" id="location" placeholder="{{ __('') }}"
 						 value="{{ old('location', $activity->location) }}">
@@ -47,7 +54,7 @@
 		<div class="form-group">
 			<x-forms.label :content="__('localisation GOOGLE MAP du lieu de tenu de l\'activité')" for="maps_location"/>
 			<input class="form-control" name="maps_location" id="maps_location" placeholder="{{ __('https://...') }}"
-					type="url"	 value="{{ old('maps_location', $activity->maps_location) }}">
+						 type="url" value="{{ old('maps_location', $activity->maps_location) }}">
 			<x-forms.error key="maps_location"/>
 		</div>
 

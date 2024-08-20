@@ -41,6 +41,6 @@ trait EnumValuesTrait
 
 	public function translated(?LocaleEnum $locale = null): string
 	{
-		return __($this->value, locale: ($locale ?? getLocale())->camelLowerName());
+		return __($this->value, locale: ($locale ?? getUserLocale())->camelLowerName());
 	}
 }
