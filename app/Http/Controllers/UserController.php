@@ -4,7 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Enums\UserValidationStatutEnum;
 use App\Models\User;
-use App\Notifications\Users\Validations\{AccountVerificationSuspendedNotification, AccountVerifiedNotification};
+use App\Notifications\Validations\{Users\AccountVerifiedNotification};
+use App\Notifications\Validations\Users\AccountVerificationSuspendedNotification;
 use Illuminate\Http\{RedirectResponse, Request};
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;

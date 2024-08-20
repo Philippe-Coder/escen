@@ -127,7 +127,7 @@
 		function validate() {
 			decisionInput.value = "1";
 			decisionText.innerText = validationText;
-			decisionTitle.innerText = '{{ __("Confirmer la création du compte") }}' + " :";
+			// decisionTitle.innerText = '{{ __("Confirmer la création du compte") }}' + " :";
 			decisionGroup.style.display = 'none';
 			decisionType.selectedIndex = 0;
 			decisionMotif.value = null;
@@ -136,7 +136,7 @@
 		function unValidate() {
 			decisionInput.value = "0";
 			decisionText.innerText = unValidationText;
-			decisionTitle.innerText = '{{__("Refuser la création du compte")}}' + " :";
+			// decisionTitle.innerText = '{{__("Refuser la création du compte")}}' + " :";
 			decisionGroup.style.display = 'block';
 		}
 

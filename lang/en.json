@@ -168,5 +168,8 @@
   "Date d'expiration": "Date of expiry",
   "Permis de conduire": "Driving license",
   "Assurance": "Insurance",
-  "Controle technique": "Technical control"
+  "Controle technique": "Technical control",
+  "Propriétaire ": "Owner",
+  "Validation des pieces de la voiture": "Certification of auto parts",
+  "Rejeter la demande de validation des pieces de la voiture": "Reject Certification of Automotive Parts"
 }
