@@ -6,6 +6,34 @@ use App\Models\Church;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
+/**
+ * @OA\Schema(
+ *     schema="ProgramResource",
+ *     title="Modèle d'un programme",
+ *     type="object",
+ *     @OA\Property(
+ *         property="name",
+ *         type="string",
+ *         example="Youth Program"
+ *     ),
+ *     @OA\Property(
+ *         property="theme",
+ *         type="string",
+ *         example="Community Engagement"
+ *     ),
+ *     @OA\Property(
+ *         property="churches",
+ *         type="array",
+ *         @OA\Items(ref="#/components/schemas/ChurchResource"),
+ *     ),
+ *     @OA\Property(
+ *         property="type",
+ *         type="string",
+ *         example="Educational"
+ *     )
+ * )
+ */
+
 class ProgramResource extends JsonResource
 {
     /**

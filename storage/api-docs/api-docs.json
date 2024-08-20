@@ -15,6 +15,68 @@
         }
     ],
     "paths": {
+        "/api/activities": {
+            "get": {
+                "tags": [
+                    "Activities"
+                ],
+                "summary": "Récupérer la liste des activités de l'église de l'utilisateur",
+                "operationId": "ca6e902840b0f0be999fb32687fa0e52",
+                "responses": {
+                    "200": {
+                        "description": "Liste des activités",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/ActivityResource"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    }
+                }
+            }
+        },
+        "/api/activities/{slug}": {
+            "get": {
+                "tags": [
+                    "Activities"
+                ],
+                "summary": "Obtenir une activité spécifique par son slug",
+                "operationId": "3b50fecbb7d1816132000701aaa4eb4b",
+                "parameters": [
+                    {
+                        "name": "slug",
+                        "in": "path",
+                        "description": "Slug de l'activité",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Détails de l'activité",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ActivityResource"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Activité pas trouvé"
+                    }
+                }
+            }
+        },
         "/api/churches": {
             "get": {
                 "tags": [
@@ -42,10 +104,485 @@
                     }
                 }
             }
+        },
+        "/api/trajetUsers": {
+            "post": {
+                "tags": [
+                    "Trajets Utilisateurs"
+                ],
+                "summary": "Enregistre une demande de réservation pour un trajet",
+                "description": "Permet à un utilisateur de faire une demande de réservation pour un trajet spécifique.",
+                "operationId": "e9ab2b378a6a65bf96f890d08f2bc407",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "trajetId": {
+                                        "description": "ID du trajet pour la réservation",
+                                        "type": "integer",
+                                        "example": 1
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Demande de réservation créée avec succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/TrajetUserResource"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Erreur de validation des données",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "error": {
+                                            "type": "string",
+                                            "example": "Validation failed."
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Erreur interne du serveur",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "error": {
+                                            "type": "string",
+                                            "example": "Internal server error."
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/users/login": {
+            "post": {
+                "tags": [
+                    "User"
+                ],
+                "summary": "Connecter un utilisateur",
+                "description": "Permet à un utilisateur de se connecter avec un numéro de téléphone et un mot de passe.",
+                "operationId": "ef12dfb1320bb2704d20a4000d0eaaf1",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "phone": {
+                                        "type": "string",
+                                        "example": "1234567890"
+                                    },
+                                    "password": {
+                                        "type": "string",
+                                        "example": "password123"
+                                    },
+                                    "deviceToken": {
+                                        "type": "string",
+                                        "example": "some-device-token"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Connexion réussie",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UserResource"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation échouée ou informations d'identification incorrectes",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "error": {
+                                            "type": "string",
+                                            "example": "Authentication failed"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Erreur interne du serveur",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "error": {
+                                            "type": "string",
+                                            "example": "Server error message"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/users/logout": {
+            "post": {
+                "tags": [
+                    "User"
+                ],
+                "summary": "Déconnecter l'utilisateur",
+                "description": "Permet à l'utilisateur de se déconnecter en supprimant tous les tokens.",
+                "operationId": "930879c73e4eb43c8cca30230d49e6d2",
+                "responses": {
+                    "200": {
+                        "description": "Déconnexion réussie",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Déconnexion réussie"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Erreur interne du serveur",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "error": {
+                                            "type": "string",
+                                            "example": "Server error message"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/users/update-device-token": {
+            "post": {
+                "tags": [
+                    "User"
+                ],
+                "summary": "Mettre à jour le token de l'appareil",
+                "description": "Permet de mettre à jour le token de l'appareil de l'utilisateur.",
+                "operationId": "2d052981fcaf4cb3b0c09c278d92c8a1",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "deviceToken": {
+                                        "type": "string",
+                                        "example": "new-device-token"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Token de l'appareil mis à jour",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Token mis à jour avec succès"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation échouée",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "error": {
+                                            "type": "string",
+                                            "example": "Validation error message"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/users/check-phone": {
+            "post": {
+                "tags": [
+                    "User"
+                ],
+                "summary": "Vérifier si le numéro de téléphone existe",
+                "description": "Vérifie si le numéro de téléphone existe déjà dans le système.",
+                "operationId": "09cdbe60176d9cd3d53f210753fd897b",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "phone": {
+                                        "type": "string",
+                                        "example": "1234567890"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Numéro de téléphone disponible",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Numéro de téléphone disponible"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Numéro de téléphone déjà utilisé",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "error": {
+                                            "type": "string",
+                                            "example": "Ce numéro de téléphone existe déjà"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/notifications": {
+            "get": {
+                "tags": [
+                    "Notifications"
+                ],
+                "summary": "Récupère les notifications de l'utilisateur connecté",
+                "description": "Récupère la liste des notifications de l'utilisateur connecté, regroupées par date.",
+                "operationId": "d17619c06c8526ef36edc670f540797f",
+                "responses": {
+                    "200": {
+                        "description": "Liste des notifications récupérée avec succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "properties": {
+                                                    "date": {
+                                                        "type": "string",
+                                                        "example": "2024-08-20"
+                                                    },
+                                                    "notifications": {
+                                                        "type": "array",
+                                                        "items": {
+                                                            "properties": {
+                                                                "data": {
+                                                                    "type": "string",
+                                                                    "example": "Message de notification"
+                                                                },
+                                                                "created_at": {
+                                                                    "type": "string",
+                                                                    "format": "date-time",
+                                                                    "example": "2024-08-20T14:30:00Z"
+                                                                },
+                                                                "slug": {
+                                                                    "type": "string",
+                                                                    "example": "notification-slug"
+                                                                }
+                                                            },
+                                                            "type": "object"
+                                                        }
+                                                    }
+                                                },
+                                                "type": "object"
+                                            }
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Non autorisé"
+                    },
+                    "500": {
+                        "description": "Erreur interne du serveur"
+                    }
+                }
+            }
+        },
+        "/api/notifications/{slug}/read": {
+            "put": {
+                "tags": [
+                    "Notifications"
+                ],
+                "summary": "Marquer une notification comme lue",
+                "description": "Marque une notification spécifique comme lue en utilisant son slug.",
+                "operationId": "cd2a04dbe46c843f0f8e313d172fe86c",
+                "parameters": [
+                    {
+                        "name": "slug",
+                        "in": "path",
+                        "description": "Slug de la notification à marquer comme lue",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Notification marquée comme lue avec succès"
+                    },
+                    "404": {
+                        "description": "Notification non trouvée"
+                    },
+                    "500": {
+                        "description": "Erreur interne du serveur"
+                    }
+                }
+            }
+        },
+        "/api/notifications/read-all": {
+            "put": {
+                "tags": [
+                    "Notifications"
+                ],
+                "summary": "Marquer toutes les notifications comme lues",
+                "description": "Marque toutes les notifications non lues de l'utilisateur comme lues.",
+                "operationId": "7e9558a8a01a5fb7d6f329a30f86df20",
+                "responses": {
+                    "200": {
+                        "description": "Toutes les notifications marquées comme lues avec succès"
+                    },
+                    "500": {
+                        "description": "Erreur interne du serveur"
+                    }
+                }
+            }
+        },
+        "/api/notifications/delete-all": {
+            "delete": {
+                "tags": [
+                    "Notifications"
+                ],
+                "summary": "Supprimer toutes les notifications",
+                "description": "Supprime toutes les notifications de l'utilisateur connecté.",
+                "operationId": "87c1460845270e5111f349be7d3eb8fc",
+                "responses": {
+                    "200": {
+                        "description": "Toutes les notifications supprimées avec succès"
+                    },
+                    "500": {
+                        "description": "Erreur interne du serveur"
+                    }
+                }
+            }
         }
     },
     "components": {
         "schemas": {
+            "ActivityResource": {
+                "title": "Modèle d'une activité",
+                "description": "Model representing an activity within the application",
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "example": "Prière des jeunes"
+                    },
+                    "content": {
+                        "type": "string",
+                        "example": "La prière se fera dans 4 jours"
+                    },
+                    "maps_location": {
+                        "type": "string",
+                        "example": "https://maps.example.com/location?lat=48.8566&lon=2.3522"
+                    },
+                    "program": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/ProgramResource"
+                        }
+                    },
+                    "trajets": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/TrajetResource"
+                        }
+                    }
+                },
+                "type": "object"
+            },
             "ChurchResource": {
                 "title": "Modèle d'une église",
                 "properties": {
@@ -67,7 +604,7 @@
                 "type": "object"
             },
             "DepartmentResource": {
-                "title": "Modèle d'un édépartement",
+                "title": "Modèle d'un département",
                 "properties": {
                     "id": {
                         "type": "integer",
@@ -79,13 +616,200 @@
                     }
                 },
                 "type": "object"
+            },
+            "ImageResource": {
+                "title": "Modèle d'une image",
+                "description": "Modèle représentant une image dans l'application",
+                "properties": {
+                    "url": {
+                        "type": "string",
+                        "example": "https://example.com/images/photo.jpg"
+                    },
+                    "type": {
+                        "type": "string",
+                        "example": "PERMIS"
+                    }
+                },
+                "type": "object"
+            },
+            "ProgramResource": {
+                "title": "Modèle d'un programme",
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "example": "Youth Program"
+                    },
+                    "theme": {
+                        "type": "string",
+                        "example": "Community Engagement"
+                    },
+                    "churches": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/ChurchResource"
+                        }
+                    },
+                    "type": {
+                        "type": "string",
+                        "example": "Educational"
+                    }
+                },
+                "type": "object"
+            },
+            "TrajetResource": {
+                "title": "Modèle d'un Trajet",
+                "description": "Model representing a trajet (trip) within the application",
+                "properties": {
+                    "departure": {
+                        "type": "string",
+                        "example": "Aéroport"
+                    },
+                    "departureTime": {
+                        "type": "string",
+                        "format": "date-time",
+                        "example": "2024-08-25T14:30:00Z"
+                    },
+                    "places": {
+                        "type": "integer",
+                        "example": 4
+                    },
+                    "type": {
+                        "type": "string",
+                        "example": [
+                            "Aller",
+                            "Retour"
+                        ]
+                    },
+                    "activity": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/ActivityResource"
+                        }
+                    }
+                },
+                "type": "object"
+            },
+            "TrajetUserResource": {
+                "title": "Modèle d'une demande de réservation de trajet",
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "example": "Réservation pour le trajet de l'église"
+                    },
+                    "activity": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/ActivityResource"
+                        }
+                    },
+                    "status": {
+                        "type": "string",
+                        "example": "PENDING"
+                    },
+                    "places": {
+                        "type": "integer",
+                        "example": 3
+                    },
+                    "image": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/ImageResource"
+                        }
+                    }
+                },
+                "type": "object"
+            },
+            "UserNotificationResource": {
+                "title": "Modèle de  notifications des utilisateurs",
+                "properties": {
+                    "title": {
+                        "type": "string",
+                        "example": "Nouvelle activité prévue"
+                    },
+                    "content": {
+                        "type": "string",
+                        "example": "Vous avez une nouvelle activité planifiée pour demain."
+                    },
+                    "createdAt": {
+                        "type": "string",
+                        "format": "date-time",
+                        "example": "2024-08-20T14:30:00Z"
+                    },
+                    "slug": {
+                        "type": "string",
+                        "example": "notification-slug"
+                    }
+                },
+                "type": "object"
+            },
+            "UserResource": {
+                "title": "Modèle d'utilisateur",
+                "description": "Model représentant un utilisateur dans l'application",
+                "properties": {
+                    "lastName": {
+                        "type": "string",
+                        "example": "Dupont"
+                    },
+                    "firstName": {
+                        "type": "string",
+                        "example": "Jean"
+                    },
+                    "email": {
+                        "type": "string",
+                        "example": "jean.dupont@example.com"
+                    },
+                    "phone": {
+                        "type": "string",
+                        "example": "1234567890"
+                    },
+                    "locale": {
+                        "type": "string",
+                        "example": "fr"
+                    },
+                    "deviceToken": {
+                        "type": "string",
+                        "example": "some-device-token"
+                    },
+                    "church": {
+                        "$ref": "#/components/schemas/ChurchResource"
+                    },
+                    "department": {
+                        "$ref": "#/components/schemas/DepartmentResource"
+                    },
+                    "idCard": {
+                        "type": "string",
+                        "format": "url",
+                        "example": "https://example.com/path/to/idcard.jpg"
+                    },
+                    "token": {
+                        "type": "string",
+                        "example": "auth-token"
+                    }
+                },
+                "type": "object"
             }
         }
     },
     "tags": [
         {
+            "name": "Activities",
+            "description": "Activities"
+        },
+        {
             "name": "Création de compte",
             "description": "Création de compte"
+        },
+        {
+            "name": "Trajets Utilisateurs",
+            "description": "Trajets Utilisateurs"
+        },
+        {
+            "name": "User",
+            "description": "User"
+        },
+        {
+            "name": "Notifications",
+            "description": "Notifications"
         }
     ]
 }

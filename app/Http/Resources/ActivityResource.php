@@ -9,7 +9,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
 /**
  * @OA\Schema(
  *     schema="ActivityResource",
- *     title="Activity Resource Model",
+ *     title="Modèle d'une activité",
  *     description="Model representing an activity within the application",
  *     type="object",
  *     @OA\Property( property="name", type="string", example="Prière des jeunes" ),
