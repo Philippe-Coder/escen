@@ -18,7 +18,7 @@ class ChurchApiController extends Controller
 	 *   tags={"Création de compte"},
 	 *   summary="Récupère la liste des églises et de leurs départements.",
 	 *   description="Elle est utilisée pour la création de compte.",
-	 *    @OA\Response(
+	 *   @OA\Response(
 	 *      response=200,
 	 *      description="Requête effectuée avec succès",
 	 *      @OA\JsonContent(ref="#/components/schemas/ChurchResource")
