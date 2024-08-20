@@ -18,7 +18,7 @@ final class NotificationPerDay
 		} elseif ($date->isYesterday()) {
 			$this->date = __("Hier", locale: $locale);
 		} else {
-			$this->date = $date->translatedFormat('d F Y');
+			$this->date = $date->translatedFormat('dS M Y');
 		}
 
 		$this->notifications = $notifications->map(function ($notification) use ($locale) {
