@@ -38,6 +38,3 @@ Route::middleware('auth:sanctum')->group(function () {
 		Route::get('delete-all', 'deleteAll');
 	});
 });
-
-
-

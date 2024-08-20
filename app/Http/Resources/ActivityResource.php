@@ -20,7 +20,7 @@ class ActivityResource extends JsonResource
             'content'=>$this->resource->content,
             'maps_location' =>$this->resource->maps_location,
             'program' => ProgramResource::collection($this->whenLoaded('program')),
-            'trajets' => TrajetResource::collection($this->whenLoaded('trajets'))
+            'trajets' => TrajetResource::collection($this->whenLoaded('trajets', $this->resource->trajets()->paginate(15)))
         ];
     }
 }

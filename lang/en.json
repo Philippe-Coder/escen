@@ -153,5 +153,7 @@
   "Voiture": "Car",
   "Moto": "Motorcycle",
   "Tricycle": "Tricycle",
-  "Le type du véhicule": "The type of the vehicle"
+  "Le type du véhicule": "The type of the vehicle",
+  "Aujourd'hui": "Today",
+  "Hier": "Yesterday"
 }

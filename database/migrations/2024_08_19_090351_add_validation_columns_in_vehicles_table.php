@@ -11,7 +11,7 @@ return new class extends Migration {
 	{
 		Schema::table('vehicles', function (Blueprint $table) {
 			$table->timestamp('validated_at')->nullable();
-			$table->foreignIdFor(Admin::class);
+			$table->foreignIdFor(Admin::class)->nullable();
 		});
 	}
 

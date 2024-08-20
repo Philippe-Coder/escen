@@ -8,11 +8,15 @@ use App\Http\Requests\Api\TrajetApiRequest;
 use App\Http\Resources\TrajetResource;
 use App\Models\Trajet;
 use Illuminate\Http\{Request, Response};
-use LDAP\Result;
 use Throwable;
 
 class TrajetApiController extends Controller
 {
+	/** Enregistrement d'une proposition de trajet
+	 *
+	 * @param Request $request
+	 * @return Response|TrajetResource
+	 */
 	public function store(Request $request): Response|TrajetResource
 	{
 		setAppLocale();
@@ -37,6 +41,11 @@ class TrajetApiController extends Controller
 		return new TrajetResource($trajet->load('activity'));
 	}
 
+	/**
+	 * Récupération d'un trajet avec son activité
+	 * @param string $slug
+	 * @return Response|TrajetResource
+	 */
 	public function get(string $slug): Response|TrajetResource
 	{
 		if (!$trajet = Trajet::query()->firstWhere('slug', $slug)) {
@@ -45,5 +54,4 @@ class TrajetApiController extends Controller
 
 		return new TrajetResource($trajet->load('activity'));
 	}
-
 }
