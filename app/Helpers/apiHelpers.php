@@ -6,11 +6,24 @@ use Illuminate\Http\Response;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use OpenApi\Annotations as OA;
 use Symfony\Component\HttpFoundation\Response as ResponseAlias;
 
 if (!function_exists('__200')) {
 
 	/**
+	 *
+	 * @OA\Schema(
+	 *   schema="200 HTTP Response",
+	 *   title="Modèle d'une réponse HTTP de statut code 200",
+	 *   type="object",
+	 *   description="Cette ressource indique que la requête s'est bien passée."
+	 *   @OA\Property(property="message", type="string", example="No special message for this response")
+	 *   @OA\Property(property="code", type="integer", example="200"),
+	 *   @OA\Property(property="status", type="string", example="ok"),
+	 *   @OA\Property(property="data", type="array", example="['moreInfo1' => 'More information 1 value']")
+	 * )
+	 *
 	 * Return a standard 200 response with optional data
 	 *
 	 * @param string $message
@@ -20,7 +33,7 @@ if (!function_exists('__200')) {
 	 * @author SOSSOU-GAH Ézéchiel
 	 * @created 2024-07-10
 	 */
-	function __200(string $message = 'No special message for this response ', array $data = null): Response|ResponseFactory
+	function __200(string $message = 'No special message for this response', array $data = null): Response|ResponseFactory
 	{
 		$content = [
 			'status' => 'ok',
@@ -81,6 +94,16 @@ if (!function_exists('__422')) {
 if (!function_exists('__500')) {
 
 	/**
+	 * @OA\Schema(
+	 *   schema="500 HTTP Response",
+	 *   title="Modèle d'une réponse HTTP de statut code 500",
+	 *   type="object",
+	 *   description="Cette response indique q'une erreur est inattendue est survenue lors du traiement."
+	 *   @OA\Property(property="message", type="string", example="Oups, une erreur inattendue est survenue")
+	 *   @OA\Property(property="code", type="integer", example="500"),
+	 *   @OA\Property(property="status", type="string", example="failed"),
+	 * )
+	 *
 	 * Return a standard 500 error message response
 	 *
 	 * @param array|string|null $message

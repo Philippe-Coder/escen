@@ -11,8 +11,8 @@ class UserApiRequest extends ApiRequestDecorator
 		return [
 			'lastName' => ['required'],
 			'firstName' => ['required'],
-			'phone' => ['required'],
-			'email' => ['nullable', 'email', 'unique:users'],
+			'phone' => ['required', 'unique:users'],
+			'email' => ['nullable', 'email'],
 			'password' => ['required'],
 			// 'gender' => ['required', Rule::enum(GenderEnum::class)],
 			'idCard' => ['required', 'image'],
