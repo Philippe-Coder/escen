@@ -26,6 +26,7 @@ Route::middleware('set-api-locale')->group(function () {
 	Route::middleware('auth:sanctum')->group(function () {
 		Route::controller(ActivityApiController::class)->prefix('activities')->group(function () {
 			Route::get('', 'index');
+			Route::get('{slug}', 'get');
 		});
 
 		Route::controller(VehicleApiController::class)->prefix('vehicles')->group(function () {

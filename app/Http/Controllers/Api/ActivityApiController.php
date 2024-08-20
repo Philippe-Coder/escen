@@ -63,10 +63,10 @@ class ActivityApiController extends Controller
 
 	public function get(string $slug): Response|ActivityResource
 	{
-		if (!$trajet = Trajet::query()->firstWhere('slug', $slug)) {
+		if (!$activity = Activity::query()->firstWhere('slug', $slug)) {
 			return __404();
 		}
 
-		return new ActivityResource($trajet->load('trajets'));
+		return new ActivityResource($activity->load('trajets'));
 	}
 }
