@@ -156,5 +156,18 @@
   "Tricycle": "Tricycle",
   "Le type du véhicule": "Le type du véhicule",
   "Aujourd'hui": "Aujourd'hui",
-  "Hier": "Hier"
+  "Hier": "Hier",
+  "Validation des vehicules": "Validation des vehicules",
+  "Information supplémentaire": "Information supplémentaire",
+  "Marque": "Mark",
+  "Model": "Model",
+  "Couleur": "Couleur",
+  "Immatriculation": "Immatriculation",
+  "TVM": "TVM",
+  "Reference": "Référence",
+  "Date délivrance": "Date de délivrance",
+  "Date expiration": "Date d'expiration",
+  "Permis de conduire": "Permis de conduire",
+  "Assurance": "Assurance",
+  "Controle technique": "Visite technique"
 }

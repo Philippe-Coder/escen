@@ -155,5 +155,18 @@
   "Tricycle": "Tricycle",
   "Le type du véhicule": "The type of the vehicle",
   "Aujourd'hui": "Today",
-  "Hier": "Yesterday"
+  "Hier": "Yesterday",
+  "Validation des vehicules": "Vehicle validation",
+  "Information supplémentaire": "Additional information",
+  "Marque": "Mark",
+  "Model": "Model",
+  "Couleur": "Color",
+  "Immatriculation": "Registration",
+  "TVM": "TVM",
+  "Reference": "Reference",
+  "Date délivrance": "Date of issue",
+  "Date d'expiration": "Date of expiry",
+  "Permis de conduire": "Driving license",
+  "Assurance": "Insurance",
+  "Controle technique": "Technical control"
 }

@@ -15,11 +15,10 @@
                             <div class="card product-card">
                                 <div class="card-img-top position-relative">
                                     <a href="">
-                                        {{-- @dd($vehicule->type->getImage()) --}}
                                         <img src="{{ asset('assets/' . $vehicule->type->getImage()) }}"
                                             alt="{{ $vehicule->brand . ' ' . $vehicule->immatriculation }}"
                                             class="img-prod img-fluid lazyload"
-                                            style="width: 100%; height: 259px; object-fit: cover" />
+                                            style="width: 100%; height: 280px; object-fit: cover" />
                                     </a>
                                 </div>
                                 <div class="card-body">
@@ -37,22 +36,13 @@
                                         </h6>
                                         <div class="btn-prod-cart card-body position-absolute end-0 bottom-0"
                                             style="display: flex; justify-content: space-around; align-items: center; flex-direction: row !important; flex-wrap: wrap;">
-                                            <div class="btn btn-success">
-                                                <a onclick="published('vehicules', '{{ $vehicule->slug }}')">
-                                                    <i id="show-{{ $vehicule->slug }}"
-                                                        class="fas fa-lock{{ $vehicule->show == 0 ? '' : '-open' }} text-white"></i>
-                                                </a>
-                                            </div>
+
                                             <div class="btn btn-primary">
-                                                <a href="">
-                                                    <i class="fas fa-edit text-white"></i>
+                                                <a href="{{ route('vehicules.show-verification', $vehicule) }}">
+                                                    <i class="fas fa-check-circle text-white"></i>
                                                 </a>
                                             </div>
-                                            <div class="btn btn-danger">
-                                                <a href="#" onclick="">
-                                                    <i class="ti ti-trash f-24 text-white"></i>
-                                                </a>
-                                            </div>
+
                                         </div>
                                     </div>
                                 </div>

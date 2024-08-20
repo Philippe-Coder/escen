@@ -76,13 +76,13 @@ Route::middleware('set-locale')->group(function () {
 	Route::controller(VehicleController::class)->prefix('vehicules')->name('vehicules.')->group(function () {
 		Route::get('nouvelles-demandes', 'unverified')->name('unverified');
 		Route::get('', 'verified')->name('verified');
-		Route::get('{user}/valider', 'showValidation')->name('show-verification');
-		Route::patch('{user}/valider', 'storeValidation')->name('store-verification');
-		Route::get('{user}/details', 'show')->name('show');
+		Route::get('{vehicule}/valider', 'showValidation')->name('show-verification');
+		Route::patch('{vehicule}/valider', 'storeValidation')->name('store-verification');
+		Route::get('{vehicule}/details', 'show')->name('show');
 		Route::get('mes-validation', 'myValidations')->name('my-verifications');
 		Route::get('en-attente-de-correction', 'temporallyRejected')->name('temporally-rejected');
 	});
 
 	
-	require __DIR__ . '/auth.php';
+	require __DIR__ . '/auth.php'; 
 });
