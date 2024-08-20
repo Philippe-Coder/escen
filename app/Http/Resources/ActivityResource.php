@@ -6,6 +6,20 @@ use App\Models\Program;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
+/**
+ * @OA\Schema(
+ *     schema="ActivityResource",
+ *     title="Activity Resource Model",
+ *     description="Model representing an activity within the application",
+ *     type="object",
+ *     @OA\Property( property="name", type="string", example="Prière des jeunes" ),
+ *     @OA\Property( property="content", type="string", example="La prière se fera dans 4 jours"),
+ *     @OA\Property( property="maps_location", type="string",  example="https://maps.example.com/location?lat=48.8566&lon=2.3522"),
+ *     @OA\Property( property="program", type="array", @OA\Items(ref="#/components/schemas/ProgramResource")),
+ *     @OA\Property( property="trajets", type="array", @OA\Items(ref="#/components/schemas/TrajetResource")),
+ *  
+ * )
+ */
 class ActivityResource extends JsonResource
 {
     /**
