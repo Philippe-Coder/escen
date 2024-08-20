@@ -6,9 +6,9 @@ use App\Enums\{GenderEnum, TypeImageEnum, UserValidationStatutEnum};
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\UserApiRequest;
 use App\Http\Requests\Api\UserDeviceTokenUpdateRequest;
+use App\Http\Requests\Api\UserPhoneCheckRequest;
 use App\Http\Resources\UserResource;
 use App\Models\{Department, User};
-use App\Notifications\FcmNotification;
 use App\Traits\File\FileManagementTrait;
 use Illuminate\Http\{Request, Response};
 use Illuminate\Support\Facades\{Hash};
@@ -114,5 +114,15 @@ class UserApiController extends Controller
 
 		$request->user()->setAttribute('device_token', $request->input('deviceToken'));
 		return __200();
+	}
+
+	public function checkPhoneNumber(): Response
+	{
+		setAppLocale();
+
+		if (UserPhoneCheckRequest::validate()->fails()) {
+			return __200();
+		}
+		return __422("Ce numéro de téléphone existe déjà");
 	}
 }

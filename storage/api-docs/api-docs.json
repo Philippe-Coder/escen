@@ -1,0 +1,91 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "Application administrative et backend de l'application mobile de covoiturage de ICC",
+        "description": "Cette application fournie les ressources nécessaires au bon fonctionnement de l'apllicaiton mobile de covoiturage de ICC-Togo",
+        "contact": {
+            "email": "contact@neostart.tech"
+        },
+        "version": "1.0"
+    },
+    "servers": [
+        {
+            "url": "https://a-fournir.tg",
+            "description": "Serveur de test"
+        }
+    ],
+    "paths": {
+        "/api/churches": {
+            "get": {
+                "tags": [
+                    "Création de compte"
+                ],
+                "summary": "Récupère la liste des églises et de leurs départements.",
+                "description": "Elle est utilisée pour la création de compte.",
+                "operationId": "7a6a71f61a8c0c4c07da61a4eaa7b9e3",
+                "responses": {
+                    "200": {
+                        "description": "Requête effectuée avec succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ChurchResource"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Une erreur inattendue est survenue lors du traitement",
+                        "content": {
+                            "application/json": {}
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "ChurchResource": {
+                "title": "Modèle d'une église",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "example": "1"
+                    },
+                    "name": {
+                        "type": "string",
+                        "example": "ICC hountigomé"
+                    },
+                    "departments": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/DepartmentResource"
+                        }
+                    }
+                },
+                "type": "object"
+            },
+            "DepartmentResource": {
+                "title": "Modèle d'un édépartement",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "example": "1"
+                    },
+                    "name": {
+                        "type": "string",
+                        "example": "Impact Sans Frontière"
+                    }
+                },
+                "type": "object"
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "Création de compte",
+            "description": "Création de compte"
+        }
+    ]
+}
