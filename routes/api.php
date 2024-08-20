@@ -3,7 +3,8 @@
 use App\Http\Controllers\Api\{ActivityApiController,
 	ChurchApiController,
 	TrajetApiController,
-	UserApiController,
+    TrajetUserApiController,
+    UserApiController,
 	UserNotificationApiController,
 	VehicleApiController
 };
@@ -15,6 +16,8 @@ Route::get('churches', ChurchApiController::class);
 Route::controller(UserApiController::class)->prefix('users')->group(function () {
 	Route::post('register', 'register');
 	Route::post('login', 'login');
+	Route::post('logout', 'logout');
+	Route::post('updateDeviceToken', 'updateDeviceToken');
 	Route::post('check-phone', 'checkPhoneNumber');
 });
 
@@ -31,6 +34,10 @@ Route::middleware('auth:sanctum')->group(function () {
 	});
 
 	Route::controller(TrajetApiController::class)->prefix('trajets')->group(function () {
+		Route::post('', 'store');
+	});
+
+	Route::controller(TrajetUserApiController::class)->prefix('trajetUsers')->group(function () {
 		Route::post('', 'store');
 	});
 
