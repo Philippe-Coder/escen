@@ -17,6 +17,48 @@ use Throwable;
 class UserApiController extends Controller
 {
 
+	/**
+ * @OA\Post(
+ *     path="/api/users/register",
+ *     tags={"User"},
+ *     summary="Enregistrer un nouvel utilisateur",
+ *     description="Permet d'enregistrer un nouvel utilisateur avec les informations fournies.",
+ *     @OA\RequestBody(
+ *         required=true,
+ *         @OA\JsonContent(
+ *             type="object",
+ *             @OA\Property(property="firstName", type="string", example="Jean"),
+ *             @OA\Property(property="lastName", type="string", example="Dupont"),
+ *             @OA\Property(property="phone", type="string", example="1234567890"),
+ *             @OA\Property(property="email", type="string", example="jean.dupont@example.com"),
+ *             @OA\Property(property="password", type="string", example="password123"),
+ *             @OA\Property(property="departmentId", type="integer", example=1),
+ *             @OA\Property(property="deviceToken", type="string", example="some-device-token"),
+ *             @OA\Property(property="gender", type="string", example="MALE")
+ *         )
+ *     ),
+ *     @OA\Response(
+ *         response=200,
+ *         description="Utilisateur enregistré avec succès",
+ *         @OA\JsonContent(ref="#/components/schemas/UserResource")
+ *     ),
+ *     @OA\Response(
+ *         response=422,
+ *         description="Validation échouée",
+ *         @OA\JsonContent(
+ *             @OA\Property(property="error", type="string", example="Validation error message")
+ *         )
+ *     ),
+ *     @OA\Response(
+ *         response=500,
+ *         description="Erreur interne du serveur",
+ *         @OA\JsonContent(
+ *             @OA\Property(property="error", type="string", example="Server error message")
+ *         )
+ *     )
+ * )
+ */
+
 	use FileManagementTrait;
 
 	private const FOLDER = 'users_id_cards';
@@ -64,6 +106,44 @@ class UserApiController extends Controller
 		return new UserResource($user->load('department', 'church'));
 	}
 
+/**
+ * @OA\Post(
+ *     path="/api/users/login",
+ *     tags={"User"},
+ *     summary="Connecter un utilisateur",
+ *     description="Permet à un utilisateur de se connecter avec un numéro de téléphone et un mot de passe.",
+ *     @OA\RequestBody(
+ *         required=true,
+ *         @OA\JsonContent(
+ *             type="object",
+ *             @OA\Property(property="phone", type="string", example="1234567890"),
+ *             @OA\Property(property="password", type="string", example="password123"),
+ *             @OA\Property(property="deviceToken", type="string", example="some-device-token")
+ *         )
+ *     ),
+ *     @OA\Response(
+ *         response=200,
+ *         description="Connexion réussie",
+ *         @OA\JsonContent(ref="#/components/schemas/UserResource")
+ *     ),
+ *     @OA\Response(
+ *         response=422,
+ *         description="Validation échouée ou informations d'identification incorrectes",
+ *         @OA\JsonContent(
+ *             @OA\Property(property="error", type="string", example="Authentication failed")
+ *         )
+ *     ),
+ *     @OA\Response(
+ *         response=500,
+ *         description="Erreur interne du serveur",
+ *         @OA\JsonContent(
+ *             @OA\Property(property="error", type="string", example="Server error message")
+ *         )
+ *     )
+ * )
+ */
+
+
 	public function login(Request $request): Response|UserResource
 	{
 		setAppLocale();
@@ -95,6 +175,30 @@ class UserApiController extends Controller
 		return new UserResource($user->load('department', 'church'));
 	}
 
+	/**
+ * @OA\Post(
+ *     path="/api/users/logout",
+ *     tags={"User"},
+ *     summary="Déconnecter l'utilisateur",
+ *     description="Permet à l'utilisateur de se déconnecter en supprimant tous les tokens.",
+ *     @OA\Response(
+ *         response=200,
+ *         description="Déconnexion réussie",
+ *         @OA\JsonContent(
+ *             @OA\Property(property="message", type="string", example="Déconnexion réussie")
+ *         )
+ *     ),
+ *     @OA\Response(
+ *         response=500,
+ *         description="Erreur interne du serveur",
+ *         @OA\JsonContent(
+ *             @OA\Property(property="error", type="string", example="Server error message")
+ *         )
+ *     )
+ * )
+ */
+
+
 	public function logout(Request $request): Response
 	{
 		/**
@@ -106,6 +210,36 @@ class UserApiController extends Controller
 		return __200();
 	}
 
+	/**
+ * @OA\Post(
+ *     path="/api/users/update-device-token",
+ *     tags={"User"},
+ *     summary="Mettre à jour le token de l'appareil",
+ *     description="Permet de mettre à jour le token de l'appareil de l'utilisateur.",
+ *     @OA\RequestBody(
+ *         required=true,
+ *         @OA\JsonContent(
+ *             type="object",
+ *             @OA\Property(property="deviceToken", type="string", example="new-device-token")
+ *         )
+ *     ),
+ *     @OA\Response(
+ *         response=200,
+ *         description="Token de l'appareil mis à jour",
+ *         @OA\JsonContent(
+ *             @OA\Property(property="message", type="string", example="Token mis à jour avec succès")
+ *         )
+ *     ),
+ *     @OA\Response(
+ *         response=422,
+ *         description="Validation échouée",
+ *         @OA\JsonContent(
+ *             @OA\Property(property="error", type="string", example="Validation error message")
+ *         )
+ *     )
+ * )
+ */
+
 	public function updateDeviceToken(Request $request): Response
 	{
 		if (UserDeviceTokenUpdateRequest::validate()->fails()) {
@@ -116,6 +250,36 @@ class UserApiController extends Controller
 		return __200();
 	}
 
+
+	/**
+ * @OA\Post(
+ *     path="/api/users/check-phone",
+ *     tags={"User"},
+ *     summary="Vérifier si le numéro de téléphone existe",
+ *     description="Vérifie si le numéro de téléphone existe déjà dans le système.",
+ *     @OA\RequestBody(
+ *         required=true,
+ *         @OA\JsonContent(
+ *             type="object",
+ *             @OA\Property(property="phone", type="string", example="1234567890")
+ *         )
+ *     ),
+ *     @OA\Response(
+ *         response=200,
+ *         description="Numéro de téléphone disponible",
+ *         @OA\JsonContent(
+ *             @OA\Property(property="message", type="string", example="Numéro de téléphone disponible")
+ *         )
+ *     ),
+ *     @OA\Response(
+ *         response=422,
+ *         description="Numéro de téléphone déjà utilisé",
+ *         @OA\JsonContent(
+ *             @OA\Property(property="error", type="string", example="Ce numéro de téléphone existe déjà")
+ *         )
+ *     )
+ * )
+ */
 	public function checkPhoneNumber(): Response
 	{
 		setAppLocale();

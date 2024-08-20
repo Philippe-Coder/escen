@@ -10,11 +10,55 @@ use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 
 class ActivityApiController extends Controller
 {
+	/**
+     * @OA\Get(
+     *     path="/api/activities",
+     *     tags={"Activities"},
+     *     summary="Récupérer la liste des activités de l'église de l'utilisateur",
+     *     @OA\Response(
+     *         response=200,
+     *         description="Liste des activités",
+     *         @OA\JsonContent(
+     *             type="array",
+     *             @OA\Items(ref="#/components/schemas/ActivityResource")
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=401,
+     *         description="Unauthorized"
+     *     )
+     * )
+     */
 	public function index(): AnonymousResourceCollection
 	{
 		return ActivityResource::collection(request()->user()->church->activities()->get());
 	}
 
+	/**
+     * @OA\Get(
+     *     path="/api/activities/{slug}",
+     *     tags={"Activities"},
+     *     summary="Obtenir une activité spécifique par son slug",
+     *     @OA\Parameter(
+     *         name="slug",
+     *         in="path",
+     *         required=true,
+     *         description="Slug de l'activité",
+     *         @OA\Schema(type="string")
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="Détails de l'activité",
+     *         @OA\JsonContent(ref="#/components/schemas/ActivityResource")
+     *     ),
+     *     @OA\Response(
+     *         response=404,
+     *         description="Activité pas trouvé"
+     *     )
+     * )
+     */
+
+	
 	public function get(string $slug): Response|ActivityResource
 	{
 		if (!$trajet = Trajet::query()->firstWhere('slug', $slug)) {
