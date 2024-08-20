@@ -7,12 +7,13 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\TrajetApiRequest;
 use App\Http\Resources\TrajetResource;
 use App\Models\Trajet;
-use App\Models\TrajetUser;
 use Illuminate\Http\{Request, Response};
 use Throwable;
 
 class TrajetApiController extends Controller
 {
+
+
 	/** Enregistrement d'une proposition de trajet
 	 *
 	 * @param Request $request
@@ -55,7 +56,4 @@ class TrajetApiController extends Controller
 
 		return new TrajetResource($trajet->load('activity'));
 	}
-
-
-
 }
