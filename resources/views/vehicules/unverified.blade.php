@@ -15,13 +15,11 @@
                             <div class="card product-card">
                                 <div class="card-img-top position-relative">
                                     <a href="">
-                                        <img src="" alt="{{ $vehicule->brand . ' ' . $vehicule->immatriculation }}"
+                                        {{-- @dd($vehicule->type->getImage()) --}}
+                                        <img src="{{ asset('assets/' . $vehicule->type->getImage()) }}"
+                                            alt="{{ $vehicule->brand . ' ' . $vehicule->immatriculation }}"
                                             class="img-prod img-fluid lazyload"
                                             style="width: 100%; height: 259px; object-fit: cover" />
-                                        {{-- <div class="overlay">
-                                            <h5 class="vehicule-title">{{ $vehicule->brand . ' ' . $vehicule->immatriculation }}
-                                            </h5>
-                                        </div> --}}
                                     </a>
                                 </div>
                                 <div class="card-body">
@@ -34,7 +32,7 @@
                                     <div class="d-flex align-items-center justify-content-between mt-2">
                                         <h6 class="mb-0 text-truncate">
                                             <i class="ti ti-calendar"></i>: <b>
-                                                {{ $vehicule->created_at->translatedFormat('d F Y') }} 
+                                                {{ $vehicule->created_at->translatedFormat('d F Y') }}
                                             </b>
                                         </h6>
                                         <div class="btn-prod-cart card-body position-absolute end-0 bottom-0"
@@ -46,13 +44,12 @@
                                                 </a>
                                             </div>
                                             <div class="btn btn-primary">
-                                                <a href="{{ route('admin.vehicule.edit', $vehicule) }}">
+                                                <a href="">
                                                     <i class="fas fa-edit text-white"></i>
                                                 </a>
                                             </div>
                                             <div class="btn btn-danger">
-                                                <a href="#"
-                                                    onclick="showDeleteModal('{{ route('admin.vehicule.delete', $vehicule) }}');">
+                                                <a href="#" onclick="">
                                                     <i class="ti ti-trash f-24 text-white"></i>
                                                 </a>
                                             </div>
