@@ -12,7 +12,7 @@ return new class extends Migration
 	public function up(): void
 	{
 		Schema::table('vehicles', function (Blueprint $table) {
-			$table->renameColumn('couleur', 'color')->change();
+			// $table->renameColumn('couleur', 'color')->change();
 		});
 	}
 
@@ -22,7 +22,7 @@ return new class extends Migration
 	public function down(): void
 	{
 		Schema::table('vehicles', function (Blueprint $table) {
-			$table->renameColumn('color', 'couleur')->change();
+			// $table->renameColumn('color', 'couleur')->change();
 		});
 	}
 };
