@@ -55,7 +55,7 @@
 
                             <div class="d-inline-flex align-items-center justify-content-start w-100 mb-3">
                                 <i class="fas fa-venus-mars me-2"></i>
-                                <p class="mb-0">{{ __('Date expiration') }}&nbsp;:
+                                <p class="mb-0">{{ __("Date d'expiration") }}&nbsp;:
                                     {{ $vehicule->immatriculation }}</p>
                             </div>
 
@@ -73,7 +73,7 @@
 
                             <div class="d-inline-flex align-items-center justify-content-start w-100 mb-3">
                                 <i class="fas fa-venus-mars me-2"></i>
-                                <p class="mb-0">{{ __('Date expiration') }}&nbsp;:
+                                <p class="mb-0">{{ __("Date d'expiration") }}&nbsp;:
                                     {{ $vehicule->immatriculation }}</p>
                             </div>
 
@@ -154,7 +154,7 @@
                                 <ul>
                                     <li class="mb-2">{{ __('Reference') }}&nbsp;: {{ $vehicule->brand }} </li>
                                     <li class="mb-2">{{ __('Date délivrance') }}&nbsp;: {{ $vehicule->model }}</li>
-                                    <li class="mb-2">{{ __('Date expiration') }}&nbsp;:
+                                    <li class="mb-2">{{ __("Date d'expiration") }}&nbsp;:
                                         {{ $vehicule->immatriculation }}</li>
                                 </ul>
 
@@ -162,7 +162,7 @@
                                 <ul>
                                     <li class="mb-2">{{ __('Reference') }}&nbsp;: {{ $vehicule->brand }} </li>
                                     <li class="mb-2">{{ __('Date délivrance') }}&nbsp;: {{ $vehicule->model }}</li>
-                                    <li class="mb-2">{{ __('Date expiration') }}&nbsp;:
+                                    <li class="mb-2">{{ __("Date d'expiration") }}&nbsp;:
                                         {{ $vehicule->immatriculation }}</li>
                                 </ul>
 
@@ -170,7 +170,7 @@
                                 <ul>
                                     <li class="mb-2">{{ __('Reference') }}&nbsp;: {{ $vehicule->brand }} </li>
                                     <li class="mb-2">{{ __('Date délivrance') }}&nbsp;: {{ $vehicule->model }}</li>
-                                    <li class="mb-2">{{ __('Date expiration') }}&nbsp;:
+                                    <li class="mb-2">{{ __("Date d'expiration") }}&nbsp;:
                                         {{ $vehicule->immatriculation }}</li>
                                 </ul>
                             </div>

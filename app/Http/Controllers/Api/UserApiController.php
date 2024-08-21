@@ -79,7 +79,7 @@ class UserApiController extends Controller
 			 * @var User $user
 			 */
 			$user = User::query()->create([
-				'locale' => getUserLocale(),
+				'locale' => getApiUserLocale(),
 				'firstname' => $request->input('firstName'),
 				'lastname' => $request->input('lastName'),
 				'phone' => $request->input('phone'),

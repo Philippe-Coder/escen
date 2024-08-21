@@ -7,7 +7,7 @@ use Carbon\Carbon;
 if (!function_exists('getSentence')) {
 	function getSentence(string $key, ?LocaleEnum $locale = null): null|string
 	{
-		if (!$locale) $locale = getUserLocale();
+		if (!$locale) $locale = getApiUserLocale();
 		return config('sentences.' . $locale->camelLowerName() . '-' . $key);
 	}
 }
@@ -15,7 +15,7 @@ if (!function_exists('getSentence')) {
 if (!function_exists('getUserLocale')) {
 	function getUserLocale(): LocaleEnum
 	{
-		return request()->header('Locale') === 'en' ? LocaleEnum::EN : LocaleEnum::FR;
+		return request()->user()->locale;
 	}
 }
 

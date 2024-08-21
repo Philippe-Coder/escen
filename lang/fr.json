@@ -158,7 +158,7 @@
   "Aujourd'hui": "Aujourd'hui",
   "Hier": "Hier",
   "Validation des véhicules": "Validation des véhicules",
-  "Information supplémentaire": "Information supplémentaire",
+  "Informations supplémentaires": "Informations supplémentaires",
   "Marque": "Marque",
   "Model": "Model",
   "Couleur": "Couleur",
@@ -188,5 +188,6 @@
   "Votre département": "Votre département",
   "Votre ancien mot de passe n'est pas correcte": "Votre ancien mot de passe n'est pas correcte",
   "Véhicules": "Véhicules",
-  "Véhicule": "Véhicule"
+  "Véhicule": "Véhicule",
+  "Date d'expiration": "Date d'expiration"
 }
