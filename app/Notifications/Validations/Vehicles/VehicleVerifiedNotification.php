@@ -8,12 +8,12 @@ class VehicleVerifiedNotification extends FcmNotification
 {
 	public function __construct(string $locale)
 	{
-		$this->locale = $locale;
+
 
 		parent::__construct(
-			__('piece automobile validé', locale: $this->locale),
-			config("sentences.{$this->locale}-account-verified-notification-title"),
-			config("sentences.{$this->locale}-vehicle-verified-notification-content"),
+			__('piece automobile validé', locale: $locale),
+			config("sentences.{$locale}-account-verified-notification-title"),
+			config("sentences.{$locale}-vehicle-verified-notification-content"),
 		);
 	}
 }

@@ -5,10 +5,8 @@ return [
 
 	// Messages envoyés à Javascript : Ne surtout pas aller à la ligne
 	"fr-account-validation-confirm-message" => "Cela activera immédiatement le compte de l'utilisateur, lui permettant d'accéder à toutes les fonctionnalités de l'application mobile.",
-	"fr-vehicle-validation-confirm-message" => "Cette voiture sera automatique mis ajouter à la liste des voitures pouvant effectuer leurs courses.",
 
 	"en-account-validation-confirm-message" => "This will immediately activate the user's account, allowing them to access all features of the mobile application.",
-	"en-vehicle-validation-confirm-message" => "This car will automatically be put on the list of cars that can perform their races",
 
 	"fr-account-unValidation-confirm-message" => "Cette action empêchera la création du compte et l'utilisateur recevra une notification l'informant que sa demande a été rejetée.",
 
@@ -25,7 +23,6 @@ return [
 
 	"fr-account-verified-notification-title" => "Bienvenue sur notre plateforme de covoiturage, cher frère en Christ !",
 
-	"fr-vehicle-verified-notification-content" => "Les informations concernant les pièces votre engin ont été valider, vous pouvez désormais effectuer des courses !",
 
 	// Validation avec succès en anglais
 	"en-account-verified-notification-content" => "We are thrilled to have you with us. May this app be a practical and 
@@ -35,7 +32,6 @@ return [
 
 	"en-account-verified-notification-title" => "Welcome to our carpooling platform, dear brother in Christ!",
 
-	"en-vehicle-verified-notification-content" => "Information concerning the parts of your auto has been validated, you can now carry out races",
 
 	// Validation en attente de correction en français
 	"fr-account-suspended-notification-title" => "Validation d'identité suspendue",
@@ -45,17 +41,29 @@ return [
     compréhension . <br>
 		Fraternellement.",
 
-	"fr-vehicle-suspended-notification-content" => "La validation de vos pièces automobiles a été suspendue pour le motif suivant : <br>
-    <p style='font-weight: bold'><b>:motif</b></p>Nous vous invitons à nous contacter pour toute aide ou information supplémentaire. Merci pour votre 
-    compréhension . <br>
-		Fraternellement.",
 
-	"en-account-suspended-notification-title" => "Validation d'identité suspendue",
+
+	"en-account-suspended-notification-title" => "The validation of your account has been suspended",
 	"en-account-suspended-notification-content" => "The validation of your account has been suspended for the following reason: 
 	<p><strong>:motif</strong></p>. 
 	Please feel free to contact us for any assistance or additional information. Thank you for your understanding.",
+
+
+	/**
+	 * VALIDATION DES PIECES D"UNE AUTO
+	 */
+
+	// Langue Française
+	"fr-vehicle-validation-confirm-message" => "Cette voiture sera automatique mis ajouter à la liste des voitures pouvant effectuer leurs courses.",
+	"fr-vehicle-verified-notification-content" => "Les informations concernant les pièces votre engin ont été valider, vous pouvez désormais effectuer des courses !",
+	"fr-vehicle-suspended-notification-content" => "La validation de vos pièces automobiles a été suspendue pour le motif suivant : <br> <p style='font-weight: bold'><b>:motif</b></p>Nous vous invitons à nous contacter pour toute aide ou information supplémentaire. Merci pour votre compréhension . <br>Fraternellement.",
+
+	// Langue Anglaise
+	"en-vehicle-validation-confirm-message" => "This car will automatically be put on the list of cars that can perform their races",
+	"en-vehicle-verified-notification-content" => "Information concerning the parts of your auto has been validated, you can now carry out races",
 	"en-vehicle-suspended-notification-content" => "The validation of your automobile parts has been suspended for the following reason: 
 	<p><strong>:motif</strong></p>. 
-	We invite you to contact us for any assistance or additional information."
+	We invite you to contact us for any assistance or additional information.",
+
 
 ];

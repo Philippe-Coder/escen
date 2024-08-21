@@ -89,7 +89,7 @@
 								<select class="form-select" name="type" id="decision-type">
 									<option value>{{ __('Choisissez un type de décision') }}</option>
 									@foreach($types as $type)
-										<option value="{{ __($type->value) }}">{{ $type->translated() }}</option>
+										<option value="{{ $type->value }}">{{ $type->translated() }}</option>
 									@endforeach
 								</select>
 							</div>

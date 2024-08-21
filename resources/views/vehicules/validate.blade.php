@@ -11,7 +11,7 @@
         <input type="hidden" name="decision" id="decision">
 
         <div class="row">
-            <div class="col-lg-4 col-xxl-3">
+            <div class="col-lg-4 col-xxl-4">
                 <div class="card">
                     <div class="card-body position-relative">
                         <div class="text-center mt-3">
@@ -81,7 +81,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-lg-8 col-xxl-9">
+            <div class="col-lg-8 col-xxl-8">
                 <div class="card">
                     <div class="card-body">
                         <div class="row">
@@ -216,7 +216,7 @@
                                 <select class="form-select" name="type" id="decision-type">
                                     <option value>{{ __('Choisissez un type de décision') }}</option>
                                     @foreach ($types as $type)
-                                        <option value="{{ __($type->value) }}">{{ $type->translated() }}</option>
+                                        <option value="{{ $type->value }}">{{ $type->translated() }}</option>
                                     @endforeach
                                 </select>
                             </div>
