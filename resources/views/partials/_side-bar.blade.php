@@ -187,16 +187,16 @@
                                     <use xlink:href="#custom-add-item"></use>
                                 </svg>
                             </span>
-                            <span class="pc-mtext">{{ __('Vehicules') }}</span><span class="pc-arrow"><i
+                            <span class="pc-mtext">{{ __('Véhicules') }}</span><span class="pc-arrow"><i
                                     data-feather="chevron-right"></i></span></a>
                         <ul class="pc-submenu">
                             <li class="pc-item">
-                                <a class="pc-link" href="{{ route('vehicules.unverified') }}">
+                                <a class="pc-link" href="{{ route('vehicles.unverified') }}">
                                     {{ __('Nouvelles demandes') }}
                                 </a>
                             </li>
                             <li class="pc-item">
-                                <a class="pc-link" href="{{ route('vehicules.verified') }}">
+                                <a class="pc-link" href="{{ route('vehicles.verified') }}">
                                     {{ __('Liste des véhicules') }}
                                 </a>
                             </li>

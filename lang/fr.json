@@ -159,7 +159,7 @@
   "Hier": "Hier",
   "Validation des véhicules": "Validation des véhicules",
   "Information supplémentaire": "Information supplémentaire",
-  "Marque": "Mark",
+  "Marque": "Marque",
   "Model": "Model",
   "Couleur": "Couleur",
   "Immatriculation": "Immatriculation",
@@ -186,5 +186,7 @@
   "Votre genre": "Votre genre",
   "Votre photo d'identité": "Votre photo d'identité",
   "Votre département": "Votre département",
-  "Votre ancien mot de passe n'est pas correcte": "Votre ancien mot de passe n'est pas correcte"
+  "Votre ancien mot de passe n'est pas correcte": "Votre ancien mot de passe n'est pas correcte",
+  "Véhicules": "Véhicules",
+  "Véhicule": "Véhicule"
 }

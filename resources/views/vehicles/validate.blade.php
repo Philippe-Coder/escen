@@ -6,7 +6,7 @@
 ])
 
 @section('content')
-    <form action="{{ route('vehicules.store-verification', $vehicule) }}" method="post">
+    <form action="{{ route('vehicles.store-verification', $vehicule) }}" method="post">
         @csrf @method('patch')
         <input type="hidden" name="decision" id="decision">
 

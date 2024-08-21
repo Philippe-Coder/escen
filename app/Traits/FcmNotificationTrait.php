@@ -3,31 +3,12 @@
 namespace App\Traits;
 
 use App\Notifications\FcmNotificationBasicData;
-use Illuminate\Support\Facades\Http;
+use App\Services\FCMService;
 
 trait FcmNotificationTrait
 {
-	function sendNotification(FcmNotificationBasicData $fcmNotificationBasicData, $tokens): string
+	function sendNotification(FcmNotificationBasicData $fcmNotificationBasicData, $tokens): void
 	{
-
-		$data = [
-			"message" => [
-				"token" => $tokens,
-				"notification" => [
-					"title" => $fcmNotificationBasicData->title,
-					"body" => $fcmNotificationBasicData->body,
-				]
-			]
-		];
-
-
-		$request = Http::withHeaders([
-			'Authorization' => 'Bearer ' . env('FIREBASE_APP_KEY'),
-			'Content-Type' => 'application/json',
-		]);
-
-		$response = $request->post(env('FIREBASE_API_URL'), $data);
-		echo($response->body());
-		return $response->body();
+		FCMService::sendNotification($fcmNotificationBasicData, $tokens);
 	}
 }
