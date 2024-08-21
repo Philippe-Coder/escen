@@ -19,7 +19,7 @@
                     <th>{{ __('Identité') }}</th>
                     <th>{{ __('Informations') }}</th>
                     <th>{{ __('Motifs') }}</th>
-                    <th></th>
+                    {{-- <th></th> --}}
                 </tr>
                 </thead>
                 <tbody>
@@ -46,7 +46,7 @@
                     <th>{{ __('Identité') }}</th>
                     <th>{{ __('Informations') }}</th>
                     <th>{{ __('Motifs') }}</th>
-                    <th></th>
+                    {{-- <th></th> --}}
                 </tr>
                 </tfoot>
             </table>
