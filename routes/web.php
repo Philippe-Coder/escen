@@ -1,6 +1,7 @@
 <?php
 
-use App\Http\Controllers\{ActivityController,
+use App\Http\Controllers\{
+	ActivityController,
 	AdminController,
 	ChurchController,
 	DepartmentController,
@@ -24,7 +25,7 @@ Route::get('test', function () {
 
 	$user->notify(new AccountVerificationSuspendedNotification(Str::lower($user->locale->name)));
 
-//	$user->notify(new FcmNotification('Salut', 'Ceci est un test', 'Ceci est le contenu de ma notification'));
+	//	$user->notify(new FcmNotification('Salut', 'Ceci est un test', 'Ceci est le contenu de ma notification'));
 });
 
 Route::get('', fn() => to_route('login'));
@@ -61,26 +62,28 @@ Route::middleware('set-locale')->group(function () {
 			->names('departments');
 
 		Route::resource('stars', AdminController::class);
-	});
 
-	Route::controller(UserController::class)->prefix('utilisateurs')->name('users.')->group(function () {
-		Route::get('nouvelles-demandes', 'unverified')->name('unverified');
-		Route::get('', 'verified')->name('verified');
-		Route::get('{user}/valider', 'showValidation')->name('show-verification');
-		Route::patch('{user}/valider', 'storeValidation')->name('store-verification');
-		Route::get('{user}/details', 'show')->name('show');
-		Route::get('mes-validation', 'myValidations')->name('my-verifications');
-		Route::get('en-attente-de-correction', 'temporallyRejected')->name('temporally-rejected');
-	});
+		Route::controller(UserController::class)->prefix('utilisateurs')->name('users.')->group(function () {
+			Route::get('nouvelles-demandes', 'unverified')->name('unverified');
+			Route::get('', 'verified')->name('verified');
+			Route::get('{user}/valider', 'showValidation')->name('show-verification');
+			Route::patch('{user}/valider', 'storeValidation')->name('store-verification');
+			Route::get('{user}/details', 'show')->name('show');
+			Route::get('mes-validation', 'myValidations')->name('my-verifications');
+			Route::get('en-attente-de-correction', 'temporallyRejected')->name('temporally-rejected');
+			Route::get('catégoriquement rejetté', 'categoricallyRejected')->name('categorically-rejected');
+			
+		});
 
-	Route::controller(VehicleController::class)->prefix('vehicles')->name('vehicles.')->group(function () {
-		Route::get('nouvelles-demandes', 'unverified')->name('unverified');
-		Route::get('', 'verified')->name('verified');
-		Route::get('{vehicule}/valider', 'showValidation')->name('show-verification');
-		Route::patch('{vehicule}/valider', 'storeValidation')->name('store-verification');
-		Route::get('{vehicule}/details', 'show')->name('show');
-		Route::get('mes-validation', 'myValidations')->name('my-verifications');
-		Route::get('en-attente-de-correction', 'temporallyRejected')->name('temporally-rejected');
+		Route::controller(VehicleController::class)->prefix('vehicles')->name('vehicles.')->group(function () {
+			Route::get('nouvelles-demandes', 'unverified')->name('unverified');
+			Route::get('', 'verified')->name('verified');
+			Route::get('{vehicule}/valider', 'showValidation')->name('show-verification');
+			Route::patch('{vehicule}/valider', 'storeValidation')->name('store-verification');
+			Route::get('{vehicule}/details', 'show')->name('show');
+			Route::get('mes-validation', 'myValidations')->name('my-verifications');
+			Route::get('en-attente-de-correction', 'temporallyRejected')->name('temporally-rejected');
+		});
 	});
 
 
