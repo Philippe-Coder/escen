@@ -50,7 +50,8 @@ Route::middleware('set-api-locale')->group(function () {
 		});
 		Route::controller(UserApiController::class)->prefix('users')->group(function () {
 			Route::post('logout', 'logout');
-			Route::post('updateDeviceToken', 'updateDeviceToken');
+			Route::post('update-device-token', 'updateDeviceToken');
+			Route::post('update-password', 'updatePassWord');
 		});
 	});
 });

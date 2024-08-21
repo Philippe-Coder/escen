@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Http\Requests\Api;
+namespace App\Http\Requests\Api\User;
 
 use App\Decorators\ApiRequestDecorator;
 
-class UserApiRequest extends ApiRequestDecorator
+class UserLoginApiRequest extends ApiRequestDecorator
 {
 	public static function rules(): array
 	{
@@ -34,7 +34,7 @@ class UserApiRequest extends ApiRequestDecorator
 			'last_name' => __('Votre nom'),
 			'first_name' => __('Votre prénom'),
 			'phone' => __('Votre numero de téléphone'),
-			'email' => __('Votre adresse mail'),
+			'email' => __('Votre adresse email'),
 			'password' => __('Votre mot de passe'),
 			'gender' => __('Votre genre'),
 			'id_card' => __("Votre photo d'identité"),

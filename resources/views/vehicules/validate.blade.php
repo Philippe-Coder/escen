@@ -166,7 +166,7 @@
                                         {{ $vehicule->immatriculation }}</li>
                                 </ul>
 
-                                <h5 class="mt-4 mb-3 f-w-500">{{ __('Controle technique') }}</h5>
+                                <h5 class="mt-4 mb-3 f-w-500">{{ __('Contrôle technique') }}</h5>
                                 <ul>
                                     <li class="mb-2">{{ __('Reference') }}&nbsp;: {{ $vehicule->brand }} </li>
                                     <li class="mb-2">{{ __('Date délivrance') }}&nbsp;: {{ $vehicule->model }}</li>
