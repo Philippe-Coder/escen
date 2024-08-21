@@ -27,8 +27,8 @@ Route::middleware('set-api-locale')->group(function () {
 		});
 
 		Route::controller(VehicleApiController::class)->prefix('vehicles')->group(function () {
-			Route::post('', 'store');
-			Route::get('', 'index');
+			Route::post('store', 'store');
+			Route::get('index', 'index');
 			Route::get('{slug}', 'get');
 			Route::get('{slug}/trajets', 'getTrajets');
 		});

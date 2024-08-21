@@ -4,10 +4,12 @@ namespace App\Http\Controllers\Api;
 
 use App\Enums\{GenderEnum, TypeImageEnum, UserValidationStatutEnum};
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Api\User\{PasswordUpdateApiRequest,
+use App\Http\Requests\Api\User\{
+	PasswordUpdateApiRequest,
 	UserDeviceTokenUpdateApiRequest,
 	UserLoginApiRequest,
-	UserPhoneCheckApiRequest};
+	UserPhoneCheckApiRequest
+};
 use App\Http\Resources\UserResource;
 use App\Models\{Department, User};
 use App\Traits\File\FileManagementTrait;
@@ -23,7 +25,7 @@ class UserApiController extends Controller
 	/**
 	 * @OA\Post(
 	 *     path="/api/users/register",
-	 *     tags={"User"},
+	 *     tags={"Authentification"},
 	 *     summary="Enregistrer un nouvel utilisateur",
 	 *     description="Permet d'enregistrer un nouvel utilisateur avec les informations fournies.",
 	 *     @OA\RequestBody(
@@ -110,7 +112,7 @@ class UserApiController extends Controller
 	/**
 	 * @OA\Post(
 	 *     path="/api/users/login",
-	 *     tags={"User"},
+	 *     tags={"Authentification"},
 	 *     summary="Connecter un utilisateur",
 	 *     description="Permet à un utilisateur de se connecter avec un numéro de téléphone et un mot de passe.",
 	 *     @OA\RequestBody(
@@ -177,7 +179,7 @@ class UserApiController extends Controller
 	/**
 	 * @OA\Post(
 	 *     path="/api/users/logout",
-	 *     tags={"User"},
+	 *     tags={"Authentification"},
 	 *     summary="Déconnecter l'utilisateur",
 	 *     description="Permet à l'utilisateur de se déconnecter en supprimant tous les tokens.",
 	 *     @OA\Response(
@@ -213,8 +215,8 @@ class UserApiController extends Controller
 	/**
 	 * @OA\Post(
 	 *     path="/api/users/update-device-token",
-	 *     tags={"User"},
-	 *     summary="Mettre à jour le token de l'appareil",
+	 *     tags={"Authentification"},
+	 *     summary="Mettre à jour le token FCM de l'appareil",
 	 *     description="Permet de mettre à jour le token de l'appareil de l'utilisateur.",
 	 *     @OA\RequestBody(
 	 *         required=true,
@@ -254,7 +256,7 @@ class UserApiController extends Controller
 	/**
 	 * @OA\Post(
 	 *     path="/api/users/check-phone",
-	 *     tags={"User"},
+	 *     tags={"Authentification"},
 	 *     summary="Vérifier si le numéro de téléphone existe",
 	 *     description="Vérifie si le numéro de téléphone existe déjà dans le système.",
 	 *     @OA\RequestBody(
@@ -288,6 +290,48 @@ class UserApiController extends Controller
 		return __422("Ce numéro de téléphone existe déjà");
 	}
 
+	/**
+	 * @OA\Post(
+	 *     path="/api/users/update-password",
+	 *     tags={"Authentification"},
+	 *     summary="Mettre à jour le mot de passe de l'utilisateur",
+	 *     description="Cette méthode permet de mettre à jour le mot de passe de l'utilisateur authentifié.",
+	 *     @OA\RequestBody(
+	 *         required=true,
+	 *         @OA\JsonContent(
+	 *             required={"newPassword"},
+	 *             @OA\Property(property="newPassword", type="string", description="Le nouveau mot de passe", example="NewSecurePassword123")
+	 *         )
+	 *     ),
+	 *     @OA\Response(
+	 *         response=200,
+	 *         description="Mot de passe mis à jour avec succès",
+	 *         @OA\JsonContent(
+	 *             @OA\Property(property="message", type="string", example="Mot de passe mis à jour avec succès")
+	 *         )
+	 *     ),
+	 *     @OA\Response(
+	 *         response=422,
+	 *         description="Données de validation incorrectes",
+	 *         @OA\JsonContent(
+	 *             @OA\Property(property="message", type="string", example="Le mot de passe ne respecte pas les règles de validation.")
+	 *         )
+	 *     ),
+	 *     @OA\Response(
+	 *         response=500,
+	 *         description="Erreur du serveur",
+	 *         @OA\JsonContent(
+	 *             @OA\Property(property="message", type="string", example="Erreur lors de la mise à jour du mot de passe.")
+	 *         )
+	 *     ),
+	 *     security={
+	 *         {"bearerAuth": {}}
+	 *     }
+	 * )
+	 */
+
+
+
 	public function updatePassWord(): Response
 	{
 		if (($validator = PasswordUpdateApiRequest::validate())->fails()) {
@@ -295,7 +339,7 @@ class UserApiController extends Controller
 		}
 
 		request()->user()->update(['password' => Hash::make(request()->input('newPassword'))]);
-//		$this->logout();
+		//		$this->logout();
 		return __200(__("Mot de passe mis à jour avec succès"));
 	}
 }
