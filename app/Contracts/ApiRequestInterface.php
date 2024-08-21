@@ -2,6 +2,7 @@
 
 namespace App\Contracts;
 
+use Illuminate\Http\Request;
 use Illuminate\Validation\Validator;
 
 /**
@@ -74,4 +75,8 @@ interface ApiRequestInterface
 	 * @return Validator L'instance du validateur après application des règles.
 	 */
 	public static function validate(): Validator;
+
+	public static function passedValidation(Request $request): void;
+
+	public static function beforeValidation(Request $request): void;
 }

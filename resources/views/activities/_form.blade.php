@@ -47,7 +47,7 @@
 		<div class="form-group">
 			<x-forms.label :content="__('Lieu de tenu l\'activité')" for="location"/>
 			<input class="form-control" name="location" id="location" placeholder="{{ __('') }}"
-						 value="{{ old('location', $activity->location) }}">
+						 value="{{ old('location', $activity->location) }}" autocomplete="off">
 			<x-forms.error key="location"/>
 		</div>
 
@@ -76,6 +76,12 @@
 	<script src="{{ asset('assets/js/plugins/type-ahead.min.js') }}"></script>
 
 	<script>
-		new TypeAhead(document.getElementById('location'), @json($locations));
+		let th = new TypeAhead(document.getElementById('location'), @json($locations));
+		th.minLength = 1;
+		th.classNames = {
+			input: 'Typeahead-input',
+			hint: 'cursor',
+			selectable: 'Typeahead-selectable'
+		};
 	</script>
 @endsection

@@ -97,6 +97,19 @@ abstract class ApiRequestDecorator implements ApiRequestInterface
 	 */
 	public static function validate(?Request $request = null): Validator
 	{
-		return validator(($request ?? request())->all(), ...self::validationConfigs());
+		$request = ($request ?? request());
+		static::beforeValidation($request);
+		$validator = validator($request->all(), ...self::validationConfigs());
+		static::passedValidation($request);
+
+		return $validator;
+	}
+
+	public static function passedValidation(Request $request): void
+	{
+	}
+
+	public static function beforeValidation(Request $request): void
+	{
 	}
 }

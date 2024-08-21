@@ -38,6 +38,7 @@ Route::middleware('set-api-locale')->group(function () {
 
 		Route::controller(TrajetApiController::class)->prefix('trajets')->group(function () {
 			Route::post('', 'store');
+			Route::get('{slug}', 'get');
 		});
 
 		Route::controller(TrajetUserApiController::class)->prefix('trajetUsers')->group(function () {

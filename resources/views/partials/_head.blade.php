@@ -28,6 +28,10 @@
 	.notifier-container {
 		z-index: 1051;
 	}
+	.ph-duotone.ph-dots-three-outline {
+		font-size: 2em;
+		border: 5px;
+	}
 </style>
 
 @yield('style')

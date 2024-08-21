@@ -23,12 +23,15 @@ class TrajetResource extends JsonResource
 
 	public function toArray(Request $request): array
 	{
+//		dd($this->resource);
 		return [
-			'departure' => $this->resource->departure,
+			'departureLong' => ($str = str($this->resource->departure))->before(','),
+			'departureLat' => $str->after(','),
 			'departureTime' => $this->resource->departure_time,
 			'places' => $this->resource->places,
 			'type' => $this->resource->type,
-			'activity' => ActivityResource::collection($this->whenLoaded('activity'))
+			'vehicle' => new VehicleResource($this->whenLoaded('vehicle')),
+			'activity' => new ActivityResource($this->whenLoaded('activity'))
 		];
 	}
 }
