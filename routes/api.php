@@ -1,50 +1,55 @@
 <?php
 
-use App\Http\Controllers\Api\{ActivityApiController,
+use App\Http\Controllers\Api\{
+	ActivityApiController,
 	ChurchApiController,
 	TrajetApiController,
-    TrajetUserApiController,
-    UserApiController,
+	TrajetUserApiController,
+	UserApiController,
 	UserNotificationApiController,
 	VehicleApiController
 };
 use Illuminate\Support\Facades\Route;
 
 
-Route::get('churches', ChurchApiController::class);
+Route::middleware('set-api-locale')->group(function () {
+	Route::get('churches', ChurchApiController::class);
 
-Route::controller(UserApiController::class)->prefix('users')->group(function () {
-	Route::post('register', 'register');
-	Route::post('login', 'login');
-	Route::post('logout', 'logout');
-	Route::post('updateDeviceToken', 'updateDeviceToken');
-	Route::post('check-phone', 'checkPhoneNumber');
-});
-
-Route::middleware('auth:sanctum')->group(function () {
-	Route::controller(ActivityApiController::class)->prefix('activities')->group(function () {
-		Route::get('', 'index');
+	Route::controller(UserApiController::class)->prefix('users')->group(function () {
+		Route::post('register', 'register');
+		Route::post('login', 'login');
+		Route::post('logout', 'logout');
+		Route::post('updateDeviceToken', 'updateDeviceToken');
+		Route::post('check-phone', 'checkPhoneNumber');
 	});
 
-	Route::controller(VehicleApiController::class)->prefix('vehicles')->group(function () {
-		Route::post('', 'store');
-		Route::get('', 'index');
-		Route::get('{slug}', 'get');
-		Route::get('{slug}/trajets', 'getTrajets');
-	});
+	Route::middleware('auth:sanctum')->group(function () {
+		Route::controller(ActivityApiController::class)->prefix('activities')->group(function () {
+			Route::get('', 'index');
+			Route::get('{slug}', 'get');
+		});
 
-	Route::controller(TrajetApiController::class)->prefix('trajets')->group(function () {
-		Route::post('', 'store');
-	});
+		Route::controller(VehicleApiController::class)->prefix('vehicles')->group(function () {
+			Route::post('', 'store');
+			Route::get('', 'index');
+			Route::get('{slug}', 'get');
+			Route::get('{slug}/trajets', 'getTrajets');
+		});
 
-	Route::controller(TrajetUserApiController::class)->prefix('trajetUsers')->group(function () {
-		Route::post('', 'store');
-	});
+		Route::controller(TrajetApiController::class)->prefix('trajets')->group(function () {
+			Route::post('', 'store');
+			Route::get('{slug}', 'get');
+		});
 
-	Route::controller(UserNotificationApiController::class)->prefix('notifications')->group(function () {
-		Route::get('', 'index');
-		Route::get('{slug}/read', 'markAsRead');
-		Route::get('read-all', 'markAllAsRead');
-		Route::get('delete-all', 'deleteAll');
+		Route::controller(TrajetUserApiController::class)->prefix('trajetUsers')->group(function () {
+			Route::post('', 'store');
+		});
+
+		Route::controller(UserNotificationApiController::class)->prefix('notifications')->group(function () {
+			Route::get('', 'index');
+			Route::get('{slug}/read', 'markAsRead');
+			Route::get('read-all', 'markAllAsRead');
+			Route::get('delete-all', 'deleteAll');
+		});
 	});
 });

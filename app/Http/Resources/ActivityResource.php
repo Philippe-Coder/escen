@@ -36,6 +36,7 @@ class ActivityResource extends JsonResource
 			'church' => new ChurchResource($this->whenLoaded('church')),
 			'mapsLocation' => $this->resource->maps_location,
 			'date' => formatDateBasedOnLocale($this->resource->date),
+			'time' => $this->resource->date->format('H\Hi'),
 			'program' => ProgramResource::collection($this->whenLoaded('program')),
 			'trajets' => TrajetResource::collection($this->whenLoaded('trajets', $this->resource->trajets()->paginate(15)))
 		];

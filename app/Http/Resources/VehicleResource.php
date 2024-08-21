@@ -18,7 +18,7 @@ class VehicleResource extends JsonResource
 			'immatriculation' => $this->resource->immatriculation,
 			'color' => $this->resource->color,
 			'images' => ImageResource::collection($this->whenLoaded('images')),
-			'created_at' => formatDateForApi($this->resource->created_at),
+			'createdAt' => formatDateForApi($this->resource->created_at),
 		];
 	}
 }

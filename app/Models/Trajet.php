@@ -2,22 +2,24 @@
 
 namespace App\Models;
 
+use App\Casts\ApiDateTimeCast;
 use App\Enums\TypeTrajetEnum;
 use App\Models\Scopes\UserChurchDataOnly;
+use App\Traits\Routing\GenerateUniqueSlugTrait;
 use Illuminate\Database\Eloquent\Attributes\ScopedBy;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\BelongsToMany;
-use Illuminate\Database\Eloquent\Relations\HasMany;
-use PhpParser\Node\Expr\Cast;
+use Illuminate\Database\Eloquent\Relations\{BelongsTo, BelongsToMany, HasMany};
 
 #[ScopedBy(UserChurchDataOnly::class)]
 class Trajet extends Model
 {
+	use GenerateUniqueSlugTrait;
+
 	protected $guarded = [];
+
 	protected $casts = [
 		'places' => 'integer',
-		'departure_time' => 'integer',
+		'departure_time' => ApiDateTimeCast::class,
 		'trajet' => TypeTrajetEnum::class,
 	];
 
@@ -26,13 +28,18 @@ class Trajet extends Model
 		return $this->belongsTo(Activity::class);
 	}
 
-	public function  users(): BelongsToMany
+	public function users(): BelongsToMany
 	{
-		return $this->belongsToMany(User::class);
+		return $this->belongsToMany(User::class)->using(TrajetUser::class);
 	}
 
 	public function trajetUsers(): HasMany
 	{
 		return $this->hasMany(TrajetUser::class);
+	}
+
+	public function vehicle(): BelongsTo
+	{
+		return $this->belongsTo(Vehicle::class);
 	}
 }

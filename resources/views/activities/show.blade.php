@@ -47,6 +47,13 @@
 			</div>
 
 			<div class="form-group">
+				<x-forms.label :content="__('Date et heure de tenu l\'activité')" for="location" required="0"/>
+				<input class="form-control" name="location" id="location" placeholder="{{ __('') }}"
+							 value="{{ ( $activity->date->translatedFormat('dS M Y Ha:i')) }}" readonly>
+				<x-forms.error key="location"/>
+			</div>
+
+			<div class="form-group">
 				<x-forms.label :content="__('localisation GOOGLE MAP du lieu de tenu de l\'activité')" for="maps_location" required="0"/>
 				<input class="form-control" name="maps_location" id="maps_location" placeholder="{{ __('https://...') }}"
 							 value="{{ ($activity->maps_location) }}" readonly>

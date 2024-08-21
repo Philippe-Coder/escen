@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\TrajetApiRequest;
 use App\Http\Resources\TrajetResource;
 use App\Models\Trajet;
+use OpenApi\Annotations as OA;
 use Illuminate\Http\{Request, Response};
 use Throwable;
 
@@ -63,7 +64,6 @@ class TrajetApiController extends Controller
 	 */
 	public function store(Request $request): Response|TrajetResource
 	{
-		setAppLocale();
 
 		if (($validator = TrajetApiRequest::validate())->fails()) {
 			return __422($validator->errors()->first());
@@ -75,8 +75,10 @@ class TrajetApiController extends Controller
 				'departure_time' => $request->input('departureTime'),
 				'places' => $request->input('places'),
 				'type' => $request->enum('type', TypeTrajetEnum::class),
-				'activity_id' => $request->input('activityId'),
-				'user_id' => auth()->id()
+				'user_id' => auth()->id(),
+				'activity_id' => $request->input('activity')->id,
+				'church_id' => $request->input('activity')->church_id,
+				'vehicle_id' => $request->input('vehicleId')
 			]);
 		} catch (Throwable $exception) {
 			return __500($exception->getMessage());
@@ -125,6 +127,6 @@ class TrajetApiController extends Controller
 			return __404();
 		}
 
-		return new TrajetResource($trajet->load('activity'));
+		return new TrajetResource($trajet->load('activity', 'vehicle'));
 	}
 }
