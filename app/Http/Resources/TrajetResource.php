@@ -23,8 +23,8 @@ class TrajetResource extends JsonResource
 
 	public function toArray(Request $request): array
 	{
-//		dd($this->resource);
 		return [
+			'slug' => $this->resource->slug,
 			'departureLong' => ($str = str($this->resource->departure))->before(','),
 			'departureLat' => $str->after(','),
 			'departureTime' => $this->resource->departure_time,

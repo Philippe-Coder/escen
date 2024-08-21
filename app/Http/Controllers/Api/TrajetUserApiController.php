@@ -59,12 +59,13 @@ class TrajetUserApiController extends Controller
 		}
 
 		try {
-
 			$trajetUser = TrajetUser::query()->create([
 				'user_id' => auth()->id(),
-				'trajet_id' => $request->input('trajetId'),
+				'trajet_id' => $request->input('trajet')->id,
+				'asked_places' => $request->input('places'),
 				'status' => DemandeStatutEnum::PENDING
 			]);
+
 		} catch (Throwable $exception) {
 			return __500($exception->getMessage());
 		}

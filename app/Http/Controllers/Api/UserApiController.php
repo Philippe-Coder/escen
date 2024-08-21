@@ -12,6 +12,7 @@ use App\Models\{Department, User};
 use App\Traits\File\FileManagementTrait;
 use Illuminate\Http\{Request, Response};
 use Illuminate\Support\Facades\{Hash};
+use Illuminate\Support\Str;
 use OpenApi\Annotations as OA;
 use Throwable;
 
@@ -206,8 +207,10 @@ class UserApiController extends Controller
 		 * @var User $user
 		 */
 		$user = $request->user();
+//		dd($user);
+		$tokenId = Str::between($request->header('Authorization'), ' ', '|');
 
-		$user->tokens()->delete();
+		$user->tokens()->find($tokenId)->delete();
 		return __200();
 	}
 
