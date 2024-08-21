@@ -99,6 +99,6 @@ class UserController extends Controller
 
 	public function myValidations(): View
 	{
-		return view('users.verified')->with('users', request()->user()->validated()->with('images')->get());
+		return view('users.my-verifications')->with('users', request()->user()->validated()->with('images')->get());
 	}
 }
