@@ -2,12 +2,12 @@
 
 namespace App\Enums;
 
-use App\Traits\EnumValuesTrait;
+use App\Traits\EnumToolsTrait;
 
 enum TypeVehicleEnum: string
 {
 
-	use EnumValuesTrait;
+	use EnumToolsTrait;
 
 	case VOITURE = 'Voiture';
 

@@ -8,14 +8,51 @@ use Illuminate\Http\Resources\Json\JsonResource;
 /**
  * @OA\Schema(
  *     schema="TrajetResource",
- *     title="Modèle d'un Trajet",
- *     description="Model representing a trajet (trip) within the application",
  *     type="object",
- *     @OA\Property(property="departure", type="string", example="Aéroport"),
- *     @OA\Property( property="departureTime", type="string", format="date-time", example="2024-08-25T14:30:00Z"),
- *     @OA\Property( property="places", type="integer", example=4),
- *     @OA\Property( property="type",type="string", example={"Aller", "Retour"}),
- *     @OA\Property( property="activity", type="array", @OA\Items(ref="#/components/schemas/ActivityResource"))
+ *     title="Trajet Resource",
+ *     description="Resource représentant un trajet",
+ *     @OA\Property(
+ *         property="slug",
+ *         type="string",
+ *         description="Identifiant unique du trajet"
+ *     ),
+ *     @OA\Property(
+ *         property="departureLong",
+ *         type="string",
+ *         description="Longitude du point de départ"
+ *     ),
+ *     @OA\Property(
+ *         property="departureLat",
+ *         type="string",
+ *         description="Latitude du point de départ"
+ *     ),
+ *     @OA\Property(
+ *         property="departureTime",
+ *         type="string",
+ *         format="date-time",
+ *         description="Heure de départ du trajet"
+ *     ),
+ *     @OA\Property(
+ *         property="places",
+ *         type="integer",
+ *         description="Nombre de places disponibles"
+ *     ),
+ *     @OA\Property(
+ *         property="type",
+ *         type="string",
+ *         enum={"short", "long"},
+ *         description="Type de trajet (court ou long)"
+ *     ),
+ *     @OA\Property(
+ *         property="vehicle",
+ *         ref="#/components/schemas/VehicleResource",
+ *         description="Détails du véhicule associé"
+ *     ),
+ *     @OA\Property(
+ *         property="activity",
+ *         ref="#/components/schemas/ActivityResource",
+ *         description="Détails de l'activité associée"
+ *     )
  * )
  */
 class TrajetResource extends JsonResource

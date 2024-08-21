@@ -29,7 +29,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
  *     @OA\Property(
  *         property="type",
  *         type="string",
- *         example="Educational"
+ *         example="ordinaire"
  *     )
  * )
  */

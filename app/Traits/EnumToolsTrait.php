@@ -5,7 +5,7 @@ namespace App\Traits;
 use App\Enums\LocaleEnum;
 use Illuminate\Support\Collection;
 
-trait EnumValuesTrait
+trait EnumToolsTrait
 {
 	public static function values(): array
 	{

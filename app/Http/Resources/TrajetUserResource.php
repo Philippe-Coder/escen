@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources;
 
+use App\Enums\LocaleEnum;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use OpenApi\Annotations as OA;
@@ -20,15 +21,16 @@ use OpenApi\Annotations as OA;
  */
 class TrajetUserResource extends JsonResource
 {
-
 	public function toArray(Request $request): array
 	{
 		return [
-			'name' => $this->resource->name,
+			'slug' => $this->resource->slug,
 			'activity' => ActivityResource::collection($this->whenLoaded('activity')),
-			'status' => $this->resource->status,
-			'places' => $this->resource->places,
-			'image' => ImageResource::collection($this->whenLoaded('image'))
+			'status' => $this->resource->status->translated(LocaleEnum::tryFromAppLocale($request->getLocale())),
+			'places' => $this->resource->asked_places,
+			'giver' => new UserResource($this->whenLoaded('giver', $this->resource->getGiver())),
+			'vehicle' => new VehicleResource($this->whenLoaded('vehicle')),
+			'trajet' => new TrajetResource($this->whenLoaded('trajet'))
 		];
 	}
 

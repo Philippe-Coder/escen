@@ -54,4 +54,16 @@ return [
 	We invite you to contact us for any assistance or additional information.",
 
 
+	/**
+	 * ---------------------------------------------------------VALIDATION DES DEMANDES D'INTÉGRATION AUX TRAJET---------------------------------------------------------
+	 */
+
+	// Langue Française
+	"fr-reservation-asking-message" => "Bonjour :firstname1, vous avez une nouvelle réservation de :firstname2 pour le trajet de :departure à :arrival le :date. Cliquer ici pour voir les détails de la demande.",
+
+	// Langue Anglaise
+	"en-reservation-asking-message" => "Hello :firstname1, you have a new reservation from :firstname2 for the trip from :departure to :arrival on :date. Click here to view the details of the request.",
+
+
+
 ];

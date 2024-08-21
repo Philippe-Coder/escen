@@ -2,13 +2,14 @@
 
 namespace App\Enums;
 
-use App\Traits\EnumValuesTrait;
+use App\Traits\EnumToolsTrait;
 
 enum DemandeStatutEnum: string
 {
-	use EnumValuesTrait;
+	use EnumToolsTrait;
 
 	case PENDING = 'En attente';
 	case ACCEPTED = 'Acceptée';
+
 	case REFUSED = 'Refusée';
 }

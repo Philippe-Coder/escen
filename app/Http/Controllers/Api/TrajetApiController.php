@@ -4,59 +4,73 @@ namespace App\Http\Controllers\Api;
 
 use App\Enums\TypeTrajetEnum;
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Api\TrajetApiRequest;
+use App\Http\Requests\Api\Trips\TrajetApiRequest;
 use App\Http\Resources\TrajetResource;
+use App\Models\Scopes\UserChurchDataOnly;
 use App\Models\Trajet;
+use App\Models\User;
+use Illuminate\Http\{Request, Resources\Json\AnonymousResourceCollection, Response};
 use OpenApi\Annotations as OA;
-use Illuminate\Http\{Request, Response};
 use Throwable;
 
 class TrajetApiController extends Controller
 {
-  /**
-     * @OA\Post(
-     *     path="/api/trajets",
-     *     tags={"Trajets"},
-     *     summary="Enregistre une proposition de trajet",
-     *     description="Enregistre une nouvelle proposition de trajet avec les détails fournis.",
-     *     @OA\RequestBody(
-     *         required=true,
-     *         @OA\MediaType(
-     *             mediaType="application/json",
-     *             @OA\Schema(
-     *                 type="object",
-     *                 @OA\Property(property="departure", type="string", example="Agoè"),
-     *                 @OA\Property(property="departureTime", type="string", format="date-time", example="2024-08-25T14:30:00Z"),
-     *                 @OA\Property(property="places", type="integer", example=4),
-     *                 @OA\Property(property="type", type="string", enum={"Aller", "Retour", "Aller-retour"}, example="Aller"),
-     *                 @OA\Property(property="activityId", type="integer", example=1)
-     *             )
-     *         )
-     *     ),
-     *     @OA\Response(
-     *         response=201,
-     *         description="Trajet créé avec succès",
-     *         @OA\JsonContent(ref="#/components/schemas/TrajetResource")
-     *     ),
-     *     @OA\Response(
-     *         response=422,
-     *         description="Erreur de validation",
-     *         @OA\JsonContent(
-     *             @OA\Property(property="error", type="string", example="Validation failed.")
-     *         )
-     *     ),
-     *     @OA\Response(
-     *         response=500,
-     *         description="Erreur serveur",
-     *         @OA\JsonContent(
-     *             @OA\Property(property="error", type="string", example="Internal server error.")
-     *         )
-     *     )
-     * )
-     */
 
+	public function index(): AnonymousResourceCollection
+	{
+		// Todo trouver une utilité à cette action
+		/**
+		 * @var User $user
+		 */
+		$user = request()->user();
+		return TrajetResource::collection($user->trajets()->withoutGlobalScope(UserChurchDataOnly::class)->orderByDesc('created_at')->get());
+	}
 
-
+	/**
+	 * @OA\Post(
+	 *     path="/api/trajets",
+	 *     tags={"Trajet"},
+	 *     summary="Enregistrer une proposition de trajet",
+	 *     description="Cette méthode permet de proposer un nouveau trajet en fournissant les informations nécessaires.",
+	 *     @OA\RequestBody(
+	 *         required=true,
+	 *         @OA\JsonContent(
+	 *             required={"departure", "departureTime", "places", "type", "activity", "vehicleId"},
+	 *             @OA\Property(property="departure", type="string", description="Lieu de départ du trajet", example="Paris"),
+	 *             @OA\Property(property="departureTime", type="string", format="date-time", description="Heure de départ du trajet", example="2024-08-21T08:30:00Z"),
+	 *             @OA\Property(property="places", type="integer", description="Nombre de places disponibles", example=3),
+	 *             @OA\Property(property="type", type="string", enum={"LONG_DISTANCE", "SHORT_DISTANCE"}, description="Type du trajet"),
+	 *             @OA\Property(property="activity", type="object", required={"id", "church_id"},
+	 *                 @OA\Property(property="id", type="integer", description="ID de l'activité associée"),
+	 *                 @OA\Property(property="church_id", type="integer", description="ID de l'église associée")
+	 *             ),
+	 *             @OA\Property(property="vehicleId", type="integer", description="ID du véhicule utilisé pour le trajet", example=1)
+	 *         )
+	 *     ),
+	 *     @OA\Response(
+	 *         response=200,
+	 *         description="Proposition de trajet enregistrée avec succès",
+	 *         @OA\JsonContent(ref="#/components/schemas/TrajetResource")
+	 *     ),
+	 *     @OA\Response(
+	 *         response=422,
+	 *         description="Erreur de validation",
+	 *         @OA\JsonContent(
+	 *             @OA\Property(property="message", type="string", example="Le nombre de places est requis.")
+	 *         )
+	 *     ),
+	 *     @OA\Response(
+	 *         response=500,
+	 *         description="Erreur du serveur",
+	 *         @OA\JsonContent(
+	 *             @OA\Property(property="message", type="string", example="Erreur lors de l'enregistrement du trajet.")
+	 *         )
+	 *     ),
+	 *     security={
+	 *         {"bearerAuth": {}}
+	 *     }
+	 * )
+	 */
 	/** Enregistrement d'une proposition de trajet
 	 *
 	 * @param Request $request
@@ -64,7 +78,6 @@ class TrajetApiController extends Controller
 	 */
 	public function store(Request $request): Response|TrajetResource
 	{
-
 		if (($validator = TrajetApiRequest::validate())->fails()) {
 			return __422($validator->errors()->first());
 		}
@@ -86,34 +99,6 @@ class TrajetApiController extends Controller
 
 		return new TrajetResource($trajet->load('activity'));
 	}
-  
-	/**
- * @OA\Get(
- *     path="/api/trajets/{slug}",
- *     tags={"Trajets"},
- *     summary="Récupère un trajet avec son activité",
- *     description="Récupère les détails d'un trajet spécifique basé sur son slug. Cette méthode peut être utilisée pour afficher les détails d'un trajet particulier.",
- *     @OA\Parameter(
- *         name="slug",
- *         in="path",
- *         required=true,
- *         description="Slug unique du trajet à récupérer",
- *         @OA\Schema(type="string")
- *     ),
- *     @OA\Response(
- *         response=200,
- *         description="Trajet récupéré avec succès",
- *         @OA\JsonContent(ref="#/components/schemas/TrajetResource")
- *     ),
- *     @OA\Response(
- *         response=404,
- *         description="Trajet non trouvé",
- *         @OA\JsonContent(
- *             @OA\Property(property="error", type="string", example="Trajet not found.")
- *         )
- *     )
- * )
- */
 
 
 	/**
@@ -121,6 +106,38 @@ class TrajetApiController extends Controller
 	 * @param string $slug
 	 * @return Response|TrajetResource
 	 */
+
+	/**
+	 * @OA\Get(
+	 *     path="/api/trajets/{slug}",
+	 *     tags={"Trajet"},
+	 *     summary="Récupérer un trajet avec son activité",
+	 *     description="Cette méthode permet de récupérer les détails d'un trajet, y compris les informations sur l'activité associée et le véhicule utilisé.",
+	 *     @OA\Parameter(
+	 *         name="slug",
+	 *         in="path",
+	 *         required=true,
+	 *         description="Slug du trajet",
+	 *         @OA\Schema(type="string")
+	 *     ),
+	 *     @OA\Response(
+	 *         response=200,
+	 *         description="Détails du trajet récupérés avec succès",
+	 *         @OA\JsonContent(ref="#/components/schemas/TrajetResource")
+	 *     ),
+	 *     @OA\Response(
+	 *         response=404,
+	 *         description="Trajet non trouvé",
+	 *         @OA\JsonContent(
+	 *             @OA\Property(property="message", type="string", example="Trajet non trouvé.")
+	 *         )
+	 *     ),
+	 *     security={
+	 *         {"bearerAuth": {}}
+	 *     }
+	 * )
+	 */
+
 	public function get(string $slug): Response|TrajetResource
 	{
 		if (!$trajet = Trajet::query()->firstWhere('slug', $slug)) {

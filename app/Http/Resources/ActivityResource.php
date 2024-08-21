@@ -22,11 +22,6 @@ use OpenApi\Annotations as OA;
  */
 class ActivityResource extends JsonResource
 {
-	/**
-	 * Transform the resource into an array.
-	 *
-	 * @return array<string, mixed>
-	 */
 	public function toArray(Request $request): array
 	{
 		return [
@@ -38,7 +33,8 @@ class ActivityResource extends JsonResource
 			'date' => formatDateBasedOnLocale($this->resource->date),
 			'time' => $this->resource->date->format('H\Hi'),
 			'program' => ProgramResource::collection($this->whenLoaded('program')),
-			'trajets' => TrajetResource::collection($this->whenLoaded('trajets', $this->resource->trajets()->paginate(15)))
+			'trajets' => TrajetResource::collection($this->whenLoaded('trajets', $this->resource->trajets()->paginate(15))),
+			'reservations' => TrajetUserResource::collection($this->whenLoaded('reservations', $this->resource->reservations()->paginate(15)))
 		];
 	}
 }

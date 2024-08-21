@@ -2,11 +2,11 @@
 
 namespace App\Enums;
 
-use App\Traits\EnumValuesTrait;
+use App\Traits\EnumToolsTrait;
 
 enum ProgramTypeEnum: string
 {
-	use EnumValuesTrait;
+	use EnumToolsTrait;
 
 	case ORDINARY = 'Programme ordinaire';
 

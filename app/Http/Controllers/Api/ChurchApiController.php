@@ -15,7 +15,7 @@ class ChurchApiController extends Controller
 	 *
 	 * @OA\Get(
 	 *   path="/api/churches",
-	 *   tags={"Création de compte"},
+	 *   tags={"Liste des églises"},
 	 *   summary="Récupère la liste des églises et de leurs départements.",
 	 *   description="Elle est utilisée pour la création de compte.",
 	 *   @OA\Response(

@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Requests\Api;
+namespace App\Http\Requests\Api\Trips;
 
 use App\Decorators\ApiRequestDecorator;
 use App\Enums\TypeTrajetEnum;

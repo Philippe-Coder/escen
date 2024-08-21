@@ -10,6 +10,9 @@ use Illuminate\Database\Eloquent\Attributes\ScopedBy;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\{BelongsTo, BelongsToMany, HasMany};
 
+/**
+ * @property User $initiator
+ */
 #[ScopedBy(UserChurchDataOnly::class)]
 class Trajet extends Model
 {
@@ -41,5 +44,10 @@ class Trajet extends Model
 	public function vehicle(): BelongsTo
 	{
 		return $this->belongsTo(Vehicle::class);
+	}
+
+	public function initiator(): BelongsTo
+	{
+		return $this->belongsTo(User::class, 'user_id');
 	}
 }

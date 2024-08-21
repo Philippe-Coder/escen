@@ -77,10 +77,34 @@
                 }
             }
         },
+        "/api/activities/with-reservations": {
+            "get": {
+                "tags": [
+                    "Activities"
+                ],
+                "summary": "Liste des activités pour lesquelles des réservations ont été adressées à l'utilisateur",
+                "operationId": "b8ea30e96459d1c105202b2a21052926",
+                "responses": {
+                    "200": {
+                        "description": "Détails de l'activité",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ActivityResource"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Activité pas trouvé"
+                    }
+                }
+            }
+        },
         "/api/churches": {
             "get": {
                 "tags": [
-                    "Création de compte"
+                    "Liste des églises"
                 ],
                 "summary": "Récupère la liste des églises et de leurs départements.",
                 "description": "Elle est utilisée pour la création de compte.",
@@ -105,14 +129,68 @@
                 }
             }
         },
-        "/api/trajetUsers": {
+        "/api/trajets/{slug}": {
+            "get": {
+                "tags": [
+                    "Trajet"
+                ],
+                "summary": "Récupérer un trajet avec son activité",
+                "description": "Cette méthode permet de récupérer les détails d'un trajet, y compris les informations sur l'activité associée et le véhicule utilisé.",
+                "operationId": "4b62ee6bf8e77188725e94c425df1ee8",
+                "parameters": [
+                    {
+                        "name": "slug",
+                        "in": "path",
+                        "description": "Slug du trajet",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Détails du trajet récupérés avec succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/TrajetResource"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Trajet non trouvé",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Trajet non trouvé."
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/reservations": {
             "post": {
                 "tags": [
-                    "Trajets Utilisateurs"
+                    "Réservations"
                 ],
                 "summary": "Enregistre une demande de réservation pour un trajet",
                 "description": "Permet à un utilisateur de faire une demande de réservation pour un trajet spécifique.",
-                "operationId": "e9ab2b378a6a65bf96f890d08f2bc407",
+                "operationId": "b84aa49f4fac41532d3941e0b5f7d952",
                 "requestBody": {
                     "required": true,
                     "content": {
@@ -121,6 +199,11 @@
                                 "properties": {
                                     "trajetId": {
                                         "description": "ID du trajet pour la réservation",
+                                        "type": "integer",
+                                        "example": 1
+                                    },
+                                    "places": {
+                                        "description": "Le nombre de places désirées par l'utilisateur",
                                         "type": "integer",
                                         "example": 1
                                     }
@@ -179,7 +262,7 @@
         "/api/users/login": {
             "post": {
                 "tags": [
-                    "User"
+                    "Authentification"
                 ],
                 "summary": "Connecter un utilisateur",
                 "description": "Permet à un utilisateur de se connecter avec un numéro de téléphone et un mot de passe.",
@@ -257,7 +340,7 @@
         "/api/users/logout": {
             "post": {
                 "tags": [
-                    "User"
+                    "Authentification"
                 ],
                 "summary": "Déconnecter l'utilisateur",
                 "description": "Permet à l'utilisateur de se déconnecter en supprimant tous les tokens.",
@@ -301,9 +384,9 @@
         "/api/users/update-device-token": {
             "post": {
                 "tags": [
-                    "User"
+                    "Authentification"
                 ],
-                "summary": "Mettre à jour le token de l'appareil",
+                "summary": "Mettre à jour le token FCM de l'appareil",
                 "description": "Permet de mettre à jour le token de l'appareil de l'utilisateur.",
                 "operationId": "2d052981fcaf4cb3b0c09c278d92c8a1",
                 "requestBody": {
@@ -361,7 +444,7 @@
         "/api/users/check-phone": {
             "post": {
                 "tags": [
-                    "User"
+                    "Authentification"
                 ],
                 "summary": "Vérifier si le numéro de téléphone existe",
                 "description": "Vérifie si le numéro de téléphone existe déjà dans le système.",
@@ -416,6 +499,91 @@
                         }
                     }
                 }
+            }
+        },
+        "/api/users/update-password": {
+            "post": {
+                "tags": [
+                    "Authentification"
+                ],
+                "summary": "Mettre à jour le mot de passe de l'utilisateur",
+                "description": "Cette méthode permet de mettre à jour le mot de passe de l'utilisateur authentifié.",
+                "operationId": "a3fb72222af285113a0827f1ba837915",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "newPassword"
+                                ],
+                                "properties": {
+                                    "newPassword": {
+                                        "description": "Le nouveau mot de passe",
+                                        "type": "string",
+                                        "example": "NewSecurePassword123"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Mot de passe mis à jour avec succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Mot de passe mis à jour avec succès"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Données de validation incorrectes",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Le mot de passe ne respecte pas les règles de validation."
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Erreur du serveur",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Erreur lors de la mise à jour du mot de passe."
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
             }
         },
         "/api/notifications": {
@@ -548,6 +716,67 @@
                     }
                 }
             }
+        },
+        "/api/vehicles/index": {
+            "get": {
+                "tags": [
+                    "Véhicules"
+                ],
+                "summary": "Obtenir la liste des véhicules de l'utilisateur",
+                "description": "Retourne la liste des véhicules associés à l'utilisateur authentifié.",
+                "operationId": "66a1138d562e61f8398f5201bac80e06",
+                "responses": {
+                    "200": {
+                        "description": "Liste des véhicules récupérée avec succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/VehicleResource"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/vehicles/{slug}": {
+            "get": {
+                "tags": [
+                    "Véhicules"
+                ],
+                "summary": "Obtenir un véhicule spécifique",
+                "description": "Récupère un véhicule spécifique à partir de son slug.",
+                "operationId": "4acb656f5d9345c472d2ba2cdb37289e",
+                "parameters": [
+                    {
+                        "name": "slug",
+                        "in": "path",
+                        "description": "Slug du véhicule",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Véhicule récupéré avec succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/VehicleResource"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Véhicule non trouvé"
+                    }
+                }
+            }
         }
     },
     "components": {
@@ -651,40 +880,49 @@
                     },
                     "type": {
                         "type": "string",
-                        "example": "Educational"
+                        "example": "ordinaire"
                     }
                 },
                 "type": "object"
             },
             "TrajetResource": {
-                "title": "Modèle d'un Trajet",
-                "description": "Model representing a trajet (trip) within the application",
+                "title": "Trajet Resource",
+                "description": "Resource représentant un trajet",
                 "properties": {
-                    "departure": {
-                        "type": "string",
-                        "example": "Aéroport"
+                    "slug": {
+                        "description": "Identifiant unique du trajet",
+                        "type": "string"
+                    },
+                    "departureLong": {
+                        "description": "Longitude du point de départ",
+                        "type": "string"
+                    },
+                    "departureLat": {
+                        "description": "Latitude du point de départ",
+                        "type": "string"
                     },
                     "departureTime": {
+                        "description": "Heure de départ du trajet",
                         "type": "string",
-                        "format": "date-time",
-                        "example": "2024-08-25T14:30:00Z"
+                        "format": "date-time"
                     },
                     "places": {
-                        "type": "integer",
-                        "example": 4
+                        "description": "Nombre de places disponibles",
+                        "type": "integer"
                     },
                     "type": {
+                        "description": "Type de trajet (court ou long)",
                         "type": "string",
-                        "example": [
-                            "Aller",
-                            "Retour"
+                        "enum": [
+                            "short",
+                            "long"
                         ]
                     },
+                    "vehicle": {
+                        "$ref": "#/components/schemas/VehicleResource"
+                    },
                     "activity": {
-                        "type": "array",
-                        "items": {
-                            "$ref": "#/components/schemas/ActivityResource"
-                        }
+                        "$ref": "#/components/schemas/ActivityResource"
                     }
                 },
                 "type": "object"
@@ -787,6 +1025,53 @@
                     }
                 },
                 "type": "object"
+            },
+            "VehicleResource": {
+                "title": "Vehicle Resource",
+                "description": "Resource représentant un véhicule avec ses informations détaillées",
+                "properties": {
+                    "slug": {
+                        "description": "Identifiant unique du véhicule",
+                        "type": "string",
+                        "example": "642sdf42xs4d"
+                    },
+                    "brand": {
+                        "description": "Marque du véhicule",
+                        "type": "string",
+                        "example": "Toyota"
+                    },
+                    "model": {
+                        "description": "Modèle du véhicule",
+                        "type": "string",
+                        "example": "Corolla"
+                    },
+                    "immatriculation": {
+                        "description": "Numéro d'immatriculation du véhicule",
+                        "type": "string",
+                        "example": "AB-123-CD"
+                    },
+                    "color": {
+                        "description": "Couleur du véhicule",
+                        "type": "string",
+                        "example": "Noir"
+                    },
+                    "user": {
+                        "$ref": "#/components/schemas/UserResource"
+                    },
+                    "images": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/ImageResource"
+                        }
+                    },
+                    "createdAt": {
+                        "description": "Date de création du véhicule",
+                        "type": "string",
+                        "format": "date-time",
+                        "example": "2024-08-21T14:30:00Z"
+                    }
+                },
+                "type": "object"
             }
         }
     },
@@ -796,20 +1081,28 @@
             "description": "Activities"
         },
         {
-            "name": "Création de compte",
-            "description": "Création de compte"
+            "name": "Liste des églises",
+            "description": "Liste des églises"
         },
         {
-            "name": "Trajets Utilisateurs",
-            "description": "Trajets Utilisateurs"
+            "name": "Trajet",
+            "description": "Trajet"
         },
         {
-            "name": "User",
-            "description": "User"
+            "name": "Réservations",
+            "description": "Réservations"
+        },
+        {
+            "name": "Authentification",
+            "description": "Authentification"
         },
         {
             "name": "Notifications",
             "description": "Notifications"
+        },
+        {
+            "name": "Véhicules",
+            "description": "Véhicules"
         }
     ]
 }
