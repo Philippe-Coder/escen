@@ -1,7 +1,6 @@
 <?php
 
-use App\Http\Controllers\Api\{
-	ActivityApiController,
+use App\Http\Controllers\Api\{ActivityApiController,
 	ChurchApiController,
 	TrajetApiController,
 	TrajetUserApiController,
@@ -18,8 +17,6 @@ Route::middleware('set-api-locale')->group(function () {
 	Route::controller(UserApiController::class)->prefix('users')->group(function () {
 		Route::post('register', 'register');
 		Route::post('login', 'login');
-		Route::post('logout', 'logout');
-		Route::post('updateDeviceToken', 'updateDeviceToken');
 		Route::post('check-phone', 'checkPhoneNumber');
 	});
 
@@ -50,6 +47,11 @@ Route::middleware('set-api-locale')->group(function () {
 			Route::get('{slug}/read', 'markAsRead');
 			Route::get('read-all', 'markAllAsRead');
 			Route::get('delete-all', 'deleteAll');
+		});
+		Route::controller(UserApiController::class)->prefix('users')->group(function () {
+			Route::post('logout', 'logout');
+			Route::post('update-device-token', 'updateDeviceToken');
+			Route::post('update-password', 'updatePassWord');
 		});
 	});
 });

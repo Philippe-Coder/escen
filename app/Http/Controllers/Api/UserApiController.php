@@ -4,14 +4,16 @@ namespace App\Http\Controllers\Api;
 
 use App\Enums\{GenderEnum, TypeImageEnum, UserValidationStatutEnum};
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Api\UserApiRequest;
-use App\Http\Requests\Api\UserDeviceTokenUpdateRequest;
-use App\Http\Requests\Api\UserPhoneCheckRequest;
+use App\Http\Requests\Api\User\{PasswordUpdateApiRequest,
+	UserDeviceTokenUpdateApiRequest,
+	UserLoginApiRequest,
+	UserPhoneCheckApiRequest};
 use App\Http\Resources\UserResource;
 use App\Models\{Department, User};
 use App\Traits\File\FileManagementTrait;
 use Illuminate\Http\{Request, Response};
 use Illuminate\Support\Facades\{Hash};
+use Illuminate\Support\Str;
 use OpenApi\Annotations as OA;
 use Throwable;
 
@@ -66,9 +68,7 @@ class UserApiController extends Controller
 
 	public function register(Request $request): Response|UserResource
 	{
-		setAppLocale();
-
-		if (($validator = UserApiRequest::validate())->fails()) {
+		if (($validator = UserLoginApiRequest::validate())->fails()) {
 			return __422($validator->errors()->first());
 		}
 
@@ -79,7 +79,7 @@ class UserApiController extends Controller
 			 * @var User $user
 			 */
 			$user = User::query()->create([
-				'locale' => getUserLocale(),
+				'locale' => getApiUserLocale(),
 				'firstname' => $request->input('firstName'),
 				'lastname' => $request->input('lastName'),
 				'phone' => $request->input('phone'),
@@ -147,8 +147,6 @@ class UserApiController extends Controller
 
 	public function login(Request $request): Response|UserResource
 	{
-		setAppLocale();
-
 		$validator = validator($request->all(), [
 			'phone' => ['required'],
 			'password' => ['required'],
@@ -200,14 +198,15 @@ class UserApiController extends Controller
 	 */
 
 
-	public function logout(Request $request): Response
+	public function logout(): Response
 	{
 		/**
 		 * @var User $user
 		 */
-		$user = $request->user();
+		$user = request()->user();
+		$tokenId = Str::between(request()->header('Authorization'), ' ', '|');
 
-		$user->tokens()->delete();
+		$user->tokens()->find($tokenId)->delete();
 		return __200();
 	}
 
@@ -243,7 +242,7 @@ class UserApiController extends Controller
 
 	public function updateDeviceToken(Request $request): Response
 	{
-		if (UserDeviceTokenUpdateRequest::validate()->fails()) {
+		if (UserDeviceTokenUpdateApiRequest::validate()->fails()) {
 			return __422("Le token est obligatoire");
 		}
 
@@ -283,11 +282,20 @@ class UserApiController extends Controller
 	 */
 	public function checkPhoneNumber(): Response
 	{
-		setAppLocale();
-
-		if (UserPhoneCheckRequest::validate()->fails()) {
+		if (UserPhoneCheckApiRequest::validate()->fails()) {
 			return __200();
 		}
 		return __422("Ce numéro de téléphone existe déjà");
+	}
+
+	public function updatePassWord(): Response
+	{
+		if (($validator = PasswordUpdateApiRequest::validate())->fails()) {
+			return __422($validator->errors()->first());
+		}
+
+		request()->user()->update(['password' => Hash::make(request()->input('newPassword'))]);
+//		$this->logout();
+		return __200(__("Mot de passe mis à jour avec succès"));
 	}
 }

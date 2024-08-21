@@ -16,7 +16,7 @@ class VehicleController extends Controller
 {
     public function unverified(): View
     {
-        return view('vehicules.unverified')->with('vehicle', Vehicle::query()
+        return view('vehicles.unverified')->with('vehicle', Vehicle::query()
             ->whereNull('validated_at')
             ->with('images:type,imageable_id,imageable_type,image_path', 'user')
             ->get());
@@ -24,7 +24,7 @@ class VehicleController extends Controller
 
     public function verified(): View
     {
-        return view('vehicules.verified')
+        return view('vehicles.verified')
             ->with(
                 'vehicle',
                 Vehicle::query()
@@ -35,7 +35,7 @@ class VehicleController extends Controller
     }
     public function showValidation(Vehicle $vehicule): View
     {
-        return view('vehicules.validate')
+        return view('vehicles.validate')
             ->with('vehicule', $vehicule)
             ->with('images:type,imageable_id,imageable_type,image_path', 'user')
             ->with(

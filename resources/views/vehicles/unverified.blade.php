@@ -38,7 +38,7 @@
                                             style="display: flex; justify-content: space-around; align-items: center; flex-direction: row !important; flex-wrap: wrap;">
 
                                             <div class="btn btn-primary">
-                                                <a href="{{ route('vehicules.show-verification', $vehicule) }}">
+                                                <a href="{{ route('vehicles.show-verification', $vehicule) }}">
                                                     <i class="fas fa-check-circle text-white"></i>
                                                 </a>
                                             </div>

@@ -179,7 +179,7 @@ if (!function_exists('setAppLocale')) {
 	 */
 	function setAppLocale(mixed $request = null): void
 	{
-		$locale = getUserLocale()?->camelLowerName() ?? env('APP_FALLBACK_LOCALE');
+		$locale = getApiUserLocale()?->camelLowerName() ?? env('APP_FALLBACK_LOCALE');
 		app()->setLocale($locale);
 		request()->setLocale($locale);
 		$request?->setLocale($locale);
@@ -221,5 +221,12 @@ if (!function_exists('setAppLocaleForUser')) {
 	function setAppLocaleForUser(LocaleEnum|string $userLocale): void
 	{
 		app()->setLocale(is_string($userLocale) ? Str::lower($userLocale) : $userLocale->camelLowerName());
+	}
+}
+
+if (!function_exists('getApiUserLocale')) {
+	function getApiUserLocale(): LocaleEnum
+	{
+		return request()->header('Locale') === 'en' ? LocaleEnum::EN : LocaleEnum::FR;
 	}
 }

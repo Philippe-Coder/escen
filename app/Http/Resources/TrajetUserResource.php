@@ -2,9 +2,9 @@
 
 namespace App\Http\Resources;
 
-use App\Models\Activity;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
+use OpenApi\Annotations as OA;
 
 /**
  * @OA\Schema(
@@ -18,20 +18,18 @@ use Illuminate\Http\Resources\Json\JsonResource;
  *     @OA\Property( property="image", type="array", @OA\Items(ref="#/components/schemas/ImageResource")),
  * )
  */
-
-
 class TrajetUserResource extends JsonResource
 {
-    
-    public function toArray(Request $request): array
-    {
-        return [
-           'name' => $this->resource->name,
-           'activity'=> ActivityResource::collection($this->whenLoaded('activity')),
-           'status'=> $this->resource->status,
-           'places' => $this->resource->places,
-           'image' => ImageResource::collection($this->whenLoaded('image'))
-        ];
-    }
+
+	public function toArray(Request $request): array
+	{
+		return [
+			'name' => $this->resource->name,
+			'activity' => ActivityResource::collection($this->whenLoaded('activity')),
+			'status' => $this->resource->status,
+			'places' => $this->resource->places,
+			'image' => ImageResource::collection($this->whenLoaded('image'))
+		];
+	}
 
 }

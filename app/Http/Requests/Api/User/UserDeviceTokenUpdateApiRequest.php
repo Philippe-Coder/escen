@@ -1,11 +1,10 @@
 <?php
 
-namespace App\Http\Requests\Api;
+namespace App\Http\Requests\Api\User;
 
 use App\Decorators\ApiRequestDecorator;
-use App\Models\User;
 
-class UserPhoneCheckRequest extends ApiRequestDecorator
+class UserDeviceTokenUpdateApiRequest extends ApiRequestDecorator
 {
 
 	/**
@@ -14,7 +13,7 @@ class UserPhoneCheckRequest extends ApiRequestDecorator
 	public static function rules(): array
 	{
 		return [
-			'phone' => ['exists:' . User::class]
+			'deviceToken' => ['required']
 		];
 	}
 
