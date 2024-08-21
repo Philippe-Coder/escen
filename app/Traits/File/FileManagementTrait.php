@@ -64,7 +64,7 @@ trait FileManagementTrait
 		if ($file_name) {
 			$path = str(Storage::disk(static::$disk)->url($file_name));
 			if (app()->isLocal()) {
-				$path = $path->replace('localhost', '192.168.1.68:8000');
+				$path = $path->replace('localhost', '192.168.1.79:8000');
 			}
 			return $path;
 		}

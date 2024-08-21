@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Requests\Api;
+namespace App\Http\Requests\Api\Trips;
 
 use App\Decorators\ApiRequestDecorator;
 use App\Models\Trajet;
@@ -12,7 +12,8 @@ class TrajetUserApiRequest extends ApiRequestDecorator
 	{
 		return [
 			'trajetId' => ['required', 'exists:' . Trajet::class . ',slug'],
-			'places' => ['required', 'integer', 'min:1']
+			'vehiclePlaces' => ['required', 'numeric', 'integer'],
+			'places' => ['required', 'integer', 'min:1', 'max:' . request()->integer('vehiclePlaces')]
 		];
 	}
 
@@ -20,7 +21,8 @@ class TrajetUserApiRequest extends ApiRequestDecorator
 	{
 		return [
 			'trajetId' => __("le trajet concerné par la réservation"),
-			'places' => __("Le nombres de places")
+			'places' => __("Le nombres de places"),
+			'vehiclePlaces' => __("Le nombre de places disponibles")
 		];
 	}
 

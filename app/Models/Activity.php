@@ -5,13 +5,15 @@ namespace App\Models;
 use App\Models\Scopes\UserChurchDataOnly;
 use App\Traits\Routing\GenerateUniqueSlugTrait;
 use Illuminate\Database\Eloquent\{Attributes\ScopedBy, Collection, Model};
-use Illuminate\Database\Eloquent\Relations\{BelongsTo, HasMany, MorphMany};
+use Illuminate\Database\Eloquent\Relations\{BelongsTo, HasMany, HasManyThrough, MorphMany};
 
 /**
  * @property Program $program
  * @property Location $location
  * @property Collection<array-key, Trajet> $trajets
  * @property Collection<array-key, Image> $images
+ * @property Collection<array-key, TrajetUser> $reservations
+ * @property Collection<array-key, TrajetUser> $trajetUsers
  */
 #[ScopedBy(UserChurchDataOnly::class)]
 class Activity extends Model
@@ -56,6 +58,16 @@ class Activity extends Model
 	public function church(): BelongsTo
 	{
 		return $this->belongsTo(Church::class);
+	}
+
+	public function trajetUsers(): HasManyThrough
+	{
+		return $this->hasManyThrough(TrajetUser::class, Trajet::class);
+	}
+
+	public function reservations(): HasManyThrough
+	{
+		return $this->trajetUsers();
 	}
 
 }

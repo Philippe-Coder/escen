@@ -77,6 +77,30 @@
                 }
             }
         },
+        "/api/activities/with-reservations": {
+            "get": {
+                "tags": [
+                    "Activities"
+                ],
+                "summary": "Liste des activités pour lesquelles des réservations ont été adressées à l'utilisateur",
+                "operationId": "b8ea30e96459d1c105202b2a21052926",
+                "responses": {
+                    "200": {
+                        "description": "Détails de l'activité",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ActivityResource"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Activité pas trouvé"
+                    }
+                }
+            }
+        },
         "/api/churches": {
             "get": {
                 "tags": [
@@ -159,14 +183,14 @@
                 ]
             }
         },
-        "/api/trajetUsers": {
+        "/api/reservations": {
             "post": {
                 "tags": [
-                    "Trajets Utilisateurs"
+                    "Réservations"
                 ],
                 "summary": "Enregistre une demande de réservation pour un trajet",
                 "description": "Permet à un utilisateur de faire une demande de réservation pour un trajet spécifique.",
-                "operationId": "e9ab2b378a6a65bf96f890d08f2bc407",
+                "operationId": "b84aa49f4fac41532d3941e0b5f7d952",
                 "requestBody": {
                     "required": true,
                     "content": {
@@ -175,6 +199,11 @@
                                 "properties": {
                                     "trajetId": {
                                         "description": "ID du trajet pour la réservation",
+                                        "type": "integer",
+                                        "example": 1
+                                    },
+                                    "places": {
+                                        "description": "Le nombre de places désirées par l'utilisateur",
                                         "type": "integer",
                                         "example": 1
                                     }
@@ -1001,10 +1030,10 @@
                 "title": "Vehicle Resource",
                 "description": "Resource représentant un véhicule avec ses informations détaillées",
                 "properties": {
-                    "id": {
+                    "slug": {
                         "description": "Identifiant unique du véhicule",
-                        "type": "integer",
-                        "example": 1
+                        "type": "string",
+                        "example": "642sdf42xs4d"
                     },
                     "brand": {
                         "description": "Marque du véhicule",
@@ -1060,8 +1089,8 @@
             "description": "Trajet"
         },
         {
-            "name": "Trajets Utilisateurs",
-            "description": "Trajets Utilisateurs"
+            "name": "Réservations",
+            "description": "Réservations"
         },
         {
             "name": "Authentification",

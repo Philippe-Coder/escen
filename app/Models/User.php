@@ -88,9 +88,11 @@ class User extends Authenticatable
 
 	public function trajetUsers(): HasMany
 	{
-        return $this->hasMany(TrajetUser::class);
+		return $this->hasMany(TrajetUser::class);
 	}
 
-	
+	public function reservations(): HasMany
+	{
+		return $this->trajetUsers();
+	}
 }
-

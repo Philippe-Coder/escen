@@ -2,12 +2,12 @@
 
 namespace App\Enums;
 
-use App\Traits\EnumValuesTrait;
+use App\Traits\EnumToolsTrait;
 
 enum GenderEnum: string
 {
 
-	use EnumValuesTrait;
+	use EnumToolsTrait;
 
 	case MALE = "Masculin";
 

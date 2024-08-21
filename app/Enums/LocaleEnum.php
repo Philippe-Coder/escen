@@ -2,12 +2,12 @@
 
 namespace App\Enums;
 
-use App\Traits\EnumValuesTrait;
+use App\Traits\EnumToolsTrait;
 
 enum LocaleEnum: string
 {
 
-	use EnumValuesTrait;
+	use EnumToolsTrait;
 
 	case FR = "Français";
 
@@ -18,5 +18,10 @@ enum LocaleEnum: string
 		if ($case === LocaleEnum::EN)
 			return $case->value;
 		return 'French';
+	}
+
+	public static function tryFromAppLocale(string $locale): null|self
+	{
+		return $locale === 'en' ? self::EN : self::FR;
 	}
 }

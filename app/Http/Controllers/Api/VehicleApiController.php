@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api;
 
+use OpenApi\Annotations as OA;
 use App\Enums\{TypeImageEnum, TypeVehicleEnum};
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\VehicleApiRequest;
@@ -156,7 +157,7 @@ class VehicleApiController extends Controller
 
 	public function index(): AnonymousResourceCollection
 	{
-		return VehicleResource::collection(request()->user()->vehicles);
+		return VehicleResource::collection(request()->user()->vehicles()->with('images')->get());
 	}
 
 	/**

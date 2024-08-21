@@ -23,23 +23,27 @@ Route::middleware('set-api-locale')->group(function () {
 	Route::middleware('auth:sanctum')->group(function () {
 		Route::controller(ActivityApiController::class)->prefix('activities')->group(function () {
 			Route::get('', 'index');
-			Route::get('{slug}', 'get');
+//			Route::get('{slug}', 'get');
+			Route::get('with-reservations', 'withReservations');
 		});
 
 		Route::controller(VehicleApiController::class)->prefix('vehicles')->group(function () {
-			Route::post('store', 'store');
-			Route::get('index', 'index');
+			Route::post('', 'store');
+			Route::get('', 'index');
 			Route::get('{slug}', 'get');
 			Route::get('{slug}/trajets', 'getTrajets');
 		});
 
 		Route::controller(TrajetApiController::class)->prefix('trajets')->group(function () {
 			Route::post('', 'store');
+			Route::get('', 'index');
 			Route::get('{slug}', 'get');
 		});
 
-		Route::controller(TrajetUserApiController::class)->prefix('trajetUsers')->group(function () {
+		Route::controller(TrajetUserApiController::class)->prefix('reservations')->group(function () {
 			Route::post('', 'store');
+			Route::get('', 'index');
+			Route::patch('{slug}', 'update');
 		});
 
 		Route::controller(UserNotificationApiController::class)->prefix('notifications')->group(function () {

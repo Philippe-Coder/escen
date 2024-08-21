@@ -5,10 +5,10 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\ActivityResource;
 use App\Models\Activity;
-use App\Models\Trajet;
-use OpenApi\Annotations as OA;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\{Response};
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
+use OpenApi\Annotations as OA;
 
 class ActivityApiController extends Controller
 {
@@ -68,5 +68,34 @@ class ActivityApiController extends Controller
 		}
 
 		return new ActivityResource($activity->load('trajets'));
+	}
+
+
+	/**
+	 * @OA\Get(
+	 *     path="/api/activities/with-reservations",
+	 *     tags={"Activities"},
+	 *     summary="Liste des activités pour lesquelles des réservations ont été adressées à l'utilisateur",
+	 *     @OA\Response(
+	 *         response=200,
+	 *         description="Détails de l'activité",
+	 *         @OA\JsonContent(ref="#/components/schemas/ActivityResource")
+	 *     ),
+	 *     @OA\Response(
+	 *         response=500,
+	 *         description="Activité pas trouvé"
+	 *     )
+	 * )
+	 */
+	public function withReservations(): AnonymousResourceCollection
+	{
+		$activities = Activity::query()
+			->whereHas('reservations')
+			->with(
+				'reservations',
+				fn( $builder) => $builder->whereRelation('trajet', 'user_id', auth()->id())
+			)->get();
+
+		return ActivityResource::collection($activities);
 	}
 }

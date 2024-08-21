@@ -2,12 +2,12 @@
 
 namespace App\Enums;
 
-use App\Traits\EnumValuesTrait;
+use App\Traits\EnumToolsTrait;
 
 enum TypeTrajetEnum: string
 {
 
-    use EnumValuesTrait;
+    use EnumToolsTrait;
     
     case ONEWAY = 'Aller';
     case RETURN = 'Retour';
