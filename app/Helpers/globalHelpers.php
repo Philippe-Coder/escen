@@ -43,3 +43,14 @@ if (!function_exists('formatDatetimeBasedOnLocale')) {
 //		return $date->translatedFormat($format);
 	}
 }
+
+if (!function_exists('formatTimeBasedOnLocale')) {
+	function formatTimeBasedOnLocale(Carbon $date, string $format = 'H:i'): string
+	{
+		if (app()->getLocale() === 'en') {
+			$format = str($format)->replace('H:i', 'ha:i');
+		}
+		return formatDateBasedOnLocale($date, str($format)->before(' ')) . ' ' . $date->translatedFormat(str($format)->after(' '));
+//		return $date->translatedFormat($format);
+	}
+}

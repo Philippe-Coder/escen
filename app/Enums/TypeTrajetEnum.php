@@ -7,12 +7,9 @@ use App\Traits\EnumToolsTrait;
 enum TypeTrajetEnum: string
 {
 
-    use EnumToolsTrait;
-    
-    case ONEWAY = 'Aller';
-    case RETURN = 'Retour';
-    case ROUNDTRIP = 'Aller-Retour';
+	use EnumToolsTrait;
 
-
-    
+	case ONEWAY = 'Aller';
+	case RETURN = 'Retour';
+	case ROUND_TRIP = 'Aller-Retour';
 }

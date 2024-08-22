@@ -73,6 +73,15 @@ class TrajetUserApiController extends Controller
 			return __422($validator->errors()->first());
 		}
 
+		// Arrête de la procédure si l'utilisateur a déjà une demande non validée
+		if (TrajetUser::query()
+			->where('user_id', auth()->id())
+			->where('trajet_id', $request->input('trajet')->id)
+			->where('status', DemandeStatutEnum::PENDING->value)
+			->exists()) {
+			return __404('Vous avez déjà fait une demande de réservation pour ce trajet.');
+		}
+
 		try {
 			/**
 			 * @var TrajetUser $reservation
@@ -121,8 +130,10 @@ class TrajetUserApiController extends Controller
 		}
 
 		try {
+			// Application du statut à la demande
 			$reservation->update(['status' => $decision = $request->enum('status', DemandeStatutEnum::class)]);
 
+			// Notification du demandeur de la réservation
 			$trajet = $reservation->trajet;
 			($appliquant = $reservation->appliquant)
 				->notify(new TripIntegrationValidationNotification(
@@ -137,9 +148,23 @@ class TrajetUserApiController extends Controller
 					)
 				);
 
+			if ($decision === DemandeStatutEnum::ACCEPTED) {
+				if (!$trajet->getAttribute('has_chat'))
+					$trajet->update(['has_chat' => true]);
+
+				$trajet->update(['places' => $trajet->getAttribute('places') - $reservation->getAttribute('asked_places')]);
+			}
+
 		} catch (Throwable $exception) {
 			return __500($exception->getMessage());
 		}
 		return new TrajetUserResource($reservation);
+	}
+
+	public function cancel(string $slug)
+	{
+		if (!$reservation = TrajetUser::query()->firstWhere(['slug' => $slug])) {
+			return __404();
+		}
 	}
 }

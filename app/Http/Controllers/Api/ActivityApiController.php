@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\ActivityResource;
 use App\Models\Activity;
+use App\Models\Scopes\UserChurchDataOnly;
 use Illuminate\Http\{Response};
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use OpenApi\Annotations as OA;
@@ -100,13 +101,15 @@ class ActivityApiController extends Controller
 	 */
 	public function withReservations(): AnonymousResourceCollection
 	{
-		$activities = Activity::query()
+		$activities = (Activity::query()
+//			->withoutGlobalScope(UserChurchDataOnly::class)
 			->whereHas('reservations')
 			->with(
 				'reservations',
 				fn($builder) => $builder->whereRelation('trajet', 'user_id', auth()->id())
 			)
-			->withCount('reservations')->get();
+			->with('reservations.appliquant')
+			->withCount('reservations')->get());
 
 		return ActivityResource::collection($activities);
 	}

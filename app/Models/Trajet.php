@@ -24,7 +24,7 @@ class Trajet extends Model
 		'places' => 'integer',
 		'departure_time' => 'datetime',
 //		'departure_time' => ApiDateTimeCast::class,
-		'trajet' => TypeTrajetEnum::class,
+		'type' => TypeTrajetEnum::class,
 	];
 
 	public function activity(): BelongsTo

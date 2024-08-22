@@ -32,7 +32,8 @@ class TrajetUserResource extends JsonResource
 			'giver' => new UserResource($this->whenLoaded('giver', $this->resource->getGiver())),
 			'vehicle' => new VehicleResource($this->whenLoaded('vehicle')),
 			'trajet' => new TrajetResource($this->whenLoaded('trajet')),
-			'author' => new UserResource($this->whenLoaded('user'))
+			'author' => new UserResource($this->whenLoaded('user')),
+			'appliquant' => $this->whenLoaded('appliquant')
 		];
 	}
 

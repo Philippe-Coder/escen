@@ -21,7 +21,8 @@ class TrajetUser extends Pivot
 
 	protected $casts = [
 		'status' => DemandeStatutEnum::class,
-		'departure_time' => 'datetime'
+		'departure_time' => 'datetime',
+		'places' => 'integer'
 	];
 
 	public function appliquant(): BelongsTo

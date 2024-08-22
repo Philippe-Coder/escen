@@ -3,8 +3,10 @@
 namespace App\Http\Requests\Api\Trips;
 
 use App\Decorators\ApiRequestDecorator;
+use App\Enums\DemandeStatutEnum;
 use App\Models\Trajet;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class TrajetUserApiRequest extends ApiRequestDecorator
 {
@@ -13,7 +15,12 @@ class TrajetUserApiRequest extends ApiRequestDecorator
 		return [
 			'trajetId' => ['required', 'exists:' . Trajet::class . ',slug'],
 			'vehiclePlaces' => ['required', 'numeric', 'integer'],
-			'places' => ['required', 'integer', 'min:1', 'max:' . request()->integer('vehiclePlaces')]
+			'places' => [
+				'required',
+				'integer',
+				'min:1',
+				'max:' . request()->integer('vehiclePlaces')
+			]
 		];
 	}
 
