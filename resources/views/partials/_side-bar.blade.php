@@ -197,9 +197,15 @@
                             </li>
                             <li class="pc-item">
                                 <a class="pc-link" href="{{ route('vehicles.verified') }}">
-                                    {{ __('Liste des véhicules') }}
+                                    {{ __('Mes validations') }}
                                 </a>
                             </li>
+							<li class="pc-item">
+                                <a class="pc-link" href="{{ route('vehicles.temporally-rejected') }}">
+                                    {{ __('Demandes à corriger') }}
+                                </a>
+                            </li>
+							
                         </ul>
                     </li>
 

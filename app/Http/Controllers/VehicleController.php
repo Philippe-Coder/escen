@@ -33,6 +33,31 @@ class VehicleController extends Controller
                     ->get()
             );
     }
+     
+    public function temporallyRejected(): View
+	{
+		return view('vehicles.rejected')
+			->with('vehicles', Vehicle::query()
+				->with('images')
+				->where('status', VehicleValidationStatutEnum::TEMPORALLY_REFUSED)
+				->orderBy('validated_at')
+				->get()
+			);
+	}
+
+	public function categoricallyRejected(): View
+	{
+		return view('vehicles.rejected')
+			    ->with('vehicules', Vehicle::query()
+				->with('images')
+				->where('status', VehicleValidationStatutEnum::REFUSED)
+				->orderBy('validated_at')
+				->get()
+			);
+	}
+
+
+
     public function showValidation(Vehicle $vehicule): View
     {
         return view('vehicles.validate')
@@ -72,7 +97,7 @@ class VehicleController extends Controller
             ($user = $vehicule->user)->notify(new VehicleVerificationSuspendedNotification(Str::lower($user->locale->name)));
         }
 
-        return to_route('users.unverified')->with('success', __("L'identité de l'utilisateur a été " . $decision->value));
+        return to_route('vehicles.unverified')->with('success', __("Les informations du véhicules ont été " . $decision->value));
     }
 
 

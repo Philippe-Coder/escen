@@ -83,6 +83,7 @@ Route::middleware('set-locale')->group(function () {
 			Route::get('{vehicule}/details', 'show')->name('show');
 			Route::get('mes-validation', 'myValidations')->name('my-verifications');
 			Route::get('en-attente-de-correction', 'temporallyRejected')->name('temporally-rejected');
+			Route::get('catégoriquement rejetté', 'categoricallyRejected')->name('categorically-rejected');
 		});
 	});
 

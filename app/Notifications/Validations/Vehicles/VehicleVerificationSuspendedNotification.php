@@ -19,7 +19,7 @@ class VehicleVerificationSuspendedNotification extends FcmNotification
 		parent::__construct(
 			__("piece automobile suspendue", locale: $locale),
 			config("sentences.{$locale}-vehicle-suspended-notification-title"),
-			config("sentences.{$locale}-account-suspended-notification-content"),
+			config("sentences.{$locale}-vehicle-suspended-notification-content"),
 		);
 	}
 }

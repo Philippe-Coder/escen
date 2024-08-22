@@ -241,8 +241,8 @@
 
 @section('script')
     <script>
-        const validationText = "{!! getSentence('vehicle-validation-confirm-message') !!}";
-        const unValidationText = "{!! getSentence('vehicle-unValidation-confirm-message') !!}";
+        const validationText = "{!! getSentence("vehicle-validation-confirm-message") !!}";
+        const unValidationText = "{!! getSentence("vehicle-unValidation-confirm-message") !!}";
 
         let decisionInput = document.getElementById('decision');
         let decisionText = document.getElementById('decision-text');

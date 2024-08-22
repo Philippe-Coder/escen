@@ -21,6 +21,7 @@ class Vehicle extends Model
 
 	protected $casts = [
 		'type' => TypeVehicleEnum::class,
+		'validated_at' => 'datetime',
 		'places' => 'integer',
 		'status' => VehicleValidationStatutEnum::class
 	];
