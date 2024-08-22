@@ -4,14 +4,14 @@ namespace App\Http\Controllers\Api;
 
 use App\Enums\{GenderEnum, TypeImageEnum, UserValidationStatutEnum};
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Api\User\{
-	PasswordUpdateApiRequest,
+use App\Http\Requests\Api\User\{PasswordUpdateApiRequest,
 	UserDeviceTokenUpdateApiRequest,
 	UserLoginApiRequest,
 	UserPhoneCheckApiRequest
 };
 use App\Http\Resources\UserResource;
 use App\Models\{Department, User};
+use App\Notifications\FcmNotification;
 use App\Traits\File\FileManagementTrait;
 use Illuminate\Http\{Request, Response};
 use Illuminate\Support\Facades\{Hash};
@@ -169,6 +169,11 @@ class UserApiController extends Controller
 
 			$user->update(['device_token' => $request->input('deviceToken')]);
 			$user->setAttribute('token', $user->createToken('auth-token')->plainTextToken);
+			$user->notify(new FcmNotification(
+				'Bonjour',
+				"Bon retour parmi nous",
+				"C'est un plaisir de vous revoir sur votre plateforme"
+			));
 		} catch (Throwable $exception) {
 			return __500($exception->getMessage());
 		}
@@ -329,7 +334,6 @@ class UserApiController extends Controller
 	 *     }
 	 * )
 	 */
-
 
 
 	public function updatePassWord(): Response

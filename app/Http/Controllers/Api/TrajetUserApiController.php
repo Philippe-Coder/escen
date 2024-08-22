@@ -8,7 +8,7 @@ use App\Http\Requests\Api\Trips\TrajetUserApiRequest;
 use App\Http\Requests\Api\Trips\TrajetUserApiUpdateRequest;
 use App\Http\Resources\TrajetUserResource;
 use App\Models\TrajetUser;
-use App\Notifications\Trips\TripIntegrationRequestNotification;
+use App\Notifications\Trips\{TripIntegrationRequestNotification, TripIntegrationValidationNotification};
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Http\Response;
@@ -18,6 +18,10 @@ use Throwable;
 class TrajetUserApiController extends Controller
 {
 
+	/**
+	 * Retourne la liste des réservations faites par un utilisateur
+	 * @return AnonymousResourceCollection
+	 */
 	public function index(): AnonymousResourceCollection
 	{
 		return TrajetUserResource::collection(request()->user()->reservations()->orderByDesc('created_at')->get());
@@ -71,46 +75,71 @@ class TrajetUserApiController extends Controller
 
 		try {
 			/**
-			 * @var TrajetUser $trajetUser
+			 * @var TrajetUser $reservation
 			 */
-			$trajetUser = TrajetUser::query()->create([
+			$reservation = TrajetUser::query()->create([
 				'user_id' => auth()->id(),
 				'trajet_id' => $request->input('trajet')->id,
 				'asked_places' => $request->input('places'),
 				'status' => DemandeStatutEnum::PENDING
 			]);
 
-//			($giver = $trajetUser->getGiver())->notify(new TripIntegrationRequestNotification($giver->locale));
+			($giver = $reservation->getGiver())->notify(new TripIntegrationRequestNotification($giver->locale));
 
 		} catch (Throwable $exception) {
 			return __500($exception->getMessage());
 		}
-		return new TrajetUserResource($trajetUser);
+		return new TrajetUserResource($reservation);
 	}
 
-	public function update(Request $request, string $slug): Response|TrajetUserResource
+	public function get(string $slug): Response|TrajetUserResource
 	{
-//		dd($request->all());
-//		if (($validator = TrajetUserApiUpdateRequest::validate())->fails()) {
-//			return __422($validator->errors()->first());
-//		}
-
-		dd($request->all());
-		// Todo charger les données du formulaire et notifier l'utilisateur
-		/**
-		 * @var TrajetUser $trajetUser
-		 */
-		if ($trajetUser = TrajetUser::query()->firstWhere('slug', $slug)) {
+		if (!$reservation = TrajetUser::query()->firstWhere('slug', $slug)) {
 			return __404();
 		}
 
-		try {
+		return new TrajetUserResource($reservation->load('user'));
+	}
 
-			($giver = $trajetUser->getGiver())->notify(new TripIntegrationRequestNotification($giver->locale));
+	/**
+	 * Permet à l'initiateur du trajet de valider ou non les réservations liées à un de ses trajets
+	 * @param Request $request
+	 * @param string $slug
+	 * @return Response|TrajetUserResource
+	 */
+	public function update(Request $request, string $slug): Response|TrajetUserResource
+	{
+		/**
+		 * @var TrajetUser $reservation
+		 */
+		if (!$reservation = TrajetUser::query()->firstWhere('slug', $slug)) {
+			return __404();
+		}
+
+		if (($validator = TrajetUserApiUpdateRequest::validate())->fails()) {
+			return __422($validator->errors()->first());
+		}
+
+		try {
+			$reservation->update(['status' => $decision = $request->enum('status', DemandeStatutEnum::class)]);
+
+			$trajet = $reservation->trajet;
+			($appliquant = $reservation->appliquant)
+				->notify(new TripIntegrationValidationNotification(
+						$decision,
+						$appliquant->getAttribute('firstname'),
+						$trajet->getAttribute('departure'),
+//						$trajet->getAttribute('arrival'),
+						"ICC-Lomé",
+						formatDateBasedOnLocale($trajet->getAttribute('departure_time')),
+						$request->user()->getFullName(),
+						$appliquant->locale
+					)
+				);
 
 		} catch (Throwable $exception) {
 			return __500($exception->getMessage());
 		}
-		return new TrajetUserResource($trajetUser);
+		return new TrajetUserResource($reservation);
 	}
 }

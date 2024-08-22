@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\ActivityResource;
 use App\Models\Activity;
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\{Response};
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use OpenApi\Annotations as OA;
@@ -61,8 +60,20 @@ class ActivityApiController extends Controller
 	 */
 
 
-	public function get(string $slug): Response|ActivityResource
+	/**
+	 * À la base, cette route retourne une activité avec les propositions de trajets faites pour elle
+	 * @param string $slug
+	 * @return Response|ActivityResource|AnonymousResourceCollection
+	 */
+	public function get(string $slug): Response|ActivityResource|AnonymousResourceCollection
 	{
+		/**
+		 * Vu que les deux routes se superposent, je redirige sur l'autre si elle qui est sollicitée
+		 */
+		if ($slug === "with-reservations") {
+			return $this->withReservations();
+		}
+
 		if (!$activity = Activity::query()->firstWhere('slug', $slug)) {
 			return __404();
 		}
@@ -93,8 +104,9 @@ class ActivityApiController extends Controller
 			->whereHas('reservations')
 			->with(
 				'reservations',
-				fn( $builder) => $builder->whereRelation('trajet', 'user_id', auth()->id())
-			)->get();
+				fn($builder) => $builder->whereRelation('trajet', 'user_id', auth()->id())
+			)
+			->withCount('reservations')->get();
 
 		return ActivityResource::collection($activities);
 	}

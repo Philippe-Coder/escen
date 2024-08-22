@@ -22,7 +22,8 @@ class Trajet extends Model
 
 	protected $casts = [
 		'places' => 'integer',
-		'departure_time' => ApiDateTimeCast::class,
+		'departure_time' => 'datetime',
+//		'departure_time' => ApiDateTimeCast::class,
 		'trajet' => TypeTrajetEnum::class,
 	];
 

@@ -13,7 +13,7 @@ class TrajetUserApiUpdateRequest extends ApiRequestDecorator
 	public static function rules(): array
 	{
 		return [
-			'trajetId' => ['required', 'exists:' . Trajet::class . ',slug'],
+//			'trajetId' => ['required', 'exists:' . Trajet::class . ',slug'],
 			'status' => ['required', Rule::enum(DemandeStatutEnum::class)]
 		];
 	}
@@ -21,16 +21,14 @@ class TrajetUserApiUpdateRequest extends ApiRequestDecorator
 	public static function attributes(): array
 	{
 		return [
-			'trajetId' => __("le trajet concerné par la réservation"),
-			'places' => __("Le nombres de places")
+//			'trajetId' => __("le trajet concerné par la réservation"),
+			'status' => __("Votre décision")
 		];
 	}
 
 	public static function passedValidation(Request $request): void
 	{
-		$request->merge([
-			'reservation' => Trajet::query()->firstWhere('slug', $request->input('trajetId')),
-			'status' => $request->enum('status', DemandeStatutEnum::class)
-		]);
+		if($request->enum('status', DemandeStatutEnum::class) === DemandeStatutEnum::PENDING)
+			abort(422, __("Veuillez appliquer une décision valide"));
 	}
 }

@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Relations\Pivot;
 
 /**
  * @property User $appliquant
+ * @property User $user
  * @property Trajet $trajet
  */
 class TrajetUser extends Pivot
@@ -19,12 +20,13 @@ class TrajetUser extends Pivot
 	protected $guarded = ['slug', 'created_at', 'updated_at', 'id'];
 
 	protected $casts = [
-		'status' => DemandeStatutEnum::class
+		'status' => DemandeStatutEnum::class,
+		'departure_time' => 'datetime'
 	];
 
 	public function appliquant(): BelongsTo
 	{
-		return $this->belongsTo(User::class, 'user_id');
+		return $this->user();
 	}
 
 	public function trajet(): BelongsTo
@@ -34,7 +36,7 @@ class TrajetUser extends Pivot
 
 	public function user(): BelongsTo
 	{
-		return $this->appliquant();
+		return $this->belongsTo(User::class, 'user_id');
 	}
 
 	public function getGiver(): null|User

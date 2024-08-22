@@ -15,7 +15,7 @@ class TripIntegrationRequestNotification extends FcmNotification
 	public function __construct(LocaleEnum $locale)
 	{
 		parent::__construct(
-			__("demande de réservation", locale: $locale->camelLowerName()),
+			__("Demande de réservation", locale: $locale->camelLowerName()),
 			__("Nouvelle réservation reçue"),
 			getSentence("reservation-asking-message", $locale)
 		);

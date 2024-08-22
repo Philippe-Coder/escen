@@ -5,10 +5,10 @@ use App\Enums\LocaleEnum;
 use Carbon\Carbon;
 
 if (!function_exists('getSentence')) {
-	function getSentence(string $key, ?LocaleEnum $locale = null): null|string
+	function getSentence(string $key, ?LocaleEnum $locale = null): null|string|\Illuminate\Support\Stringable
 	{
 		if (!$locale) $locale = getApiUserLocale();
-		return config('sentences.' . $locale->camelLowerName() . '-' . $key);
+		return str(config('sentences.' . $locale->camelLowerName() . '-' . $key));
 	}
 }
 
@@ -30,5 +30,16 @@ if (!function_exists('formatDateBasedOnLocale')) {
 	function formatDateBasedOnLocale(Carbon $date, string $format = 'dS/m/Y'): string
 	{
 		return $date->translatedFormat($format);
+	}
+}
+
+if (!function_exists('formatDatetimeBasedOnLocale')) {
+	function formatDatetimeBasedOnLocale(Carbon $date, string $format = 'dS/m/Y H:i'): string
+	{
+		if (app()->getLocale() === 'en') {
+			$format = str($format)->replace('H:i', 'ha:i');
+		}
+		return formatDateBasedOnLocale($date, str($format)->before(' ')) . ' ' . $date->translatedFormat(str($format)->after(' '));
+//		return $date->translatedFormat($format);
 	}
 }

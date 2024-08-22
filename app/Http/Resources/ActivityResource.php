@@ -34,7 +34,8 @@ class ActivityResource extends JsonResource
 			'time' => $this->resource->date->format('H\Hi'),
 			'program' => ProgramResource::collection($this->whenLoaded('program')),
 			'trajets' => TrajetResource::collection($this->whenLoaded('trajets', $this->resource->trajets()->paginate(15))),
-			'reservations' => TrajetUserResource::collection($this->whenLoaded('reservations', $this->resource->reservations()->paginate(15)))
+			'reservations' => TrajetUserResource::collection($this->whenLoaded('reservations', $this->resource->reservations()->paginate(15))),
+			'reservationsCount' => $this->whenCounted('reservations_count')
 		];
 	}
 }

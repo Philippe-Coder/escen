@@ -23,7 +23,7 @@ Route::middleware('set-api-locale')->group(function () {
 	Route::middleware('auth:sanctum')->group(function () {
 		Route::controller(ActivityApiController::class)->prefix('activities')->group(function () {
 			Route::get('', 'index');
-//			Route::get('{slug}', 'get');
+			Route::get('{slug}', 'get');
 			Route::get('with-reservations', 'withReservations');
 		});
 
@@ -44,6 +44,7 @@ Route::middleware('set-api-locale')->group(function () {
 			Route::post('', 'store');
 			Route::get('', 'index');
 			Route::patch('{slug}', 'update');
+			Route::get('{slug}', 'get');
 		});
 
 		Route::controller(UserNotificationApiController::class)->prefix('notifications')->group(function () {

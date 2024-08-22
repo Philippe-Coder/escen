@@ -187,5 +187,8 @@
   "Votre département": "Your department",
   "Votre ancien mot de passe n'est pas correcte": "Your old password is incorrect",
   "Véhicules": "Vehicles",
-  "Véhicule": "Vehicle"
+  "Véhicule": "Vehicle",
+  "Réservation déclinée": "Booking declined",
+  "Réservation confirmée": "Booking confirmed",
+  "Demande de réservation": "Booking request"
 }
