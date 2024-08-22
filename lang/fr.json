@@ -173,7 +173,8 @@
   "Propriétaire ": "Propriétaire",
   "Validation des pieces de la voiture": "Certification des pièces automobiles",
   "Rejeter la demande de validation des pieces de la voiture": "Rejeter la certification des pièces automobiles",
-  "piece automobile validé": "Certification des pièces automobiles validé avec succès",
+  "Validation de pièces de véhicule": "Validation de pièces de véhicule",
+  "Certification des pièces automobiles validé avec succès": "Certification des pièces automobiles validé avec succès",
   "piece automobile suspendu": "Certification des pièces automobiles suspendue",
   "Ce numéro de téléphone existe déjà": "Ce numéro de téléphone existe déjà",
   "Mot de passe mis à jour avec succès": "Mot de passe mis à jour avec succès",
@@ -192,5 +193,9 @@
   "Date d'expiration": "Date d'expiration",
   "Réservation déclinée": "Réservation déclinée",
   "Réservation confirmée": "Réservation confirmée",
-  "Demande de réservation": "Demande de réservation"
+  "Demande de réservation": "Demande de réservation",
+  "Refusée": "Refusée",
+  "Aller": "Aller",
+  "Retour": "Retour",
+  "Aller-retour": "Aller-retour"
 }
