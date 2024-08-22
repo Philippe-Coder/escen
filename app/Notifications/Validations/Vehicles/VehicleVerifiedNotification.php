@@ -11,8 +11,8 @@ class VehicleVerifiedNotification extends FcmNotification
 
 
 		parent::__construct(
-			__('piece automobile validé', locale: $locale),
-			config("sentences.{$locale}-account-verified-notification-title"),
+			__('Validation de pièces de véhicule', locale: $locale),
+			config("sentences.{$locale}-vehicle-verified-notification-title"),
 			config("sentences.{$locale}-vehicle-verified-notification-content"),
 		);
 	}
