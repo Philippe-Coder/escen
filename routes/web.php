@@ -4,7 +4,8 @@ use App\Http\Controllers\{
 	ActivityController,
 	AdminController,
 	ChurchController,
-	DepartmentController,
+    DashboardController,
+    DepartmentController,
 	ProfileController,
 	ProgramController,
 	SetLocaleController,
@@ -49,9 +50,11 @@ Route::middleware('set-locale')->group(function () {
 			->parameter('programmes', 'program')
 			->names('programs');
 
-		Route::resource('eglises', ChurchController::class)
-			->parameter('eglises', 'church')
-			->names('churches');
+		Route::middleware(['admin'])->group(function () {
+			Route::resource('eglises', ChurchController::class)
+				->parameter('eglises', 'church')
+				->names('churches');
+		});
 
 		Route::resource('activites', ActivityController::class)
 			->parameter('activites', 'activity')
@@ -72,7 +75,6 @@ Route::middleware('set-locale')->group(function () {
 			Route::get('mes-validation', 'myValidations')->name('my-verifications');
 			Route::get('en-attente-de-correction', 'temporallyRejected')->name('temporally-rejected');
 			Route::get('catégoriquement rejetté', 'categoricallyRejected')->name('categorically-rejected');
-			
 		});
 
 		Route::controller(VehicleController::class)->prefix('vehicles')->name('vehicles.')->group(function () {
@@ -85,7 +87,13 @@ Route::middleware('set-locale')->group(function () {
 			Route::get('en-attente-de-correction', 'temporallyRejected')->name('temporally-rejected');
 			Route::get('catégoriquement rejetté', 'categoricallyRejected')->name('categorically-rejected');
 		});
+        
+		Route::post('dashboard', DashboardController::class)->name('dashboard
+		');
+
 	});
+
+
 
 
 	require __DIR__ . '/auth.php';
