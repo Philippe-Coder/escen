@@ -2,16 +2,17 @@
 
 namespace App\Models;
 
-use App\Casts\ApiDateTimeCast;
 use App\Enums\TypeTrajetEnum;
 use App\Models\Scopes\UserChurchDataOnly;
 use App\Traits\Routing\GenerateUniqueSlugTrait;
 use Illuminate\Database\Eloquent\Attributes\ScopedBy;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\{BelongsTo, BelongsToMany, HasMany};
 
 /**
  * @property User $initiator
+ * @property Collection<array-key, Message> $messages
  */
 #[ScopedBy(UserChurchDataOnly::class)]
 class Trajet extends Model
@@ -42,6 +43,11 @@ class Trajet extends Model
 		return $this->hasMany(TrajetUser::class);
 	}
 
+	public function reservations(): HasMany
+	{
+		return $this->trajetUsers();
+	}
+
 	public function vehicle(): BelongsTo
 	{
 		return $this->belongsTo(Vehicle::class);
@@ -50,5 +56,20 @@ class Trajet extends Model
 	public function initiator(): BelongsTo
 	{
 		return $this->belongsTo(User::class, 'user_id');
+	}
+
+	public function messages(): HasMany
+	{
+		return $this->hasMany(Message::class);
+	}
+
+	public function getLatitude(): float
+	{
+		return str($this->getAttribute('departure'))->before(',')->toFloat();
+	}
+
+	public function getLongitude(): float
+	{
+		return str($this->getAttribute('departure'))->after(',')->toFloat();
 	}
 }
