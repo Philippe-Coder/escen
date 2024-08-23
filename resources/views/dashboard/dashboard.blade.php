@@ -74,6 +74,16 @@ function formatDateBasedOnLocale(dateString, format) {
 		}, 2000);
 	});
 </script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        setTimeout(function() {
+            // Hide the loader
+            document.getElementById('loader').classList.add('d-none');
+            // Show the data
+            document.getElementById('vehicles-data').classList.remove('d-none');
+        }, 2000);
+    });
+</script>
  @endsection
 
 

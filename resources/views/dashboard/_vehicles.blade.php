@@ -1,4 +1,4 @@
-@php use App\Enums\TypeTrajetEnum;use Illuminate\Support\Facades\Storage; @endphp
+@php use App\Enums\TypeVehicleEnum;use Illuminate\Support\Facades\Storage; @endphp
 @php  @endphp
 <div class="col-md-6">
 	<div class="card">
@@ -17,7 +17,7 @@
 						role="tab"
 						aria-controls="analytics-tab-1-pane"
 						aria-selected="true"
-					>{{TypeTrajetEnum::ONEWAY->translated()}}
+					>{{TypeVehicleEnum::VOITURE->translated()}}
 					</button>
 				</li>
 				<li class="nav-item" role="presentation">
@@ -30,7 +30,7 @@
 						role="tab"
 						aria-controls="analytics-tab-2-pane"
 						aria-selected="false"
-					>{{TypeTrajetEnum::RETURN->translated()}}
+					>{{TypeVehicleEnum::MOTO->translated()}}
 					</button>
 				</li>
 				<li class="nav-item" role="presentation">
@@ -43,60 +43,59 @@
 						role="tab"
 						aria-controls="analytics-tab-3-pane"
 						aria-selected="false"
-					>{{TypeTrajetEnum::ROUND_TRIP->translated()}}
+					>{{TypeVehicleEnum::BUS->translated()}}
 					</button>
 				</li>
 			</ul>
 		</div>
 		<div class="tab-content" id="myTabContent">
 			{{-- Premier onglet	--}}
-			<div
-				class="tab-pane fade show active"
-				id="analytics-tab-1-pane"
-				role="tabpanel"
-				aria-labelledby="analytics-tab-1"
-				tabindex="0"
-			>
-				<div class="col-12 text-center my-5">
+			<div class="tab-pane fade show active" id="analytics-tab-1-pane" role="tabpanel" aria-labelledby="analytics-tab-1" tabindex="0">
+				<!-- Loader Section -->
+				<div id="loader" class="col-12 text-center my-5">
 					<button class="btn btn-primary lh-1" type="button" disabled>
 						<span class="spinner-border spinner-border-sm" role="status"></span>
 						{{ __("Loading") }}...
 					</button>
 				</div>
+			
+				<!-- Data Section -->
+				<div id="vehicles-data" class="d-none">
+					<ul class="list-group list-group-flush">
+						@foreach($vehicles as $vehicle)
+							<li class="list-group-item">
+								<div class="d-flex align-items-center">
+									<div class="flex-shrink-0">
+										<div class="avtar avtar-s border" data-bs-toggle="tooltip" data-bs-title="Vehicle Image" style="object-fit: cover">
+											@if($vehicle->images->isNotEmpty())
+												<img style="width: inherit; height: inherit" src="{{ Storage::url($vehicle->images->first()->image_path) }}" alt="{{ $vehicle->brand }}">
+											@else
+												<div class="avtar avtar-s border">{{ $vehicle->brand }}</div>
+											@endif
+										</div>
+									</div>
+									<div class="flex-grow-1 ms-3">
+										<div class="row g-1">
+											<div class="col-6">
+												<h6 class="mb-0">{{ $vehicle->brand }} {{ $vehicle->immatriculation }}</h6>
+												
+											</div>
+											<div class="col-6 text-end">
+												<p class="text-success mb-0">{{ __("En ") }}</p>
+											</div>
+										</div>
+									</div>
+								</div>
+							</li>
+						@endforeach
+					</ul>
+				</div>
 			</div>
+			
+			
 
 			{{-- Deuxième onglet	--}}
-			<div class="tab-pane fade" id="analytics-tab-2-pane" role="tabpanel" aria-labelledby="analytics-tab-2"
-					 tabindex="0">
-				<ul class="list-group list-group-flush">
-					@foreach($trajets as $trajet)
-						<li class="list-group-item">
-							<div class="d-flex align-items-center">
-								<div class="flex-shrink-0">
-									<div class="avtar avtar-s border" data-bs-toggle="tooltip" data-bs-title="143 Posts"
-											 style="object-fit: cover">
-										<img style="width: inherit; height: inherit"
-												 src="{{ Storage::url($trajet->activity->images->first()->image_path) }}">
-									</div>
-								</div>
-								<div class="flex-grow-1 ms-3">
-									<div class="row g-1">
-										<div class="col-6">
-											<h6 class="mb-0">{{ $trajet->initiator->getFullName() }}</h6>
-											<p class="text-muted mb-0"><small>{{ $trajet->activity->name }}</small></p>
-										</div>
-										<div class="col-6 text-end">
-											<h6 class="mb-1">{{ formatDateBasedOnLocale($trajet->created_at, 'dS M Y') }}</h6>
-											<p class="text-success mb-0">{{ __("Demandes") . ': '. $trajet->reservations->count() }}</p>
-										</div>
-									</div>
-								</div>
-							</div>
-						</li>
-					@endforeach
-				</ul>
-			</div>
-
+			
 			{{-- Troisième onglet	--}}
 			<div class="tab-pane fade" id="analytics-tab-3-pane" role="tabpanel" aria-labelledby="analytics-tab-3"
 					 tabindex="0">
