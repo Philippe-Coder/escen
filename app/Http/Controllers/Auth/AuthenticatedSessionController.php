@@ -8,6 +8,7 @@ use App\Models\User;
 use App\Providers\RouteServiceProvider;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Routing\Route;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
@@ -35,7 +36,7 @@ class AuthenticatedSessionController extends Controller
 		 */
 		$user = $request->user();
 
-		return redirect()->intended(RouteServiceProvider::HOME)->with('success', __('Ravi de vous revoir') . ' ' . $user->getFullName());
+		return redirect()->intended(route('dashboard'))->with('success', __('Ravi de vous revoir') . ' ' . $user->getFullName());
 	}
 
 	public function destroy(Request $request): RedirectResponse
