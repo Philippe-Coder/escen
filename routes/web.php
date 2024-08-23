@@ -1,11 +1,10 @@
 <?php
 
-use App\Http\Controllers\{
-	ActivityController,
+use App\Http\Controllers\{ActivityController,
 	AdminController,
 	ChurchController,
-    DashboardController,
-    DepartmentController,
+	DashboardController,
+	DepartmentController,
 	ProfileController,
 	ProgramController,
 	SetLocaleController,
@@ -35,9 +34,7 @@ Route::post('set-locale', SetLocaleController::class)->name('set-locale');
 
 Route::middleware('set-locale')->group(function () {
 
-	Route::get('/dashboard', function () {
-		return view('dashboard');
-	})->middleware(['auth', 'verified'])->name('dashboard');
+	Route::get('dashboard', DashboardController::class)->name('dashboard');
 
 	Route::middleware('auth')->group(function () {
 		Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
@@ -85,15 +82,10 @@ Route::middleware('set-locale')->group(function () {
 			Route::get('{vehicule}/details', 'show')->name('show');
 			Route::get('mes-validation', 'myValidations')->name('my-verifications');
 			Route::get('en-attente-de-correction', 'temporallyRejected')->name('temporally-rejected');
-			Route::get('catégoriquement rejetté', 'categoricallyRejected')->name('categorically-rejected');
+			Route::get('categoriquement-rejette', 'categoricallyRejected')->name('categorically-rejected');
 		});
-        
-		Route::post('dashboard', DashboardController::class)->name('dashboard
-		');
 
 	});
-
-
 
 
 	require __DIR__ . '/auth.php';
