@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Enums\DemandeStatutEnum;
 use App\Http\Controllers\Controller;
-use App\Http\Resources\ActivityResource;
+use App\Http\Resources\{ActivityResource, TrajetResource};
 use App\Models\Activity;
-use App\Models\Scopes\UserChurchDataOnly;
 use Illuminate\Http\{Response};
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use OpenApi\Annotations as OA;
@@ -66,7 +66,7 @@ class ActivityApiController extends Controller
 	 * @param string $slug
 	 * @return Response|ActivityResource|AnonymousResourceCollection
 	 */
-	public function get(string $slug): Response|ActivityResource|AnonymousResourceCollection
+	public function get(string $slug): Response|TrajetResource|AnonymousResourceCollection
 	{
 		/**
 		 * Vu que les deux routes se superposent, je redirige sur l'autre si elle qui est sollicitée
@@ -74,14 +74,15 @@ class ActivityApiController extends Controller
 		if ($slug === "with-reservations") {
 			return $this->withReservations();
 		}
-
+		/**
+		 * @var Activity $activity
+		 */
 		if (!$activity = Activity::query()->firstWhere('slug', $slug)) {
 			return __404();
 		}
 
-		return new ActivityResource($activity->load('trajets'));
+		return TrajetResource::collection($activity->trajets()->with('initiator')->get());
 	}
-
 
 	/**
 	 * @OA\Get(
@@ -101,15 +102,19 @@ class ActivityApiController extends Controller
 	 */
 	public function withReservations(): AnonymousResourceCollection
 	{
+
+		$callback = fn($builder) => $builder->whereRelation('trajet.initiator', 'id', auth()->id())->where('status', DemandeStatutEnum::PENDING);
+
 		$activities = (Activity::query()
-//			->withoutGlobalScope(UserChurchDataOnly::class)
-			->whereHas('reservations')
-			->with(
-				'reservations',
-				fn($builder) => $builder->whereRelation('trajet', 'user_id', auth()->id())
-			)
+			->whereHas('trajets', function ($builder) {
+				return $builder->where('user_id', auth()->id());
+			})
 			->with('reservations.appliquant')
-			->withCount('reservations')->get());
+			->with('reservations', $callback)
+			->with('church')
+			->withCount(['reservations' => $callback])
+			->get()
+		);
 
 		return ActivityResource::collection($activities);
 	}
