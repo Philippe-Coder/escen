@@ -2,12 +2,10 @@
 
 namespace App\Models;
 
-use App\Enums\LocaleEnum;
+use App\Enums\{LocaleEnum, TypeRoleEnum};
 use App\Traits\Routing\GenerateUniqueSlugTrait;
 use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\Relations\{BelongsTo, HasMany, HasOne};
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
@@ -16,6 +14,7 @@ use Illuminate\Notifications\Notifiable;
  * @property Department $department
  * @property Department $leadOf
  * @property Church $church
+ * @property Church $administratorOf
  */
 class Admin extends Authenticatable
 {
@@ -30,7 +29,7 @@ class Admin extends Authenticatable
 		'password',
 		'locale',
 		'department_id',
-        'church_id'
+		'church_id'
 	];
 
 	protected $hidden = [
@@ -40,7 +39,8 @@ class Admin extends Authenticatable
 
 	protected $casts = [
 		'email_verified_at' => 'datetime',
-		'locale' => LocaleEnum::class
+		'locale' => LocaleEnum::class,
+		'role' => TypeRoleEnum::class
 	];
 
 	public function getFullName(): string
@@ -58,6 +58,10 @@ class Admin extends Authenticatable
 		return $this->belongsTo(Department::class);
 	}
 
+	/**
+	 * Retourne la relation du département dont il est le responsable
+	 * @return HasOne
+	 */
 	public function leadOf(): HasOne
 	{
 		return $this->hasOne(Department::class, 'admin_id');
@@ -66,5 +70,14 @@ class Admin extends Authenticatable
 	public function church(): BelongsTo
 	{
 		return $this->belongsTo(Church::class);
+	}
+
+	/**
+	 * Retour la relation d'accès à l'église dont il est le pasteur
+	 * @return HasOne
+	 */
+	public function administratorOf(): HasOne
+	{
+		return $this->hasOne(Church::class);
 	}
 }

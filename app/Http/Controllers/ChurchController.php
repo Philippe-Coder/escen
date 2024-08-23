@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\ChurchRequest;
-use App\Models\{Admin, Church, User};
+use App\Models\{Admin, Church};
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
@@ -40,14 +40,25 @@ class ChurchController extends Controller
 	public function edit(Church $church): View
 	{
 		return view('churches.edit')
-			->with('responsables', Admin::all())
-			->with('church', $church);
+			->with('responsables', Admin::query()
+				->doesntHave('administratorOf')->get()
+			)->with('church', $church);
 	}
 
 	public function update(ChurchRequest $request, Church $church): RedirectResponse
 	{
+		$oldAdminId = $church->getAttribute('admin_id');
+
 		$church->update($request->all());
-		return to_route('churches.edit', $church)->with('success', __('Église modifiée avec succès'));
+
+//		dd($church, $church->isDirty('admin_id'));
+		// Si on a changé l'administrateur de l'église
+		if ($oldAdminId !== $newAdminId = $church->getAttribute('admin_id')) {
+			Admin::query()
+				->firstWhere('id', $newAdminId)
+				->update(['church_id' => $church->getAttribute('id')]);
+		}
+		return to_route('churches.show', $church)->with('success', __('Église modifiée avec succès'));
 	}
 
 	public function destroy(Church $church): RedirectResponse
