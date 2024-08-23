@@ -70,5 +70,15 @@ class Activity extends Model
 		return $this->trajetUsers();
 	}
 
+	public function getLongitude(): float
+	{
+		return str($this->getAttribute('maps_location'))->after(',')->toFloat();
+	}
+
+	public function getLatitude(): float
+	{
+		return str($this->getAttribute('maps_location'))->before(',')->toFloat();
+	}
+
 }
 

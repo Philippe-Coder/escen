@@ -52,9 +52,9 @@
 		</div>
 
 		<div class="form-group">
-			<x-forms.label :content="__('localisation GOOGLE MAP du lieu de tenu de l\'activité')" for="maps_location"/>
+			<x-forms.label :content="__('Coordonnées GOOGLE MAP du lieu de tenu de l\'activité')" for="maps_location"/>
 			<input class="form-control" name="maps_location" id="maps_location" placeholder="{{ __('https://...') }}"
-						 type="url" value="{{ old('maps_location', $activity->maps_location) }}">
+						 type="text" value="{{ old('maps_location', $activity->maps_location) }}">
 			<x-forms.error key="maps_location"/>
 		</div>
 

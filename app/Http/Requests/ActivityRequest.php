@@ -19,9 +19,9 @@ class ActivityRequest extends FormRequest
 			'program' => ['required', 'exists:programs,id'],
 			'content' => ['required'],
 			'location' => ['required'],
-			'maps_location' => ['required', 'url'],
-			'images' => ['required'],
-//			'date' => ['required']
+			'maps_location' => ['required'],
+			'images' => [$this->routeIs('activities.create') ? 'required' : 'nullable'],
+			'date' => ['required']
 		];
 	}
 
@@ -32,7 +32,7 @@ class ActivityRequest extends FormRequest
 			'program' => __("Le programme auquel est lié l'activité"),
 			'content' => __("Le contenu de l'activité"),
 			'location' => __("Le lieu de tenu de l'activité"),
-			'maps_location' => __("La géo-localisation de l'activité"),
+			'maps_location' => __("Les coordonnées de l'activité"),
 			'images' => __("Il faut au moins une image à l'activité"),
 			'date' => __("La date de tenue de l'activité")
 		];

@@ -1,13 +1,13 @@
 @extends('base', [
-	'title' => 'Modifier un programme',
-	'page_name' => 'Modifier un programme',
+	'title' => __("Modifier une activité"),
+	'page_name' => __("Modifier une activité"),
 	'breadcrumbs' => [
 		[
-			'text' => 'Programmes',
+			'text' => __('Activités'),
 			'url' => route('activities.index')
 		],
 		$activity->name,
-		'Modifier'
+		__('Modifier')
 	]
 ])
 

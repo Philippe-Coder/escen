@@ -16,11 +16,11 @@
 	<div class="card">
 		<div class="card-header text-end">
 			<a href="{{ route('activities.edit', $activity) }}" class="btn btn-primary">
-				Modifier
+				{{__('Modifier')}}
 			</a>
 
 			<button class="btn btn-danger" onclick="showDeleteModal('{{ route('activities.destroy', $activity  ) }}')">
-				Supprimer
+				{{__('Supprimer')}}
 			</button>
 		</div>
 
@@ -63,11 +63,11 @@
 		</div>
 		<div class="card-footer text-end">
 			<a href="{{ route('activities.edit', $activity) }}" class="btn btn-primary">
-				Modifier
+				{{__('Modifier')}}
 			</a>
 
 			<button class="btn btn-danger" onclick="showDeleteModal('{{ route('activities.destroy', $activity  ) }}')">
-				Supprimer
+				{{__('Supprimer')}}
 			</button>
 		</div>
 	</div>

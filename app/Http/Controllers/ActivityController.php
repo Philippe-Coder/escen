@@ -61,13 +61,21 @@ class ActivityController extends Controller
 	{
 		return view('activities.edit')
 			->with('programs', Program::all())
+			->with('oldNames', Activity::query()->pluck('name'))
 			->with('locations', Location::query()->pluck('name'))
 			->with('activity', $activity);
 	}
 
 	public function update(ActivityRequest $request, Activity $activity): RedirectResponse
 	{
-		$activity->update($request->all());
+//		dd($request->all());
+		$location = Location::query()->firstOrCreate(['name' => $request->input('location')]);
+
+		$activity->update([
+			...$request->all(),
+			'location_id' => $location->getAttribute('id'),
+		]);
+
 		return to_route('activities.show', $activity)->with('success', __('Activité mise à jour avec succès'));
 	}
 
