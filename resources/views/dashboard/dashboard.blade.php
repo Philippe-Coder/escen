@@ -14,6 +14,7 @@
 	<div class="col-12">
 		<div class="row">
 			@include('dashboard._trajets')
+			@include('dashboard._vehicles')
 		</div>
 	</div>
 @endsection
@@ -65,13 +66,12 @@ function formatDateBasedOnLocale(dateString, format) {
  </script>
  <script>
 	document.addEventListener('DOMContentLoaded', function() {
-		// Simulate loading time
 		setTimeout(function() {
 			// Hide the loader
 			document.getElementById('loader').classList.add('d-none');
 			// Show the data
 			document.getElementById('trajets-data').classList.remove('d-none');
-		}, 2000); // Adjust the time as needed (2000ms = 2 seconds)
+		}, 2000);
 	});
 </script>
  @endsection
