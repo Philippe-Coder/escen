@@ -22,8 +22,6 @@
 <link rel="stylesheet" href="{{asset('assets/css/style-preset.css') }}">
 <link rel="stylesheet" href="{{asset('assets/css/plugins/notifier.css') }}">
 
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css">
-
 <style>
 	.notifier-container {
 		z-index: 1051;

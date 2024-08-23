@@ -51,7 +51,6 @@ class ChurchController extends Controller
 
 		$church->update($request->all());
 
-//		dd($church, $church->isDirty('admin_id'));
 		// Si on a changé l'administrateur de l'église
 		if ($oldAdminId !== $newAdminId = $church->getAttribute('admin_id')) {
 			Admin::query()
@@ -63,9 +62,12 @@ class ChurchController extends Controller
 
 	public function destroy(Church $church): RedirectResponse
 	{
-		if ($church->programs->isNotEmpty()) {
+		if ($church->programs->isNotEmpty() or $church->getAttribute('id') == 1) {
 			return back()->with('warning', __(config('sentences.non-deletable-resource')));
 		}
+
+		// Ré-affection du responsable dans l'église de base qui ne peut être supprimée
+		$church->responsable->update(['church_id' => 1]);
 
 		$church->delete();
 		return back()->with('success', __('Église supprimée avec succès'));

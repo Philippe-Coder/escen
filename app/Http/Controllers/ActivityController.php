@@ -26,6 +26,7 @@ class ActivityController extends Controller
 			->with('defaultProgram', Program::query()->firstWhere('slug', request()->query('program'))?->getAttribute('id'))
 			->with('programs', Program::all())
 			->with('locations', Location::query()->pluck('name'))
+			->with('oldNames', Activity::query()->pluck('name'))
 			->with('activity', new Activity());
 	}
 

@@ -24,7 +24,7 @@ class ProgramController extends Controller
 		return view('programs.create')
 			->with('program', new Program())
 			->with('defaultChurch', Church::query()->firstWhere('slug', request()->query('church'))?->getAttribute('id'))
-			->with('churches', Church::all())
+			->with('oldData', Program::query()->select('name', 'theme')->get())
 			->with('types', ProgramTypeEnum::cases());
 	}
 

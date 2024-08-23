@@ -6,9 +6,9 @@
 <script src="{{ asset('assets/js/plugins/feather.min.js') }}"></script>
 <script src="{{ asset('assets/js/plugins/sweetalert2.all.min.js') }}"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
 <script src="{{ asset('assets/js/plugins/ckeditor/classic/ckeditor.js') }}"></script>
 <script src="{{ asset('assets/js/plugins/choices.min.js') }}"></script>
+<script src="{{ asset('assets/js/plugins/type-ahead.min.js') }}"></script>
 
 
 <script>layout_change('light');</script>
@@ -28,5 +28,18 @@
 
 <script>preset_change("preset-3");</script>
 
+<script>
+	function initTypeAheadInput(inputId, pluginData) {
+		let element = document.getElementById(inputId);
+		element.setAttribute('autocomplete', 'off');
+		let newTypeAheadElement = new TypeAhead(element, pluginData);
+		newTypeAheadElement.minLength = 1;
+		newTypeAheadElement.classNames = {
+			input: 'Typeahead-input',
+			hint: 'cursor',
+			selectable: 'Typeahead-selectable'
+		};
+	}
+</script>
 
 @yield('script')
