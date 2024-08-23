@@ -79,6 +79,4 @@ class Activity extends Model
 	{
 		return str($this->getAttribute('maps_location'))->before(',')->toFloat();
 	}
-
 }
-
