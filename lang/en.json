@@ -184,5 +184,12 @@
   "Ajouter un véhicule": "Add a vehicle",
   "Nom du propriétaire": "Owner's name",
   "Assurance rejetée": "Rejected insurance",
-  "Nombre de Rejets": "Number of rejections"
+  "Nombre de Rejets": "Number of rejections",
+  "Modifier une activité": "Edit an activity",
+  "La date de tenue de l'activité": "The date of the activity",
+  "Le programme auquel est lié l'activité": "The program to which the activity is linked",
+  "Le contenu de l'activité": "The content of the activity",
+  "Le lieu de tenu de l'activité": "The venue of the activity",
+  "La géo-localisation de l'activité": "The geolocation of the activity",
+  "Il faut au moins une image à l'activité": "At least one image is required for the activity"
 }

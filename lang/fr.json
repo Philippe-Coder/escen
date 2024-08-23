@@ -197,5 +197,12 @@
   "Refusée": "Refusée",
   "Aller": "Aller",
   "Retour": "Retour",
-  "Aller-retour": "Aller-retour"
+  "Aller-retour": "Aller-retour",
+  "Modifier une activité": "Modifier une activité",
+  "La date de tenue de l'activité": "La date de tenue de l'activité",
+  "Le programme auquel est lié l'activité": "Le programme auquel est lié l'activité",
+  "Le contenu de l'activité": "Le contenu de l'activité",
+  "Le lieu de tenu de l'activité": "Le lieu de tenu de l'activité",
+  "La géo-localisation de l'activité": "La géo-localisation de l'activité",
+  "Il faut au moins une image à l'activité": "Il faut au moins une image à l'activité"
 }
