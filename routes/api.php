@@ -49,9 +49,9 @@ Route::middleware('set-api-locale')->group(function () {
 
 		Route::controller(UserNotificationApiController::class)->prefix('notifications')->group(function () {
 			Route::get('', 'index');
-			Route::get('{slug}/read', 'markAsRead');
-			Route::get('read-all', 'markAllAsRead');
-			Route::get('delete-all', 'deleteAll');
+			Route::put('{slug}/read', 'markAsRead');
+			Route::put('', 'markAllAsRead');
+			Route::delete('', 'deleteAll');
 		});
 		Route::controller(UserApiController::class)->prefix('users')->group(function () {
 			Route::post('logout', 'logout');

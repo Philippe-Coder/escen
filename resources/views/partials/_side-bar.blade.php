@@ -50,13 +50,18 @@
 
 			<ul class="pc-navbar">
 
+				<li class="pc-item pc-caption">
+					<label>{{__("Tableau de bord")}}</label>
+				</li>
+
+
 				{{--	Dashboard	--}}
 				<li class="pc-item">
 					<a href="{{ route('dashboard') }}" class="pc-link">
 						<span class="pc-micon">
 							<svg class="pc-icon"> <use xlink:href="#custom-status-up"></use> </svg>
 						</span>
-						<span class="pc-mtext">{{__("Tableau de bord")}}</span>
+						<span class="pc-mtext">{{__("Aperçu général")}}</span>
 					</a>
 				</li>
 

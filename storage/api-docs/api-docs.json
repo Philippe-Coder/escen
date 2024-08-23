@@ -42,41 +42,6 @@
                 }
             }
         },
-        "/api/activities/{slug}": {
-            "get": {
-                "tags": [
-                    "Activities"
-                ],
-                "summary": "Obtenir une activité spécifique par son slug",
-                "operationId": "3b50fecbb7d1816132000701aaa4eb4b",
-                "parameters": [
-                    {
-                        "name": "slug",
-                        "in": "path",
-                        "description": "Slug de l'activité",
-                        "required": true,
-                        "schema": {
-                            "type": "string"
-                        }
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "Détails de l'activité",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ActivityResource"
-                                }
-                            }
-                        }
-                    },
-                    "404": {
-                        "description": "Activité pas trouvé"
-                    }
-                }
-            }
-        },
         "/api/activities/with-reservations": {
             "get": {
                 "tags": [
@@ -184,40 +149,6 @@
             }
         },
         "/api/reservations": {
-            "get": {
-                "tags": [
-                    "Réservations"
-                ],
-                "summary": "Obtenir la liste des réservations",
-                "description": "Renvoie une liste des réservations effectuées par l'utilisateur authentifié, classées par date de création dans l'ordre décroissant.",
-                "operationId": "getReservations",
-                "responses": {
-                    "200": {
-                        "description": "Successful operation",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "array",
-                                    "items": {
-                                        "$ref": "#/components/schemas/TrajetUserResource"
-                                    }
-                                }
-                            }
-                        }
-                    },
-                    "401": {
-                        "description": "Unauthorized"
-                    },
-                    "500": {
-                        "description": "Internal Server Error"
-                    }
-                },
-                "security": [
-                    {
-                        "bearerAuth": []
-                    }
-                ]
-            },
             "post": {
                 "tags": [
                     "Réservations"
@@ -291,73 +222,6 @@
                         }
                     }
                 }
-            }
-        },
-        "/reservations/{slug}": {
-            "put": {
-                "tags": [
-                    "Réservations"
-                ],
-                "summary": "Mettre à jour une réservation",
-                "description": "Met à jour une réservation en fonction du slug fourni et notifie l'utilisateur.",
-                "operationId": "updateReservation",
-                "parameters": [
-                    {
-                        "name": "slug",
-                        "in": "path",
-                        "description": "Le slug de la réservation à mettre à jour",
-                        "required": true,
-                        "schema": {
-                            "type": "string"
-                        }
-                    }
-                ],
-                "requestBody": {
-                    "required": true,
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "properties": {
-                                    "proprieteExemple": {
-                                        "description": "Description de la propriété",
-                                        "type": "string"
-                                    },
-                                    "autrePropriete": {
-                                        "description": "Description d'une autre propriété",
-                                        "type": "integer"
-                                    }
-                                },
-                                "type": "object"
-                            }
-                        }
-                    }
-                },
-                "responses": {
-                    "200": {
-                        "description": "Opération réussie",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/TrajetUserResource"
-                                }
-                            }
-                        }
-                    },
-                    "404": {
-                        "description": "Réservation introuvable"
-                    },
-                    "422": {
-                        "description": "Erreur de validation"
-                    },
-                    "500": {
-                        "description": "Erreur interne du serveur"
-                    }
-                },
-                "security": [
-                    {
-                        "bearerAuth": []
-                    }
-                ]
             }
         },
         "/api/users/login": {
@@ -748,6 +612,38 @@
                         "description": "Erreur interne du serveur"
                     }
                 }
+            },
+            "put": {
+                "tags": [
+                    "Notifications"
+                ],
+                "summary": "Marquer toutes les notifications comme lues",
+                "description": "Marque toutes les notifications non lues de l'utilisateur comme lues.",
+                "operationId": "edc61eaec040ec49bfbd49c0eb8e9133",
+                "responses": {
+                    "200": {
+                        "description": "Toutes les notifications marquées comme lues avec succès"
+                    },
+                    "500": {
+                        "description": "Erreur interne du serveur"
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "Notifications"
+                ],
+                "summary": "Supprimer toutes les notifications",
+                "description": "Supprime toutes les notifications de l'utilisateur connecté.",
+                "operationId": "9f4367f1e8493abca20a0686d0bb05e6",
+                "responses": {
+                    "200": {
+                        "description": "Toutes les notifications supprimées avec succès"
+                    },
+                    "500": {
+                        "description": "Erreur interne du serveur"
+                    }
+                }
             }
         },
         "/api/notifications/{slug}/read": {
@@ -775,42 +671,6 @@
                     },
                     "404": {
                         "description": "Notification non trouvée"
-                    },
-                    "500": {
-                        "description": "Erreur interne du serveur"
-                    }
-                }
-            }
-        },
-        "/api/notifications/read-all": {
-            "put": {
-                "tags": [
-                    "Notifications"
-                ],
-                "summary": "Marquer toutes les notifications comme lues",
-                "description": "Marque toutes les notifications non lues de l'utilisateur comme lues.",
-                "operationId": "7e9558a8a01a5fb7d6f329a30f86df20",
-                "responses": {
-                    "200": {
-                        "description": "Toutes les notifications marquées comme lues avec succès"
-                    },
-                    "500": {
-                        "description": "Erreur interne du serveur"
-                    }
-                }
-            }
-        },
-        "/api/notifications/delete-all": {
-            "delete": {
-                "tags": [
-                    "Notifications"
-                ],
-                "summary": "Supprimer toutes les notifications",
-                "description": "Supprime toutes les notifications de l'utilisateur connecté.",
-                "operationId": "87c1460845270e5111f349be7d3eb8fc",
-                "responses": {
-                    "200": {
-                        "description": "Toutes les notifications supprimées avec succès"
                     },
                     "500": {
                         "description": "Erreur interne du serveur"
@@ -1054,6 +914,52 @@
                         "items": {
                             "$ref": "#/components/schemas/ImageResource"
                         }
+                    }
+                },
+                "type": "object"
+            },
+            "UserMiniResource": {
+                "title": "Modèle d'utilisateur",
+                "description": "Model représentant un utilisateur dans l'application",
+                "properties": {
+                    "lastName": {
+                        "type": "string",
+                        "example": "Dupont"
+                    },
+                    "firstName": {
+                        "type": "string",
+                        "example": "Jean"
+                    },
+                    "email": {
+                        "type": "string",
+                        "example": "jean.dupont@example.com"
+                    },
+                    "phone": {
+                        "type": "string",
+                        "example": "1234567890"
+                    },
+                    "locale": {
+                        "type": "string",
+                        "example": "fr"
+                    },
+                    "deviceToken": {
+                        "type": "string",
+                        "example": "some-device-token"
+                    },
+                    "church": {
+                        "$ref": "#/components/schemas/ChurchResource"
+                    },
+                    "department": {
+                        "$ref": "#/components/schemas/DepartmentResource"
+                    },
+                    "idCard": {
+                        "type": "string",
+                        "format": "url",
+                        "example": "https://example.com/path/to/idcard.jpg"
+                    },
+                    "token": {
+                        "type": "string",
+                        "example": "auth-token"
                     }
                 },
                 "type": "object"

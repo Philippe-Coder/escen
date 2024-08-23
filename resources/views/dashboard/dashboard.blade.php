@@ -11,9 +11,9 @@
 ])
 
 @section('content')
-
-	<div class="card ">
-hi
+	<div class="col-12">
+		<div class="row">
+			@include('dashboard._trajets')
+		</div>
 	</div>
-
 @endsection
