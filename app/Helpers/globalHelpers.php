@@ -27,7 +27,7 @@ if (!function_exists('formatDateForApi')) {
 }
 
 if (!function_exists('formatDateBasedOnLocale')) {
-	function formatDateBasedOnLocale(Carbon $date, string $format = 'dS/m/Y'): string
+	function formatDateBasedOnLocale(Carbon $date, string $format = 'dS M Y'): string
 	{
 		return $date->translatedFormat($format);
 	}

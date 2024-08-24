@@ -66,7 +66,7 @@
 				</li>
 
 				<li class="pc-item">
-					<a href="{{ route('trajets.index') }}" class="pc-link">
+					<a href="{{ route('trips.index') }}" class="pc-link">
 						<span class="pc-micon">
 							<i class="ph-duotone ph-arrows-in-cardinal f-18"></i>
 						</span>
