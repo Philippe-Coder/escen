@@ -36,7 +36,7 @@
 							<td class="text-center">
 								<span id="btnGroupDrop1" type="button" class=""
 											data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-									<i class="fas fa-ellipsis-h pointer-event"></i>
+									<i class="ph-duotone ph-dots-three-outline"></i>
 								</span>
 								<div class="dropdown-menu" aria-labelledby="btnGroupDrop1">
 									<x-show-dropdown-item route="{{ route('churches.show', $church) }}"/>
