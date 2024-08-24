@@ -14,7 +14,7 @@
                         <vehicle-card class="col-sm-6 col-xl-4" href="#">
                             <div class="card product-card">
                                 <div class="card-img-top position-relative">
-                                    <a href="">
+                                    <a href="{{ route('vehicles.show-verification', $vehicule) }}">
                                         <img src="{{ asset('assets/' . $vehicule->type->getImage()) }}"
                                             alt="{{ $vehicule->brand . ' ' . $vehicule->immatriculation }}"
                                             class="img-prod img-fluid lazyload"

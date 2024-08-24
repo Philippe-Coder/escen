@@ -1,48 +1,64 @@
 @extends('base', [
-	'title' => __("Détails d'un utilisateur"),
-	'page_name' => __("Détails d'un utilisateur"),
-	'breadcrumbs' => [
-        __("Utilisateurs") => [
-			'text' => __('Utilisateurs'),
-			'url' => route('users.verified')
-    ],
-		$user->getFullName(),
-		__('Détails')
-	]
+    'title' => __('Rejets catégoriques'),
+    'page_name' => __('Rejets catégoriques'),
+    'breadcrumbs' => [__('Rejets catégoriques'), __('Liste')],
 ])
 
 @section('content')
-
-	<div class="card ">
-		<div class="card-body row">
-			<div class="form-group col-md-6">
-				<x-forms.label :content="__('Nom & prénoms')" for="name" required="0"/>
-				<input class="form-control" name="name" id="name" placeholder="{{ __('') }}"
-							 value="{{ ( $user->GetFullName()) }}" readonly>
-				<x-forms.error key="name"/>
-			</div>
-
-			<div class="form-group col-md-6">
-				<x-forms.label :content="__('Department')" for="department_id" required="0"/>
-				<input class="form-control" name="department" id="department_id"
-							 value="{{ ( $user->department?->name ?? __('Non assigné')) }}" readonly>
-				<x-forms.error key="department"/>
-			</div>
-
-			<div class="form-group col-md-6">
-				<x-forms.label :content="__('Date de validation')" for="date" required="0"/>
-				<input class="form-control" name="date" id="date"
-							 value="{{ ( $user->validated_at->format(' j F Y ')) }}" readonly>
-				<x-forms.error key="date"/>
-			</div>
-
-			<div class="card-footer text-end">
-				<button class="btn btn-primary " data-pc-animate="blur" type="button" data-bs-toggle="modal"
-								data-bs-target="#decision-modal" onclick="validate();">
-					{{ __('Bannir') }}
-				</button>
+	<div class="card">
+		<div class="card-body">
+			<div class="dt-responsive">
+				<table id="data-table" class="table table-striped table-bordered nowrap">
+					<thead>
+					<tr>
+						<th>#</th>
+						<th>{{ __('Identité') }}</th>
+						<th>{{ __('Informations') }}</th>
+						<th>{{ __('Motifs') }}</th>
+						<th></th>
+					</tr>
+					</thead>
+					<tbody>
+					@foreach($vehicles as $key => $vehicle)
+						<tr>
+							<td class="text-wrap">{{ ++$key }}</td>
+							<td class="text-wrap">
+								<b>{{__('Nom du conducteur')}}</b>: {{ $vehicle->user->getFullName() }} <br>
+								
+							</td>
+							<td class="text-wrap">
+								<b>{{ __('Date de soumission') }}</b>: {{ $vehicle->created_at->translatedFormat('d-m-Y H:i') }} <br>
+								<b>{{__('Marque')}}</b>: {{ $vehicle->brand }} <br>
+								<b>{{__('Immatriculation')}}</b>: {{ $vehicle->immatriculation }} <br>
+							</td>
+							<td class="text-wrap">{{ $vehicle->user->motif }}</td>
+							<td class="text-center">
+								<a href="{{ route('vehicles.show-verification', $vehicle) }}" class="btn btn-primary">
+									{{ __('Détails') }}
+								</a>
+							</td>
+						</tr>
+					@endforeach
+					</tbody>
+					<tfoot>
+					<tr>
+						<th>#</th>
+						<th>{{ __('Identité') }}</th>
+						<th>{{ __('Informations') }}</th>
+						<th>{{ __('Motifs') }}</th>
+						<th></th>
+					</tr>
+					</tfoot>
+				</table>
 			</div>
 		</div>
 	</div>
+@endsection
 
+@section('script')
+	@include('partials._dt-scripts')
+@endsection
+
+@section('style')
+	<link rel="stylesheet" href="{{ asset('assets/css/plugins/dataTables.bootstrap5.min.css') }}">
 @endsection

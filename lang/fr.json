@@ -214,5 +214,7 @@
   "Showing": "Affichage de",
   "to": "à",
   "of": "sur",
-  "Aucune de disponible donnée à afficher ici": "Aucune de disponible donnée à afficher ici"
+  "Aucune de disponible donnée à afficher ici": "Aucune de disponible donnée à afficher ici",
+  "Véhicules en attente de validation": "Véhicules en attente de validation",
+  "Nom du conducteur": "Nom du conducteur"
 }

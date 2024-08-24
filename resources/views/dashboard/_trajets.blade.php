@@ -127,13 +127,12 @@
 		</div>
 
 		<div class="card-footer">
-			<div class="row g-2">
-				<div class="col-md-6">
+			<div class="row g-2 justify-content-center">
+				<div class="col-md-6 d-flex justify-content-center">
 					<div class="d-grid">
-						<button class="btn btn-primary d-grid"><span class="text-truncate w-100">
-								{{__("Voir tous les trajets")}}
-							</span>
-						</button>
+						<a href="{{ route('trips.index') }}" class="btn btn-primary d-grid"><span class="text-truncate w-100">
+							{{__("Voir tous les trajets")}}
+						</a></span>
 					</div>
 				</div>
 			</div>

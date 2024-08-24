@@ -47,8 +47,8 @@ class VehicleController extends Controller
 
 	public function categoricallyRejected(): View
 	{
-		return view('vehicles.rejected')
-			->with('vehicules', Vehicle::query()
+		return view('vehicles.show')
+			->with('vehicles', Vehicle::query()
 				->with('images')
 				->where('status', VehicleValidationStatutEnum::REFUSED)
 				->orderBy('validated_at')

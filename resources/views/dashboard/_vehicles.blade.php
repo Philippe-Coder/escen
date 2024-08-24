@@ -4,7 +4,7 @@
 	<div class="card">
 		<div class="card-body border-bottom pb-0">
 			<div class="d-flex align-items-center justify-content-between">
-				<h5 class="mb-0">{{__("Validation de véhicules")}}</h5>
+				<h5 class="mb-0">{{__("Véhicules en attente de validation")}}</h5>
 			</div>
 			<ul class="nav nav-tabs analytics-tab" id="myTab" role="tablist">
 				<li class="nav-item" role="presentation">
@@ -81,7 +81,7 @@
 												
 											</div>
 											<div class="col-6 text-end">
-												<p class="text-success mb-0">{{ __("En ") }}</p>
+												<p class="text-success mb-0">{{ __("En attente") }}</p>
 											</div>
 										</div>
 									</div>
@@ -108,19 +108,11 @@
 			</div>
 		</div>
 		<div class="card-footer">
-			<div class="row g-2">
-				<div class="col-md-6">
-					<div class="d-grid">
-						<button class="btn btn-outline-secondary d-grid"
-						><span class="text-truncate w-100">View all Transaction History</span></button
-						>
-					</div>
-				</div>
-				<div class="col-md-6">
-					<div class="d-grid">
-						<button class="btn btn-primary d-grid"><span class="text-truncate w-100">Create new Transaction</span>
-						</button>
-					</div>
+			<div class="row g-2 justify-content-center">
+				<div class="col-md-6 d-flex justify-content-center">
+					<a href="{{ route('vehicles.temporally-rejected', $vehicle) }}" class="btn btn-primary d-grid" ><span class="text-truncate w-100">
+							{{ __('Voir la liste des vehicules ') }}
+					</a></span>
 				</div>
 			</div>
 		</div>
