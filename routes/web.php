@@ -8,9 +8,9 @@ use App\Http\Controllers\{ActivityController,
 	ProfileController,
 	ProgramController,
 	SetLocaleController,
+	TrajetController,
 	UserController,
-	VehicleController
-};
+	VehicleController};
 use App\Models\User;
 use App\Notifications\Validations\Users\AccountVerificationSuspendedNotification;
 use Illuminate\Support\Facades\Route;
@@ -88,6 +88,10 @@ Route::middleware('set-locale')->group(function () {
 			Route::get('mes-validation', 'myValidations')->name('my-verifications');
 			Route::get('en-attente-de-correction', 'temporallyRejected')->name('temporally-rejected');
 			Route::get('categoriquement-rejette', 'categoricallyRejected')->name('categorically-rejected');
+		});
+
+		Route::controller(TrajetController::class)->prefix('trajets')->name('trajets.')->group(function () {
+			Route::get('', 'index')->name('index');
 		});
 
 	});
