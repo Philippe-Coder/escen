@@ -26,13 +26,6 @@
 									<i data-feather="user-check" class="prod-likes-icon"></i>
 								</div>
 							</div>
-							{{--<div class="btn-prod-cart card-body position-absolute end-0 bottom-0">
-								<div class="btn btn-warning">
-									<svg class="pc-icon">
-										<use xlink:href="#custom-bag"></use>
-									</svg>
-								</div>
-							</div>--}}
 						</div>
 						<div class="card-body">
 							<a href="{{ route('app-users.show', $user) }}">
