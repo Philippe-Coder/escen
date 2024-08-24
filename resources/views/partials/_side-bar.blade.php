@@ -242,6 +242,11 @@
 									{{ __('Demandes à corriger') }}
 								</a>
 							</li>
+							<li class="pc-item">
+								<a class="pc-link" href="{{ route('vehicles.categorically-rejected') }}">
+									{{ __('Rejets catégoriques') }}
+								</a>
+							</li>
 
 						</ul>
 					</li>

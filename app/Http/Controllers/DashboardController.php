@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Enums\TypeTrajetEnum;
+use App\Enums\VehicleValidationStatutEnum;
 use App\Models\Trajet;
 use App\Models\Vehicle;
 use Illuminate\Http\Response;
@@ -17,7 +18,7 @@ class DashboardController extends Controller
 	public function index(): View
 	{
 		$vehicles = Vehicle::query()
-			->whereNotNull('validated_at')
+            ->where('status', VehicleValidationStatutEnum::TEMPORALLY_REFUSED)
 			->with('images:imageable_id,imageable_type,image_path', 'user:name')
 			->orderByDesc('validated_at')
 			->limit(5)
