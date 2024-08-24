@@ -209,6 +209,10 @@
   "Aperçu général": "Aperçu général",
   "Trajets du jour": "Trajets du jour",
   "Désolé, une erreur inattendue est survenue": "Désolé, une erreur inattendue est survenue",
-  "Aucune donnée n'a été trouvée pour aujourd'hui" : "Aucune donnée n'a été trouvée pour aujourd'hui",
-  "Voir tous les trajets": "Voir tous les trajets"
+  "Aucune donnée n'a été trouvée pour aujourd'hui": "Aucune donnée n'a été trouvée pour aujourd'hui",
+  "Voir tous les trajets": "Voir tous les trajets",
+  "Showing": "Affichage de",
+  "to": "à",
+  "of": "sur",
+  "Aucune de disponible donnée à afficher ici": "Aucune de disponible donnée à afficher ici"
 }

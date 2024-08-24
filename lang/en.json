@@ -197,5 +197,9 @@
   "Trajets du jour": "Daily routes",
   "Désolé, une erreur inattendue est survenue": "Sorry, an unexpected error occurred",
   "Aucune donnée n'a été trouvée pour aujourd'hui": "No data found for today",
-  "Voir tous les trajets": "See all journeys"
+  "Voir tous les trajets": "See all journeys",
+  "Showing": "Showing",
+  "to": "to",
+  "of": "of",
+  "Aucune de disponible donnée à afficher ici": "None available data to display here"
 }
