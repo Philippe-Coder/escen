@@ -5,6 +5,7 @@ use App\Http\Controllers\{ActivityController,
 	ChurchController,
 	DashboardController,
 	DepartmentController,
+	MobileAppUserController,
 	ProfileController,
 	ProgramController,
 	SetLocaleController,
@@ -108,8 +109,12 @@ Route::middleware('set-locale')->group(function () {
 				->paginate(2)]);
 		})->name('paginator.test');
 
-	});
+		Route::controller(MobileAppUserController::class)->prefix('utilisateurs-mobile')->name('app-users.')->group(function () {
+			Route::get('', 'index')->name('index');
+			Route::get('{user}', 'show')->name('show');
+		});
 
+	});
 
 	require __DIR__ . '/auth.php';
 });

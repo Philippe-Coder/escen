@@ -74,6 +74,15 @@
 					</a>
 				</li>
 
+				<li class="pc-item">
+					<a href="{{ route('app-users.index') }}" class="pc-link">
+						<span class="pc-micon">
+							<i class="ph-duotone ph-users"></i>
+						</span>
+						<span class="pc-mtext">{{__("Utilisateurs")}}</span>
+					</a>
+				</li>
+
 				<li class="pc-item pc-caption">
 					<label>Structure</label>
 				</li>
