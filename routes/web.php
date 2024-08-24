@@ -21,7 +21,7 @@ Route::get('test', function () {
 	/**
 	 * @var User $user
 	 */
-	$user = User::query()->firstWhere('email', 'j.lewis@test.dev');
+	$user = User::query()->firstWhere('email', 'j.doe@test.dev');
 
 	$user->notify(new AccountVerificationSuspendedNotification(Str::lower($user->locale->name)));
 
@@ -34,7 +34,12 @@ Route::post('set-locale', SetLocaleController::class)->name('set-locale');
 
 Route::middleware('set-locale')->group(function () {
 
-	Route::get('dashboard', DashboardController::class)->name('dashboard');
+	Route::controller(DashboardController::class)->prefix('dashboard')->name('dashboard')->group(function () {
+		Route::get('', 'index');
+		Route::name(".")->group(function () {
+			Route::get('trajets/{type?}', 'trajets')->name('trajets');
+		});
+	});
 
 	Route::middleware('auth')->group(function () {
 		Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');

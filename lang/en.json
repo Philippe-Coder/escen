@@ -194,5 +194,8 @@
   "Il faut au moins une image à l'activité": "At least one image is required for the activity",
   "Tableau de bord": "Dashboard",
   "Aperçu général": "General overview",
-  "Trajets du jour": "Daily routes"
+  "Trajets du jour": "Daily routes",
+  "Désolé, une erreur inattendue est survenue": "Sorry, an unexpected error occurred",
+  "Aucune donnée n'a été trouvée pour aujourd'hui": "No data found for today",
+  "Voir tous les trajets": "See all journeys"
 }
