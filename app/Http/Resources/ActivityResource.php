@@ -23,7 +23,6 @@ class   ActivityResource extends JsonResource
 {
 	public function toArray(Request $request): array
 	{
-//		dd($this->resource);
 		return [
 			'slug' => $this->resource->slug,
 			'name' => $this->resource->name,
@@ -34,8 +33,8 @@ class   ActivityResource extends JsonResource
 			'date' => formatDateBasedOnLocale($this->resource->date),
 			'time' => $this->resource->date->format('H\Hi'),
 			'program' => ProgramResource::collection($this->whenLoaded('program')),
-			'trajets' => TrajetResource::collection($this->whenLoaded('trajets', $this->resource->trajets()->paginate(15))),
-			'reservations' => TrajetUserResource::collection($this->whenLoaded('reservations', $this->resource->reservations, [])),
+			'trajets' => TrajetResource::collection($this->whenLoaded('trajets')),
+			'reservations' => TrajetUserResource::collection($this->whenLoaded('reservations', default: [])),
 			'reservationsCount' => $this->whenCounted('reservations_count')
 		];
 	}
