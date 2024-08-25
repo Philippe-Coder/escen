@@ -3,10 +3,11 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Api\Trips\MessageApiRequest;
 use App\Http\Resources\MessageResource;
-use App\Models\Trajet;
+use App\Models\{Message, Trajet};
+use Illuminate\Http\{Request, Response};
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
-use Illuminate\Http\Response;
 
 class MessageApiController extends Controller
 {
@@ -31,5 +32,17 @@ class MessageApiController extends Controller
 			->orderByDesc('created_at')
 			->get()
 		);
+	}
+
+	public function store(Request $request): Response|MessageResource
+	{
+		if (($validator = MessageApiRequest::validate())->fails())
+			return __422($validator->errors()->first());
+
+		return new MessageResource(Message::query()->create([
+			'user_id' => auth()->id(),
+			'trajet_id' => $request->input('trajetId'),
+			'content' => $request->input('content'),
+		]));
 	}
 }

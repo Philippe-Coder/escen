@@ -8,9 +8,9 @@
 						{{--								<span class="badge bg-primary">Pro</span>--}}
 					</div>
 					<div class="text-center mt-3">
-						<div class="chat-avtar d-inline-flex mx-auto">
+						<div class="chat-avtar d-inline-flex mx-auto" data-lightbox="{{Storage::url($user->getProfilePicture())}}">
 							<img class="rounded-circle img-fluid wid-70" src="{{Storage::url($user->getProfilePicture())}}"
-									 alt="User image">
+									 alt="{{ $user->getFullName() }}-profile-image">
 						</div>
 						<h5 class="mb-0">{{ $user->getFullName() }}</h5>
 						<p class="text-muted text-sm">{{ $user->church->name }}</p>

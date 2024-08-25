@@ -24,7 +24,7 @@ Route::get('test', function () {
 	/**
 	 * @var User $user
 	 */
-	dd($user = User::query()->firstWhere('email', 'divorjudicael@gmail.com'));
+	($user = User::query()->firstWhere('email', 'j.lewis@test.dev'));
 
 	$user->notify(new AccountVerificationSuspendedNotification(Str::lower($user->locale->name)));
 

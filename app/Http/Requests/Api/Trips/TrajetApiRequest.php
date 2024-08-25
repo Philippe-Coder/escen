@@ -6,7 +6,6 @@ use App\Decorators\ApiRequestDecorator;
 use App\Enums\TypeTrajetEnum;
 use App\Models\Activity;
 use App\Models\Vehicle;
-use Carbon\Carbon;
 use Illuminate\Validation\Rule;
 
 class TrajetApiRequest extends ApiRequestDecorator
@@ -16,7 +15,7 @@ class TrajetApiRequest extends ApiRequestDecorator
 		return [
 			'departure' => ['required'],
 			'activityId' => ['required', 'exists:' . Activity::class . ',slug'],
-			'departureTime' => ['required', 'date_format'],
+			'departureTime' => ['required'],
 			'places' => ['required', 'integer', 'min:1'],
 			'type' => ['required', Rule::enum(TypeTrajetEnum::class)],
 			'vehicleId' => ['required', 'exists:' . Vehicle::class . ',id']
@@ -47,13 +46,19 @@ class TrajetApiRequest extends ApiRequestDecorator
 	public static function passedValidation($request): void
 	{
 		$activity = Activity::query()->firstWhere('slug', $request->input('activityId'));
-		$time = Carbon::createFromFormat('H:i', $request->input('departureTime'));
 
-		$date = $activity->getAttribute('date');
-		$date->setTime($time->hour, $time->minute);
+//		try {
+//			$time = Carbon::createFromFormat('Y-m-d\TH:i\Z', $request->input('departureTime'));
+//		} catch (Throwable) {
+//			abort(422, __("Le format de la date et l'heure de départ n'est pas correcte"));
+//		}
+//
+//		if ($time->isAfter($activity->getAttribute("created_at")))
+//			abort(422, __("La date de départ ne peut être après le début de l'activité"));
 
 		$request->merge([
-			'departureTime' => $date,
+			'departureTime' => today()->setHour(18)->set(30),
+//			'departureTime' => $time,
 			'activity' => $activity
 		]);
 	}

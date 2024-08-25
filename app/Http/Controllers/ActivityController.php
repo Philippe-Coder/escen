@@ -17,7 +17,11 @@ class ActivityController extends Controller
 
 	public function index(): View
 	{
-		return view('activities.index')->with('activities', Activity::query()->with('program')->get());
+		return view('activities.index')->with('activities', Activity::query()
+			->with('program')
+			->with('location')
+			->orderByDesc('date')
+			->get());
 	}
 
 	public function create(): View

@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\{ActivityApiController,
 	ChurchApiController,
+	MessageApiController,
 	TrajetApiController,
 	TrajetUserApiController,
 	UserApiController,
@@ -54,10 +55,16 @@ Route::middleware('set-api-locale')->group(function () {
 			Route::put('', 'markAllAsRead');
 			Route::delete('', 'deleteAll');
 		});
+
 		Route::controller(UserApiController::class)->prefix('users')->group(function () {
 			Route::post('logout', 'logout');
 			Route::post('update-device-token', 'updateDeviceToken');
 			Route::post('update-password', 'updatePassWord');
+		});
+
+		Route::controller(MessageApiController::class)->prefix('messages')->group(function () {
+			Route::get('{slug}', 'index');
+			Route::post('', 'store');
 		});
 	});
 });

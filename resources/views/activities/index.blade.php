@@ -1,3 +1,4 @@
+@php use Illuminate\Support\Str; @endphp
 @extends('base', [
 	'title' => __('Liste des activités'),
 	'page_name' => __('Liste des activités'),
@@ -21,7 +22,7 @@
 					<tr>
 						<th>#</th>
 						<th>{{ __('Nom') }}</th>
-						<th>{{ __('Lieu') }}</th>
+						<th>{{ __('Date et Lieu') }}</th>
 						<th>{{ __('Description') }}</th>
 						<th></th>
 					</tr>
@@ -31,8 +32,11 @@
 						<tr>
 							<td class="text-wrap">{{ ++$key }}</td>
 							<td class="text-wrap">{{ $activity->name }}</td>
-							<td class="text-wrap">{{ $activity->location->name }}</td>
-							<td class="text-wrap">{{ $activity->content }}</td>
+							<td class="text-wrap col-auto">
+								<b>{{__("Lieu")}}</b>: {{ $activity->location->name }} <br>
+								<b>{{__("Date")}}</b>: {{ formatDatetimeBasedOnLocale($activity->date) }}
+							</td>
+							<td class="text-wrap">{{ Str::limit($activity->content, 75) }}</td>
 							<td class="text-center">
 								<span id="btnGroupDrop1" type="button" data-bs-toggle="dropdown" aria-haspopup="true"
 											aria-expanded="false">
