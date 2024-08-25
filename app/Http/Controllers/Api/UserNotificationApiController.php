@@ -4,85 +4,84 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Mappers\NotificationListMapper;
-use App\Models\User;
 use Illuminate\Http\Response;
 use Illuminate\Notifications\DatabaseNotification;
+use OpenApi\Annotations as OA;
 
 class UserNotificationApiController extends Controller
 {
 	/**
- * @OA\Get(
- *     path="/api/notifications",
- *     tags={"Notifications"},
- *     summary="Récupère les notifications de l'utilisateur connecté",
- *     description="Récupère la liste des notifications de l'utilisateur connecté, regroupées par date.",
- *     @OA\Response(
- *         response=200,
- *         description="Liste des notifications récupérée avec succès",
- *         @OA\JsonContent(
- *             type="object",
- *             @OA\Property(property="data", type="array", @OA\Items(
- *                 type="object",
- *                 @OA\Property(property="date", type="string", example="2024-08-20"),
- *                 @OA\Property(property="notifications", type="array", @OA\Items(
- *                     type="object",
- *                     @OA\Property(property="data", type="string", example="Message de notification"),
- *                     @OA\Property(property="created_at", type="string", format="date-time", example="2024-08-20T14:30:00Z"),
- *                     @OA\Property(property="slug", type="string", example="notification-slug")
- *                 ))
- *             ))
- *         )
- *     ),
- *     @OA\Response(
- *         response=401,
- *         description="Non autorisé",
- *     ),
- *     @OA\Response(
- *         response=500,
- *         description="Erreur interne du serveur",
- *     )
- * )
- */
+	 * @OA\Get(
+	 *     path="/api/notifications",
+	 *     tags={"Notifications"},
+	 *     summary="Récupère les notifications de l'utilisateur connecté",
+	 *     description="Récupère la liste des notifications de l'utilisateur connecté, regroupées par date.",
+	 *     @OA\Response(
+	 *         response=200,
+	 *         description="Liste des notifications récupérée avec succès",
+	 *         @OA\JsonContent(
+	 *             type="object",
+	 *             @OA\Property(property="data", type="array", @OA\Items(
+	 *                 type="object",
+	 *                 @OA\Property(property="date", type="string", example="2024-08-20"),
+	 *                 @OA\Property(property="notifications", type="array", @OA\Items(
+	 *                     type="object",
+	 *                     @OA\Property(property="data", type="string", example="Message de notification"),
+	 *                     @OA\Property(property="created_at", type="string", format="date-time", example="2024-08-20T14:30:00Z"),
+	 *                     @OA\Property(property="slug", type="string", example="notification-slug")
+	 *                 ))
+	 *             ))
+	 *         )
+	 *     ),
+	 *     @OA\Response(
+	 *         response=401,
+	 *         description="Non autorisé",
+	 *     ),
+	 *     @OA\Response(
+	 *         response=500,
+	 *         description="Erreur interne du serveur",
+	 *     )
+	 * )
+	 */
 	public function index(): Response
 	{
-//		dd();
 		$data = request()->user()->notifications()->orderByDesc('created_at')
 			->get(['data', 'created_at', 'slug'])->
 			map(fn(DatabaseNotification $notification) => $notification->setAttribute('date', $notification->getAttribute('created_at')->format('Y-m-d')
 			))->groupBy('date');
 
 		return response([
-			'data' => (new NotificationListMapper($data, User::query()->find(12)->locale->camelLowerName()))->dailyNotifications
+			'data' => (new NotificationListMapper($data, app()->getLocale()))->dailyNotifications
 		]);
 	}
 
 	/**
- * @OA\Put(
- *     path="/api/notifications/{slug}/read",
- *     tags={"Notifications"},
- *     summary="Marquer une notification comme lue",
- *     description="Marque une notification spécifique comme lue en utilisant son slug.",
- *     @OA\Parameter(
- *         name="slug",
- *         in="path",
- *         required=true,
- *         description="Slug de la notification à marquer comme lue",
- *         @OA\Schema(type="string")
- *     ),
- *     @OA\Response(
- *         response=200,
- *         description="Notification marquée comme lue avec succès",
- *     ),
- *     @OA\Response(
- *         response=404,
- *         description="Notification non trouvée",
- *     ),
- *     @OA\Response(
- *         response=500,
- *         description="Erreur interne du serveur",
- *     )
- * )
- */
+	 * @OA\Put(
+	 *     path="/api/notifications/{slug}/read",
+	 *     tags={"Notifications"},
+	 *     summary="Marquer une notification comme lue",
+	 *     description="Marque une notification spécifique comme lue en utilisant son slug.",
+	 *     @OA\Parameter(
+	 *         name="slug",
+	 *         in="path",
+	 *         required=true,
+	 *         description="Slug de la notification à marquer comme lue",
+	 *         @OA\Schema(type="string")
+	 *     ),
+	 *     @OA\Response(
+	 *         response=200,
+	 *         description="Notification marquée comme lue avec succès",
+	 *     ),
+	 *     @OA\Response(
+	 *         response=404,
+	 *         description="Notification non trouvée",
+	 *     ),
+	 *     @OA\Response(
+	 *         response=500,
+	 *         description="Erreur interne du serveur",
+	 *     )
+	 * )
+	 */
 
 	public function markAsRead(string $slug): Response
 	{
@@ -91,21 +90,21 @@ class UserNotificationApiController extends Controller
 	}
 
 	/**
- * @OA\Put(
- *     path="/api/notifications/read-all",
- *     tags={"Notifications"},
- *     summary="Marquer toutes les notifications comme lues",
- *     description="Marque toutes les notifications non lues de l'utilisateur comme lues.",
- *     @OA\Response(
- *         response=200,
- *         description="Toutes les notifications marquées comme lues avec succès",
- *     ),
- *     @OA\Response(
- *         response=500,
- *         description="Erreur interne du serveur",
- *     )
- * )
- */
+	 * @OA\Put(
+	 *     path="/api/notifications",
+	 *     tags={"Notifications"},
+	 *     summary="Marquer toutes les notifications comme lues",
+	 *     description="Marque toutes les notifications non lues de l'utilisateur comme lues.",
+	 *     @OA\Response(
+	 *         response=200,
+	 *         description="Toutes les notifications marquées comme lues avec succès",
+	 *     ),
+	 *     @OA\Response(
+	 *         response=500,
+	 *         description="Erreur interne du serveur",
+	 *     )
+	 * )
+	 */
 
 	public function markAllAsRead(): Response
 	{
@@ -114,21 +113,21 @@ class UserNotificationApiController extends Controller
 	}
 
 	/**
- * @OA\Delete(
- *     path="/api/notifications/delete-all",
- *     tags={"Notifications"},
- *     summary="Supprimer toutes les notifications",
- *     description="Supprime toutes les notifications de l'utilisateur connecté.",
- *     @OA\Response(
- *         response=200,
- *         description="Toutes les notifications supprimées avec succès",
- *     ),
- *     @OA\Response(
- *         response=500,
- *         description="Erreur interne du serveur",
- *     )
- * )
- */
+	 * @OA\Delete(
+	 *     path="/api/notifications",
+	 *     tags={"Notifications"},
+	 *     summary="Supprimer toutes les notifications",
+	 *     description="Supprime toutes les notifications de l'utilisateur connecté.",
+	 *     @OA\Response(
+	 *         response=200,
+	 *         description="Toutes les notifications supprimées avec succès",
+	 *     ),
+	 *     @OA\Response(
+	 *         response=500,
+	 *         description="Erreur interne du serveur",
+	 *     )
+	 * )
+	 */
 
 	public function deleteAll(): Response
 	{

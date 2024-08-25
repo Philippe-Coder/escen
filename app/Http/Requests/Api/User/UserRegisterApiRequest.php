@@ -3,8 +3,10 @@
 namespace App\Http\Requests\Api\User;
 
 use App\Decorators\ApiRequestDecorator;
+use App\Enums\GenderEnum;
+use Illuminate\Http\Request;
 
-class UserLoginApiRequest extends ApiRequestDecorator
+class UserRegisterApiRequest extends ApiRequestDecorator
 {
 	public static function rules(): array
 	{
@@ -14,7 +16,7 @@ class UserLoginApiRequest extends ApiRequestDecorator
 			'phone' => ['required', 'unique:users'],
 			'email' => ['nullable', 'email'],
 			'password' => ['required'],
-			// 'gender' => ['required', Rule::enum(GenderEnum::class)],
+			'gender' => ['required', 'in:m,f'],
 			'idCard' => ['required', 'image'],
 			'departmentId' => ['required', 'exists:departments,id'],
 			// 'deviceToken' => ['required']
@@ -40,5 +42,10 @@ class UserLoginApiRequest extends ApiRequestDecorator
 			'id_card' => __("Votre photo d'identité"),
 			'department_id' => __('Votre département'),
 		];
+	}
+
+	public static function passedValidation(Request $request): void
+	{
+		$request->merge(['gendre' => $request->input('gendre') === 'm' ? GenderEnum::MALE : GenderEnum::FEMALE]);
 	}
 }

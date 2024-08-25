@@ -4,7 +4,6 @@ namespace App\Http\Requests\Api\Trips;
 
 use App\Decorators\ApiRequestDecorator;
 use App\Enums\DemandeStatutEnum;
-use App\Models\Trajet;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
@@ -28,7 +27,7 @@ class TrajetUserApiUpdateRequest extends ApiRequestDecorator
 
 	public static function passedValidation(Request $request): void
 	{
-		if($request->enum('status', DemandeStatutEnum::class) === DemandeStatutEnum::PENDING)
+		if ($request->enum('status', DemandeStatutEnum::class) === DemandeStatutEnum::PENDING)
 			abort(422, __("Veuillez appliquer une décision valide"));
 	}
 }

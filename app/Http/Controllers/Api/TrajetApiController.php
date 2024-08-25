@@ -18,6 +18,7 @@ class TrajetApiController extends Controller
 
 	public function index(): AnonymousResourceCollection
 	{
+		dd(Trajet::query()->with('reservations.appliquant')->get()->pluck('reservations'));
 		// Todo trouver une utilité à cette action
 		/**
 		 * @var User $user
@@ -87,6 +88,7 @@ class TrajetApiController extends Controller
 				'departure' => $request->input('departure'),
 				'departure_time' => $request->input('departureTime'),
 				'places' => $request->input('places'),
+				'given_places' => $request->input('places'),
 				'type' => $request->enum('type', TypeTrajetEnum::class),
 				'user_id' => auth()->id(),
 				'activity_id' => $request->input('activity')->id,

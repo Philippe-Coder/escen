@@ -28,8 +28,16 @@ final class SimpleNotification
 		if ($createdAt->isCurrentMinute()) {
 			$this->formattedDate = __("À l'instant");
 		} elseif ($createdAt->isCurrentHour()) {
-			$this->formattedDate = $createdAt->diffInMinutes();
+			$this->formattedDate = $this->formatMinute($createdAt->diffInMinutes(), $locale);
 		} else
 			$this->formattedDate = $createdAt->format('H:i');
+	}
+
+	private function formatMinute(int $duration, string $locale): string
+	{
+		if ($locale === 'en') {
+			return $duration . " minutes ago";
+		}
+		return "Il y a " . $duration . " minutes";
 	}
 }

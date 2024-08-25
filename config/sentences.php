@@ -6,6 +6,8 @@ return [
 	 */
 
 	"non-deletable-resource" => "Impossible de supprimer cette données car d'autres dépendent de son existence",
+	"fr-non-deletable-resource" => "Impossible de supprimer cette données car d'autres dépendent de son existence",
+	"en-non-deletable-resource" => "Impossible to delete this data because others depend on its existence",
 
 	// Langue Française
 	"fr-account-validation-confirm-message" => "Cela activera immédiatement le compte de l'utilisateur, lui permettant d'accéder à toutes les fonctionnalités de l'application mobile.",

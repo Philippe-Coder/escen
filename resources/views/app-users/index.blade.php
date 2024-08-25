@@ -12,7 +12,7 @@
 	@if($users->isNotEmpty())
 		<div class="row">
 			@foreach ($users as $user)
-				<div class="col-sm-6 col-xl-3">
+				<div class="col-sm-6 col-lg-6 col-xl-4">
 					<div class="card product-card">
 						<div class="card-img-top">
 							<a href="{{ route('app-users.show', $user) }}">
