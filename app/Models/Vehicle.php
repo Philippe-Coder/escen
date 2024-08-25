@@ -16,6 +16,11 @@ class Vehicle extends Model
 {
 
 	use GenerateUniqueSlugTrait;
+	protected $fillable = [
+        'brand',
+        'immatriculation',
+        'motif', 
+    ];
 
 	protected $guarded = ['id', 'slug', 'created_at', 'updated_at'];
 

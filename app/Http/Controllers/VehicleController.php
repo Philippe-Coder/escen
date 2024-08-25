@@ -34,39 +34,41 @@ class VehicleController extends Controller
 			);
 	}
 
+
 	public function temporallyRejected(): View
 	{
 		return view('vehicles.rejected')
-			->with('vehicles', Vehicle::query()
-				->with('images')
-				->where('status', VehicleValidationStatutEnum::TEMPORALLY_REFUSED)
-				->orderBy('validated_at')
-				->get()
+			->with(
+				'vehicles',
+				Vehicle::query()
+					->with('images')
+					->where('status', VehicleValidationStatutEnum::TEMPORALLY_REFUSED)
+					->orderBy('validated_at')
+					->get()
 			);
 	}
 
 	public function categoricallyRejected(): View
 	{
 		return view('vehicles.show')
-			->with('vehicles', Vehicle::query()
-				->with('images')
-				->where('status', VehicleValidationStatutEnum::REFUSED)
-				->orderBy('validated_at')
-				->get()
+			->with(
+				'vehicles',
+				Vehicle::query()
+					->with('images')
+					->where('status', VehicleValidationStatutEnum::REFUSED)
+					->orderBy('validated_at')
+					->get()
 			);
 	}
 
 
 	public function showValidation(Vehicle $vehicule): View
 	{
+		
 		return view('vehicles.validate')
 			->with('vehicule', $vehicule)
 			->with('images:type,imageable_id,imageable_type,image_path', 'user')
-			->with(
-				'types',
-				VehicleValidationStatutEnum::only([2, 3])
-
-			);
+			->with('types', VehicleValidationStatutEnum::only([2, 3]));
 	}
 
 	public function storeValidation(Request $request, Vehicle $vehicule): RedirectResponse

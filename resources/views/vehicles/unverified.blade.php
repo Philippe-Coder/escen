@@ -33,12 +33,12 @@
 								</h6>
 								<div class="btn-prod-cart card-body position-absolute end-0 bottom-0"
 										 style="display: flex; justify-content: space-around; align-items: center; flex-direction: row !important; flex-wrap: wrap;">
-
+										 <a href="{{ route('vehicles.show-verification', $vehicle) }}">
 									<div class="btn btn-primary">
-										<a href="{{ route('vehicles.show-verification', $vehicle) }}">
-											<i class="fas fa-check-circle text-white"></i>
-										</a>
+									   <i class="fas fa-check-circle text-white"></i>
+										
 									</div>
+								</a>
 
 								</div>
 							</div>

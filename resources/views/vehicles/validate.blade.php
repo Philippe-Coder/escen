@@ -176,7 +176,8 @@
                             </div>
                         </div>
                     </div>
-
+                    
+                    @if(session('ShowButton') === true)
                     <div class="card-footer">
                         <div class="row">
                             <div class="col-6">
@@ -194,8 +195,10 @@
                                             class="ph-duotone ph-circle-wavy-warning"></i>&nbsp;{{ __('Invalider') }}</button>
                                 </div>
                             </div>
+                            
                         </div>
                     </div>
+                    @endif
                 </div>
             </div>
         </div>

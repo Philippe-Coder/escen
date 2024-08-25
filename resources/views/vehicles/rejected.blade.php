@@ -5,8 +5,6 @@
 ])
 
 @section('content')
-{{-- Debug: dd() pour afficher les données --}}
-@dd($vehicles)
 	<div class="card">
 		<div class="card-body">
 			<div class="dt-responsive">
@@ -34,7 +32,7 @@
 								<b>{{__('Immatriculation')}}</b>: {{ $vehicle->immatriculation }} <br>
 
 							</td>
-							<td class="text-wrap">{{$vehicle->user->motif }}</td>
+							<td class="text-wrap">{{ $vehicle->motif }}</td>
 							<td class="text-center">
 								<a href="{{ route('vehicles.show-verification', $vehicle) }}" class="btn btn-primary">
 									{{ __('Détails') }}
