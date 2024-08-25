@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\TypeImageEnum;
 use App\Enums\TypeVehicleEnum;
 use App\Enums\VehicleValidationStatutEnum;
 use App\Traits\Routing\GenerateUniqueSlugTrait;
@@ -38,6 +39,11 @@ class Vehicle extends Model
 	public function images(): MorphMany
 	{
 		return $this->morphMany(Image::class, 'imageable');
+	}
+
+	public function getImage(): Model|Image
+	{
+		return $this->images()->firstWhere('type', TypeImageEnum::IMAGE);
 	}
 
 	public function trajets(): HasMany

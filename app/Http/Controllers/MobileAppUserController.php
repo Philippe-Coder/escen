@@ -18,6 +18,7 @@ class MobileAppUserController extends Controller
 
 	public function show(User $user): View
 	{
+		$user->load('images', 'trajets.activity.images');
 		return view('app-users.show', compact('user'));
 	}
 }
