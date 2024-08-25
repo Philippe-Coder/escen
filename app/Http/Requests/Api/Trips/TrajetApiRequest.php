@@ -16,7 +16,7 @@ class TrajetApiRequest extends ApiRequestDecorator
 		return [
 			'departure' => ['required'],
 			'activityId' => ['required', 'exists:' . Activity::class . ',slug'],
-			'departureTime' => ['required', 'date_format:H:i'],
+			'departureTime' => ['required', 'date_format'],
 			'places' => ['required', 'integer', 'min:1'],
 			'type' => ['required', Rule::enum(TypeTrajetEnum::class)],
 			'vehicleId' => ['required', 'exists:' . Vehicle::class . ',id']

@@ -17,6 +17,7 @@ use Laravel\Sanctum\HasApiTokens;
 
 /**
  * @property LocaleEnum $locale
+ * @property GenderEnum $gender
  * @property DatabaseNotificationCollection $notifications
  */
 #[ScopedBy(UserChurchDataOnly::class)]
@@ -94,5 +95,19 @@ class User extends Authenticatable
 	public function reservations(): HasMany
 	{
 		return $this->trajetUsers();
+	}
+
+	public function getProfilePicture(): null|string
+	{
+		return $this->images()->firstWhere('type', TypeImageEnum::IMAGE)?->getAttribute('image_path');
+	}
+
+	/**
+	 * Retourne la liste des propositions de trajet faites par l'utilisateur
+	 * @return HasMany
+	 */
+	public function propositions(): HasMany
+	{
+		return $this->hasMany(Trajet::class, 'user_id');
 	}
 }

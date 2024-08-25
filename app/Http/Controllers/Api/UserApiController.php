@@ -6,8 +6,8 @@ use App\Enums\{GenderEnum, TypeImageEnum, UserValidationStatutEnum};
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\User\{PasswordUpdateApiRequest,
 	UserDeviceTokenUpdateApiRequest,
-	UserLoginApiRequest,
-	UserPhoneCheckApiRequest
+	UserPhoneCheckApiRequest,
+	UserRegisterApiRequest
 };
 use App\Http\Resources\UserResource;
 use App\Models\{Department, User};
@@ -70,7 +70,7 @@ class UserApiController extends Controller
 
 	public function register(Request $request): Response|UserResource
 	{
-		if (($validator = UserLoginApiRequest::validate())->fails()) {
+		if (($validator = UserRegisterApiRequest::validate())->fails()) {
 			return __422($validator->errors()->first());
 		}
 
@@ -91,14 +91,18 @@ class UserApiController extends Controller
 				'church_id' => $churchId,
 				'device_token' => $request->input('deviceToken'),
 				'status' => UserValidationStatutEnum::PENDING,
-				'gender' => GenderEnum::MALE,
-				//				'gender' => $request->enum('gender', GenderEnum::class),
+				'gender' => $gender = $request->enum('gender', GenderEnum::class),
 				'can_update_profile' => false,
 			]);
 
 			$user->images()->create([
 				'image_path' => $this->storeFile($request, 'idCard', static::FOLDER),
 				'type' => TypeImageEnum::CNI
+			]);
+
+			$user->images()->create([
+				'image_path' => "user_profiles/default-{$gender->camelLowerName()}.jpg",
+				'type' => TypeImageEnum::IMAGE
 			]);
 
 			$user->setAttribute('token', $user->createToken('auth-token')->plainTextToken);
@@ -343,7 +347,7 @@ class UserApiController extends Controller
 		}
 
 		request()->user()->update(['password' => Hash::make(request()->input('newPassword'))]);
-		//		$this->logout();
+		$this->logout();
 		return __200(__("Mot de passe mis à jour avec succès"));
 	}
 }

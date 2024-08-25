@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\DemandeStatutEnum;
 use App\Enums\TypeTrajetEnum;
 use App\Models\Scopes\UserChurchDataOnly;
 use App\Traits\Routing\GenerateUniqueSlugTrait;
@@ -12,7 +13,9 @@ use Illuminate\Database\Eloquent\Relations\{BelongsTo, BelongsToMany, HasMany};
 
 /**
  * @property User $initiator
+ * @property Activity $activity
  * @property Collection<array-key, Message> $messages
+ * @property Collection<array-key, User> $participants
  */
 #[ScopedBy(UserChurchDataOnly::class)]
 class Trajet extends Model
@@ -23,6 +26,7 @@ class Trajet extends Model
 
 	protected $casts = [
 		'places' => 'integer',
+		'given_places' => 'integer',
 		'departure_time' => 'datetime',
 //		'departure_time' => ApiDateTimeCast::class,
 		'type' => TypeTrajetEnum::class,
@@ -61,6 +65,14 @@ class Trajet extends Model
 	public function messages(): HasMany
 	{
 		return $this->hasMany(Message::class);
+	}
+
+	public function getParticipants(): Collection
+	{
+		return $this->reservations()
+			->with('appliquant')
+			->where('status', DemandeStatutEnum::ACCEPTED)
+			->get();
 	}
 
 	public function getLatitude(): float

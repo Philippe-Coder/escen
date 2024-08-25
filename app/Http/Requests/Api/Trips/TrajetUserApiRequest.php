@@ -3,10 +3,8 @@
 namespace App\Http\Requests\Api\Trips;
 
 use App\Decorators\ApiRequestDecorator;
-use App\Enums\DemandeStatutEnum;
 use App\Models\Trajet;
 use Illuminate\Http\Request;
-use Illuminate\Validation\Rule;
 
 class TrajetUserApiRequest extends ApiRequestDecorator
 {
@@ -14,12 +12,12 @@ class TrajetUserApiRequest extends ApiRequestDecorator
 	{
 		return [
 			'trajetId' => ['required', 'exists:' . Trajet::class . ',slug'],
-			'vehiclePlaces' => ['required', 'numeric', 'integer'],
+//			'vehiclePlaces' => ['required', 'numeric', 'integer'],
 			'places' => [
 				'required',
-				'integer',
+//				'integer',
 				'min:1',
-				'max:' . request()->integer('vehiclePlaces')
+//				'max:' . request()->integer('vehiclePlaces')
 			]
 		];
 	}
@@ -35,8 +33,13 @@ class TrajetUserApiRequest extends ApiRequestDecorator
 
 	public static function passedValidation(Request $request): void
 	{
+		$trajet = Trajet::query()->firstWhere('slug', $request->input('trajetId'));
+		if ($trajet->getAttribute('places') < $request->input('places')) {
+			abort(422, __("Le nombre de place que vous demandé est trop élevé"));
+		}
+
 		$request->merge([
-			'trajet' => Trajet::query()->firstWhere('slug', $request->input('trajetId'))
+			'trajet' => $trajet
 		]);
 	}
 }

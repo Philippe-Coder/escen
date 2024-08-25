@@ -34,12 +34,12 @@ if (!function_exists('formatDateBasedOnLocale')) {
 }
 
 if (!function_exists('formatDatetimeBasedOnLocale')) {
-	function formatDatetimeBasedOnLocale(Carbon $date, string $format = 'dS/m/Y H:i'): string
+	function formatDatetimeBasedOnLocale(Carbon $date, string $format = 'dS M Y H:i'): string
 	{
 		if (app()->getLocale() === 'en') {
 			$format = str($format)->replace('H:i', 'ha:i');
 		}
-		return formatDateBasedOnLocale($date, str($format)->before(' ')) . ' ' . $date->translatedFormat(str($format)->after(' '));
+		return formatDateBasedOnLocale($date, str($format)->before(' ')) . ' ' . formatTimeBasedOnLocale($date, str($format)->after(' '));
 //		return $date->translatedFormat($format);
 	}
 }

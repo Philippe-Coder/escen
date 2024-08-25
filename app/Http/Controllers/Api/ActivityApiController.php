@@ -33,7 +33,13 @@ class ActivityApiController extends Controller
 	 */
 	public function index(): AnonymousResourceCollection
 	{
-		return ActivityResource::collection(Activity::query()->with('church')->orderByDesc('date')->get());
+		return ActivityResource::collection(Activity::query()
+			->with('church')
+			->without('reservations')
+//			->whereDate('date', '>=', today())
+			->orderByDesc('date')
+			->get()
+		);
 	}
 
 	/**
@@ -109,7 +115,7 @@ class ActivityApiController extends Controller
 			->whereHas('trajets', function ($builder) {
 				return $builder->where('user_id', auth()->id());
 			})
-			->with('reservations.appliquant')
+			->with(['reservations' => ['appliquant', 'initiator']])
 			->with('reservations', $callback)
 			->with('church')
 			->withCount(['reservations' => $callback])

@@ -1,4 +1,4 @@
-@php use Illuminate\Support\Facades\Storage; @endphp
+@php use App\Enums\GenderEnum;use Illuminate\Support\Facades\Storage; @endphp
 @extends('base', [
 	'title' => __('Liste des utilisateurs'),
 	'page_name' => __('Liste des utilisateurs'),
@@ -15,13 +15,13 @@
 				<li class="nav-item">
 					<a class="nav-link active" id="profile-tab-1" data-bs-toggle="tab" href="#profile-1" role="tab"
 						 aria-selected="true">
-						<i class="ti ti-user me-2"></i>Profile
+						<i class="ti ti-user me-2"></i>{{__("Profile")}}
 					</a>
 				</li>
 				<li class="nav-item">
 					<a class="nav-link" id="profile-tab-2" data-bs-toggle="tab" href="#profile-2" role="tab"
 						 aria-selected="true">
-						<i class="ti ti-file-text me-2"></i>Personal Details
+						<i class="ti ti-file-text me-2"></i>{{__("Trajets proposés")}}
 					</a>
 				</li>
 				<li class="nav-item">
@@ -58,7 +58,7 @@
 					<div class="card">
 						<div class="card-body position-relative">
 							<div class="position-absolute end-0 top-0 p-3">
-								<span class="badge bg-primary">Pro</span>
+								{{--								<span class="badge bg-primary">Pro</span>--}}
 							</div>
 							<div class="text-center mt-3">
 								<div class="chat-avtar d-inline-flex mx-auto">
@@ -70,143 +70,73 @@
 								<hr class="my-3 border border-secondary-subtle">
 								<div class="row g-3">
 									<div class="col-4">
-										<h5 class="mb-0">86</h5>
-										<small class="text-muted">Post</small>
+										<h5 class="mb-0">{{ $user->trajets()->count() }}</h5>
+										<small class="text-muted">{{__("Propositions de trajet")}}</small>
 									</div>
 									<div class="col-4 border border-top-0 border-bottom-0">
-										<h5 class="mb-0">40</h5>
-										<small class="text-muted">Project</small>
+										<h5 class="mb-0">{{ $user->reservations()->count() }}</h5>
+										<small class="text-muted">{{ __("Demandes de réservation") }}</small>
 									</div>
 									<div class="col-4">
-										<h5 class="mb-0">4.5K</h5>
-										<small class="text-muted">Members</small>
+										<h5 class="mb-0">4.5/5</h5>
+										<small class="text-muted">{{__("Score moyen")}}</small>
 									</div>
 								</div>
 								<hr class="my-3 border border-secondary-subtle">
 								<div class="d-inline-flex align-items-center justify-content-start w-100 mb-3">
 									<i class="ti ti-mail me-2"></i>
-									<p class="mb-0">anshan@gmail.com</p>
+									<p class="mb-0">{{ $user->email }}</p>
 								</div>
 								<div class="d-inline-flex align-items-center justify-content-start w-100 mb-3">
 									<i class="ti ti-phone me-2"></i>
-									<p class="mb-0">(+1-876) 8654 239 581</p>
-								</div>
-								<div class="d-inline-flex align-items-center justify-content-start w-100 mb-3">
-									<i class="ti ti-map-pin me-2"></i>
-									<p class="mb-0">New York</p>
-								</div>
-								<div class="d-inline-flex align-items-center justify-content-start w-100">
-									<i class="ti ti-link me-2"></i>
-									<a href="#" class="link-primary">
-										<p class="mb-0">https://anshan.dh.url</p>
-									</a>
+									<p class="mb-0">{{ $user->phone }}</p>
 								</div>
 							</div>
 						</div>
 					</div>
 					<div class="card">
 						<div class="card-header">
-							<h5>Skills</h5>
+							<h5>{{ __("Scores") }}</h5>
 						</div>
 						<div class="card-body">
 							<div class="row align-items-center mb-3">
-								<div class="col-sm-6 mb-2 mb-sm-0">
-									<p class="mb-0">Junior</p>
+								<div class="col-sm-6 col-md-5  mb-2 mb-sm-0">
+									<p class="mb-0">{{ __($user->gender === GenderEnum::MALE ? "Passager" : "Passagère") }}</p>
 								</div>
-								<div class="col-sm-6">
+								<div class="col-sm-6 col-md-auto">
 									<div class="d-flex align-items-center">
 										<div class="flex-grow-1 me-3">
-											<div class="progress progress-primary " style="height: 6px;">
-												<div class="progress-bar" style="width: 30%;"></div>
+											<div class="star">
+												<i class="fas fa-star text-warning"></i>
+												<i class="fas fa-star text-warning"></i>
+												<i class="fas fa-star text-warning"></i>
+												<i class="fas fa-star text-warning"></i>
+												<i class="fas fa-star-half-alt text-warning"></i>
 											</div>
 										</div>
 										<div class="flex-shrink-0">
-											<p class="mb-0 text-muted">30%</p>
+											<p class="mb-0 text-muted">80 votes</p>
 										</div>
 									</div>
 								</div>
 							</div>
 							<div class="row align-items-center mb-3">
-								<div class="col-sm-6 mb-2 mb-sm-0">
-									<p class="mb-0">UX Researcher</p>
+								<div class="col-sm-6 col-md-5 mb-2 mb-sm-0">
+									<p class="mb-0">{{__("Conducteur")}}</p>
 								</div>
-								<div class="col-sm-6">
+								<div class="col-sm-6 col-md-auto">
 									<div class="d-flex align-items-center">
 										<div class="flex-grow-1 me-3">
-											<div class="progress progress-primary " style="height: 6px;">
-												<div class="progress-bar" style="width: 80%;"></div>
+											<div class="star">
+												<i class="fas fa-star text-warning"></i>
+												<i class="fas fa-star text-warning"></i>
+												<i class="fas fa-star text-warning"></i>
+												<i class="fas fa-star text-warning"></i>
+												<i class="fas fa-star-half-alt text-warning"></i>
 											</div>
 										</div>
 										<div class="flex-shrink-0">
-											<p class="mb-0 text-muted">80%</p>
-										</div>
-									</div>
-								</div>
-							</div>
-							<div class="row align-items-center mb-3">
-								<div class="col-sm-6 mb-2 mb-sm-0">
-									<p class="mb-0">Wordpress</p>
-								</div>
-								<div class="col-sm-6">
-									<div class="d-flex align-items-center">
-										<div class="flex-grow-1 me-3">
-											<div class="progress progress-primary " style="height: 6px;">
-												<div class="progress-bar" style="width: 90%;"></div>
-											</div>
-										</div>
-										<div class="flex-shrink-0">
-											<p class="mb-0 text-muted">90%</p>
-										</div>
-									</div>
-								</div>
-							</div>
-							<div class="row align-items-center mb-3">
-								<div class="col-sm-6 mb-2 mb-sm-0">
-									<p class="mb-0">HTML</p>
-								</div>
-								<div class="col-sm-6">
-									<div class="d-flex align-items-center">
-										<div class="flex-grow-1 me-3">
-											<div class="progress progress-primary " style="height: 6px;">
-												<div class="progress-bar" style="width: 30%;"></div>
-											</div>
-										</div>
-										<div class="flex-shrink-0">
-											<p class="mb-0 text-muted">30%</p>
-										</div>
-									</div>
-								</div>
-							</div>
-							<div class="row align-items-center mb-3">
-								<div class="col-sm-6 mb-2 mb-sm-0">
-									<p class="mb-0">Graphic Design</p>
-								</div>
-								<div class="col-sm-6">
-									<div class="d-flex align-items-center">
-										<div class="flex-grow-1 me-3">
-											<div class="progress progress-primary " style="height: 6px;">
-												<div class="progress-bar" style="width: 95%;"></div>
-											</div>
-										</div>
-										<div class="flex-shrink-0">
-											<p class="mb-0 text-muted">95%</p>
-										</div>
-									</div>
-								</div>
-							</div>
-							<div class="row align-items-center">
-								<div class="col-sm-6 mb-2 mb-sm-0">
-									<p class="mb-0">Code Style</p>
-								</div>
-								<div class="col-sm-6">
-									<div class="d-flex align-items-center">
-										<div class="flex-grow-1 me-3">
-											<div class="progress progress-primary " style="height: 6px;">
-												<div class="progress-bar" style="width: 75%;"></div>
-											</div>
-										</div>
-										<div class="flex-shrink-0">
-											<p class="mb-0 text-muted">75%</p>
+											<p class="mb-0 text-muted">80 votes</p>
 										</div>
 									</div>
 								</div>
@@ -215,150 +145,92 @@
 					</div>
 				</div>
 				<div class="col-lg-8 col-xxl-9">
+					{{--	Informations personnelles	--}}
 					<div class="card">
 						<div class="card-header">
-							<h5>About me</h5>
-						</div>
-						<div class="card-body">
-							<p class="mb-0">Hello, I’m Anshan Handgun Creative Graphic Designer & User Experience Designer
-								based in Website, I create digital Products a more Beautiful and usable place. Morbid
-								accusant ipsum. Nam nec tellus at.</p>
-						</div>
-					</div>
-					<div class="card">
-						<div class="card-header">
-							<h5>Personal Details</h5>
+							<h5>{{__("Informations personnelles")}}</h5>
 						</div>
 						<div class="card-body">
 							<ul class="list-group list-group-flush">
 								<li class="list-group-item px-0 pt-0">
 									<div class="row">
-										<div class="col-md-6">
-											<p class="mb-1 text-muted">Full Name</p>
-											<p class="mb-0">Anshan Handgun</p>
+										<div class="col-md-6 mb-2 mb-md-0">
+											<p class="mb-1 text-muted">{{__("Nom et prénoms")}}</p>
+											<p class="mb-0">{{ $user->getFullName() }}</p>
 										</div>
-										<div class="col-md-6">
-											<p class="mb-1 text-muted">Father Name</p>
-											<p class="mb-0">Mr. Deepen Handgun</p>
-										</div>
-									</div>
-								</li>
-								<li class="list-group-item px-0">
-									<div class="row">
-										<div class="col-md-6">
-											<p class="mb-1 text-muted">Phone</p>
-											<p class="mb-0">(+1-876) 8654 239 581</p>
-										</div>
-										<div class="col-md-6">
-											<p class="mb-1 text-muted">Country</p>
-											<p class="mb-0">New York</p>
+										<div class="col-md-6 mb-2 mb-md-0">
+											<p class="mb-1 text-muted">{{__("Téléphone")}}</p>
+											<p class="mb-0">{{ $user->phone }}</p>
 										</div>
 									</div>
 								</li>
 								<li class="list-group-item px-0">
 									<div class="row">
-										<div class="col-md-6">
-											<p class="mb-1 text-muted">Email</p>
-											<p class="mb-0">anshan.dh81@gmail.com</p>
+										<div class="col-md-6 mb-2 mb-md-0">
+											<p class="mb-1 text-muted">{{ __("Adresse mail") }}</p>
+											<p class="mb-0">{{ $user->email }}</p>
 										</div>
-										<div class="col-md-6">
-											<p class="mb-1 text-muted">Zip Code</p>
-											<p class="mb-0">956 754</p>
-										</div>
-									</div>
-								</li>
-								<li class="list-group-item px-0 pb-0">
-									<p class="mb-1 text-muted">Address</p>
-									<p class="mb-0">Street 110-B Kalians Bag, Dewan, M.P. New York</p>
-								</li>
-							</ul>
-						</div>
-					</div>
-					<div class="card">
-						<div class="card-header">
-							<h5>Education</h5>
-						</div>
-						<div class="card-body">
-							<ul class="list-group list-group-flush">
-								<li class="list-group-item px-0 pt-0">
-									<div class="row">
-										<div class="col-md-6">
-											<p class="mb-1 text-muted">Master Degree (Year)</p>
-											<p class="mb-0">2014-2017</p>
-										</div>
-										<div class="col-md-6">
-											<p class="mb-1 text-muted">Institute</p>
-											<p class="mb-0">-</p>
-										</div>
-									</div>
-								</li>
-								<li class="list-group-item px-0">
-									<div class="row">
-										<div class="col-md-6">
-											<p class="mb-1 text-muted">Bachelor (Year)</p>
-											<p class="mb-0">2011-2013</p>
-										</div>
-										<div class="col-md-6">
-											<p class="mb-1 text-muted">Institute</p>
-											<p class="mb-0">Imperial College London</p>
-										</div>
-									</div>
-								</li>
-								<li class="list-group-item px-0 pb-0">
-									<div class="row">
-										<div class="col-md-6">
-											<p class="mb-1 text-muted">School (Year)</p>
-											<p class="mb-0">2009-2011</p>
-										</div>
-										<div class="col-md-6">
-											<p class="mb-1 text-muted">Institute</p>
-											<p class="mb-0">School of London, England</p>
+										<div class="col-md-6 mb-2 mb-md-0">
+											<p class="mb-1 text-muted">{{ __("Genre") }}</p>
+											<p class="mb-0">{{$user->gender->translated()}}</p>
 										</div>
 									</div>
 								</li>
 							</ul>
 						</div>
 					</div>
+
+					{{--  Églises  --}}
 					<div class="card">
 						<div class="card-header">
-							<h5>Employment</h5>
+							<h5>{{__("Ministère")}}</h5>
 						</div>
 						<div class="card-body">
 							<ul class="list-group list-group-flush">
 								<li class="list-group-item px-0 pt-0">
 									<div class="row">
-										<div class="col-md-6">
-											<p class="mb-1 text-muted">Senior</p>
-											<p class="mb-0">Senior UI/UX designer (Year)</p>
+										<div class="col-md-6 mb-2 mb-md-0">
+											<p class="mb-1 text-muted">{{__("Campus")}}</p>
+											<p class="mb-0">{{ $user->church->name }}</p>
 										</div>
-										<div class="col-md-6">
-											<p class="mb-1 text-muted">Job Responsibility</p>
-											<p class="mb-0">Perform task related to project manager with the 100+ team under my
-												observation. Team management is key role in this company.</p>
+										<div class="col-md-6 mb-2 mb-md-0">
+											<p class="mb-1 text-muted">{{__("Département")}}</p>
+											<p class="mb-0">{{$user->department?->name ?? '-'}}</p>
+										</div>
+									</div>
+								</li>
+							</ul>
+						</div>
+					</div>
+
+					{{-- Validation	--}}
+					<div class="card">
+						<div class="card-header">
+							<h5>{{__("Compte")}}</h5>
+						</div>
+						<div class="card-body">
+							<ul class="list-group list-group-flush">
+								<li class="list-group-item px-0 pt-0">
+									<div class="row">
+										<div class="col-md-6 mb-2 mb-md-0">
+											<p class="mb-1 text-muted">{{ __("Date de création du compte") }}</p>
+											<p class="mb-0">{{ formatDateBasedOnLocale($user->created_at) }}</p>
+										</div>
+										<div class="col-md-6 mb-2 mb-md-0">
+											<p class="mb-1 text-muted">{{__("Date de validation du compte")}}</p>
+											<p class="mb-0">{{ $user->validated_at ? formatDateBasedOnLocale($user->validated_at) : '-' }}</p>
 										</div>
 									</div>
 								</li>
 								<li class="list-group-item px-0">
 									<div class="row">
-										<div class="col-md-6">
-											<p class="mb-1 text-muted">Trainee cum Project Manager (Year)</p>
-											<p class="mb-0">2017-2019</p>
+										<div class="col-md-6 mb-2 mb-md-0">
+											<p class="mb-1 text-muted">{{__("Validateur")}}</p>
+											<p class="mb-0">{{ $user->validator?->getFullName() ?? '-' }}</p>
 										</div>
-										<div class="col-md-6">
-											<p class="mb-1 text-muted">Job Responsibility</p>
-											<p class="mb-0">Team management is key role in this company.</p>
-										</div>
-									</div>
-								</li>
-								<li class="list-group-item px-0 pb-0">
-									<div class="row">
-										<div class="col-md-6">
-											<p class="mb-1 text-muted">School (Year)</p>
-											<p class="mb-0">2009-2011</p>
-										</div>
-										<div class="col-md-6">
-											<p class="mb-1 text-muted">Institute</p>
-											<p class="mb-0">School of London, England</p>
+										<div class="col-md-6 mb-2 mb-md-0">
+											<p class="mb-1 text-muted"></p>
+											<p class="mb-0"></p>
 										</div>
 									</div>
 								</li>
@@ -748,15 +620,20 @@
 							<h5>New password must contain:</h5>
 							<ul class="list-group list-group-flush">
 								<li class="list-group-item"><i class="ti ti-circle-check text-success f-16 me-2"></i> At least 8
-									characters</li>
+									characters
+								</li>
 								<li class="list-group-item"><i class="ti ti-circle-check text-success f-16 me-2"></i> At least 1
-									lower letter (a-z)</li>
+									lower letter (a-z)
+								</li>
 								<li class="list-group-item"><i class="ti ti-circle-check text-success f-16 me-2"></i> At least 1
-									uppercase letter(A-Z)</li>
+									uppercase letter(A-Z)
+								</li>
 								<li class="list-group-item"><i class="ti ti-circle-check text-success f-16 me-2"></i> At least 1
-									number (0-9)</li>
+									number (0-9)
+								</li>
 								<li class="list-group-item"><i class="ti ti-circle-check text-success f-16 me-2"></i> At least 1
-									special characters</li>
+									special characters
+								</li>
 							</ul>
 						</div>
 					</div>

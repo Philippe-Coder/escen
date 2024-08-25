@@ -62,13 +62,14 @@ class TrajetResource extends JsonResource
 	{
 		return [
 			'slug' => $this->resource->slug,
-			'departureLong' => ($str = str($this->resource->departure))->before(','),
-			'departureLat' => $str->after(','),
+			'departureLong' => $this->resource->getLongitude(),
+			'departureLat' => $this->resource->getLatitude(),
 			'departureTime' => formatDateForApi($this->resource->departure_time),
 			'places' => $this->resource->places,
 			'type' => $this->resource->type->translated(),
 			'vehicle' => new VehicleResource($this->whenLoaded('vehicle')),
-			'activity' => new ActivityResource($this->whenLoaded('activity'))
+			'activity' => new ActivityResource($this->whenLoaded('activity')),
+			'initiator' => new UserMiniResource($this->whenLoaded('initiator'))
 		];
 	}
 }
