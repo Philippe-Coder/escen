@@ -2,8 +2,7 @@
 
 namespace App\Http\Controllers\Api;
 
-use OpenApi\Annotations as OA;
-use App\Enums\{TypeImageEnum, TypeVehicleEnum};
+use App\Enums\{TypeImageEnum, TypeVehicleEnum, VehicleValidationStatutEnum};
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\VehicleApiRequest;
 use App\Http\Resources\VehicleResource;
@@ -11,6 +10,7 @@ use App\Models\{Image, Vehicle};
 use App\Traits\File\FileManagementTrait;
 use Illuminate\Http\{Request, Resources\Json\AnonymousResourceCollection, Response};
 use Illuminate\Support\Str;
+use OpenApi\Annotations as OA;
 use Throwable;
 
 /**
@@ -34,7 +34,7 @@ use Throwable;
  *     ),
  *     @OA\Property(property="created_at", type="string", format="date-time", description="Date de création du véhicule", example="2024-08-21T14:30:00Z")
  * )
- */ 	
+ */
 
 /**
  * Contrôleur pour la gestion des véhicules via l'API.
@@ -86,12 +86,9 @@ class VehicleApiController extends Controller
 	 * @param Request $request La requête contenant les données du véhicule et les images.
 	 * @return Response|VehicleResource La réponse HTTP ou une ressource véhicule si la création est réussie.
 	 */
-	
+
 	public function store(Request $request): Response|VehicleResource
 	{
-		// Définit la langue de l'application en fonction de la requête
-		setAppLocale();
-
 		// Valide les données de la requête en utilisant VehicleApiRequest
 		$validator = VehicleApiRequest::validate();
 
@@ -111,11 +108,13 @@ class VehicleApiController extends Controller
 				'immatriculation' => $request->input('immatriculation'),
 				'color' => $request->input('color'),
 				'user_id' => auth()->id(),
-				'type' => $request->enum('type', TypeVehicleEnum::class)
+				'type' => $request->enum('type', TypeVehicleEnum::class),
+				'places' => $request->input('places'),
+				'status' => VehicleValidationStatutEnum::PENDING
 			]);
 
 			// Prépare les images à associer au véhicule
-			$images = TypeImageEnum::all()->map(function (TypeImageEnum $enum) use ($request) {
+			$images = TypeImageEnum::only([0, 3, 4, 5])->map(function (TypeImageEnum $enum) use ($request) {
 				// Crée un préfixe de nom d'image basé sur le nom complet de l'utilisateur et le type d'image
 				$namePrefix = Str::slug($request->user()->getFullName() . '_' . $enum->camelLowerName(), '_');
 
@@ -190,5 +189,25 @@ class VehicleApiController extends Controller
 		if (!$vehicle = Vehicle::query()->firstWhere('slug', $slug))
 			return __404();
 		return new VehicleResource($vehicle->load('images'));
+	}
+
+	public function destroy(string $slug): Response
+	{
+		/**
+		 * @var Vehicle $vehicle
+		 */
+		if (!$vehicle = Vehicle::query()->firstWhere('slug', $slug)) {
+			return __404();
+		}
+		if ($vehicle->trajets->isNotEmpty())
+			return __422(getSentence('non-deletable-resource'));
+
+		foreach ($vehicle->images as $image) {
+			$this->deleteFile($image->getAttribute('image_path'));
+		}
+
+		$vehicle->images()->delete();
+		$vehicle->delete();
+		return __200();
 	}
 }
