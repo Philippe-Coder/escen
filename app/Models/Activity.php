@@ -70,6 +70,11 @@ class Activity extends Model
 		return $this->trajetUsers();
 	}
 
+	public function getImage(): Model|MorphMany|null
+	{
+		return $this->images()->first();
+	}
+
 	public function getLongitude(): float
 	{
 		return str($this->getAttribute('maps_location'))->after(',')->toFloat();
