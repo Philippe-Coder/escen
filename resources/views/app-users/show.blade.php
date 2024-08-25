@@ -1,8 +1,11 @@
-@php  @endphp
 @extends('base', [
 	'title' => __('Liste des utilisateurs'),
 	'page_name' => $user->getFullName(),
 	'breadcrumbs' => [
+		[
+			'text' => __('Liste des utilisateurs'),
+			'url' => route('app-users.index')
+		],
 		$user->getFullName(),
 		__('Profil')
 	]
