@@ -1,10 +1,10 @@
 @php  @endphp
 @extends('base', [
 	'title' => __('Liste des utilisateurs'),
-	'page_name' => __('Liste des utilisateurs'),
+	'page_name' => $user->getFullName(),
 	'breadcrumbs' => [
-		__('Utilisateurs'),
-		__('Liste')
+		$user->getFullName(),
+		__('Profil')
 	]
 ])
 
