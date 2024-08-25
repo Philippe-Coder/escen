@@ -38,6 +38,9 @@ class TrajetUserApiRequest extends ApiRequestDecorator
 			abort(422, __("Le nombre de place que vous demandé est trop élevé"));
 		}
 
+		if ($trajet->getAttribute("user_id") === $request->user()->id)
+			abort(422, __("Vous ne pouvez faire de réservation sur votre propre trajet"));
+
 		$request->merge([
 			'trajet' => $trajet
 		]);

@@ -13,6 +13,8 @@ class Message extends Pivot
 {
 	use GenerateUniqueSlugTrait;
 
+	protected $guarded = ['id', 'created_at', 'updated_at', 'slug'];
+
 	protected $with = ['author:phone,firstname,lastname'];
 
 	public function author(): BelongsTo
