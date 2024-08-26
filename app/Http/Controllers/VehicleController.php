@@ -19,7 +19,7 @@ class VehicleController extends Controller
 			->whereNull('validated_at')
 			->with('images:type,imageable_id,imageable_type,image_path')
 			->with('user')
-			->paginate());
+			->paginate(6));
 	}
 
 	public function verified(): View
@@ -37,6 +37,7 @@ class VehicleController extends Controller
 
 	public function temporallyRejected(): View
 	{
+		
 		return view('vehicles.rejected')
 			->with(
 				'vehicles',
@@ -92,9 +93,9 @@ class VehicleController extends Controller
 			'can_update_profile' => $request->enum('type', VehicleValidationStatutEnum::class) === VehicleValidationStatutEnum::TEMPORALLY_REFUSED
 		]);
 
-		if ($decision === VehicleValidationStatutEnum::ACCEPTED) {
+		if ($decision === VehicleValidationStatutEnum::ACCEPTED) { dd($decision)
 			($user = $vehicule->user)->notify(new VehicleVerifiedNotification(Str::lower($user->locale->name)));
-		} elseif ($decision === VehicleValidationStatutEnum::TEMPORALLY_REFUSED) {
+		} elseif ($decision === VehicleValidationStatutEnum::TEMPORALLY_REFUSED) { dd($decision)
 			($user = $vehicule->user)->notify(new VehicleVerificationSuspendedNotification(Str::lower($user->locale->name)));
 		}
 
@@ -104,11 +105,11 @@ class VehicleController extends Controller
 
 	public function show(Vehicle $vehicule): View
 	{
-		return view('users.show')->with('user', $vehicule);
+		return view('vehicles.show')->with('vehicule', $vehicule);
 	}
 
 	public function myValidations(): View
 	{
-		return view('users.verified')->with('users', request()->user()->validated()->with('images')->get());
+		return view('vehicles.my-verifications')->with('vehicule', request()->user()->validated()->with('images')->get());
 	}
 }
