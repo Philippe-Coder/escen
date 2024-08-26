@@ -8,7 +8,10 @@ use App\Http\Requests\Api\Trips\TrajetUserApiRequest;
 use App\Http\Requests\Api\Trips\TrajetUserApiUpdateRequest;
 use App\Http\Resources\TrajetUserResource;
 use App\Models\TrajetUser;
-use App\Notifications\Trips\{TripIntegrationRequestNotification, TripIntegrationValidationNotification};
+use App\Notifications\Trips\{ReservationCanceledNotification,
+	TripIntegrationRequestNotification,
+	TripIntegrationValidationNotification
+};
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Http\Response;
@@ -164,7 +167,7 @@ class TrajetUserApiController extends Controller
 		return new TrajetUserResource($reservation);
 	}
 
-	public function cancel(string $slug)
+	public function cancel(string $slug): Response
 	{
 		/**
 		 * @var TrajetUser $reservation
@@ -173,20 +176,33 @@ class TrajetUserApiController extends Controller
 			return __404();
 		}
 
-		$trajet = $reservation->trajet;
+		try {
+			$trajet = $reservation->trajet;
 
-		// Augmenter le nombre de places disponibles avec le nombre de places demandées
-		if ($reservation->getAttribute("status") === DemandeStatutEnum::ACCEPTED) {
-			$trajet->update([
-				'given_places' => $trajet->getAttribute('given_places') + $reservation->getAttribute('asked_places'),
+			// Augmenter le nombre de places disponibles avec le nombre de places demandées
+			if ($reservation->getAttribute("status") === DemandeStatutEnum::ACCEPTED) {
+				$trajet->update([
+					'given_places' => $trajet->getAttribute('given_places') + $reservation->getAttribute('asked_places'),
+				]);
+
+				// Notification de l'initiateur du trajet
+				($initiator = $trajet->initiator)->notify(new ReservationCanceledNotification(
+					$initiator->locale,
+					($appliquant = request()->user())->getFullName(),
+					$appliquant->gender,
+					$initiator->getFullName(),
+					$trajet->type,
+					$trajet->activity
+				));
+			}
+
+			// Annuler la demande
+			$reservation->update([
+				'status' => DemandeStatutEnum::CANCELED,
 			]);
-			// todo Notifier l'initiator
+		} catch (Throwable $exception) {
+			return __500($exception->getMessage());
 		}
-
-		// Annuler la demande
-		$reservation->update([
-			'status' => DemandeStatutEnum::CANCELED,
-		]);
-
+		return __200(__("Réservation annulée avec succès"));
 	}
 }

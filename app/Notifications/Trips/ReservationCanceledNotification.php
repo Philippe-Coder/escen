@@ -2,55 +2,45 @@
 
 namespace App\Notifications\Trips;
 
-use App\Enums\{DemandeStatutEnum, LocaleEnum};
+use App\Enums\{GenderEnum, LocaleEnum, TypeTrajetEnum};
+use App\Models\Activity;
 use App\Notifications\FcmNotification;
 
 /***
- * Notification de validation d'intégration à un trajet
+ * Notification d'annulation d'une réservation
  *
- * Elle permet de notifier l'utilisateur si sa demande de réservation a été validée ou pas
+ * Elle permet de notifier l'initiateur du trajet si quelqu'un se retire
  */
 class ReservationCanceledNotification extends FcmNotification
 {
 	public function __construct(
-		private readonly DemandeStatutEnum $status,
-		private readonly string            $appliquant,
-		private readonly string            $departure,
-		private readonly string            $arrival,
-		private readonly string            $date,
-		private readonly string            $giver,
-		LocaleEnum                         $locale
+		LocaleEnum                      $locale,
+		private readonly string         $appliquant,
+		private readonly GenderEnum     $appliquantGender,
+		private readonly string         $initiator,
+		private readonly TypeTrajetEnum $type,
+		private readonly Activity       $activity,
 	)
 	{
 		$this->locale = $locale->camelLowerName();
 
 		parent::__construct(
-			__("Demande de réservation", locale: $locale->camelLowerName()),
-			$this->getTitle(),
+			__("Annulation de réservation", locale: $this->locale),
+			getSentence("canceling-reservation-message-body", locale: $locale)->replace(':appliquant', $this->appliquant),
 			$this->getContent($locale)
 		);
 	}
 
-	private function getTitle(): string
-	{
-		return __($this->status === DemandeStatutEnum::ACCEPTED ? "Réservation confirmée" : "Réservation déclinée", locale: $this->locale);
-	}
-
 	public function getContent(LocaleEnum $locale): string
 	{
-//		dd(getSentence('reservation-confirm-message', $this->locale)
-//			->replace(':appliquant', $this->appliquant)
-//			->replace(':departure', $this->departure)
-//			->replace(':arrival', $this->arrival)
-//			->replace(':date', $this->date)
-//			->replace(':giver', $this->giver));
-//		dd($this->status->translated($this->locale));
-		return getSentence('reservation-confirm-message', $locale)
+		app()->setLocale($this->locale);
+
+		return getSentence('canceling-reservation-message-content', $locale)
+			->replace(':initiator', $this->initiator)
 			->replace(':appliquant', $this->appliquant)
-			->replace(':departure', $this->departure)
-			->replace(':arrival', $this->arrival)
-			->replace(':date', $this->date)
-			->replace(':status', $this->status->translated($locale))
-			->replace(':giver', $this->giver);
+			->replace(':retired', __($this->appliquantGender === GenderEnum::MALE ? "retiré" : "retirée", locale: $this->locale))
+			->replace(':type', $this->type->translated($locale))
+			->replace(':activity', $this->activity->getAttribute("name"))
+			->replace(':date', formatDateBasedOnLocale($this->activity->getAttribute("date")));
 	}
 }

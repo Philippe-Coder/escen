@@ -221,5 +221,8 @@
   "Vous ne pouvez faire deux propositions de trajet pour une même activité": "Vous ne pouvez faire deux propositions de trajet pour une même activité",
   "La date de départ ne peut être après le début de l'activité": "La date de départ ne peut être après le début de l'activité",
   "Le format de la date ou de l'heure de départ n'est pas correcte": "Le format de la date ou de l'heure de départ n'est pas correcte",
-  "Vous ne pouvez faire de réservation sur votre propre trajet": "Vous ne pouvez faire de réservation sur votre propre trajet"
+  "Vous ne pouvez faire de réservation sur votre propre trajet": "Vous ne pouvez faire de réservation sur votre propre trajet",
+  "retiré": "retiré",
+  "retirée": "retirée",
+  "Réservation annulée avec succès": "Réservation annulée avec succès"
 }

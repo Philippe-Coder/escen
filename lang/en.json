@@ -209,6 +209,9 @@
   "Vous ne pouvez faire deux propositions de trajet pour une même activité": "You cannot make two route proposals for the same activity",
   "La date de départ ne peut être après le début de l'activité": "The departure date cannot be after the start of the activity",
   "Le format de la date ou de l'heure de départ n'est pas correcte": "The format of the departure date or time is incorrect",
-  "Vous ne pouvez faire de réservation sur votre propre trajet": "You cannot make a reservation on your own route"
+  "Vous ne pouvez faire de réservation sur votre propre trajet": "You cannot make a reservation on your own route",
+  "retiré": "withdrawn",
+  "retirée": "withdrawn",
+  "Réservation annulée avec succès": "Reservation successfully canceled"
 }
   

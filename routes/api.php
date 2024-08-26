@@ -48,6 +48,7 @@ Route::middleware('set-api-locale')->group(function () {
 			Route::post('', 'store');
 			Route::get('', 'index');
 			Route::patch('{slug}', 'update');
+			Route::patch('{slug}/cancel', 'cancel');
 			Route::get('{slug}', 'get');
 		});
 

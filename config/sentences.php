@@ -81,5 +81,16 @@ return [
 	// Langue Anglaise
 	"en-reservation-confirm-message" => "Hello :appliquant, your ride booking from :departure to :arrival on :date has been :status by :giver. Click here to get in touch.",
 
+	/**
+	 * ---------------------------------------------------------ANNULATION D'INTÉGRATION À UN TRAJET---------------------------------------------------------
+	 */
+
+	// Français
+	"fr-canceling-reservation-message-body" => "Retrait de :appliquant",
+	"fr-canceling-reservation-message-content" => "bonjour :initiator, :appliquant s'est :retired du trajet :type de l'activité :activity du :date",
+
+	// Anglais
+	"en-canceling-reservation-message-body" => "Withdrawal of :appliquant",
+	"en-canceling-reservation-message-content" => "Hello :initiator, :appliquant has :retired from the :type ride of the :activity activity on :date"
 
 ];

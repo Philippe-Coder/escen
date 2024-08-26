@@ -14,6 +14,7 @@ use Illuminate\Database\Eloquent\Relations\{BelongsTo, BelongsToMany, HasMany};
 /**
  * @property User $initiator
  * @property Activity $activity
+ * @property TypeTrajetEnum $type
  * @property Collection<array-key, Message> $messages
  * @property Collection<array-key, User> $participants
  */
