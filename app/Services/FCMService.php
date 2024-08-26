@@ -3,12 +3,26 @@
 namespace App\Services;
 
 use App\Notifications\FcmNotificationBasicData;
-use Illuminate\Support\Facades\Http;
+use Google\Client as GoogleClient;
+use Google\Exception;
+use Illuminate\Support\Facades\{Http, Storage};
 
 class FCMService
 {
+	/**
+	 * @throws Exception
+	 */
 	public static function sendNotification(FcmNotificationBasicData $fcmNotificationBasicData, $tokens): string
 	{
+
+		$client = new GoogleClient();
+		$client->setAuthConfig(Storage::path(env("FIREBASE_API_CREDENTIAL_FILE_PATH")));
+		$client->addScope('https://www.googleapis.com/auth/firebase.messaging');
+		$client->fetchAccessTokenWithAssertion();
+		$token = $client->getAccessToken();
+
+		$access_token = $token['access_token'];
+
 		$data = [
 			"message" => [
 				"token" => $tokens,
@@ -20,7 +34,7 @@ class FCMService
 		];
 
 		$request = Http::withHeaders([
-			'Authorization' => 'Bearer ' . env('FIREBASE_ACCESS_TOKEN'),
+			'Authorization' => "Bearer $access_token",
 			'Content-Type' => 'application/json',
 		]);
 
