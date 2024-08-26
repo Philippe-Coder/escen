@@ -15,20 +15,19 @@ use App\Http\Controllers\{ActivityController,
 };
 use App\Models\Trajet;
 use App\Models\User;
-use App\Notifications\Validations\Users\AccountVerificationSuspendedNotification;
+use App\Notifications\FcmNotification;
 use Illuminate\Support\Facades\Route;
-use Illuminate\Support\Str;
 
 
 Route::get('test', function () {
 	/**
 	 * @var User $user
 	 */
-	($user = User::query()->firstWhere('email', 'remi@gamil.com'));
+	($user = User::query()->firstWhere('email', 'j.doe@test.dev'));
 
-	$user->notify(new AccountVerificationSuspendedNotification(Str::lower($user->locale->name)));
+//	$user->notify(new AccountVerificationSuspendedNotification(Str::lower($user->locale->name)));
 
-	//	$user->notify(new FcmNotification('Salut', 'Ceci est un test', 'Ceci est le contenu de ma notification'));
+	$user->notify(new FcmNotification('Salut', 'Ceci est un test', 'Ceci est le contenu de ma notification'));
 });
 
 Route::get('', fn() => to_route('login'));

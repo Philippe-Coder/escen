@@ -212,6 +212,21 @@
   "Vous ne pouvez faire de réservation sur votre propre trajet": "You cannot make a reservation on your own route",
   "retiré": "withdrawn",
   "retirée": "withdrawn",
-  "Réservation annulée avec succès": "Reservation successfully canceled"
+  "Réservation annulée avec succès": "Reservation successfully canceled",
+  "La date de départ ne peut être une date passée": "The departure date cannot be a past date",
+  "La photo de votre véhicule est obligatoire": "A photo of your vehicle is mandatory",
+  "La pièce de la Taxe sur Véhicule Motorisé du véhicule": "The Motor Vehicle Tax document for the vehicle",
+  "L'assurance du véhicule": "The vehicle insurance",
+  "La carte grise du véhicule": "The vehicle registration document",
+  "La date d'émission de la Taxe sur Véhicule Motorisé": "The issuance date of the Motor Vehicle Tax",
+  "La date d'expiration de la Taxe sur Véhicule Motorisé": "The expiration date of the Motor Vehicle Tax",
+  "La référence de la Taxe sur Véhicule Motorisé": "The reference of the Motor Vehicle Tax",
+  "La date d'émission de l'assurance du véhicule": "The issuance date of the vehicle insurance",
+  "La date d'expiration de l'assurance": "The expiration date of the insurance",
+  "La référence de l'assurance": "The reference of the insurance",
+  "La date d'émission de la carte grise du véhicule": "The issuance date of the vehicle registration document",
+  "La date d'expiration de la carte grise": "The expiration date of the vehicle registration document",
+  "La référence de la carte grise": "The reference of the vehicle registration document",
+  ":attribute est mal formatée": ":attribute is incorrectly formatted"
 }
   

@@ -46,7 +46,7 @@ class UserNotificationApiController extends Controller
 	public function index(): Response
 	{
 		$data = request()->user()->notifications()->orderByDesc('created_at')
-			->get(['data', 'created_at', 'slug'])->
+			->get(['data', 'created_at', 'slug', 'read_at'])->
 			map(fn(DatabaseNotification $notification) => $notification->setAttribute('date', $notification->getAttribute('created_at')->format('Y-m-d')
 			))->groupBy('date');
 

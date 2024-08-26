@@ -2,11 +2,11 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Enums\{TypeImageEnum, TypeVehicleEnum, VehicleValidationStatutEnum};
+use App\Enums\{TypeVehicleEnum, VehiclePaperEnum, VehicleValidationStatutEnum};
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\VehicleApiRequest;
 use App\Http\Resources\VehicleResource;
-use App\Models\{Image, Vehicle};
+use App\Models\{Paper, Vehicle};
 use App\Traits\File\FileManagementTrait;
 use Illuminate\Http\{Request, Resources\Json\AnonymousResourceCollection, Response};
 use Illuminate\Support\Str;
@@ -96,7 +96,7 @@ class VehicleApiController extends Controller
 		if ($validator->fails()) {
 			return __422($validator->errors()->first());
 		}
-
+//			dd($request->all('tvmIssueDate'));
 		try {
 			/**
 			 * @var Vehicle $vehicle
@@ -113,27 +113,69 @@ class VehicleApiController extends Controller
 				'status' => VehicleValidationStatutEnum::PENDING
 			]);
 
-			// Prépare les images à associer au véhicule
-			$images = TypeImageEnum::only([0, 3, 4, 5])->map(function (TypeImageEnum $enum) use ($request) {
-				// Crée un préfixe de nom d'image basé sur le nom complet de l'utilisateur et le type d'image
-				$namePrefix = Str::slug($request->user()->getFullName() . '_' . $enum->camelLowerName(), '_');
+			$fullName = Str::slug($request->user()->getFullName(), '_');
 
-				// Crée une nouvelle instance d'image avec le chemin du fichier et le type d'image
-				return new Image([
-					'image_path' => $this->storeFile($request, $enum->camelLowerName(), self::FOLDER, $namePrefix),
-					'type' => $enum
-				]);
-			});
+			$vehicle->image()->create([
+				'image_path' => $this->storeFile(
+					$request,
+					'image',
+					self::FOLDER,
+					$fullName . '_image'
+				)
+			]);
 
-			// Associe les images au véhicule dans la base de données
-			$vehicle->images()->createMany($images->toArray());
+			$vehicle->tvm()->create([
+				'type' => VehiclePaperEnum::TVM,
+				'issue_date' => $request->date('tvmIssueDate'),
+				'expiration_date' => $request->date('tvmExpirationDate'),
+				'reference' => $request->input('tvmReference'),
+			])->image()->create([
+				'image_path' => $this->storeFile(
+					$request,
+					'tvm',
+					self::FOLDER,
+					$fullName . '_tvm'
+				),
+				'image_type' => VehiclePaperEnum::TVM,
+			]);
+
+			$vehicle->assurance()->create([
+				'type' => VehiclePaperEnum::ASSURANCE,
+				'issue_date' => $request->date('assuranceIssueDate'),
+				'expiration_date' => $request->date('assuranceExpirationDate'),
+				'reference' => $request->input('assuranceReference'),
+			])->image()->create([
+				'image_path' => $this->storeFile(
+					$request,
+					'assurance',
+					self::FOLDER,
+					$fullName . '_assurance'
+				),
+				'image_type' => VehiclePaperEnum::ASSURANCE,
+			]);
+
+			$vehicle->carteGrise()->create([
+				'type' => VehiclePaperEnum::TVM,
+//				'issue_date' => $request->date('carteGriseIssueDate'),
+//				'expiration_date' => $request->date('carteGriseExpirationDate'),
+				'reference' => $request->input('carteGriseReference'),
+			])->image()->create([
+				'image_path' => $this->storeFile(
+					$request,
+					'carteGrise',
+					self::FOLDER,
+					$fullName . '_carte_grise'
+				),
+				'image_type' => VehiclePaperEnum::CARTE_GRISE,
+			]);
+
 		} catch (Throwable $exception) {
 			// En cas d'exception, retourne une réponse d'erreur 500
 			return __500($exception->getMessage());
 		}
 
 		// Retourne une ressource VehicleResource contenant le véhicule avec ses images chargées
-		return new VehicleResource($vehicle->load('images'));
+		return new VehicleResource($vehicle->load('image', 'papers.image'));
 	}
 
 	/**
@@ -188,7 +230,7 @@ class VehicleApiController extends Controller
 	{
 		if (!$vehicle = Vehicle::query()->firstWhere('slug', $slug))
 			return __404();
-		return new VehicleResource($vehicle->load('images'));
+		return new VehicleResource($vehicle->load('image', 'papers.image'));
 	}
 
 	public function destroy(string $slug): Response
@@ -206,7 +248,7 @@ class VehicleApiController extends Controller
 			$this->deleteFile($image->getAttribute('image_path'));
 		}
 
-		$vehicle->images()->delete();
+		$vehicle->image()->delete();
 		$vehicle->delete();
 		return __200();
 	}

@@ -91,6 +91,9 @@ class TrajetApiController extends Controller
 		if ($time->isAfter($request->input('activity')->date))
 			return __422(__("La date de départ ne peut être après le début de l'activité"));
 
+		if ($time->isBefore(now()))
+			return __422(__("La date de départ ne peut être une date passée"));
+
 		/**
 		 * @var User $user
 		 */

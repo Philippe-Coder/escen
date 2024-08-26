@@ -2,10 +2,10 @@
 
 namespace App\Models;
 
-use App\Enums\{TypeImageEnum, TypeVehicleEnum, VehicleValidationStatutEnum};
+use App\Enums\{TypeVehicleEnum, VehiclePaperEnum, VehicleValidationStatutEnum};
 use App\Traits\Routing\GenerateUniqueSlugTrait;
 use Illuminate\Database\Eloquent\{Collection, Model};
-use Illuminate\Database\Eloquent\Relations\{BelongsTo, HasMany, MorphMany};
+use Illuminate\Database\Eloquent\Relations\{BelongsTo, HasMany, HasOne, MorphOne};
 
 /**
  * @property User $user
@@ -31,18 +31,38 @@ class Vehicle extends Model
 		return $this->belongsTo(User::class);
 	}
 
-	public function images(): MorphMany
+	public function image(): MorphOne
 	{
-		return $this->morphMany(Image::class, 'imageable');
+		return $this->morphOne(Image::class, 'imageable');
 	}
 
 	public function getImage(): Model|Image
 	{
-		return $this->images()->firstWhere('type', TypeImageEnum::IMAGE);
+		return $this->image()->first();
 	}
 
 	public function trajets(): HasMany
 	{
 		return $this->hasMany(Trajet::class);
+	}
+
+	public function tvm(): HasOne
+	{
+		return $this->hasOne(Paper::class)->where('type', VehiclePaperEnum::TVM);
+	}
+
+	public function assurance(): HasOne
+	{
+		return $this->hasOne(Paper::class)->where('type', VehiclePaperEnum::ASSURANCE);
+	}
+
+	public function carteGrise(): HasOne
+	{
+		return $this->hasOne(Paper::class)->where('type', VehiclePaperEnum::CARTE_GRISE);
+	}
+
+	public function papers(): HasMany
+	{
+		return $this->hasMany(Paper::class);
 	}
 }

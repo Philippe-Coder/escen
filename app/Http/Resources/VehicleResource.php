@@ -26,7 +26,7 @@ class VehicleResource extends JsonResource
 {
 
 	public function toArray(Request $request): array
-	{;
+	{
 		return [
 			'slug' => $this->resource->slug,
 			'brand' => $this->resource->brand,
@@ -37,8 +37,9 @@ class VehicleResource extends JsonResource
 			'type' => $this->resource->type->value,
 			'places' => $this->resource->places,
 			'status' => $this->resource->status->translated(),
-			'images' => ImageResource::collection($this->whenLoaded('images')),
+			'image' => new ImageResource($this->whenLoaded('image')),
 			'createdAt' => formatDateForApi($this->resource->created_at),
+			'papers' => VehiclePaperResource::collection($this->whenLoaded('papers'))
 		];
 	}
 }
