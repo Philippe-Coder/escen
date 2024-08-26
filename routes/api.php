@@ -40,6 +40,8 @@ Route::middleware('set-api-locale')->group(function () {
 			Route::post('', 'store');
 			Route::get('', 'index');
 			Route::get('{slug}', 'get');
+			Route::patch('{slug}', 'update');
+			Route::delete('{slug}', 'destroy');
 		});
 
 		Route::controller(TrajetUserApiController::class)->prefix('reservations')->group(function () {

@@ -12,4 +12,5 @@ enum DemandeStatutEnum: string
 	case ACCEPTED = 'Acceptée';
 
 	case REFUSED = 'Refusée';
+	case CANCELED = "Annulée";
 }

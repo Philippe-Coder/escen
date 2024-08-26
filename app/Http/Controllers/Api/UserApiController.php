@@ -10,7 +10,7 @@ use App\Http\Requests\Api\User\{PasswordUpdateApiRequest,
 	UserRegisterApiRequest
 };
 use App\Http\Resources\UserResource;
-use App\Models\{Department, User};
+use App\Models\{User};
 use App\Notifications\FcmNotification;
 use App\Traits\File\FileManagementTrait;
 use Illuminate\Http\{Request, Response};
@@ -75,8 +75,6 @@ class UserApiController extends Controller
 		}
 
 		try {
-			$churchId = Department::query()->find($request->input('departmentId'))->getAttribute('church_id');
-
 			/**
 			 * @var User $user
 			 */
@@ -87,8 +85,8 @@ class UserApiController extends Controller
 				'phone' => $request->input('phone'),
 				'email' => $request->input('email'),
 				'password' => Hash::make($request->input('password')),
-				'department_id' => $request->input('departmentId'),
-				'church_id' => $churchId,
+				'department_id' => $request->get('department')->id,
+				'church_id' => $request->get('department')->church_id,
 				'device_token' => $request->input('deviceToken'),
 				'status' => UserValidationStatutEnum::PENDING,
 				'gender' => $gender = $request->enum('gender', GenderEnum::class),
@@ -350,4 +348,42 @@ class UserApiController extends Controller
 		$this->logout();
 		return __200(__("Mot de passe mis à jour avec succès"));
 	}
+
+	public function updateProfilePic(Request $request): Response
+	{
+		$validator = validator($request->all(), [
+			'image' => ['nullable', 'image', 'max:5120']
+		]);
+
+		if ($validator->fails()) {
+			return __422($validator->errors()->first());
+		}
+
+		try {
+			/**
+			 * @var User $user
+			 */
+			$user = request()->user();
+
+			if (!$request->hasFile('image') and !$user->getHasDefaultProfilePicture()) {
+				$this->deleteFile($user->getProfilePicture());
+				$user->setDefaultProfilePicture();
+			}
+
+			if ($request->hasFile('image')) {
+				if (!$user->getHasDefaultProfilePicture()) {
+					$this->deleteFile($user->getProfilePicture());
+				}
+				$user->getProfilePictureInstance()->update([
+					'image_path' => $this->storeFile($request, 'image', "user_profiles", $user->getFullName())
+				]);
+			}
+
+		} catch (Throwable $e) {
+			return __500($e->getMessage());
+		}
+//		return new UserResource($user);
+	}
+
+
 }

@@ -18,7 +18,6 @@ class TrajetApiController extends Controller
 
 	public function index(): AnonymousResourceCollection
 	{
-		dd(Trajet::query()->with('reservations.appliquant')->get()->pluck('reservations'));
 		// Todo trouver une utilité à cette action
 		/**
 		 * @var User $user
@@ -84,16 +83,32 @@ class TrajetApiController extends Controller
 		}
 
 		try {
+			$time = $request->str('departureDate')->substr(0, 16)->toDate("Y-m-d\TH:i");
+		} catch (Throwable) {
+			return __422(__("Le format de la date ou de l'heure de départ n'est pas correcte"));
+		}
+
+		if ($time->isAfter($request->input('activity')->date))
+			return __422(__("La date de départ ne peut être après le début de l'activité"));
+
+		/**
+		 * @var User $user
+		 */
+		$user = auth()->user();
+		if ($user->trajets()->where('activity_id', $request->input('activity')->id)->exists())
+			return __422("Vous ne pouvez faire deux propositions de trajet pour une même activité");
+
+		try {
 			$trajet = Trajet::query()->create([
 				'departure' => $request->input('departure'),
-				'departure_time' => $request->input('departureTime'),
+				'departure_time' => $time,
 				'places' => $request->input('places'),
 				'given_places' => $request->input('places'),
 				'type' => $request->enum('type', TypeTrajetEnum::class),
 				'user_id' => auth()->id(),
 				'activity_id' => $request->input('activity')->id,
 				'church_id' => $request->input('activity')->church_id,
-				'vehicle_id' => $request->input('vehicleId')
+				'vehicle_id' => $request->input('vehicle')->id,
 			]);
 		} catch (Throwable $exception) {
 			return __500($exception->getMessage());
@@ -147,5 +162,31 @@ class TrajetApiController extends Controller
 		}
 
 		return new TrajetResource($trajet->load('activity', 'vehicle'));
+	}
+
+	public function update(string $slug): Response|TrajetResource
+	{
+		if (!$trajet = Trajet::query()->firstWhere('slug', $slug)) {
+			return __404();
+		}
+
+		return new TrajetResource($trajet->load('activity', 'vehicle'));
+	}
+
+	public function destroy(string $slug): Response
+	{
+		/**
+		 * @var Trajet $trajet
+		 */
+		if (!$trajet = Trajet::query()->firstWhere('slug', $slug)) {
+			return __404();
+		}
+
+		if ($trajet->reservations()->count() > 0) {
+			return __422(__("Cet trajet ne peut pas être supprimé car il est associé à des réservations."));
+		}
+
+		$trajet->delete();
+		return __200();
 	}
 }

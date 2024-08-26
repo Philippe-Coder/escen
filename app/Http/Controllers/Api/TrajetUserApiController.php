@@ -27,7 +27,6 @@ class TrajetUserApiController extends Controller
 		return TrajetUserResource::collection(request()->user()->reservations()->orderByDesc('created_at')->get());
 	}
 
-
 	/**
 	 * @OA\Post(
 	 *     path="/api/reservations",
@@ -82,6 +81,10 @@ class TrajetUserApiController extends Controller
 			return __404('Vous avez déjà fait une demande de réservation pour ce trajet.');
 		}
 
+		if (auth()->id() === $request->input('trajet')->user_id) {
+			return __422(__("Vous ne pouvez faire de réservation sur votre propre trajet"));
+		}
+
 		try {
 			/**
 			 * @var TrajetUser $reservation
@@ -93,7 +96,7 @@ class TrajetUserApiController extends Controller
 				'status' => DemandeStatutEnum::PENDING
 			]);
 
-			($giver = $reservation->getGiver())->notify(new TripIntegrationRequestNotification($giver->locale));
+			($initiator = $request->get('trajet')->initiator)->notify(new TripIntegrationRequestNotification($initiator->locale));
 
 		} catch (Throwable $exception) {
 			return __500($exception->getMessage());
@@ -152,7 +155,7 @@ class TrajetUserApiController extends Controller
 				if (!$trajet->getAttribute('has_chat'))
 					$trajet->update(['has_chat' => true]);
 
-				$trajet->update(['places' => $trajet->getAttribute('places') - $reservation->getAttribute('asked_places')]);
+				$trajet->update(['given_places' => $trajet->getAttribute('given_places') - $reservation->getAttribute('asked_places')]);
 			}
 
 		} catch (Throwable $exception) {
@@ -163,8 +166,27 @@ class TrajetUserApiController extends Controller
 
 	public function cancel(string $slug)
 	{
+		/**
+		 * @var TrajetUser $reservation
+		 */
 		if (!$reservation = TrajetUser::query()->firstWhere(['slug' => $slug])) {
 			return __404();
 		}
+
+		$trajet = $reservation->trajet;
+
+		// Augmenter le nombre de places disponibles avec le nombre de places demandées
+		if ($reservation->getAttribute("status") === DemandeStatutEnum::ACCEPTED) {
+			$trajet->update([
+				'given_places' => $trajet->getAttribute('given_places') + $reservation->getAttribute('asked_places'),
+			]);
+			// todo Notifier l'initiator
+		}
+
+		// Annuler la demande
+		$reservation->update([
+			'status' => DemandeStatutEnum::CANCELED,
+		]);
+
 	}
 }

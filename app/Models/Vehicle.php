@@ -2,15 +2,10 @@
 
 namespace App\Models;
 
-use App\Enums\TypeImageEnum;
-use App\Enums\TypeVehicleEnum;
-use App\Enums\VehicleValidationStatutEnum;
+use App\Enums\{TypeImageEnum, TypeVehicleEnum, VehicleValidationStatutEnum};
 use App\Traits\Routing\GenerateUniqueSlugTrait;
-use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\Relations\MorphMany;
+use Illuminate\Database\Eloquent\{Collection, Model};
+use Illuminate\Database\Eloquent\Relations\{BelongsTo, HasMany, MorphMany};
 
 /**
  * @property User $user
@@ -21,11 +16,6 @@ class Vehicle extends Model
 {
 
 	use GenerateUniqueSlugTrait;
-	protected $fillable = [
-        'brand',
-        'immatriculation',
-        'motif', 
-    ];
 
 	protected $guarded = ['id', 'slug', 'created_at', 'updated_at'];
 

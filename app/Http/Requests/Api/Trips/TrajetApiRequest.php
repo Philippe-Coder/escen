@@ -15,10 +15,10 @@ class TrajetApiRequest extends ApiRequestDecorator
 		return [
 			'departure' => ['required'],
 			'activityId' => ['required', 'exists:' . Activity::class . ',slug'],
-			'departureTime' => ['required'],
+			'departureDate' => ['required'],
 			'places' => ['required', 'integer', 'min:1'],
 			'type' => ['required', Rule::enum(TypeTrajetEnum::class)],
-			'vehicleId' => ['required', 'exists:' . Vehicle::class . ',id']
+			'vehicleId' => ['required', 'exists:' . Vehicle::class . ',slug']
 		];
 	}
 
@@ -26,7 +26,8 @@ class TrajetApiRequest extends ApiRequestDecorator
 	{
 		return [
 			'departure' => __("Le lieu de départ"),
-			'departureTime' => __("La date et l'heure de départ"),
+//			'departureTime' => __("L'heure de départ"),
+			'departureDate' => __("La date de départ"),
 			'places' => __("Le nombre de place"),
 			'type' => __("Le type de trajet"),
 			'activityId' => __("L'activité concernée par le trajet"),
@@ -37,29 +38,17 @@ class TrajetApiRequest extends ApiRequestDecorator
 	public static function messages(): array
 	{
 		return [
-			'departureTime.required' => __("La date et l'heure de départ sont obligatoires"),
-			'departureTime.date_format' => __("La date et l'heure de départ sont mal formatés"),
+			'departureDate.required' => __("La date et l'heure de départ sont obligatoires"),
+			'departureDate.date_format' => __("La date ou l'heure de départ sont mal formatées"),
 			'places.min' => __("Le nombre de place doit être supérieur ou égale à 1"),
 		];
 	}
 
 	public static function passedValidation($request): void
 	{
-		$activity = Activity::query()->firstWhere('slug', $request->input('activityId'));
-
-//		try {
-//			$time = Carbon::createFromFormat('Y-m-d\TH:i\Z', $request->input('departureTime'));
-//		} catch (Throwable) {
-//			abort(422, __("Le format de la date et l'heure de départ n'est pas correcte"));
-//		}
-//
-//		if ($time->isAfter($activity->getAttribute("created_at")))
-//			abort(422, __("La date de départ ne peut être après le début de l'activité"));
-
 		$request->merge([
-			'departureTime' => today()->setHour(18)->set(30),
-//			'departureTime' => $time,
-			'activity' => $activity
+			'activity' => Activity::query()->firstWhere('slug', $request->input('activityId')),
+			'vehicle' => Vehicle::query()->firstWhere('slug', $request->input('vehicleId')),
 		]);
 	}
 }

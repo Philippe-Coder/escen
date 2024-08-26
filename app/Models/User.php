@@ -47,9 +47,9 @@ class User extends Authenticatable
 		return $this->hasMany(Vehicle::class);
 	}
 
-	public function trajets(): BelongsToMany
+	public function trajets(): HasMany
 	{
-		return $this->belongsToMany(Trajet::class);
+		return $this->hasMany(Trajet::class);
 	}
 
 	public function getFullName(): string
@@ -97,9 +97,14 @@ class User extends Authenticatable
 		return $this->trajetUsers();
 	}
 
+	public function getProfilePictureInstance(): null|Model
+	{
+		return $this->images()->firstWhere('type', TypeImageEnum::IMAGE);
+	}
+
 	public function getProfilePicture(): null|string
 	{
-		return $this->images()->firstWhere('type', TypeImageEnum::IMAGE)?->getAttribute('image_path');
+		return $this->getProfilePictureInstance()?->getAttribute('image_path');
 	}
 
 	/**
@@ -109,5 +114,21 @@ class User extends Authenticatable
 	public function propositions(): HasMany
 	{
 		return $this->hasMany(Trajet::class, 'user_id');
+	}
+
+	public function getHasDefaultProfilePicture(): bool
+	{
+		return $this->getProfilePicture() === 'user_profiles/default-male.jpg' or $this->getProfilePicture() === 'user_profiles/default-female.jpg';
+	}
+
+	public function setDefaultProfilePicture(): self
+	{
+		return tap($this, function () {
+			$this->getProfilePictureInstance()
+				->update([
+					'image_path' => "user_profiles/default-{$this->gender->camelLowerName()}.jpg",
+					'type' => TypeImageEnum::IMAGE
+				]);
+		});
 	}
 }
