@@ -1,7 +1,12 @@
+@php use Illuminate\Support\Facades\Storage; @endphp
 @extends('base', [
     'title' => __('Demandes de confirmation'),
-    'page_name' => __('Demandes de confirmation'),
-    'breadcrumbs' => [__('Demandes de confirmation'), __('Liste')],
+    'page_name' => __('Nouvelles demandes'),
+    'breadcrumbs' => [
+			__("Véhicules"),
+			__('Nouvelles demandes'),
+			 __('Liste')
+		 ],
 ])
 
 @section('content')
@@ -11,8 +16,8 @@
 				<vehicle-card class="col-sm-6 col-xl-4" href="#">
 					<div class="card product-card">
 						<div class="card-img-top position-relative">
-							<a href="">
-								<img src="{{ asset('assets/' . $vehicle->type->getImage()) }}"
+							<a href="{{ route('vehicles.show-verification', $vehicle) }}">
+								<img src="{{ Storage::url($vehicle->getImage()->image_path) }}"
 										 alt="{{ $vehicle->brand . ' ' . $vehicle->immatriculation }}"
 										 class="img-prod img-fluid lazyload"
 										 style="width: 100%; height: 280px; object-fit: cover"/>
@@ -36,10 +41,8 @@
 										 <a href="{{ route('vehicles.show-verification', $vehicle) }}">
 									<div class="btn btn-primary">
 									   <i class="fas fa-check-circle text-white"></i>
-										
 									</div>
 								</a>
-
 								</div>
 							</div>
 						</div>

@@ -233,7 +233,7 @@
 								</a>
 							</li>
 							<li class="pc-item">
-								<a class="pc-link" href="{{ route('vehicles.verified') }}">
+								<a class="pc-link" href="{{ route('vehicles.my-verifications') }}">
 									{{ __('Mes validations') }}
 								</a>
 							</li>

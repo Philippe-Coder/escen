@@ -204,6 +204,7 @@
   "Aucune de disponible donnée à afficher ici": "None available data to display here",
   "Véhicule": "Vehicle",
   "Véhicules en attente de validation": "Vehicles awaiting validation",
-  "Nom du conducteur": "Driver's name"
+  "Nom du conducteur": "Driver's name",
+  "Cet trajet ne peut pas être supprimé car il est associé à des réservations.": "This trip cannot be deleted because it is associated with reservations."
 }
   

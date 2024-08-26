@@ -15,6 +15,7 @@ class VehicleController extends Controller
 {
 	public function unverified(): View
 	{
+		session()->put('ShowButton', true);
 		return view('vehicles.unverified')->with('vehicles', Vehicle::query()
 			->whereNull('validated_at')
 			->with('images:type,imageable_id,imageable_type,image_path')
@@ -37,7 +38,7 @@ class VehicleController extends Controller
 
 	public function temporallyRejected(): View
 	{
-		
+
 		return view('vehicles.rejected')
 			->with(
 				'vehicles',
@@ -65,7 +66,7 @@ class VehicleController extends Controller
 
 	public function showValidation(Vehicle $vehicule): View
 	{
-		
+
 		return view('vehicles.validate')
 			->with('vehicule', $vehicule)
 			->with('images:type,imageable_id,imageable_type,image_path', 'user')
@@ -89,13 +90,12 @@ class VehicleController extends Controller
 			'validated_at' => now(),
 			'admin_id' => $request->user()->id,
 			'status' => $decision,
-			'motif' => $request->input('motif'),
-			'can_update_profile' => $request->enum('type', VehicleValidationStatutEnum::class) === VehicleValidationStatutEnum::TEMPORALLY_REFUSED
+			'motif' => $request->input('motif')
 		]);
 
-		if ($decision === VehicleValidationStatutEnum::ACCEPTED) { dd($decision)
+		if ($decision === VehicleValidationStatutEnum::ACCEPTED) {
 			($user = $vehicule->user)->notify(new VehicleVerifiedNotification(Str::lower($user->locale->name)));
-		} elseif ($decision === VehicleValidationStatutEnum::TEMPORALLY_REFUSED) { dd($decision)
+		} elseif ($decision === VehicleValidationStatutEnum::TEMPORALLY_REFUSED) {
 			($user = $vehicule->user)->notify(new VehicleVerificationSuspendedNotification(Str::lower($user->locale->name)));
 		}
 
@@ -110,6 +110,11 @@ class VehicleController extends Controller
 
 	public function myValidations(): View
 	{
-		return view('vehicles.my-verifications')->with('vehicule', request()->user()->validated()->with('images')->get());
+		session()->put('ShowButton', false);
+		return view('vehicles.verified')->with('vehicles',
+			Vehicle::query()->whereNotNull('validated_at')
+				->where('admin_id', auth()->id())
+				->paginate()
+		);
 	}
 }
