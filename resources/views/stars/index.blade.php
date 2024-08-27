@@ -1,3 +1,4 @@
+@php use App\Enums\TypeRoleEnum; @endphp
 @extends('base', [
 	'title' => __('Liste des Stars'),
 	'page_name' => __('Liste des Stars'),
@@ -31,7 +32,14 @@
 						<tr>
 							<td class="text-wrap">{{ ++$key }}</td>
 							<td class="text-wrap">{{ $star->getFullName() }}</td>
-							<td class="text-wrap">{{ $star->department?->name ?? __('Non assigné') }}</td>
+							<td class="text-wrap">
+								@if(auth()->user()->role === TypeRoleEnum::SUPERADMIN)
+									<b>{{__("Nom")}}</b>:  {{ $star->department?->name ?? __('Non assigné') }} <br>
+									<b>{{__("Église")}}</b>:  {{ $star->church->name ?? __('Non assigné') }}
+								@else
+									{{ $star->department?->name ?? __('Non assigné') }}
+								@endif
+							</td>
 							<td>{{$star->validated_count. ' ' . __(($star->validated_count <= 1 ? __('Confirmation') : __('Confirmations')))}}</td>
 							<td class="text-center">
 								<span id="btnGroupDrop1" type="button" class=""
