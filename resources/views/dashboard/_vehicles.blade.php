@@ -106,7 +106,7 @@
 		<div class="card-footer">
 			<div class="row g-2 justify-content-center">
 				<div class="col-md-6 d-flex justify-content-center">
-					<a href="{{ route('vehicles.temporally-rejected', $vehicle) }}" class="btn btn-primary d-grid" ><span class="text-truncate w-100">
+					<a href="{{ route('vehicles.temporally-rejected') }}" class="btn btn-primary d-grid" ><span class="text-truncate w-100">
 							{{ __('Voir la liste des vehicules ') }}
 					</a></span>
 				</div>
