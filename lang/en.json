@@ -235,6 +235,7 @@
   "Aller": "One-way",
   "Retour": "Return",
   "Aller-retour": "Round-trip",
-  "Le nombre de place que vous demandez ne peut dépasser": "The number of seats you are requesting cannot exceed"
+  "Le nombre de place que vous demandez ne peut dépasser": "The number of seats you are requesting cannot exceed",
+  "Aller-Retour": "Round-trip"
 }
   

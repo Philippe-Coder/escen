@@ -17,8 +17,8 @@
 						role="tab"
 						aria-controls="analytics-tab-1-pane"
 						aria-selected="true"
-						onclick="getTrajets('{{$type = TypeTrajetEnum::ONEWAY->translated()}}', 1)"
-					>{{$type}}
+						onclick="getTrajets('{{TypeTrajetEnum::ONEWAY->value}}', 1)"
+					>{{TypeTrajetEnum::ONEWAY->translated()}}
 					</button>
 				</li>
 				<li class="nav-item" role="presentation">
@@ -31,8 +31,8 @@
 						role="tab"
 						aria-controls="analytics-tab-2-pane"
 						aria-selected="false"
-						onclick="getTrajets('{{$type = TypeTrajetEnum::RETURN->translated()}}', 2)"
-					>{{$type}}
+						onclick="getTrajets('{{TypeTrajetEnum::RETURN->value}}', 2)"
+					>{{TypeTrajetEnum::RETURN->translated()}}
 					</button>
 				</li>
 				<li class="nav-item" role="presentation">
@@ -45,8 +45,8 @@
 						role="tab"
 						aria-controls="analytics-tab-3-pane"
 						aria-selected="false"
-						onclick="getTrajets('{{$type = TypeTrajetEnum::ROUND_TRIP->translated()}}', 3)"
-					>{{$type}}
+						onclick="getTrajets('{{TypeTrajetEnum::ROUND_TRIP->value}}', 3)"
+					>{{TypeTrajetEnum::ROUND_TRIP->translated()}}
 					</button>
 				</li>
 			</ul>
