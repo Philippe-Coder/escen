@@ -91,6 +91,63 @@ return [
 
 	// Anglais
 	"en-canceling-reservation-message-body" => "Withdrawal of :appliquant",
-	"en-canceling-reservation-message-content" => "Hello :initiator, :appliquant has :retired from the :type ride of the :activity activity on :date"
+	"en-canceling-reservation-message-content" => "Hello :initiator, :appliquant has :retired from the :type ride of the :activity activity on :date",
+
+
+	/**
+	 * ---------------------------------------------------------mail de création d'un compte admin---------------------------------------------------------
+	 */
+	// Anglais
+	"en-admin-account-creating-mail" => "
+			We are pleased to inform you that your administrator account has been successfully created on the carpooling application. 
+			You can now access the management interface and carry out your administrative tasks. <br>
+			
+			Here are your login credentials:
+			<ul>
+			    <li>Email: :email</li>
+			    <li>Default password: :password</li>
+			    <li><a href=':login-url'>Login link</a></li>
+			</ul> <br>
+			
+			We recommend that you log in as soon as possible and change your password to secure your account.
+			<h3>How to change your password:</h3>
+			<ol>
+			    <li>Log in to your account using the information above.</li>
+			    <li>Click on your profile at the top right of the interface.</li>
+			    <li>Select \"Change Password\" and follow the instructions.</li>
+			</ol>
+			
+			<p>If you have any questions or encounter difficulties when logging in, feel free to contact us 
+			at <a href='mailto:contact@neostart.tech' style='color: #007bff; text-decoration: none;'>contact@neostart.tech</a> 
+			or by phone at <a href='tel:+22890422020' style='color: #007bff; text-decoration: none;'><strong>+228 90 42 20 20</strong></a>.</p>
+			
+			<p>Thank you for being part of the team, and we look forward to working with you on this carpooling project.</p>",
+
+	// Français
+	"fr-admin-account-creating-mail" => "
+				Nous sommes ravis de vous informer que votre compte administrateur a été créé avec succès sur l'application de covoiturage. 
+				Vous pourrez désormais accéder à l'interface de gestion et effectuer vos tâches administratives. <br>
+				
+				Voici vos identifiants de connexion :
+				<ul>
+					<li>E-mail : :email</li>
+			    <li>Mot de passe par défaut : :password</li>
+			    <li><a href=':login-url'>Lien de connexion</a></li>
+				</ul> <br>
+
+				Nous vous recommandons de vous connecter dès que possible et de changer votre mot de passe afin de sécuriser votre compte.
+				<h3>Comment changer votre mot de passe :</h3>
+        <ol>
+            <li>Connectez-vous à votre compte à l'aide des informations ci-dessus.</li>
+            <li>Cliquez sur votre profil en haut à droite de l'interface.</li>
+            <li>Sélectionnez \"Changer de mot de passe\" et suivez les instructions.</li>
+        </ol>
+        
+        <p>Si vous avez des questions ou rencontrez des difficultés lors de la connexion, n'hésitez pas à nous contacter 
+        sur <a href='mailto:contact@neostart.tech' style='color: #007bff; text-decoration: none;'>contact@neostart.tech</a> 
+        ou par téléphone au <a href='tel:+22890422020' style='color: #007bff; text-decoration: none;'><strong>+228 90 42 20 20</strong></a>.</p>
+                
+        <p>Merci de faire partie de l'équipe et au plaisir de collaborer avec vous sur ce projet de covoiturage.</p>
+"
 
 ];

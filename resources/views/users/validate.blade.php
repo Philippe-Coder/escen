@@ -1,4 +1,4 @@
-@php use Illuminate\Support\Facades\Storage; @endphp
+@php use App\Enums\UserValidationStatutEnum;use Illuminate\Support\Facades\Storage; @endphp
 @extends('base', [
 	'title' => __('Valider une création de compte'),
 	'page_name' => __('Valider une création de compte'),
@@ -13,16 +13,18 @@
 	<form action="{{ route('users.store-verification', $user) }}" method="post" class="card">
 		@csrf @method('patch')
 		<input type="hidden" name="decision" id="decision">
-		<div class="card-header text-end">
-			<button class="btn btn-success" data-pc-animate="blur" type="button" data-bs-toggle="modal"
-							data-bs-target="#decision-modal" onclick="validate();">
-				<i class="ph-duotone ph-circle-wavy-check"></i> {{ __('Valider') }}
-			</button>
-			<button class="btn btn-danger" type="button" data-pc-animate="blur" type="button" data-bs-toggle="modal"
-							data-bs-target="#decision-modal" onclick="unValidate();">
-				<i class="ph-duotone ph-circle-wavy-warning"></i> {{ __('Invalider') }}
-			</button>
-		</div>
+		@if($user->status === UserValidationStatutEnum::PENDING or $user->status === UserValidationStatutEnum::TEMPORALLY_REFUSED )
+			<div class="card-header text-end">
+				<button class="btn btn-success" data-pc-animate="blur" type="button" data-bs-toggle="modal"
+								data-bs-target="#decision-modal" onclick="validate();">
+					<i class="ph-duotone ph-circle-wavy-check"></i> {{ __('Valider') }}
+				</button>
+				<button class="btn btn-danger" type="button" data-pc-animate="blur" type="button" data-bs-toggle="modal"
+								data-bs-target="#decision-modal" onclick="unValidate();">
+					<i class="ph-duotone ph-circle-wavy-warning"></i> {{ __('Invalider') }}
+				</button>
+			</div>
+		@endif
 
 		<div class="card-body row">
 			<div class="form-group col-md-6">
@@ -59,17 +61,18 @@
 					<i class="ph-duotone ph-eye"></i> {{ __("Voir la pièce d'identité") }}
 				</button>
 			</div>
-
-			<div class="card-footer text-end">
-				<button class="btn btn-success" data-pc-animate="blur" type="button" data-bs-toggle="modal"
-								data-bs-target="#decision-modal" onclick="validate();">
-					<i class="ph-duotone ph-circle-wavy-check"></i> {{ __('Valider') }}
-				</button>
-				<button class="btn btn-danger" type="button" data-pc-animate="blur" type="button" data-bs-toggle="modal"
-								data-bs-target="#decision-modal" onclick="unValidate();">
-					<i class="ph-duotone ph-circle-wavy-warning"></i> {{ __('Invalider') }}
-				</button>
-			</div>
+			@if($user->status === UserValidationStatutEnum::PENDING or $user->status === UserValidationStatutEnum::TEMPORALLY_REFUSED )
+				<div class="card-footer text-end">
+					<button class="btn btn-success" data-pc-animate="blur" type="button" data-bs-toggle="modal"
+									data-bs-target="#decision-modal" onclick="validate();">
+						<i class="ph-duotone ph-circle-wavy-check"></i> {{ __('Valider') }}
+					</button>
+					<button class="btn btn-danger" type="button" data-pc-animate="blur" type="button" data-bs-toggle="modal"
+									data-bs-target="#decision-modal" onclick="unValidate();">
+						<i class="ph-duotone ph-circle-wavy-warning"></i> {{ __('Invalider') }}
+					</button>
+				</div>
+			@endif
 		</div>
 
 		<div class="modal fade modal-animate" id="decision-modal" tabindex="-1"
@@ -96,7 +99,8 @@
 							<div class="form-group">
 								<x-forms.label :content="__('Motif de rejet du compte')" for="decision-motif"/>
 								<span class="text-sm text-warning">{{ __("Ce motif sera envoyé à l'utilisateur") }}</span>
-								<textarea name="motif" id="decision-motif" class="form-control" placeholder="{{ __("Motifs") }}">{{ old('motif') }}</textarea>
+								<textarea name="motif" id="decision-motif" class="form-control"
+													placeholder="{{ __("Motifs") }}">{{ old('motif') }}</textarea>
 							</div>
 						</div>
 					</div>

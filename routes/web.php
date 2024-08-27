@@ -13,17 +13,32 @@ use App\Http\Controllers\{ActivityController,
 	UserController,
 	VehicleController
 };
+use App\Enums\LocaleEnum;
+use App\Mail\AdminCreateMail;
+use App\Models\Admin;
 use App\Models\Trajet;
 use App\Models\User;
 use App\Notifications\FcmNotification;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Str;
 
 
 Route::get('test', function () {
+//	return view('mails.base');
 	/**
-	 * @var User $user
+	 * @var Admin $admin
 	 */
-	($user = User::query()->firstWhere('email', 'j.doe@test.dev'));
+	($admin = Admin::query()->first());
+
+	Mail::to($admin)->send(new AdminCreateMail(
+		LocaleEnum::FR,
+//		$admin->getAttribute('locale'),
+		$admin->getFullName(),
+		$admin->getAttribute('email'),
+		Str::password(8)
+	));
+	return;
 
 //	$user->notify(new AccountVerificationSuspendedNotification(Str::lower($user->locale->name)));
 

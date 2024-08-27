@@ -4,10 +4,13 @@ namespace App\Http\Controllers;
 
 use App\Enums\TypeRoleEnum;
 use App\Http\Requests\AdminRequest;
+use App\Mail\AdminCreateMail;
 use App\Models\Admin;
 use App\Models\Department;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 class AdminController extends Controller
@@ -33,7 +36,10 @@ class AdminController extends Controller
 
 	public function store(AdminRequest $request): RedirectResponse
 	{
-		Admin::query()->create([
+		/**
+		 * @var Admin $admin
+		 */
+		$admin = Admin::query()->create([
 			...$request->only([
 				'lastname',
 				'firstname',
@@ -41,13 +47,18 @@ class AdminController extends Controller
 				'phone',
 				'department_id',
 			]),
-			'password' => Hash::make('password'),
+			'password' => Hash::make($password = Str::random(8)),
 			'role' => TypeRoleEnum::ADMIN,
 			'locale' => ($user = $request->user())->locale,
 			'church_id' => $user->church_id
 		]);
 
-		// Todo Notifier la star qui vient d'être ajoutée
+		Mail::to($admin)->send(new AdminCreateMail(
+			$admin->getAttribute('locale'),
+			$admin->getFullName(),
+			$admin->getAttribute('email'),
+			$password
+		));
 
 		return to_route('stars.index')->with('success', __('STAR ajouté avec succès'));
 	}

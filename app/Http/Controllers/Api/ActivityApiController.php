@@ -6,6 +6,7 @@ use App\Enums\DemandeStatutEnum;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\{ActivityResource, TrajetResource};
 use App\Models\Activity;
+use App\Models\Scopes\UserChurchDataOnly;
 use Illuminate\Http\{Response};
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use OpenApi\Annotations as OA;
@@ -34,10 +35,11 @@ class ActivityApiController extends Controller
 	public function index(): AnonymousResourceCollection
 	{
 		return ActivityResource::collection(Activity::query()
+			->withoutGlobalScope(UserChurchDataOnly::class)
 			->with('church')
 			->without('reservations')
-//			->whereDate('date', '>=', today())
-			->orderByDesc('date')
+			->whereDate('date', '>=', today())
+			->orderBy('date')
 			->get()
 		);
 	}
@@ -83,7 +85,9 @@ class ActivityApiController extends Controller
 		/**
 		 * @var Activity $activity
 		 */
-		if (!$activity = Activity::query()->firstWhere('slug', $slug)) {
+		if (!$activity = Activity::query()
+			->withoutGlobalScope(UserChurchDataOnly::class)
+			->firstWhere('slug', $slug)) {
 			return __404();
 		}
 

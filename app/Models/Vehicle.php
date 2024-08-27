@@ -4,13 +4,13 @@ namespace App\Models;
 
 use App\Enums\{TypeVehicleEnum, VehiclePaperEnum, VehicleValidationStatutEnum};
 use App\Traits\Routing\GenerateUniqueSlugTrait;
-use Illuminate\Database\Eloquent\{Collection, Model};
+use Illuminate\Database\Eloquent\{Builder, Collection, Model};
 use Illuminate\Database\Eloquent\Relations\{BelongsTo, HasMany, HasOne, MorphOne};
 
 /**
  * @property User $user
  * @property Collection<array-key, Trajet> $trajets
- * @property Collection<array-key, Image> $images
+ * @property Collection<array-key, Paper> $papers
  */
 class Vehicle extends Model
 {
@@ -64,5 +64,14 @@ class Vehicle extends Model
 	public function papers(): HasMany
 	{
 		return $this->hasMany(Paper::class);
+	}
+
+	protected static function booted()
+	{
+		self::addGlobalScope('fromMyChurch', function (Builder $builder) {
+			$builder->whereRelation('user', function (Builder $builder) {
+				$builder->where('church_id', auth()->user()->church_id);
+			});
+		});
 	}
 }

@@ -6,7 +6,7 @@ use App\Enums\{TypeVehicleEnum, VehiclePaperEnum, VehicleValidationStatutEnum};
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\VehicleApiRequest;
 use App\Http\Resources\VehicleResource;
-use App\Models\{Paper, Vehicle};
+use App\Models\{Vehicle};
 use App\Traits\File\FileManagementTrait;
 use Illuminate\Http\{Request, Resources\Json\AnonymousResourceCollection, Response};
 use Illuminate\Support\Str;
@@ -243,11 +243,13 @@ class VehicleApiController extends Controller
 		if ($vehicle->trajets->isNotEmpty())
 			return __422(getSentence('non-deletable-resource'));
 
-		foreach ($vehicle->images as $image) {
-			$this->deleteFile($image->getAttribute('image_path'));
+		foreach ($vehicle->papers as $paper) {
+			$this->deleteFile($paper->getAttribute('image_path'));
 		}
+		$this->deleteFile(($image = $vehicle->getImage())->getAttribute('image_path'));
 
-		$vehicle->image()->delete();
+		$vehicle->papers()->delete();
+		$image->delete();
 		$vehicle->delete();
 		return __200();
 	}
