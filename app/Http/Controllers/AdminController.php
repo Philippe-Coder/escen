@@ -18,7 +18,9 @@ class AdminController extends Controller
 		return view('stars.index')->with('stars', Admin::query()
 			->withCount('validated')
 			->with('department')
-			->get());
+			->where('church_id', auth()->user()->church_id)
+			->get()
+		);
 	}
 
 	public function create(): View
