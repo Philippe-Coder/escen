@@ -22,7 +22,8 @@ class DatabaseSeeder extends Seeder
 			'password' => Hash::make('password'),
 			'phone' => '+228 21 52 68 23',
 			'locale' => LocaleEnum::EN,
-			'church_id'=> '1'
+			'church_id'=> '1',
+			'role' => "Super-admin"
 		])->church()->create([
 			'name' => 'ICC hountigomé',
 			'admin_id' => '1',
