@@ -25,7 +25,7 @@
 						<option
 							value="{{ $responsable->id }}" @selected(old('responsable', $department->admin_id) === $responsable->id)>{{ $responsable->getFullName() }}</option>
 					@empty
-						<option value>Aucun utilisateur n'a encore été enregistré</option>
+						<option value>{{__("Aucun utilisateur n'a encore été enregistré")}}</option>
 					@endforelse
 				</select>
 				<x-forms.error key="responsable"/>

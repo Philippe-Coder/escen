@@ -58,11 +58,11 @@
 			<x-forms.error key="maps_location"/>
 		</div>
 
-		<div class="form-group">
-			<x-forms.label :content="__('Les images de couverture de l\'activité')" for="images"/>
-			<input class="form-control" multiple name="images[]" type="file" accept="images/*" id="images">
-			<x-forms.error key="images"/>
-		</div>
+		{{--		<div class="form-group">
+					<x-forms.label :content="__('Les images de couverture de l\'activité')" for="images"/>
+					<input class="form-control" multiple name="images[]" type="file" accept="images/*" id="images">
+					<x-forms.error key="images"/>
+				</div>--}}
 
 	</div>
 	<div class="card-footer text-end">

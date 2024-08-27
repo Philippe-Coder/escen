@@ -20,7 +20,7 @@ class ActivityRequest extends FormRequest
 			'content' => ['required'],
 			'location' => ['required'],
 			'maps_location' => ['required'],
-			'images' => [$this->routeIs('activities.create') ? 'required' : 'nullable'],
+//			'images' => [$this->routeIs('activities.store') ? 'required' : 'nullable'],
 			'date' => ['required']
 		];
 	}

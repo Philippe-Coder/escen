@@ -228,7 +228,7 @@
   "La date d'expiration de la carte grise": "The expiration date of the vehicle registration document",
   "La référence de la carte grise": "The reference of the vehicle registration document",
   ":attribute est mal formatée": ":attribute is incorrectly formatted",
-  "Taxe sur Véhicule Motorisé" : "Motor Vehicle Tax",
+  "Taxe sur Véhicule Motorisé": "Motor Vehicle Tax",
   "Carte grise": "Registration document",
   "Jours restants": "Remaining days",
   "Vous ne pouvez mettre à disposition un véhicule non validé": "You cannot make available an unvalidated vehicle",
@@ -236,6 +236,12 @@
   "Retour": "Return",
   "Aller-retour": "Round-trip",
   "Le nombre de place que vous demandez ne peut dépasser": "The number of seats you are requesting cannot exceed",
-  "Aller-Retour": "Round-trip"
+  "Aller-Retour": "Round-trip",
+  "Ce message est envoyé automatiquement, merci de ne par y répondre": "This message is sent automatically, please do not reply",
+  "Chaleureusement en Christ": "Warmly in Christ",
+  "Il n'y a plus assez de places disponibles pour cette réservation.": "There are no more available seats for this reservation.",
+  "Vous ne pouvez accéder à l'application sans que votre compte ne soit validé": "You cannot access the application until your account is validated",
+  "Création de compte pour le dashboard": "Account creation for the dashboard",
+  "Cher(e)": "Dear"
 }
   

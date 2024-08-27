@@ -245,5 +245,11 @@
   "Jours restants": "Jours restants",
   "Vous ne pouvez mettre à disposition un véhicule non validé": "Vous ne pouvez mettre à disposition un véhicule non validé",
   "Le nombre de place que vous demandez ne peut dépasser": "Le nombre de place que vous demandez ne peut dépasser",
-  "Aller-Retour": "Aller-Retour"
+  "Aller-Retour": "Aller-Retour",
+  "Ce message est envoyé automatiquement, merci de ne par y répondre": "Ce message est envoyé automatiquement, merci de ne par y répondre",
+  "Chaleureusement en Christ": "Chaleureusement en Christ",
+  "Il n'y a plus assez de places disponibles pour cette réservation.": "Il n'y a plus assez de places disponibles pour cette réservation.",
+  "Vous ne pouvez accéder à l'application sans que votre compte ne soit validé": "Vous ne pouvez accéder à l'application sans que votre compte ne soit validé",
+  "Création de compte pour le dashboard": "Création de compte pour le dashboard",
+  "Cher(e)" : "Cher(e)"
 }

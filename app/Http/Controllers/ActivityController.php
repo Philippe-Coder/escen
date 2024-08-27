@@ -38,20 +38,18 @@ class ActivityController extends Controller
 	{
 		$location = Location::query()->firstOrCreate(['name' => $request->input('location')]);
 
-		/**
-		 * @var Activity $activity
-		 */
-		$activity = Activity::query()->create([
+		Activity::query()->create([
 			...$request->only(['name', 'program_id', 'content', 'maps_location']),
 			'location_id' => $location->getAttribute('id'),
-			'date' => $request->date('date')
+			'date' => $request->date('date'),
+			'church_id' => auth()->user()->church_id,
 		]);
 
-		foreach ($request->file('images') as $key => $image) {
-			$activity->images()->create([
-				'image_path' => $this->storeFile($request, 'images.' . $key, self::FOLDER)
-			]);
-		}
+//		foreach ($request->file('images') as $key => $image) {
+//			$activity->images()->create([
+//				'image_path' => $this->storeFile($request, 'images.' . $key, self::FOLDER)
+//			]);
+//		}
 
 		return to_route('activities.index')->with('success', __('Activité ajoutée avec succès'));
 	}
@@ -72,7 +70,6 @@ class ActivityController extends Controller
 
 	public function update(ActivityRequest $request, Activity $activity): RedirectResponse
 	{
-//		dd($request->all());
 		$location = Location::query()->firstOrCreate(['name' => $request->input('location')]);
 
 		$activity->update([
@@ -86,7 +83,7 @@ class ActivityController extends Controller
 	public function destroy(Activity $activity): RedirectResponse
 	{
 		if ($activity->trajets->isNotEmpty()) {
-			return back()->with('warning', __(config('sentences.non-deletable-resource')));
+			return back()->with('warning', getSentence('sentences.non-deletable-resource', request()->user()->locale));
 		}
 
 		$activity->images->each(fn(Image $image) => $this->deleteFile($image->getAttribute('image_path')));

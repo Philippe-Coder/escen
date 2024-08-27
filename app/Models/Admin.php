@@ -80,4 +80,12 @@ class Admin extends Authenticatable
 	{
 		return $this->hasOne(Church::class);
 	}
+
+	public function fromMyChurch(): Collection
+	{
+		return self::query()
+			->where('church_id', $this->getAttribute('church_id'))
+			->whereNot('id', $this->getAttribute('id'))
+			->get();
+	}
 }

@@ -34,13 +34,14 @@ class ActivityApiController extends Controller
 	 */
 	public function index(): AnonymousResourceCollection
 	{
-		return ActivityResource::collection(Activity::query()
+//		dd('ici');
+		return (ActivityResource::collection(Activity::query()
 			->withoutGlobalScope(UserChurchDataOnly::class)
 			->with('church')
 			->without('reservations')
 			->whereDate('date', '>=', today())
-			->orderBy('date')
-			->get()
+			->orderByDesc('date')
+			->get())
 		);
 	}
 
@@ -93,6 +94,7 @@ class ActivityApiController extends Controller
 
 		return TrajetResource::collection($activity
 			->trajets()
+			->withoutGlobalScope(UserChurchDataOnly::class)
 			->with('initiator')
 			->whereColumn('places', '>', 'given_places')
 			->get()

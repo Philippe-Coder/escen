@@ -16,14 +16,15 @@ class DepartmentController extends Controller
 		return view('departments.index')->with('departments', Department::query()
 			->with('admin')
 			->withCount('stars')
-			->get());
+			->get()
+		);
 	}
 
 	public function create(): View
 	{
 		return view('departments.create')
 			->with('department', new Department())
-			->with('responsables', Admin::all());
+			->with('responsables', request()->user()->fromMyChurch());
 	}
 
 	public function store(DepartmentRequest $request): RedirectResponse

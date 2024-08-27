@@ -12,6 +12,7 @@ class UserChurchDataOnly implements Scope
 
 	public function apply(Builder $builder, Model $model): void
 	{
-		if (Auth::check()) $builder->where($model->getTable() . '.church_id', request()->user()->church_id);
+		if (!request()->wantsJson())
+			if (Auth::check()) $builder->where($model->getTable() . '.church_id', request()->user()->church_id);
 	}
 }

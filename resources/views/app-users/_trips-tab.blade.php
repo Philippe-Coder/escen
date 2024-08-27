@@ -23,7 +23,7 @@
 										<td>
 											<div class="row">
 												<div class="col-auto pe-0">
-													<img src="{{ Storage::url(($activity = $trajet->activity)->getImage()->image_path) }}"
+													<img src="{{ asset('assets/images/user/avatar-1.jpg') }}"
 															 alt="user-image"
 															 class="wid-40 rounded-circle" hidden="">
 													<span class="badge bg-primary">{{ $trajet->type->translated() }}</span>

@@ -18,7 +18,7 @@ class ChurchController extends Controller
 	public function create(): View
 	{
 		return view('churches.create')
-			->with('responsables', Admin::all())
+			->with('responsables', request()->user()->fromMyChurch())
 			->with('church', new Church);
 	}
 
@@ -40,9 +40,8 @@ class ChurchController extends Controller
 	public function edit(Church $church): View
 	{
 		return view('churches.edit')
-			->with('responsables', Admin::query()
-				->doesntHave('administratorOf')->get()
-			)->with('church', $church);
+			->with('responsables', $church->stars->add( ...request()->user()->fromMyChurch()))
+			->with('church', $church);
 	}
 
 	public function update(ChurchRequest $request, Church $church): RedirectResponse
@@ -52,7 +51,7 @@ class ChurchController extends Controller
 		$church->update($request->all());
 
 		// Si on a changé l'administrateur de l'église
-		if ($oldAdminId !== $newAdminId = $church->getAttribute('admin_id')) {
+		if ($oldAdminId !== ($newAdminId = $church->getAttribute('admin_id'))) {
 			Admin::query()
 				->firstWhere('id', $newAdminId)
 				->update(['church_id' => $church->getAttribute('id')]);

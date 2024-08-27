@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
  * @property Collection<array-key, Program> $programs
+ * @property Collection<array-key, Admin> $stars
  * @property Admin $responsable
  */
 class Church extends Model
@@ -32,8 +33,14 @@ class Church extends Model
 	{
 		return $this->hasMany(Department::class);
 	}
+
 	public function activities(): HasMany
 	{
 		return $this->hasMany(Activity::class);
+	}
+
+	public function stars(): HasMany
+	{
+		return $this->hasMany(Admin::class);
 	}
 }
