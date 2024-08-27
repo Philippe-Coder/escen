@@ -31,7 +31,10 @@
 					@foreach($activities as $key => $activity)
 						<tr>
 							<td class="text-wrap">{{ ++$key }}</td>
-							<td class="text-wrap">{{ $activity->name }}</td>
+							<td class="text-wrap">
+								<b>{{__("Nom")}}</b>: {{ $activity->name }} <br>
+								<b>{{__("Programme")}}</b>: {{ $activity->program->name }}
+							</td>
 							<td class="text-wrap col-auto">
 								<b>{{__("Lieu")}}</b>: {{ $activity->location->name }} <br>
 								<b>{{__("Date")}}</b>: {{ formatDatetimeBasedOnLocale($activity->date) }}
