@@ -57,6 +57,9 @@ class UserController extends Controller
 
 	public function showValidation(User $user): View
 	{
+		if ($user->getAttribute('church_id') !== auth()->user()->church_id)
+			abort(403);
+
 		return view('users.validate')
 			->with('user', $user)
 			->with('types', UserValidationStatutEnum::only([2, 3]));
@@ -64,6 +67,9 @@ class UserController extends Controller
 
 	public function storeValidation(Request $request, User $user): RedirectResponse
 	{
+		if ($user->getAttribute('church_id') !== $request->user()->church_id)
+			abort(403);
+
 		$request->validate([
 			'decision' => ['required', 'in:1,0'],
 			'type' => ['nullable', 'required_if:decision,0', Rule::enum(UserValidationStatutEnum::class)],

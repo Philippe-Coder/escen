@@ -87,7 +87,12 @@ class ActivityApiController extends Controller
 			return __404();
 		}
 
-		return TrajetResource::collection($activity->trajets()->with('initiator')->get());
+		return TrajetResource::collection($activity
+			->trajets()
+			->with('initiator')
+			->whereColumn('places', '>', 'given_places')
+			->get()
+		);
 	}
 
 	/**

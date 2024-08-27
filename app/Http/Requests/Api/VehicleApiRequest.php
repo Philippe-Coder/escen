@@ -19,10 +19,10 @@ class VehicleApiRequest extends ApiRequestDecorator
 			'image' => ['required', 'image', 'mimes:jpeg,png,jpg', 'max:5120'],
 			...VehiclePaperEnum::getRules(),
 			'type' => ['required', Rule::enum(TypeVehicleEnum::class)],
-			'tvmIssueDate' => ['required', 'date_format:Y-m-d'],
+			'tvmIssueDate' => ['required', 'date_format:Y-m-d', 'before_or_equal:today'],
 			'tvmExpirationDate' => ['required', 'date_format:Y-m-d'],
 			'tvmReference' => ['required'],
-			'assuranceIssueDate' => ['required', 'date_format:Y-m-d'],
+			'assuranceIssueDate' => ['required', 'date_format:Y-m-d', 'before_or_equal:today'],
 			'assuranceExpirationDate' => ['required', 'date_format:Y-m-d'],
 			'assuranceReference' => ['required'],
 //			'carteGriseIssueDate' => ['required', 'date_format:Y-m-d'],
@@ -58,7 +58,8 @@ class VehicleApiRequest extends ApiRequestDecorator
 	public static function messages(): array
 	{
 		return [
-			'date_format' => __(":attribute est mal formatée")
+			'date_format' => __(":attribute est mal formatée"),
+//			'after_or_equal' => __("")//TODO mettre un message adapté pour le français
 		];
 	}
 }

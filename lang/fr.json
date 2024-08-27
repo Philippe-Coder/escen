@@ -243,5 +243,6 @@
   "Taxe sur Véhicule Motorisé": "Taxe sur Véhicule Motorisé",
   "Carte grise": "Carte grise",
   "Jours restants": "Jours restants",
-  "Vous ne pouvez mettre à disposition un véhicule non validé": "Vous ne pouvez mettre à disposition un véhicule non validé"
+  "Vous ne pouvez mettre à disposition un véhicule non validé": "Vous ne pouvez mettre à disposition un véhicule non validé",
+  "Le nombre de place que vous demandez ne peut dépasser": "Le nombre de place que vous demandez ne peut dépasser"
 }

@@ -110,7 +110,7 @@ class TrajetApiController extends Controller
 				'departure' => $request->input('departure'),
 				'departure_time' => $time,
 				'places' => $request->input('places'),
-				'given_places' => $request->input('places'),
+				'given_places' => 0,
 				'type' => $request->enum('type', TypeTrajetEnum::class),
 				'user_id' => auth()->id(),
 				'activity_id' => $request->input('activity')->id,

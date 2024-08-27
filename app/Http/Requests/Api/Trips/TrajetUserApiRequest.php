@@ -35,7 +35,7 @@ class TrajetUserApiRequest extends ApiRequestDecorator
 	{
 		$trajet = Trajet::query()->firstWhere('slug', $request->input('trajetId'));
 		if ($trajet->getAttribute('places') < $request->input('places')) {
-			abort(422, __("Le nombre de place que vous demandé est trop élevé"));
+			abort(422, __("Le nombre de place que vous demandez ne peut dépasser") . ' ' . $trajet->getAttribute('places'));
 		}
 
 		if ($trajet->getAttribute("user_id") === $request->user()->id)

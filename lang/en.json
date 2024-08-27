@@ -231,6 +231,10 @@
   "Taxe sur Véhicule Motorisé" : "Motor Vehicle Tax",
   "Carte grise": "Registration document",
   "Jours restants": "Remaining days",
-  "Vous ne pouvez mettre à disposition un véhicule non validé": "You cannot make available an unvalidated vehicle"
+  "Vous ne pouvez mettre à disposition un véhicule non validé": "You cannot make available an unvalidated vehicle",
+  "Aller": "One-way",
+  "Retour": "Return",
+  "Aller-retour": "Round-trip",
+  "Le nombre de place que vous demandez ne peut dépasser": "The number of seats you are requesting cannot exceed"
 }
   

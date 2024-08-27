@@ -91,7 +91,6 @@ class VehicleApiController extends Controller
 	{
 		// Valide les données de la requête en utilisant VehicleApiRequest
 		$validator = VehicleApiRequest::validate();
-
 		// Si la validation échoue, retourne une réponse d'erreur 422
 		if ($validator->fails()) {
 			return __422($validator->errors()->first());

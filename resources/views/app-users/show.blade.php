@@ -34,13 +34,20 @@
 						<i class="ti ti-id me-2"></i>{{__("Réservations")}}
 					</a>
 				</li>
+				<li class="nav-item">
+					<a class="nav-link" id="profile-tab-4" data-bs-toggle="tab" href="#profile-4" role="tab"
+						 aria-selected="true">
+						<i class="ti ti-id me-2"></i>{{__("Garage")}}
+					</a>
+				</li>
 			</ul>
 		</div>
 	</div>
 	<div class="tab-content">
 		@include('app-users._profile-tab')
-		@include('app-users._trips-tap')
+		@include('app-users._trips-tab')
 		@include('app-users._reservations-tab')
+		@include('app-users._vehicles-tab')
 	</div>
 	@include('partials._light-box')
 @endsection
