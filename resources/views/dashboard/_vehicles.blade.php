@@ -67,11 +67,7 @@
 								<div class="d-flex align-items-center">
 									<div class="flex-shrink-0">
 										<div class="avtar avtar-s border" data-bs-toggle="tooltip" data-bs-title="Vehicle Image" style="object-fit: cover">
-											@if($vehicle->images->isNotEmpty())
-												<img style="width: inherit; height: inherit" src="{{ Storage::url($vehicle->images->first()->image_path) }}" alt="{{ $vehicle->brand }}">
-											@else
-												<div class="avtar avtar-s border">{{ $vehicle->brand }}</div>
-											@endif
+												<img style="width: inherit; height: inherit" src="{{ Storage::url($vehicle->image->image_path) }}" alt="{{ $vehicle->brand }}">
 										</div>
 									</div>
 									<div class="flex-grow-1 ms-3">

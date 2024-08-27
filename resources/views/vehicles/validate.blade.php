@@ -1,12 +1,15 @@
 @php use Illuminate\Support\Facades\Storage; @endphp
 @extends('base', [
-    'title' => __('Validation des vehicules'),
-    'page_name' => __('Validation des vehicules'),
-    'breadcrumbs' => [__('Validation des vehicules'), __('Valider')],
+	'title' => __('Validation des véhicules'),
+	'page_name' => __('Validation des véhicules'),
+	'breadcrumbs' => [
+		__('Validation des véhicules'),
+	  __('Valider')
+  ],
 ])
 
 @section('content')
-	<form action="{{ route('vehicles.store-verification', $vehicule) }}" method="post">
+	<form action="{{ route('vehicles.store-verification', $vehicle) }}" method="post">
 		@csrf @method('patch')
 		<input type="hidden" name="decision" id="decision">
 
@@ -17,62 +20,61 @@
 						<div class="text-center mt-3">
 							<div class="chat-avtar d-inline-flex mx-auto">
 								<img class="rounded-circle img-fluid wid-70"
-										 src="{{ Storage::url($vehicule->user->getProfilePicture()) }}" alt="User image">
+										 src="{{ Storage::url($vehicle->user->getProfilePicture()) }}" alt="User image">
 							</div>
-							<h5 class="mb-0">{{ $vehicule->user->getFullName() }}</h5>
+							<h5 class="mb-0">{{ $vehicle->user->getFullName() }}</h5>
 
 							<hr class="my-3 border border-secondary-subtle">
 							<h5 class="mt-4 mb-3 f-w-500">{{ __('Information supplémentaire') }}</h5>
 
 							<div class="d-inline-flex align-items-center justify-content-start w-100 mb-3">
 								<i class="ti ti-mail me-2"></i>
-								<p class="mb-0">{{ $vehicule->user->email }}</p>
+								<p class="mb-0">{{ $vehicle->user->email }}</p>
 							</div>
 
 							<div class="d-inline-flex align-items-center justify-content-start w-100 mb-3">
 								<i class="ti ti-phone me-2"></i>
-								<p class="mb-0">{{ $vehicule->user->phone }}</p>
+								<p class="mb-0">{{ $vehicle->user->phone }}</p>
 							</div>
 
 							<div class="d-inline-flex align-items-center justify-content-start w-100 mb-3">
 								<i class="fas fa-venus-mars me-2"></i>
-								<p class="mb-0">{{ $vehicule->user->gender }}</p>
+								<p class="mb-0">{{ $vehicle->user->gender }}</p>
 							</div>
 
 							<hr class="my-3 border border-secondary-subtle">
 							<h5 class="mt-4 mb-3 f-w-500">{{ __('Information supplémentaire') }}</h5>
 							<div class="d-inline-flex align-items-center justify-content-start w-100 mb-3">
 								<i class="fas fa-venus-mars me-2"></i>
-								<p class="mb-0">{{ __('Reference') }}&nbsp;: {{ $vehicule->brand }} </p>
+								<p class="mb-0">{{ __('Reference') }}&nbsp;: {{ $vehicle->brand }} </p>
 							</div>
 
 							<div class="d-inline-flex align-items-center justify-content-start w-100 mb-3">
 								<i class="fas fa-venus-mars me-2"></i>
-								<p class="mb-0">{{ __('Date délivrance') }}&nbsp;: {{ $vehicule->model }}</p>
+								<p class="mb-0">{{ __('Date délivrance') }}&nbsp;: {{ $vehicle->model }}</p>
 							</div>
 
 							<div class="d-inline-flex align-items-center justify-content-start w-100 mb-3">
 								<i class="fas fa-venus-mars me-2"></i>
 								<p class="mb-0">{{ __("Date d'expiration") }}&nbsp;:
-									{{ $vehicule->immatriculation }}</p>
+									{{ $vehicle->immatriculation }}</p>
 							</div>
 
 							<hr class="my-3 border border-secondary-subtle">
 							<h5 class="mt-4 mb-3 f-w-500">{{ __('Permis de conduire') }}</h5>
 							<div class="d-inline-flex align-items-center justify-content-start w-100 mb-3">
 								<i class="fas fa-venus-mars me-2"></i>
-								<p class="mb-0">{{ __('Reference') }}&nbsp;: {{ $vehicule->brand }} </p>
+								<p class="mb-0">{{ __('Reference') }}&nbsp;: {{ $vehicle->brand }} </p>
 							</div>
 
 							<div class="d-inline-flex align-items-center justify-content-start w-100 mb-3">
 								<i class="fas fa-venus-mars me-2"></i>
-								<p class="mb-0">{{ __('Date délivrance') }}&nbsp;: {{ $vehicule->model }}</p>
+								<p class="mb-0">{{ __('Date délivrance') }}&nbsp;: {{ $vehicle->model }}</p>
 							</div>
 
 							<div class="d-inline-flex align-items-center justify-content-start w-100 mb-3">
 								<i class="fas fa-venus-mars me-2"></i>
-								<p class="mb-0">{{ __("Date d'expiration") }}&nbsp;:
-									{{ $vehicule->immatriculation }}</p>
+								<p class="mb-0">{{ __("Date d'expiration") }}&nbsp;: {{ $vehicle->immatriculation }}</p>
 							</div>
 
 						</div>
@@ -91,40 +93,39 @@
 											<div class="card-body position-absolute bottom-0 end-0">
 												<ul class="list-inline ms-auto mb-0 prod-likes">
 													<li class="list-inline-item m-0">
-														<a href="#"
+														<a href="#!"
 															 class="avtar avtar-xs text-white text-hover-primary">
-															<i class="ti ti-zoom-in f-18"></i>
-														</a>
-													</li>
-													<li class="list-inline-item m-0">
-														<a href="#"
-															 class="avtar avtar-xs text-white text-hover-primary">
-															<i class="ti ti-zoom-out f-18"></i>
-														</a>
-													</li>
-													<li class="list-inline-item m-0">
-														<a href="#"
-															 class="avtar avtar-xs text-white text-hover-primary">
-															<i class="ti ti-rotate-clockwise f-18"></i>
+															<i class="ti ti-eye f-18"></i>
 														</a>
 													</li>
 												</ul>
 											</div>
 
-											@foreach ($vehicule->images as $key => $image)
-												<div class="carousel-item {{ $key == 0 ? 'active' : '' }}">
-													<img src="{{ Storage::url($image->image_path) }}" class="d-block w-100"
-															 alt="{{ $image->type }}"/>
+											<div class="carousel-item {{ 'active' }}">
+												<img src="{{ Storage::url($vehicle->image->image_path) }}" class="d-block w-100"
+														 alt="{{ $vehicle->type->name }}"/>
+											</div>
+											@foreach ($vehicle->papers as $key => $paper)
+												<div class="carousel-item">
+													<img src="{{ Storage::url($paper->image->image_path) }}"
+															 class="d-block w-100" alt="{{ $paper->type }}"/>
 												</div>
 											@endforeach
 										</div>
 										<ol
 											class="carousel-indicators position-relative product-carousel-indicators my-sm-3 mx-0">
-											@foreach ($vehicule->images as $key => $image)
+											<li data-bs-target="#carouselExampleCaptions"
+													data-bs-slide-to="0"
+													class="w-25 h-auto active">
+												<img src="{{ Storage::url($vehicle->image->image_path) }}"
+														 data-lightbox="{{ Storage::url($vehicle->image->image_path) }}"
+														 class="d-block wid-50 rounded" alt="Product images"/>
+											</li>
+											@foreach ($vehicle->papers as $key => $paper)
 												<li data-bs-target="#carouselExampleCaptions"
-														data-bs-slide-to="{{ $key }}"
+														data-bs-slide-to="{{ ++$key }}"
 														class="w-25 h-auto {{ $key == 0 ? 'active' : '' }}">
-													<img src="{{ Storage::url($image->image_path) }}"
+													<img src="{{ Storage::url($paper->image->image_path) }}"
 															 class="d-block wid-50 rounded" alt="Product images"/>
 												</li>
 											@endforeach
@@ -134,42 +135,52 @@
 
 							</div>
 							<div class="col-md-6">
-								<h5 class="my-3">{{ $vehicule->brand . ' ' . $vehicule->immatriculation }}</h5>
+								<h5 class="my-3">{{ $vehicle->brand . ' ' . $vehicle->immatriculation }}</h5>
 
 								<h5 class="mt-4 mb-3 f-w-500">{{ __('Information supplémentaire') }}</h5>
 								<ul>
-									<li class="mb-2">{{ __('Marque') }}&nbsp;: {{ $vehicule->brand }} </li>
-									<li class="mb-2">{{ __('Model') }}&nbsp;: {{ $vehicule->model }}</li>
+									<li class="mb-2">{{ __('Marque') }}&nbsp;: {{ $vehicle->brand }} </li>
+									<li class="mb-2">{{ __('Model') }}&nbsp;: {{ $vehicle->model }}</li>
 									<li class="mb-2">{{ __('Immatriculation') }}&nbsp;:
-										{{ $vehicule->immatriculation }}</li>
-									<li class="mb-2">{{ __('Couleur') }}&nbsp;: {{ $vehicule->color }}</li>
+										{{ $vehicle->immatriculation }}</li>
+									<li class="mb-2">{{ __('Couleur') }}&nbsp;: {{ $vehicle->color }}</li>
 									<li class="mb-2">{{ __('Propriétaire') }}&nbsp;:
-										{{ $vehicule->user->getFullName() }}</li>
+										{{ $vehicle->user->getFullName() }}
+										<a href="{{ route('app-users.show', $vehicle->user) }}"><i class="ph-duotone ph-arrow-square-out"></i></a>
+									</li>
 
 								</ul>
 
-								<h5 class="mt-4 mb-3 f-w-500">{{ __('TVM') }}</h5>
+								<h5 class="mt-4 mb-3 f-w-500">{{ __('Taxe sur Véhicule Motorisé') }}</h5>
 								<ul>
-									<li class="mb-2">{{ __('Reference') }}&nbsp;: {{ $vehicule->brand }} </li>
-									<li class="mb-2">{{ __('Date délivrance') }}&nbsp;: {{ $vehicule->model }}</li>
+									<li class="mb-2">{{ __('Reference') }}&nbsp;: {{ $vehicle->tvm->reference }} </li>
+									<li class="mb-2">{{ __('Date délivrance') }}
+										&nbsp;: {{ formatDateBasedOnLocale($vehicle->tvm->issue_date) }}</li>
 									<li class="mb-2">{{ __("Date d'expiration") }}&nbsp;:
-										{{ $vehicule->immatriculation }}</li>
+										{{ formatDateBasedOnLocale($vehicle->tvm->expiration_date) }}</li>
+									<li class="mb-2">{{ __('Jours restants') }}&nbsp;:
+										{{ ($diff = now()->diffInDays($vehicle->assurance->expiration_date)) > 0 ? $diff : '-' }}
+									</li>
 								</ul>
 
 								<h5 class="mt-4 mb-3 f-w-500">{{ __('Assurance') }}</h5>
 								<ul>
-									<li class="mb-2">{{ __('Reference') }}&nbsp;: {{ $vehicule->brand }} </li>
-									<li class="mb-2">{{ __('Date délivrance') }}&nbsp;: {{ $vehicule->model }}</li>
+									<li class="mb-2">{{ __('Reference') }}&nbsp;: {{ $vehicle->assurance->reference }} </li>
+									<li class="mb-2">{{ __('Date délivrance') }}
+										&nbsp;: {{ formatDateBasedOnLocale($vehicle->assurance->issue_date) }}</li>
 									<li class="mb-2">{{ __("Date d'expiration") }}&nbsp;:
-										{{ $vehicule->immatriculation }}</li>
+										{{ formatDateBasedOnLocale($vehicle->assurance->expiration_date) }}</li>
+									<li class="mb-2">{{ __('Jours restants') }}&nbsp;:
+										{{ ($diff = now()->diffInDays($vehicle->assurance->expiration_date)) > 0 ? $diff : '-' }}
+									</li>
 								</ul>
 
-								<h5 class="mt-4 mb-3 f-w-500">{{ __('Contrôle technique') }}</h5>
+								<h5 class="mt-4 mb-3 f-w-500">{{ __('Carte grise') }}</h5>
 								<ul>
-									<li class="mb-2">{{ __('Reference') }}&nbsp;: {{ $vehicule->brand }} </li>
-									<li class="mb-2">{{ __('Date délivrance') }}&nbsp;: {{ $vehicule->model }}</li>
-									<li class="mb-2">{{ __("Date d'expiration") }}&nbsp;:
-										{{ $vehicule->immatriculation }}</li>
+									<li class="mb-2">{{ __('Reference') }}&nbsp;: {{ $vehicle->carteGrise->reference }} </li>
+									{{--									<li class="mb-2">{{ __('Date délivrance') }}&nbsp;: {{ formatDateBasedOnLocale($vehicle->carteGrise->issue_date) }}</li>--}}
+									{{--									<li class="mb-2">{{ __("Date d'expiration") }}&nbsp;:--}}
+									{{--										{{ formatDateBasedOnLocale($vehicle->carteGrise->expiration_date) }}</li>--}}
 								</ul>
 							</div>
 						</div>
@@ -239,9 +250,40 @@
 			</div>
 		</div>
 	</form>
+	@include('partials._light-box')
 @endsection
 
 @section('script')
+
+	<script>
+		var lightboxModal = new bootstrap.Modal(document.getElementById('lightboxModal'));
+		var elem = document.querySelectorAll('[data-lightbox]');
+		for (var j = 0; j < elem.length; j++) {
+			elem[j].addEventListener('click', function () {
+				var images_path = event.target;
+				if (images_path.tagName == 'DIV') {
+					images_path = images_path.parentNode;
+				}
+				if (images_path.tagName == 'I') {
+					images_path = images_path.parentNode.parentNode;
+				}
+				var recipient = images_path.getAttribute('data-lightbox');
+				var image = document.querySelector('.modal-image');
+				image.setAttribute('src', recipient);
+				lightboxModal.show();
+			});
+		}
+
+		function removeClassByPrefix(node, prefix) {
+			for (let i = 0; i < node.classList.length; i++) {
+				let value = node.classList[i];
+				if (value.startsWith(prefix)) {
+					node.classList.remove(value);
+				}
+			}
+		}
+	</script>
+
 	<script>
 		const validationText = "{!! getSentence("vehicle-validation-confirm-message") !!}";
 		const unValidationText = "{!! getSentence("vehicle-unValidation-confirm-message") !!}";

@@ -239,5 +239,9 @@
   "La date d'émission de la carte grise du véhicule": "La date d'émission de la carte grise du véhicule",
   "La date d'expiration de la carte grise": "La date d'expiration de la carte grise",
   "La référence de la carte grise": "La référence de la carte grise",
-  ":attribute est mal formatée": ":attribute est mal formatée"
+  ":attribute est mal formatée": ":attribute est mal formatée",
+  "Taxe sur Véhicule Motorisé": "Taxe sur Véhicule Motorisé",
+  "Carte grise": "Carte grise",
+  "Jours restants": "Jours restants",
+  "Vous ne pouvez mettre à disposition un véhicule non validé": "Vous ne pouvez mettre à disposition un véhicule non validé"
 }

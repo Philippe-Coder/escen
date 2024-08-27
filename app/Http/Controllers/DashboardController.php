@@ -18,8 +18,8 @@ class DashboardController extends Controller
 	public function index(): View
 	{
 		$vehicles = Vehicle::query()
-            ->where('status', VehicleValidationStatutEnum::TEMPORALLY_REFUSED)
-			->with('images:imageable_id,imageable_type,image_path', 'user:name')
+			->with('image', 'user:name')
+			->where('status', VehicleValidationStatutEnum::TEMPORALLY_REFUSED)
 			->orderByDesc('validated_at')
 			->limit(5)
 			->get(['id', 'brand', 'immatriculation', 'validated_at']);

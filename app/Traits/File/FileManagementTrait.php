@@ -64,7 +64,7 @@ trait FileManagementTrait
 		if ($file_name) {
 			$path = str(Storage::disk(static::$disk)->url($file_name));
 			if (app()->isLocal()) {
-				$path = $path->replace('http://localhost', 'https://10c9-2c0f-f0f8-61a-7707-101-289c-3d37-9108.ngrok-free.app');
+				$path = $path->replace('http://localhost', 'https://623e-2c0f-f0f8-61a-7707-3816-f1fb-6376-18e7.ngrok-free.app');
 			}
 			return $path;
 		}

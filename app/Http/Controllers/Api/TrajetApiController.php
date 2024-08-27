@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Enums\TypeTrajetEnum;
+use App\Enums\VehicleValidationStatutEnum;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\Trips\TrajetApiRequest;
 use App\Http\Resources\TrajetResource;
@@ -93,6 +94,9 @@ class TrajetApiController extends Controller
 
 		if ($time->isBefore(now()))
 			return __422(__("La date de départ ne peut être une date passée"));
+
+		if ($request->input('vehicle')->status !== VehicleValidationStatutEnum::ACCEPTED)
+			return __422(__("Vous ne pouvez mettre à disposition un véhicule non validé"));
 
 		/**
 		 * @var User $user

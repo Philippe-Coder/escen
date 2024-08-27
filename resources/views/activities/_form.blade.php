@@ -47,7 +47,7 @@
 		<div class="form-group">
 			<x-forms.label :content="__('Lieu de tenu l\'activité')" for="location"/>
 			<input class="form-control" name="location" id="location" placeholder="{{ __('') }}"
-						 value="{{ old('location', $activity->location->name) }}">
+						 value="{{ old('location', $activity->location?->name) }}">
 			<x-forms.error key="location"/>
 		</div>
 

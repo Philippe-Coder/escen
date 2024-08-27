@@ -155,7 +155,7 @@ class VehicleApiController extends Controller
 			]);
 
 			$vehicle->carteGrise()->create([
-				'type' => VehiclePaperEnum::TVM,
+				'type' => VehiclePaperEnum::CARTE_GRISE,
 //				'issue_date' => $request->date('carteGriseIssueDate'),
 //				'expiration_date' => $request->date('carteGriseExpirationDate'),
 				'reference' => $request->input('carteGriseReference'),
@@ -198,7 +198,7 @@ class VehicleApiController extends Controller
 
 	public function index(): AnonymousResourceCollection
 	{
-		return VehicleResource::collection(request()->user()->vehicles()->with('images')->get());
+		return VehicleResource::collection(request()->user()->vehicles()->with('image', 'papers.image')->get());
 	}
 
 	/**

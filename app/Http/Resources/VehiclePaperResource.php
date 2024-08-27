@@ -13,8 +13,8 @@ class VehiclePaperResource extends JsonResource
 		return [
 			'slug' => $this->resource->slug,
 			'type' => $this->resource->type->translated(),
-			'issueDate' => $this->resource->issue_date ? formatDateForApi($this->resource->issue_date) : "",
-			'expirationDate' => $this->resource->expiration_date ? formatDateForApi($this->resource->expiration_date) : "",
+			'issueDate' => $this->resource->issue_date ? formatDateBasedOnLocale($this->resource->issue_date) : "",
+			'expirationDate' => $this->resource->expiration_date ? formatDateBasedOnLocale($this->resource->expiration_date) : "",
 			'reference' => ($this->resource->reference),
 			'isValide' => $this->resource->is_valide,
 			'image' => $this->whenLoaded('image', new ImageResource($this->resource->image)),

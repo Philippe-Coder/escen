@@ -227,6 +227,10 @@
   "La date d'émission de la carte grise du véhicule": "The issuance date of the vehicle registration document",
   "La date d'expiration de la carte grise": "The expiration date of the vehicle registration document",
   "La référence de la carte grise": "The reference of the vehicle registration document",
-  ":attribute est mal formatée": ":attribute is incorrectly formatted"
+  ":attribute est mal formatée": ":attribute is incorrectly formatted",
+  "Taxe sur Véhicule Motorisé" : "Motor Vehicle Tax",
+  "Carte grise": "Registration document",
+  "Jours restants": "Remaining days",
+  "Vous ne pouvez mettre à disposition un véhicule non validé": "You cannot make available an unvalidated vehicle"
 }
   

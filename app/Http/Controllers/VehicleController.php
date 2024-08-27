@@ -16,22 +16,23 @@ class VehicleController extends Controller
 	public function unverified(): View
 	{
 		session()->put('ShowButton', true);
-		return view('vehicles.unverified')->with('vehicles', Vehicle::query()
-			->whereNull('validated_at')
-			->with('images:type,imageable_id,imageable_type,image_path')
-			->with('user')
-			->paginate(6));
+		return view('vehicles.unverified')
+			->with('vehicles', Vehicle::query()
+				->with('image')
+				->with('user')
+				->whereNull('validated_at')
+				->orderByDesc('created_at')
+				->paginate(6)
+			);
 	}
 
 	public function verified(): View
 	{
 		return view('vehicles.verified')
-			->with(
-				'vehicle',
-				Vehicle::query()
-					->whereNotNull('validated_at')
-					->with('images:type,imageable_id,imageable_type,image_path', 'user')
-					->get()
+			->with('vehicle', Vehicle::query()
+				->whereNotNull('validated_at')
+				->with('image', 'user')
+				->get()
 			);
 	}
 
@@ -40,26 +41,22 @@ class VehicleController extends Controller
 	{
 
 		return view('vehicles.rejected')
-			->with(
-				'vehicles',
-				Vehicle::query()
-					->with('images')
-					->where('status', VehicleValidationStatutEnum::TEMPORALLY_REFUSED)
-					->orderBy('validated_at')
-					->get()
+			->with('vehicles', Vehicle::query()
+				->with('images')
+				->where('status', VehicleValidationStatutEnum::TEMPORALLY_REFUSED)
+				->orderBy('validated_at')
+				->get()
 			);
 	}
 
 	public function categoricallyRejected(): View
 	{
 		return view('vehicles.show')
-			->with(
-				'vehicles',
-				Vehicle::query()
-					->with('images')
-					->where('status', VehicleValidationStatutEnum::REFUSED)
-					->orderBy('validated_at')
-					->get()
+			->with('vehicles', Vehicle::query()
+				->with('images')
+				->where('status', VehicleValidationStatutEnum::REFUSED)
+				->orderBy('validated_at')
+				->get()
 			);
 	}
 
@@ -68,7 +65,7 @@ class VehicleController extends Controller
 	{
 
 		return view('vehicles.validate')
-			->with('vehicule', $vehicule)
+			->with('vehicle', $vehicule)
 			->with('images:type,imageable_id,imageable_type,image_path', 'user')
 			->with('types', VehicleValidationStatutEnum::only([2, 3]));
 	}
