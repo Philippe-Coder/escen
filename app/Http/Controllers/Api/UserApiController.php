@@ -169,6 +169,9 @@ class UserApiController extends Controller
 				return __422(trans('auth.failed'));
 			}
 
+			if ($user->getAttribute('status') === UserValidationStatutEnum::PENDING)
+				return __422(__("Vous ne pouvez accéder à l'application sans que votre compte ne soit validé"));
+
 			$user->update(['device_token' => $request->input('deviceToken')]);
 			$user->setAttribute('token', $user->createToken('auth-token')->plainTextToken);
 			$user->notify(new FcmNotification(
