@@ -12,7 +12,6 @@ class TrajetUserApiUpdateRequest extends ApiRequestDecorator
 	public static function rules(): array
 	{
 		return [
-//			'trajetId' => ['required', 'exists:' . Trajet::class . ',slug'],
 			'status' => ['required', Rule::enum(DemandeStatutEnum::class)]
 		];
 	}
@@ -20,7 +19,6 @@ class TrajetUserApiUpdateRequest extends ApiRequestDecorator
 	public static function attributes(): array
 	{
 		return [
-//			'trajetId' => __("le trajet concerné par la réservation"),
 			'status' => __("Votre décision")
 		];
 	}

@@ -12,12 +12,9 @@ class TrajetUserApiRequest extends ApiRequestDecorator
 	{
 		return [
 			'trajetId' => ['required', 'exists:' . Trajet::class . ',slug'],
-//			'vehiclePlaces' => ['required', 'numeric', 'integer'],
 			'places' => [
 				'required',
-//				'integer',
 				'min:1',
-//				'max:' . request()->integer('vehiclePlaces')
 			]
 		];
 	}

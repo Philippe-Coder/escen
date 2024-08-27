@@ -2,7 +2,7 @@
 
 namespace App\Notifications\Trips;
 
-use App\Enums\{DemandeStatutEnum, LocaleEnum};
+use App\Enums\{DemandeStatutEnum, LocaleEnum, TypeTrajetEnum};
 use App\Notifications\FcmNotification;
 
 /***
@@ -15,8 +15,8 @@ class TripIntegrationValidationNotification extends FcmNotification
 	public function __construct(
 		private readonly DemandeStatutEnum $status,
 		private readonly string            $appliquant,
-		private readonly string            $departure,
-		private readonly string            $arrival,
+		private readonly TypeTrajetEnum    $type,
+		private readonly string            $activity,
 		private readonly string            $date,
 		private readonly string            $giver,
 		LocaleEnum                         $locale
@@ -38,17 +38,10 @@ class TripIntegrationValidationNotification extends FcmNotification
 
 	public function getContent(LocaleEnum $locale): string
 	{
-//		dd(getSentence('reservation-confirm-message', $this->locale)
-//			->replace(':appliquant', $this->appliquant)
-//			->replace(':departure', $this->departure)
-//			->replace(':arrival', $this->arrival)
-//			->replace(':date', $this->date)
-//			->replace(':giver', $this->giver));
-//		dd($this->status->translated($this->locale));
 		return getSentence('reservation-confirm-message', $locale)
 			->replace(':appliquant', $this->appliquant)
-			->replace(':departure', $this->departure)
-			->replace(':arrival', $this->arrival)
+			->replace(':type', $this->type->translated($locale))
+			->replace(':activity', $this->activity)
 			->replace(':date', $this->date)
 			->replace(':status', $this->status->translated($locale))
 			->replace(':giver', $this->giver);

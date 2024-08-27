@@ -135,31 +135,37 @@ class TrajetUserApiController extends Controller
 			return __422($validator->errors()->first());
 		}
 
+		$trajet = $reservation->trajet;
+
 		try {
+			$decision = $request->enum('status', DemandeStatutEnum::class);
+
+			if ($decision === DemandeStatutEnum::ACCEPTED) {
+				if ($trajet->getAttribute('places') - $trajet->getAttribute('given_places') > $reservation->getAttribute('asked_places')) {
+					return __422(__("Il n'y a plus assez de places disponibles pour cette réservation."));
+				} else {
+					if (!$trajet->getAttribute('has_chat'))
+						$trajet->update(['has_chat' => true]);
+
+					$trajet->update(['given_places' => $trajet->getAttribute('given_places') - $reservation->getAttribute('asked_places')]);
+				}
+			}
+
 			// Application du statut à la demande
-			$reservation->update(['status' => $decision = $request->enum('status', DemandeStatutEnum::class)]);
+			$reservation->update(['status' => $decision]);
 
 			// Notification du demandeur de la réservation
-			$trajet = $reservation->trajet;
 			($appliquant = $reservation->appliquant)
 				->notify(new TripIntegrationValidationNotification(
 						$decision,
-						$appliquant->getAttribute('firstname'),
-						$trajet->getAttribute('departure'),
-//						$trajet->getAttribute('arrival'),
-						"ICC-Lomé",
+						$appliquant->getFullName(),
+						$trajet->type,
+						$trajet->activity->getAttribute('name'),
 						formatDateBasedOnLocale($trajet->getAttribute('departure_time')),
 						$request->user()->getFullName(),
 						$appliquant->locale
 					)
 				);
-
-			if ($decision === DemandeStatutEnum::ACCEPTED) {
-				if (!$trajet->getAttribute('has_chat'))
-					$trajet->update(['has_chat' => true]);
-
-				$trajet->update(['given_places' => $trajet->getAttribute('given_places') - $reservation->getAttribute('asked_places')]);
-			}
 
 		} catch (Throwable $exception) {
 			return __500($exception->getMessage());

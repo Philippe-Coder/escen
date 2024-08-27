@@ -76,10 +76,10 @@ return [
 	 */
 
 	// Langue Française
-	"fr-reservation-confirm-message" => "Bonjour :appliquant, votre réservation de trajet de :departure à :arrival le :date a été :status par :giver. Cliquer ici pour prendre contact.",
+	"fr-reservation-confirm-message" => "Bonjour :appliquant, votre réservation de trajet :type à pour l'activité :activity du :date a été :status par :giver.", // Cliquer ici pour prendre contact.
 
 	// Langue Anglaise
-	"en-reservation-confirm-message" => "Hello :appliquant, your ride booking from :departure to :arrival on :date has been :status by :giver. Click here to get in touch.",
+	"en-reservation-confirm-message" => "Hello :appliquant, your :type's ride booking for the activity :activity on :date has been :status by :giver.", // Click here to get in touch.
 
 	/**
 	 * ---------------------------------------------------------ANNULATION D'INTÉGRATION À UN TRAJET---------------------------------------------------------
