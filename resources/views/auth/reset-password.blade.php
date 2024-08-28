@@ -1,39 +1,43 @@
-<x-guest-layout>
-    <form method="POST" action="{{ route('password.store') }}">
-        @csrf
+@extends('auth.base', ['title' => __('Mot de passe oublié')])
 
-        <!-- Password Reset Token -->
-        <input type="hidden" name="token" value="{{ $request->route('token') }}">
+@section('content')
+	<div class="my-card mx-3">
+		<div style="text-align: center;">
+			<img src="{{ asset('assets/images/logo-icc.png') }}" class="logo-image" alt="Logo">
+			{{--			<h2>{{__('Réinitialisation de mot de passe')}}</h2>--}}
+			<p>{{__('Réinitialisation de mot de passe')}}</p>
+			<x-success-alert/>
+		</div>
+		<form action="{{route('password.store')}}" method="post">
+			@csrf
+			<input type="hidden" name="token" value="{{ $request->route('token') }}">
 
-        <!-- Email Address -->
-        <div>
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email', $request->email)" required autofocus autocomplete="username" />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
-        </div>
+			<div class="form-group mb-3">
+				<input type="email" class="form-control" id="email" name="email"
+							 value="{{ old('email',$request->input('email')) }}" placeholder="{{ __('Adresse Email') }}">
+				<x-forms.error key="email"/>
+			</div>
+			<div class="form-group mb-3">
+				<input type="password" class="form-control" id="password" name="password"
+							 placeholder="{{ __('Mot de passe') }}">
+				<x-forms.error key="password"/>
+			</div>
 
-        <!-- Password -->
-        <div class="mt-4">
-            <x-input-label for="password" :value="__('Password')" />
-            <x-text-input id="password" class="block mt-1 w-full" type="password" name="password" required autocomplete="new-password" />
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
-        </div>
+			<div class="form-group mb-3">
+				<input type="password" class="form-control" id="password_confirmation" name="password_confirmation"
+							 placeholder="{{ __('Confirmation du mot de passe') }}">
+				<x-forms.error key="password_confirmation"/>
+			</div>
+			<div class="d-grid" style="margin-top: 10px">
+				<button type="submit" class="btn btn-primary col-12">{{ __('Réinitialiser mon mot de passe') }}</button>
+			</div>
+			<div class="d-flex"
+					 style="color: #6610f2; margin-top: .5rem; display: flex !important; justify-content: center !important; align-items: baseline !important; text-align: right !important;">
+				<a href="{{ route('login') }}" style=" text-decoration: underline">
+					<h6 class="text-primary underline f-w-400 mb-0">{{__('Revenir à la page de connexion')}}</h6>
+				</a>
+			</div>
+		</form>
+	</div>
+@endsection
 
-        <!-- Confirm Password -->
-        <div class="mt-4">
-            <x-input-label for="password_confirmation" :value="__('Confirm Password')" />
-
-            <x-text-input id="password_confirmation" class="block mt-1 w-full"
-                                type="password"
-                                name="password_confirmation" required autocomplete="new-password" />
-
-            <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
-        </div>
-
-        <div class="flex items-center justify-end mt-4">
-            <x-primary-button>
-                {{ __('Reset Password') }}
-            </x-primary-button>
-        </div>
-    </form>
-</x-guest-layout>

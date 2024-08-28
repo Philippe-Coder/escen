@@ -37,7 +37,7 @@ class UserRegisterApiRequest extends ApiRequestDecorator
 		return [
 			'lastname' => __('Votre nom'),
 			'firstname' => __('Votre prénom'),
-			'phone' => __('Votre numero de téléphone'),
+			'phone' => __('Votre numéro de téléphone'),
 			'email' => __('Votre adresse email'),
 			'password' => __('Votre mot de passe'),
 			'gender' => __('Votre genre'),

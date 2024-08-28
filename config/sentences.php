@@ -13,29 +13,29 @@ return [
 	"fr-account-validation-confirm-message" => "Cela activera immédiatement le compte de l'utilisateur, lui permettant d'accéder à toutes les fonctionnalités de l'application mobile.",
 	"en-account-validation-confirm-message" => "This will immediately activate the user's account, allowing them to access all features of the mobile application.",
 	"fr-account-unValidation-confirm-message" => "Cette action empêchera la création du compte et l'utilisateur recevra une notification l'informant que sa demande a été rejetée.",
-	"fr-account-verified-notification-content" => "Nous sommes ravis de te compter parmi nous. Que cette application soit 
-		pour toi un moyen pratique et agréable de voyager en toute fraternité. Nous prions que chaque trajet soit béni et 
+	"fr-account-verified-notification-content" => "Nous sommes ravis de te compter parmi nous. Que cette application soit
+		pour toi un moyen pratique et agréable de voyager en toute fraternité. Nous prions que chaque trajet soit béni et
 		que tu puisses rencontrer des personnes formidables au service de notre Seigneur. Si vous avez besoin d'aide ou si vous
-		souhaitez en savoir plus sur le fonctionnement de l'application, n'hésiter pas à nous contacter. Ensemble, avançons 
+		souhaitez en savoir plus sur le fonctionnement de l'application, n'hésiter pas à nous contacter. Ensemble, avançons
 		sur la route de la foi !",
 	"fr-account-verified-notification-title" => "Bienvenue sur notre plateforme de covoiturage, cher frère en Christ !",
 	"fr-account-suspended-notification-title" => "Validation d'identité suspendue",
 
 	"fr-account-suspended-notification-content" => "La validation de votre compte a été suspendue pour le motif suivant : <br>
-    <p style='font-weight: bold'><b>:motif</b></p>Nous vous invitons à nous contacter pour toute aide ou information supplémentaire. Merci pour votre 
+    <p style='font-weight: bold'><b>:motif</b></p>Nous vous invitons à nous contacter pour toute aide ou information supplémentaire. Merci pour votre
     compréhension . <br>
 		Fraternellement.",
 
 	// Langue Anglaise
 	"en-account-unValidation-confirm-message" => "This action will prevent the account from being created, and the user will receive a notification informing them that their request has been rejected.",
-	"en-account-verified-notification-content" => "We are thrilled to have you with us. May this app be a practical and 
+	"en-account-verified-notification-content" => "We are thrilled to have you with us. May this app be a practical and
 		enjoyable way for you to travel in fellowship. We pray that each journey is blessed, and that you meet wonderful people
-	  serving our Lord. If you need any help or want to know more about how the app works, don’t hesitate to contact us. 
+	  serving our Lord. If you need any help or want to know more about how the app works, don’t hesitate to contact us.
 		Together, let’s move forward on the path of faith!",
 	"en-account-verified-notification-title" => "Welcome to our carpooling platform, dear brother in Christ!",
 	"en-account-suspended-notification-title" => "The validation of your account has been suspended",
-	"en-account-suspended-notification-content" => "The validation of your account has been suspended for the following reason: 
-	<p><strong>:motif</strong></p>. 
+	"en-account-suspended-notification-content" => "The validation of your account has been suspended for the following reason:
+	<p><strong>:motif</strong></p>.
 	Please feel free to contact us for any assistance or additional information. Thank you for your understanding.",
 
 
@@ -55,8 +55,8 @@ return [
 	"en-vehicle-verified-notification-title" => "Vehicle parts certification successfully validated",
 	"en-vehicle-verified-notification-content" => "Information concerning the parts of your auto has been validated, you can now carry out races",
 	"en-vehicle-suspended-notification-title" => "The validation of your vehicle has been suspended",
-	"en-vehicle-suspended-notification-content" => "The validation of your automobile parts has been suspended for the following reason: 
-	<p><strong>:motif</strong></p>. 
+	"en-vehicle-suspended-notification-content" => "The validation of your automobile parts has been suspended for the following reason:
+	<p><strong>:motif</strong></p>.
 	We invite you to contact us for any assistance or additional information.",
 
 
@@ -99,16 +99,16 @@ return [
 	 */
 	// Anglais
 	"en-admin-account-creating-mail" => "
-			We are pleased to inform you that your administrator account has been successfully created on the carpooling application. 
+			We are pleased to inform you that your administrator account has been successfully created on the carpooling application.
 			You can now access the management interface and carry out your administrative tasks. <br>
-			
+
 			Here are your login credentials:
 			<ul>
 			    <li>Email: :email</li>
 			    <li>Default password: :password</li>
 			    <li><a href=':login-url'>Login link</a></li>
 			</ul> <br>
-			
+
 			We recommend that you log in as soon as possible and change your password to secure your account.
 			<h3>How to change your password:</h3>
 			<ol>
@@ -116,18 +116,18 @@ return [
 			    <li>Click on your profile at the top right of the interface.</li>
 			    <li>Select \"Change Password\" and follow the instructions.</li>
 			</ol>
-			
-			<p>If you have any questions or encounter difficulties when logging in, feel free to contact us 
-			at <a href='mailto:contact@neostart.tech' style='color: #007bff; text-decoration: none;'>contact@neostart.tech</a> 
-			or by phone at <a href='tel:+22890422020' style='color: #007bff; text-decoration: none;'><strong>+228 90 42 20 20</strong></a>.</p>
-			
+
+			<p>If you have any questions or encounter difficulties when logging in, feel free to contact us
+			at <a href='mailto:contact@neostart.tech' style='color: #6610f2; text-decoration: none;'>contact@neostart.tech</a>
+			or by phone at <a href='tel:+22890422020' style='color: #6610f2; text-decoration: none;'><strong>+228 90 42 20 20</strong></a>.</p>
+
 			<p>Thank you for being part of the team, and we look forward to working with you on this carpooling project.</p>",
 
 	// Français
 	"fr-admin-account-creating-mail" => "
-				Nous sommes ravis de vous informer que votre compte administrateur a été créé avec succès sur l'application de covoiturage. 
+				Nous sommes ravis de vous informer que votre compte administrateur a été créé avec succès sur l'application de covoiturage.
 				Vous pourrez désormais accéder à l'interface de gestion et effectuer vos tâches administratives. <br>
-				
+
 				Voici vos identifiants de connexion :
 				<ul>
 					<li>E-mail : :email</li>
@@ -142,12 +142,61 @@ return [
             <li>Cliquez sur votre profil en haut à droite de l'interface.</li>
             <li>Sélectionnez \"Changer de mot de passe\" et suivez les instructions.</li>
         </ol>
-        
-        <p>Si vous avez des questions ou rencontrez des difficultés lors de la connexion, n'hésitez pas à nous contacter 
-        sur <a href='mailto:contact@neostart.tech' style='color: #007bff; text-decoration: none;'>contact@neostart.tech</a> 
-        ou par téléphone au <a href='tel:+22890422020' style='color: #007bff; text-decoration: none;'><strong>+228 90 42 20 20</strong></a>.</p>
-                
-        <p>Merci de faire partie de l'équipe et au plaisir de collaborer avec vous sur ce projet de covoiturage.</p>
-"
+
+        <p>Si vous avez des questions ou rencontrez des difficultés lors de la connexion, n'hésitez pas à nous contacter
+        sur <a href='mailto:contact@neostart.tech' style='color: #6610f2; text-decoration: none;'>contact@neostart.tech</a>
+        ou par téléphone au <a href='tel:+22890422020' style='color: #6610f2; text-decoration: none;'><strong>+228 90 42 20 20</strong></a>.</p>
+
+        <p>Merci de faire partie de l'équipe et au plaisir de collaborer avec vous sur ce projet de covoiturage.</p>",
+
+
+
+	/**
+	 * ---------------------------------------------------------mail de réinitialisation de mot de passe---------------------------------------------------------
+	 */
+
+	"fr-user-password-reset-link-message" => "
+	    <p>Nous avons reçu une demande de réinitialisation de votre mot de passe pour votre compte sur <strong>:appName</strong>.
+	     Si vous avez fait cette demande, veuillez cliquer sur le lien ci-dessous pour réinitialiser votre mot de passe :</p>
+
+	    <p style='text-align: center;'>
+	        <a href=':url' style='display: inline-block; background-color: #6610f2; color: #ffffff; padding: 10px 20px;
+	        	text-decoration: none; border-radius: 5px; font-weight: bold;'>Réinitialiser mon mot de passe</a>
+	    </p>
+
+	    <p><strong>Remarque :</strong> Ce lien est valable pour les 60 prochaines minutes. Si vous n'avez pas demandé de
+	    réinitialisation de mot de passe, veuillez ignorer cet e-mail ou nous contacter immédiatement.</p>
+
+	    <p>Pour assurer la sécurité de votre compte, nous vous recommandons de choisir un mot de passe fort et de ne pas le partager avec d'autres personnes.</p>
+
+	    <p>Si vous avez des questions ou avez besoin d'assistance supplémentaire, n'hésitez pas à nous contacter à
+	    <a href='mailto:contact@neostart.tech' style='color: #6610f2; text-decoration: none;'>contact@neostart.tech</a>
+	    ou par téléphone au <a href='tel:+22890422020' style='color: #6610f2; text-decoration: none;'><strong>+228 90 42 20 20</strong></a>.</p>
+    ",
+
+
+	"en-user-password-reset-link-message" => "<p>We have received a request to reset the password for your account on
+			<strong>:appName</strong>. If you made this request, please click the link below to reset your password:</p>
+
+			<p style='text-align: center;'>
+			    <a href=':url' style='display: inline-block; background-color: #6610f2; color: #ffffff; padding: 10px 20px;
+			    text-decoration: none; border-radius: 5px; font-weight: bold;'>Reset my password</a>
+			</p>
+
+			<strong>Note:</strong> This link is valid for the next 60 minutes. If you did not request a password reset, please ignore this email or contact us immediately.
+
+			To ensure the security of your account, we recommend choosing a strong password and not sharing it with others.
+
+			If you have any questions or need further assistance, feel free to contact us at
+			<a href='mailto:contact@neostart.tech' style='color: #6610f2; text-decoration: none;'>contact@neostart.tech</a>
+			or by phone at <a href='tel:+22890422020' style='color: #6610f2; text-decoration: none;'><strong>+228 90 42 20 20</strong></a>.",
+
+
+	"en-user-password-reset-bottom-link" => "If you're having trouble clicking the \"Reset My Password\" button, copy and
+		paste the URL below into your web browser: <a href=':url' style='color: #6610f2; '>:url</a>",
+
+
+	"fr-user-password-reset-bottom-link" => "Si vous avez des difficultés à cliquer sur le bouton \"Réinitialiser mon mot
+		de passe\", copiez et collez l'URL ci-dessous dans votre navigateur web : <a href=':url' style='color: #6610f2;'>:url</a>"
 
 ];

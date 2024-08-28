@@ -15,6 +15,7 @@ use App\Http\Controllers\{ActivityController,
 };
 use App\Enums\LocaleEnum;
 use App\Mail\AdminCreateMail;
+use App\Mail\UserPasswordResetLinkMail;
 use App\Models\Admin;
 use App\Models\Trajet;
 use App\Models\User;
@@ -31,18 +32,12 @@ Route::get('test', function () {
 	 */
 	($admin = Admin::query()->first());
 
-	Mail::to($admin)->send(new AdminCreateMail(
-		LocaleEnum::FR,
-//		$admin->getAttribute('locale'),
+	Mail::to($admin)->send(new UserPasswordResetLinkMail(
 		$admin->getFullName(),
-		$admin->getAttribute('email'),
-		Str::password(8)
+		Str::random(),
+		$admin->locale
 	));
-	return;
 
-//	$user->notify(new AccountVerificationSuspendedNotification(Str::lower($user->locale->name)));
-
-	$user->notify(new FcmNotification('Salut', 'Ceci est un test', 'Ceci est le contenu de ma notification'));
 });
 
 Route::get('', fn() => to_route('login'));

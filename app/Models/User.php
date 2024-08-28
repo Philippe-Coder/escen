@@ -118,7 +118,8 @@ class User extends Authenticatable
 
 	public function getHasDefaultProfilePicture(): bool
 	{
-		return $this->getProfilePicture() === 'user_profiles/default-male.jpg' or $this->getProfilePicture() === 'user_profiles/default-female.jpg';
+		$profilePic = $this->getProfilePicture();
+		return $profilePic === 'user_profiles/default-male.jpg' or $profilePic === 'user_profiles/default-female.jpg';
 	}
 
 	public function setDefaultProfilePicture(): self

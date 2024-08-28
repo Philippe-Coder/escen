@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Http\Resources\ImageResource;
 use App\Enums\{GenderEnum, TypeImageEnum, UserValidationStatutEnum};
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\User\{PasswordUpdateApiRequest,
@@ -169,8 +170,8 @@ class UserApiController extends Controller
 				return __422(trans('auth.failed'));
 			}
 
-			if ($user->getAttribute('status') === UserValidationStatutEnum::PENDING)
-				return __422(__("Vous ne pouvez accéder à l'application sans que votre compte ne soit validé"));
+//			if ($user->getAttribute('status') === UserValidationStatutEnum::PENDING)
+//				return __422(__("Vous ne pouvez accéder à l'application sans que votre compte ne soit validé"));
 
 			$user->update(['device_token' => $request->input('deviceToken')]);
 			$user->setAttribute('token', $user->createToken('auth-token')->plainTextToken);
@@ -352,7 +353,7 @@ class UserApiController extends Controller
 		return __200(__("Mot de passe mis à jour avec succès"));
 	}
 
-	public function updateProfilePic(Request $request): Response
+	public function updateProfilePic(Request $request): Response|ImageResource
 	{
 		$validator = validator($request->all(), [
 			'image' => ['nullable', 'image', 'max:5120']
@@ -385,8 +386,14 @@ class UserApiController extends Controller
 		} catch (Throwable $e) {
 			return __500($e->getMessage());
 		}
-//		return new UserResource($user);
+
+		return new ImageResource($user->getProfilePictureInstance());
 	}
 
-
+	public function checkAccountStatus(): Response
+	{
+		return __200(data: [
+			"data" => ['status' => request()->user()->status === UserValidationStatutEnum::ACCEPTED]
+		]);
+	}
 }

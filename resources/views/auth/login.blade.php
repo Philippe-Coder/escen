@@ -6,6 +6,7 @@
 			<img src="{{ asset('assets/images/logo-icc.png') }}" class="logo-image" alt="Logo">
 			<h2>{{__('Connexion')}}</h2>
 			<p>{{__('Veuillez vous connecter pour continuer')}}</p>
+			<x-success-alert/>
 		</div>
 		<form action="{{route('login')}}" method="post">
 			@csrf

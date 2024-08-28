@@ -242,6 +242,26 @@
   "Il n'y a plus assez de places disponibles pour cette réservation.": "There are no more available seats for this reservation.",
   "Vous ne pouvez accéder à l'application sans que votre compte ne soit validé": "You cannot access the application until your account is validated",
   "Création de compte pour le dashboard": "Account creation for the dashboard",
-  "Cher(e)": "Dear"
+  "Cher(e)": "Dear",
+	"Mot de passe oublié": "Forgot password",
+	"Veuillez entrer votre adresse email pour la récupération de votre mot de passe": "Please enter your email address to recover your password",
+	"Récupérer mon mot de passe": "Recover my password",
+	"Votre adresse email doit être valide": "Your email address must be valid",
+	"Votre adresse email est obligatoire": "Your email address is required",
+	"Demande de réinitialisation de mot passe": "Password reset request",
+	"Le jeton de réinitialisation de votre mot de passe": "Your password reset token",
+	"Votre email": "Your email",
+	"Votre ancien mot de passe": "Your old password",
+	"Votre nouveau mot de passe": "Your new password",
+	"Votre nom": "Your last name",
+	"Votre prénom": "Your first name",
+	"Votre adresse email": "Your email address",
+	"Votre genre": "Your gender",
+	"Votre photo d'identité": "Your ID photo",
+	"Votre département": "Your department",
+	"Votre ancien mot de passe n'est pas correcte": "Your old password is incorrect",
+	"Réinitialisation de mot de passe": "Password reset",
+	"Confirmation du mot de passe": "Password confirmation",
+	"Réinitialiser mon mot de passe": "Reset my password",
+	"Revenir à la page de connexion": "Return to the login page"
 }
-  

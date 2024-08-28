@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use App\Mail\UserPasswordResetLinkMail;
+use Illuminate\Support\Facades\Mail;
 use App\Enums\{LocaleEnum, TypeRoleEnum};
 use App\Traits\Routing\GenerateUniqueSlugTrait;
 use Illuminate\Database\Eloquent\Collection;
@@ -15,6 +17,7 @@ use Illuminate\Notifications\Notifiable;
  * @property Department $leadOf
  * @property Church $church
  * @property Church $administratorOf
+ * @property LocaleEnum $locale
  */
 class Admin extends Authenticatable
 {
@@ -87,5 +90,15 @@ class Admin extends Authenticatable
 			->where('church_id', $this->getAttribute('church_id'))
 			->whereNot('id', $this->getAttribute('id'))
 			->get();
+	}
+
+	public function sendPasswordResetNotification($token): void
+	{
+		Mail::to($this)->send(new UserPasswordResetLinkMail(
+			$this->getFullName(),
+			$this->getEmailForPasswordReset(),
+			$token,
+			$this->locale
+		));
 	}
 }

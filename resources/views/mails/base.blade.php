@@ -108,7 +108,8 @@
 				 Aldus PageMaker</abbr> including versions of Lorem Ipsum." !!}
 			</p>
 			<p class="mt-3 mb-0">{{__("Chaleureusement en Christ")}},</p>
-			<h5 class="mb-4">{{ $church ?? "Church Name" }}</h5>
+			<h5 class="mb-4">{{ $church ?? env("CHURCH_NAME") }}.</h5>
+			<span class="text-sm">{!! $more ?? "" !!}</span>
 			@if(false)
 				<hr class="my-3">
 				<h5 class="mb-3"><b><i class="ti ti-paperclip me-2"></i> 3 Attachments</b></h5>

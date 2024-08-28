@@ -1,25 +1,27 @@
-<x-guest-layout>
-    <div class="mb-4 text-sm text-gray-600">
-        {{ __('Forgot your password? No problem. Just let us know your email address and we will email you a password reset link that will allow you to choose a new one.') }}
-    </div>
+@extends('auth.base', ['title' => __('Mot de passe oublié')])
 
-    <!-- Session Status -->
-    <x-auth-session-status class="mb-4" :status="session('status')" />
-
-    <form method="POST" action="{{ route('password.email') }}">
-        @csrf
-
-        <!-- Email Address -->
-        <div>
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autofocus />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
-        </div>
-
-        <div class="flex items-center justify-end mt-4">
-            <x-primary-button>
-                {{ __('Email Password Reset Link') }}
-            </x-primary-button>
-        </div>
-    </form>
-</x-guest-layout>
+@section('content')
+	<div class="my-card mx-3">
+		<div style="text-align: center;">
+			<img src="{{ asset('assets/images/logo-icc.png') }}" class="logo-image" alt="Logo">
+			<h2>{{__('Mot de passe oublié')}}</h2>
+			<p>{{__('Veuillez entrer votre adresse email pour la récupération de votre mot de passe')}}</p>
+			<x-success-alert/>
+		</div>
+		<form action="{{ route('password.email') }}" method="post">
+			@csrf
+			<div class="form-group mb-3">
+				<input type="email" class="form-control" id="email" name="email" placeholder="{{ __('Adresse Email') }}">
+				<x-forms.error key="email"/>
+			</div>
+			<div class="d-grid mb-3" style="margin-top: 10px">
+				<button type="submit" class="btn btn-primary col-12">{{ __('Récupérer mon mot de passe') }}</button>
+			</div>
+			<div class="d-flex" style="display: flex !important; justify-content: space-between !important; align-items: baseline !important; text-align: right !important;">
+				<a href="{{ route('login') }}" style="margin-top: .5rem">
+					<h6 class="text-primary underline f-w-400 mb-0">{{__('Me connecter')}}</h6>
+				</a>
+			</div>
+		</form>
+	</div>
+@endsection
