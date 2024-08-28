@@ -132,7 +132,7 @@
 					<div class="d-grid">
 						<a href="{{ route('trips.index') }}" class="btn btn-primary d-grid"><span class="text-truncate w-100">
 							{{__("Voir tous les trajets")}}
-						</a></span>
+						</a>
 					</div>
 				</div>
 			</div>

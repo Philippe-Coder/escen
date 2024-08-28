@@ -31,7 +31,7 @@ class TrajetApiRequest extends ApiRequestDecorator
 			'places' => __("Le nombre de place"),
 			'type' => __("Le type de trajet"),
 			'activityId' => __("L'activité concernée par le trajet"),
-			'vehicleId' => __("Le vehicule mis à disposition")
+			'vehicleId' => __("Le véhicule mis à disposition")
 		];
 	}
 
