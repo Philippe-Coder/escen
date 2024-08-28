@@ -61,7 +61,7 @@
 	</script>
 	<script>
 		const trajetUrl = '{{ route('dashboard.trajets') }}';
-		
+
 		document.addEventListener('DOMContentLoaded', function () {
 			getTrajets('Aller', 1);
 		});
@@ -69,7 +69,7 @@
 		function getTrajets(type, position) {
 			$.get(`${trajetUrl}/${type}`)
 				.then(trajets => {
-					renderTrajets(trajets[0], position);
+					// renderTrajets(trajets[0], position);
 					document.getElementById(`trajet-stats-tab-${position}-pane`).classList.add('fade');
 					document.getElementById(`trajet-stats-tab-${position}-pane`).classList.add('show');
 					document.getElementById(`loader-${position}`).classList.add('d-none');
