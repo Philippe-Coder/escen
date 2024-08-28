@@ -11,7 +11,8 @@
 		<form action="{{route('login')}}" method="post">
 			@csrf
 			<div class="form-group mb-3">
-				<input type="email" class="form-control" id="email" name="email" placeholder="{{ __('Adresse Email') }}">
+				<input type="email" class="form-control" value="{{ old('email')}}"
+							 id="email" name="email" placeholder="{{ __('Adresse Email') }}">
 				<x-forms.error key="email"/>
 			</div>
 			<div class="form-group mb-3">

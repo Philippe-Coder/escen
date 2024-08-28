@@ -29,7 +29,7 @@ class SetLocaleMiddleware
 			 */
 			$user = Auth::user();
 
-			$locale = Str::lower($user->locale->name);
+			$locale = $user->locale->camelLowerName();
 		}
 
 		App::setLocale($locale);
