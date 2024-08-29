@@ -14,11 +14,12 @@
 				<div class="card-body">
 					<div class="d-flex align-items-center">
 						<div class="flex-shrink-0">
-							<img src="{{ asset('assets/images/user/avatar-1.jpg') }}" alt="user-image"
-									 class="user-avtar wid-45 rounded-circle"/>
+							<span class="avtar bg-primary text-white rounded-circle img-fluid wid-70 mb-2">
+									{{ ($fullName = str($authenticatedUser->getFullName()))->ucfirst()->charAt(0) . $fullName->after(' ')->charAt(0) }}
+							</span>
 						</div>
 						<div class="flex-grow-1 ms-3 me-2">
-							<h6 class="mb-0">{{ $authenticatedUser->getFullName() }}</h6>
+							<h6 class="mb-0">{{ $fullName }}</h6>
 							<small>{{ $authenticatedUser->church?->name ?? 'Aucune église associé' }}</small>
 						</div>
 						<a class="btn btn-icon btn-link-secondary avtar" data-bs-toggle="collapse"
@@ -30,7 +31,7 @@
 					</div>
 					<div class="collapse pc-user-links" id="pc_sidebar_userlink">
 						<div class="pt-3">
-							<a href="#!">
+							<a href="{{ route('stars.profile.show') }}">
 								<i class="ti ti-user"></i>
 								<span>My Account</span>
 							</a>

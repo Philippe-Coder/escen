@@ -26,18 +26,6 @@ use Illuminate\Support\Str;
 
 
 Route::get('test', function () {
-//	return view('mails.base');
-	/**
-	 * @var Admin $admin
-	 */
-	($admin = Admin::query()->first());
-
-	Mail::to($admin)->send(new UserPasswordResetLinkMail(
-		$admin->getFullName(),
-		Str::random(),
-		$admin->locale
-	));
-
 });
 
 Route::get('', fn() => to_route('login'));
@@ -60,6 +48,11 @@ Route::middleware('set-locale')->group(function () {
 	});
 
 	Route::middleware('auth')->group(function () {
+
+		Route::controller(ProfileController::class)->prefix('mon-compte')->name('stars.profile.')->group(function () {
+			Route::get('', 'show')->name('show');
+		});
+
 		Route::resource('programmes', ProgramController::class)
 			->parameter('programmes', 'program')
 			->names('programs');
