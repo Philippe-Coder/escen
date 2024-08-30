@@ -20,13 +20,13 @@
 			</div>
 			<div class="form-group mb-3">
 				<input type="password" class="form-control" id="password" name="password"
-							 placeholder="{{ __('Mot de passe') }}">
+							 placeholder="{{ __('Nouveau mot de passe') }}">
 				<x-forms.error key="password"/>
 			</div>
 
 			<div class="form-group mb-3">
 				<input type="password" class="form-control" id="password_confirmation" name="password_confirmation"
-							 placeholder="{{ __('Confirmation du mot de passe') }}">
+							 placeholder="{{ __('Confirmation du nouveau mot de passe') }}">
 				<x-forms.error key="password_confirmation"/>
 			</div>
 			<div class="d-grid" style="margin-top: 10px">
