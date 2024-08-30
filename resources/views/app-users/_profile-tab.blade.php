@@ -177,7 +177,11 @@
 								</div>
 								<div class="col-md-6 mb-2 mb-md-0">
 									<p class="mb-1 text-muted"></p>
-									<p class="mb-0"></p>
+									<p class="mb-0">
+										<a href="{{ route('users.show-verification', $user) }}" class="btn btn-primary">
+											{{__("Cliquez-ici pour valider son compte")}}
+										</a>
+									</p>
 								</div>
 							</div>
 						</li>
