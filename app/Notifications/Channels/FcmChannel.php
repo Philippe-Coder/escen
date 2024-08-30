@@ -5,6 +5,7 @@ namespace App\Notifications\Channels;
 use App\Models\User;
 use App\Notifications\FcmNotification;
 use App\Traits\FcmNotificationTrait;
+use Google\Exception;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Notifications\DatabaseNotification;
@@ -13,6 +14,9 @@ class FcmChannel
 {
 	use FcmNotificationTrait;
 
+	/**
+	 * @throws Exception
+	 */
 	public function send(User $user, FcmNotification $notification): void
 	{
 		$this->sendNotification($notification->basicData(), $user->getAttribute('device_token'));

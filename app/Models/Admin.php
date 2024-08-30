@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Mail\UserPasswordResetLinkMail;
+use Illuminate\Contracts\Auth\CanResetPassword;
 use Illuminate\Support\Facades\Mail;
 use App\Enums\{LocaleEnum, TypeRoleEnum};
 use App\Traits\Routing\GenerateUniqueSlugTrait;
@@ -19,7 +20,7 @@ use Illuminate\Notifications\Notifiable;
  * @property Church $administratorOf
  * @property LocaleEnum $locale
  */
-class Admin extends Authenticatable
+class Admin extends Authenticatable implements CanResetPassword
 {
 	use Notifiable;
 	use GenerateUniqueSlugTrait;

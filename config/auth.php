@@ -65,10 +65,10 @@ return [
 			'model' => App\Models\Admin::class,
 		],
 
-		// 'users' => [
-		//     'driver' => 'database',
-		//     'table' => 'users',
-		// ],
+		'api' => [
+			'driver' => 'eloquent',
+			'model' => App\Models\User::class,
+		],
 	],
 
 	/*
@@ -93,6 +93,13 @@ return [
 	'passwords' => [
 		'users' => [
 			'provider' => 'users',
+			'table' => 'password_reset_tokens',
+			'expire' => 60,
+			'throttle' => 60,
+		],
+
+		'api' => [
+			'provider' => 'api',
 			'table' => 'password_reset_tokens',
 			'expire' => 60,
 			'throttle' => 60,

@@ -16,7 +16,7 @@ use OpenApi\Annotations as OA;
  *      email="contact@neostart.tech"
  *   )
  * )
- *
+ *+
  * @OA\Server(
  *   url="https://a-fournir.tg",
  *   description="Serveur de test"

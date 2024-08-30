@@ -263,5 +263,8 @@
 	"Réinitialisation de mot de passe": "Réinitialisation de mot de passe",
 	"Confirmation du mot de passe": "Confirmation du mot de passe",
 	"Réinitialiser mon mot de passe": "Réinitialiser mon mot de passe",
-	"Revenir à la page de connexion": "Revenir à la page de connexion"
+	"Revenir à la page de connexion": "Revenir à la page de connexion",
+	"Mot de passe réinitialisé": "Mot de passe réinitialisé",
+	"Votre mot de passe a été réinitialisé avec succès": "Votre mot de passe a été réinitialisé avec succès",
+	"Votre mot de passe a été réinitialisé avec succès. Merci pour votre confiance": "Votre mot de passe a été réinitialisé avec succès. Merci pour votre confiance"
 }

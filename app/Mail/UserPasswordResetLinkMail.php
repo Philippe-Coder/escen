@@ -16,10 +16,10 @@ class UserPasswordResetLinkMail extends Mailable implements ShouldQueue
 
 	private string $url;
 
-	public function __construct(private readonly string $fullName, private readonly string $mail, string $token, LocaleEnum $locale)
+	public function __construct(private readonly string $fullName, private readonly string $mail, string $token, LocaleEnum $locale, string $source = null)
 	{
 		$this->locale = $locale->camelLowerName();
-		$this->url = $this->resetUrl($token);
+		$this->url = $this->resetUrl($token, $source);
 	}
 
 	public function envelope(): Envelope
@@ -55,11 +55,16 @@ class UserPasswordResetLinkMail extends Mailable implements ShouldQueue
 			->replace(':url', $this->url);
 	}
 
-	protected function resetUrl(string $token): string
+	protected function resetUrl(string $token, string $source = null): string
 	{
+		$additionalData = [];
+		if ($source) {
+			$additionalData['source'] = $source;
+		}
 		return url(route('password.reset', [
 			'token' => $token,
 			'email' => $this->mail,
+			...$additionalData
 		], false));
 	}
 }

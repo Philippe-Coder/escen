@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\{ActivityApiController,
+	Auth\ApiPasswordResetController,
 	ChurchApiController,
 	MessageApiController,
 	TrajetApiController,
@@ -15,10 +16,14 @@ use Illuminate\Support\Facades\Route;
 Route::middleware('set-api-locale')->group(function () {
 	Route::get('churches', ChurchApiController::class);
 
-	Route::controller(UserApiController::class)->prefix('users')->group(function () {
-		Route::post('register', 'register');
-		Route::post('login', 'login');
-		Route::post('check-phone', 'checkPhoneNumber');
+	Route::middleware('guest')->prefix('users')->group(function () {
+		Route::controller(UserApiController::class)->group(function () {
+			Route::post('register', 'register');
+			Route::post('login', 'login');
+			Route::post('check-phone', 'checkPhoneNumber');
+		});
+
+		Route::post('reset-password', ApiPasswordResetController::class);
 	});
 
 	Route::middleware('auth:sanctum')->group(function () {

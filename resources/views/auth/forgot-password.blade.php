@@ -10,6 +10,7 @@
 		</div>
 		<form action="{{ route('password.email') }}" method="post">
 			@csrf
+			<input type="hidden" name="driver" value="api">
 			<div class="form-group mb-3">
 				<input type="email" class="form-control" id="email" name="email" placeholder="{{ __('Adresse Email') }}">
 				<x-forms.error key="email"/>

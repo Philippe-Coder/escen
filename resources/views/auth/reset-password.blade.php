@@ -11,6 +11,7 @@
 		<form action="{{route('password.store')}}" method="post">
 			@csrf
 			<input type="hidden" name="token" value="{{ $request->route('token') }}">
+			<input type="hidden" name="source" value="{{ $request->input('source') }}">
 
 			<div class="form-group mb-3">
 				<input type="email" class="form-control" id="email" name="email"
