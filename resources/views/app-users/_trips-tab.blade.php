@@ -30,9 +30,9 @@
 												</div>
 												<div class="col">
 													<h5 class="mb-0">
-														<a href="{{ route('activities.show', $activity) }}" class="text-black">{{ $activity->name }}</a>
+														<a href="{{ route('activities.show', $trajet->activity) }}" class="text-black">{{ $trajet->activity->name }}</a>
 													</h5>
-													<p class="text-muted f-12 mb-0">{{ formatDatetimeBasedOnLocale($activity->created_at) }}</p>
+													<p class="text-muted f-12 mb-0">{{ formatDatetimeBasedOnLocale($trajet->activity->created_at) }}</p>
 												</div>
 											</div>
 										</td>
@@ -58,8 +58,10 @@
 											<b>{{__("Pourvues")}}</b>: {{ $trajet->given_places }}
 										</td>
 										<td class="text-end">
-											<a href="#" class="avtar avtar-s btn-link-secondary">
-												<i class="ti ti-eye f-18"></i>
+											<a href="{{ route('trips.show', $trajet) }}" class="avtar avtar-s btn-link-secondary">
+												<i class="ti ti-eye f-18">
+													
+												</i>
 											</a>
 										</td>
 									</tr>

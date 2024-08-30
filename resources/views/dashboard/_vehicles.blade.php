@@ -73,11 +73,19 @@
 									<div class="flex-grow-1 ms-3">
 										<div class="row g-1">
 											<div class="col-6">
-												<h6 class="mb-0">{{ $vehicle->brand }} {{ $vehicle->immatriculation }}</h6>
-												
-											</div>
+												<h6 class="mb-0">{{ $vehicle->user->getFullName() }}</h6>
+												<a href="" class="text-black">{{ $vehicle->brand }} {{ $vehicle->immatriculation }}</a>
+											</div>	 	
 											<div class="col-6 text-end">
-												<p class="text-success mb-0">{{ __("En attente") }}</p>
+												<div class="row">
+												   <div class="col">
+														<h5 class="text-muted f-12 mb-0">
+															<b>
+																{{ $vehicle->created_at->translatedFormat('d F Y') }}
+															</b>
+														</h5>
+													</div>
+												</div>
 											</div>
 										</div>
 									</div>
@@ -106,8 +114,8 @@
 		<div class="card-footer">
 			<div class="row g-2 justify-content-center">
 				<div class="col-md-6 d-flex justify-content-center">
-					<a href="{{ route('vehicles.temporally-rejected') }}" class="btn btn-primary d-grid" ><span class="text-truncate w-100">
-							{{ __('Voir la liste des vehicules ') }}
+					<a href="{{ route('vehicles.unverified') }}" class="btn btn-primary d-grid" ><span class="text-truncate w-100">
+							{{ __("Voir la liste des vehicules")}}
 					</a></span>
 				</div>
 			</div>

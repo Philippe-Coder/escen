@@ -62,7 +62,7 @@
 											{{--											<b>{{__("Pourvues")}}</b>: {{ $trajet->given_places }}--}}
 										</td>
 										<td class="text-end">
-											<a href="#" class="avtar avtar-s btn-link-secondary">
+											<a href="{{ route('trips.show', $reservation->trajet) }}" class="avtar avtar-s btn-link-secondary">
 												<i class="ti ti-eye f-18"></i>
 											</a>
 										</td>
