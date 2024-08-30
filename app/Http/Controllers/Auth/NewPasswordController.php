@@ -19,11 +19,10 @@ class NewPasswordController extends Controller
 		return view('auth.reset-password', ['request' => $request]);
 	}
 
-	public function store(NewPasswordRequest $request): RedirectResponse
+	public function store(NewPasswordRequest $request): RedirectResponse|Response
 	{
 
 		Password::setDefaultDriver($driver = $request->whenFilled('source', fn() => 'api', fn() => 'users'));
-
 
 		$status = Password::reset(
 			$request->only('email', 'password', 'password_confirmation', 'token'),
@@ -42,12 +41,15 @@ class NewPasswordController extends Controller
 		);
 
 		if ($driver === 'api') {
-			/**
-			 * @var User $user
-			 */
-			$user = Password::getUser($request->only('email'));
-			$user->tokens()->delete();
-			$user->notify(new PasswordResetNotification($user->locale));
+			if ($status == Password::PASSWORD_RESET) {
+				/**
+				 * @var User $user
+				 */
+				$user = Password::getUser($request->only('email'));
+				$user->tokens()->delete();
+				$user->notify(new PasswordResetNotification($user->locale));
+			}
+			//TODO rediriger sur le lien de l'application mobile
 		}
 
 		return $status == Password::PASSWORD_RESET
