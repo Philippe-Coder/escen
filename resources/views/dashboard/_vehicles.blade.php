@@ -1,5 +1,4 @@
 @php use App\Enums\TypeVehicleEnum;use Illuminate\Support\Facades\Storage; @endphp
-@php  @endphp
 <div class="col-md-6">
 	<div class="card">
 		<div class="card-body border-bottom pb-0">

@@ -4,9 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Enums\ProgramTypeEnum;
 use App\Http\Requests\ProgramRequest;
-use App\Models\Church;
-use App\Models\Program;
+use App\Models\{Church, Program};
 use App\Traits\File\FileManagementTrait;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
@@ -16,7 +16,13 @@ class ProgramController extends Controller
 
 	public function index(): View
 	{
-		return view('programs.index')->with('programs', Program::query()->orderByDesc('id')->get());
+		return view('programs.index')->with('programs', Program::query()->orderByDesc('name')->get());
+	}
+
+	public function store(ProgramRequest $request): RedirectResponse
+	{
+		Program::query()->create($request->all());
+		return to_route('programs.index')->with('success', __('Programme enregistré avec succès'));
 	}
 
 	public function create(): View
@@ -28,14 +34,22 @@ class ProgramController extends Controller
 			->with('types', ProgramTypeEnum::cases());
 	}
 
-	public function store(ProgramRequest $request): RedirectResponse
-	{
-		Program::query()->create($request->all());
-		return to_route('programs.index')->with('success', __('Programme enregistré avec succès'));
-	}
-
 	public function show(Program $program): View
 	{
+		$program->load(['activities' => fn(HasMany $builder) => $builder
+			->with('location')
+			->withCount('trajets')
+			->orderByDesc('date')
+			->whereYear('date', now()->year)
+		]);
+
+		$program->setAttribute('months', $program->activities
+			->each(fn($activity) => $activity->month = $activity
+				->date->translatedformat('F Y')
+			)
+			->groupBy('month')
+		);
+
 		return view('programs.show', compact('program'));
 	}
 
