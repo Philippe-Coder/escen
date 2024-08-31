@@ -269,10 +269,11 @@
 	"Votre mot de passe a été réinitialisé avec succès. Merci pour votre confiance": "Your password has been successfully reset. Thank you for your trust",
 	"Cliquez-ici pour valider son compte": "Click here to validate their account",
 	"Langue mise à jour avec succès": "Language updated successfully",
-	"Voir la liste des vehicules": "View vehicle list",
+	"Voir la liste des véhicules": "View vehicle list",
 	"Demandes": "Requests",
 	"Initiateur": "Initiator",
 	"Activité": "Activity",
 	"Initiateur de trajet": "Trip initiator",
-	"Chiffres": "Numbers"
+	"Chiffres": "Numbers",
+	"Développé par" : "Developed by"
 }

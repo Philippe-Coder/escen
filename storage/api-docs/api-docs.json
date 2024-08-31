@@ -224,31 +224,51 @@
                 }
             }
         },
-        "/api/users/login": {
+        "/api/users/register": {
             "post": {
                 "tags": [
                     "Authentification"
                 ],
-                "summary": "Connecter un utilisateur",
-                "description": "Permet à un utilisateur de se connecter avec un numéro de téléphone et un mot de passe.",
-                "operationId": "ef12dfb1320bb2704d20a4000d0eaaf1",
+                "summary": "Enregistrer un nouvel utilisateur",
+                "description": "Permet d'enregistrer un nouvel utilisateur avec les informations fournies.",
+                "operationId": "7f3640210ea845b4bfb25acc7b23a0dc",
                 "requestBody": {
                     "required": true,
                     "content": {
                         "application/json": {
                             "schema": {
                                 "properties": {
+                                    "firstName": {
+                                        "type": "string",
+                                        "example": "Jean"
+                                    },
+                                    "lastName": {
+                                        "type": "string",
+                                        "example": "Dupont"
+                                    },
                                     "phone": {
                                         "type": "string",
                                         "example": "1234567890"
+                                    },
+                                    "email": {
+                                        "type": "string",
+                                        "example": "jean.dupont@example.com"
                                     },
                                     "password": {
                                         "type": "string",
                                         "example": "password123"
                                     },
+                                    "departmentId": {
+                                        "type": "integer",
+                                        "example": 1
+                                    },
                                     "deviceToken": {
                                         "type": "string",
                                         "example": "some-device-token"
+                                    },
+                                    "gender": {
+                                        "type": "string",
+                                        "example": "MALE"
                                     }
                                 },
                                 "type": "object"
@@ -258,7 +278,7 @@
                 },
                 "responses": {
                     "200": {
-                        "description": "Connexion réussie",
+                        "description": "Utilisateur enregistré avec succès",
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -268,14 +288,14 @@
                         }
                     },
                     "422": {
-                        "description": "Validation échouée ou informations d'identification incorrectes",
+                        "description": "Validation échouée",
                         "content": {
                             "application/json": {
                                 "schema": {
                                     "properties": {
                                         "error": {
                                             "type": "string",
-                                            "example": "Authentication failed"
+                                            "example": "Validation error message"
                                         }
                                     },
                                     "type": "object"
@@ -292,6 +312,288 @@
                                         "error": {
                                             "type": "string",
                                             "example": "Server error message"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/users/login": {
+            "post": {
+                "tags": [
+                    "Authentification"
+                ],
+                "summary": "Connecter un utilisateur",
+                "description": "Permet à un utilisateur de se connecter avec un numéro de téléphone et un mot de passe.",
+                "operationId": "ef12dfb1320bb2704d20a4000d0eaaf1",
+                "parameters": [
+                    {
+                        "name": "phone",
+                        "in": "query",
+                        "description": "Numéro de téléphone de l'utilisateur",
+                        "required": true,
+                        "example": "+228 12345678"
+                    },
+                    {
+                        "name": "password",
+                        "in": "query",
+                        "description": "Mot de passe de l'utilisateur",
+                        "required": true,
+                        "example": "password"
+                    },
+                    {
+                        "name": "deviceToken",
+                        "in": "query",
+                        "description": "Le token FCM du téléphone de connexion",
+                        "required": true,
+                        "example": "dgDSQFfg...SD6458"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "La requête s'est bien exécutée",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "status": {
+                                            "type": "string",
+                                            "example": "ok"
+                                        },
+                                        "code": {
+                                            "type": "integer",
+                                            "example": 200
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "No special message for this response"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Le mot de passe est obligatoire",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Le mot de passe est obligatoire"
+                                        },
+                                        "status": {
+                                            "type": "string",
+                                            "example": "Validation failed"
+                                        },
+                                        "code": {
+                                            "type": "integer",
+                                            "example": 422
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Une erreur est survenue lors du traitement",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "status": {
+                                            "type": "string",
+                                            "example": "failed"
+                                        },
+                                        "code": {
+                                            "type": "integer",
+                                            "example": 500
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Une erreur inattendue est survenue"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/users/update-device-token": {
+            "post": {
+                "tags": [
+                    "Authentification"
+                ],
+                "summary": "Mettre à jour le token FCM de l'appareil",
+                "description": "Permet de mettre à jour le token de l'appareil de l'utilisateur.",
+                "operationId": "2d052981fcaf4cb3b0c09c278d92c8a1",
+                "parameters": [
+                    {
+                        "name": "deviceToken",
+                        "in": "query",
+                        "description": "Le token FCM du téléphone",
+                        "required": true,
+                        "example": "dgDSQFfg...SD6458"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "La requête s'est bien exécutée",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "status": {
+                                            "type": "string",
+                                            "example": "ok"
+                                        },
+                                        "code": {
+                                            "type": "integer",
+                                            "example": 200
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "No special message for this response"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Une erreur est survenue lors du traitement",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "status": {
+                                            "type": "string",
+                                            "example": "failed"
+                                        },
+                                        "code": {
+                                            "type": "integer",
+                                            "example": 500
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Une erreur inattendue est survenue"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Le token est obligatoire",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Le token est obligatoire"
+                                        },
+                                        "status": {
+                                            "type": "string",
+                                            "example": "Validation failed"
+                                        },
+                                        "code": {
+                                            "type": "integer",
+                                            "example": 422
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/users/update-password": {
+            "post": {
+                "tags": [
+                    "Authentification"
+                ],
+                "summary": "Changer le mot de passe de l'utilisateur",
+                "operationId": "a3fb72222af285113a0827f1ba837915",
+                "parameters": [
+                    {
+                        "name": "oldPassword",
+                        "in": "query",
+                        "description": "L'ancien mot de passe",
+                        "required": true,
+                        "example": "#old_pass-word"
+                    },
+                    {
+                        "name": "newPassword",
+                        "in": "query",
+                        "description": "Le nouveau mot de passe",
+                        "required": true,
+                        "example": "#new_pass-word"
+                    },
+                    {
+                        "name": "newPassword_confirmation",
+                        "in": "query",
+                        "description": "La confirmation du nouveau mot de passe",
+                        "required": true,
+                        "example": "#new_pass-word"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "La requête s'est bien exécutée",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "status": {
+                                            "type": "string",
+                                            "example": "ok"
+                                        },
+                                        "code": {
+                                            "type": "integer",
+                                            "example": 200
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "No special message for this response"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Une erreur est survenue lors du traitement",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "status": {
+                                            "type": "string",
+                                            "example": "failed"
+                                        },
+                                        "code": {
+                                            "type": "integer",
+                                            "example": 500
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Une erreur inattendue est survenue"
                                         }
                                     },
                                     "type": "object"
@@ -344,211 +646,6 @@
                         }
                     }
                 }
-            }
-        },
-        "/api/users/update-device-token": {
-            "post": {
-                "tags": [
-                    "Authentification"
-                ],
-                "summary": "Mettre à jour le token FCM de l'appareil",
-                "description": "Permet de mettre à jour le token de l'appareil de l'utilisateur.",
-                "operationId": "2d052981fcaf4cb3b0c09c278d92c8a1",
-                "requestBody": {
-                    "required": true,
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "properties": {
-                                    "deviceToken": {
-                                        "type": "string",
-                                        "example": "new-device-token"
-                                    }
-                                },
-                                "type": "object"
-                            }
-                        }
-                    }
-                },
-                "responses": {
-                    "200": {
-                        "description": "Token de l'appareil mis à jour",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "properties": {
-                                        "message": {
-                                            "type": "string",
-                                            "example": "Token mis à jour avec succès"
-                                        }
-                                    },
-                                    "type": "object"
-                                }
-                            }
-                        }
-                    },
-                    "422": {
-                        "description": "Validation échouée",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "properties": {
-                                        "error": {
-                                            "type": "string",
-                                            "example": "Validation error message"
-                                        }
-                                    },
-                                    "type": "object"
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        },
-        "/api/users/check-phone": {
-            "post": {
-                "tags": [
-                    "Authentification"
-                ],
-                "summary": "Vérifier si le numéro de téléphone existe",
-                "description": "Vérifie si le numéro de téléphone existe déjà dans le système.",
-                "operationId": "09cdbe60176d9cd3d53f210753fd897b",
-                "requestBody": {
-                    "required": true,
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "properties": {
-                                    "phone": {
-                                        "type": "string",
-                                        "example": "1234567890"
-                                    }
-                                },
-                                "type": "object"
-                            }
-                        }
-                    }
-                },
-                "responses": {
-                    "200": {
-                        "description": "Numéro de téléphone disponible",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "properties": {
-                                        "message": {
-                                            "type": "string",
-                                            "example": "Numéro de téléphone disponible"
-                                        }
-                                    },
-                                    "type": "object"
-                                }
-                            }
-                        }
-                    },
-                    "422": {
-                        "description": "Numéro de téléphone déjà utilisé",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "properties": {
-                                        "error": {
-                                            "type": "string",
-                                            "example": "Ce numéro de téléphone existe déjà"
-                                        }
-                                    },
-                                    "type": "object"
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        },
-        "/api/users/update-password": {
-            "post": {
-                "tags": [
-                    "Authentification"
-                ],
-                "summary": "Mettre à jour le mot de passe de l'utilisateur",
-                "description": "Cette méthode permet de mettre à jour le mot de passe de l'utilisateur authentifié.",
-                "operationId": "a3fb72222af285113a0827f1ba837915",
-                "requestBody": {
-                    "required": true,
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "required": [
-                                    "newPassword"
-                                ],
-                                "properties": {
-                                    "newPassword": {
-                                        "description": "Le nouveau mot de passe",
-                                        "type": "string",
-                                        "example": "NewSecurePassword123"
-                                    }
-                                },
-                                "type": "object"
-                            }
-                        }
-                    }
-                },
-                "responses": {
-                    "200": {
-                        "description": "Mot de passe mis à jour avec succès",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "properties": {
-                                        "message": {
-                                            "type": "string",
-                                            "example": "Mot de passe mis à jour avec succès"
-                                        }
-                                    },
-                                    "type": "object"
-                                }
-                            }
-                        }
-                    },
-                    "422": {
-                        "description": "Données de validation incorrectes",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "properties": {
-                                        "message": {
-                                            "type": "string",
-                                            "example": "Le mot de passe ne respecte pas les règles de validation."
-                                        }
-                                    },
-                                    "type": "object"
-                                }
-                            }
-                        }
-                    },
-                    "500": {
-                        "description": "Erreur du serveur",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "properties": {
-                                        "message": {
-                                            "type": "string",
-                                            "example": "Erreur lors de la mise à jour du mot de passe."
-                                        }
-                                    },
-                                    "type": "object"
-                                }
-                            }
-                        }
-                    }
-                },
-                "security": [
-                    {
-                        "bearerAuth": []
-                    }
-                ]
             }
         },
         "/api/notifications": {
@@ -989,7 +1086,7 @@
             },
             "UserResource": {
                 "title": "Modèle d'utilisateur",
-                "description": "Model représentant un utilisateur dans l'application",
+                "description": "Modèle représentant un utilisateur dans l'application",
                 "properties": {
                     "lastName": {
                         "type": "string",

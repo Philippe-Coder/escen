@@ -5,7 +5,6 @@ namespace App\Http\Requests\Api\User;
 use App\Decorators\ApiRequestDecorator;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Validation\ValidationException;
 use Illuminate\Validation\Validator;
 
 class PasswordUpdateApiRequest extends ApiRequestDecorator

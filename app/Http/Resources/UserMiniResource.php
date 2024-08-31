@@ -5,26 +5,26 @@ namespace App\Http\Resources;
 use App\Traits\File\FileManagementTrait;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
-use OpenApi\Annotations as OA;
+use OpenApi\Attributes as OA;
 
-/**
- * @OA\Schema(
- *     schema="UserMiniResource",
- *     title="Modèle d'utilisateur",
- *     description="Model représentant un utilisateur dans l'application",
- *     type="object",
- *     @OA\Property(property="lastName", type="string", example="Dupont"),
- *     @OA\Property(property="firstName", type="string", example="Jean"),
- *     @OA\Property(property="email", type="string", example="jean.dupont@example.com"),
- *     @OA\Property(property="phone", type="string", example="1234567890"),
- *     @OA\Property(property="locale", type="string", example="fr"),
- *     @OA\Property(property="deviceToken", type="string", example="some-device-token"),
- *     @OA\Property(property="church", ref="#/components/schemas/ChurchResource"),
- *     @OA\Property(property="department", ref="#/components/schemas/DepartmentResource"),
- *     @OA\Property(property="idCard", type="string", format="url", example="https://example.com/path/to/idcard.jpg"),
- *     @OA\Property(property="token", type="string", example="auth-token")
- * )
- */
+#[OA\Schema(
+	schema: "UserMiniResource",
+	title: "Modèle d'utilisateur",
+	description: "Modèle représentant un utilisateur dans l'application",
+	properties: [
+		new OA\Property(property: "lastName", type: "string", example: "Dupont"),
+		new OA\Property(property: "firstName", type: "string", example: "Jean"),
+		new OA\Property(property: "email", type: "string", example: "jean.dupont@example.com"),
+		new OA\Property(property: "phone", type: "string", example: "1234567890"),
+		new OA\Property(property: "locale", type: "string", example: "fr"),
+		new OA\Property(property: "deviceToken", type: "string", example: "some-device-token"),
+		new OA\Property(property: "church", ref: "#/components/schemas/ChurchResource"),
+		new OA\Property(property: "department", ref: "#/components/schemas/DepartmentResource"),
+		new OA\Property(property: "idCard", type: "string", format: "url", example: "https://example.com/path/to/idcard.jpg"),
+		new OA\Property(property: "token", type: "string", example: "auth-token")
+	],
+	type: "object"
+)]
 class UserMiniResource extends JsonResource
 {
 	use FileManagementTrait;
@@ -32,7 +32,6 @@ class UserMiniResource extends JsonResource
 	public function toArray(Request $request): array
 	{
 		return [
-			'id' => $this->resource->id,
 			'slug' => $this->resource->slug,
 			'lastName' => $this->resource->lastname,
 			'firstName' => $this->resource->firstname,

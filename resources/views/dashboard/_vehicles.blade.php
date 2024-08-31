@@ -58,7 +58,7 @@
 						{{ __("Loading") }}...
 					</button>
 				</div>
-			
+
 				<!-- Data Section -->
 				<div id="vehicles-data" class="d-none">
 					<ul class="list-group list-group-flush">
@@ -75,7 +75,7 @@
 											<div class="col-6">
 												<h6 class="mb-0">{{ $vehicle->user->getFullName() }}</h6>
 												<a href="" class="text-black">{{ $vehicle->brand }} {{ $vehicle->immatriculation }}</a>
-											</div>	 	
+											</div>
 											<div class="col-6 text-end">
 												<div class="row">
 												   <div class="col">
@@ -95,11 +95,11 @@
 					</ul>
 				</div>
 			</div>
-			
-			
+
+
 
 			{{-- Deuxième onglet	--}}
-			
+
 			{{-- Troisième onglet	--}}
 			<div class="tab-pane fade" id="analytics-tab-3-pane" role="tabpanel" aria-labelledby="analytics-tab-3"
 					 tabindex="0">
@@ -115,8 +115,8 @@
 			<div class="row g-2 justify-content-center">
 				<div class="col-md-6 d-flex justify-content-center">
 					<a href="{{ route('vehicles.unverified') }}" class="btn btn-primary d-grid" ><span class="text-truncate w-100">
-							{{ __("Voir la liste des vehicules")}}
-					</a></span>
+							{{ __("Voir la liste des véhicules")}}
+					</a>
 				</div>
 			</div>
 		</div>

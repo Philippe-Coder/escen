@@ -2,73 +2,78 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Http\Resources\ImageResource;
 use App\Enums\{GenderEnum, TypeImageEnum, UserValidationStatutEnum};
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\User\{PasswordUpdateApiRequest,
 	UserDeviceTokenUpdateApiRequest,
 	UserPhoneCheckApiRequest,
-	UserRegisterApiRequest
-};
+	UserRegisterApiRequest};
+use App\Http\Resources\ImageResource;
 use App\Http\Resources\UserResource;
 use App\Models\{User};
 use App\Notifications\FcmNotification;
+use App\OpenApi\{Parameter\RequiredParameter, Response\Response200, Response\Response422, Response\Response500};
 use App\Traits\File\FileManagementTrait;
 use Illuminate\Http\{Request, Response};
 use Illuminate\Support\Facades\{Hash};
 use Illuminate\Support\Str;
-use OpenApi\Annotations as OA;
+use OpenApi\Attributes as OA;
 use Throwable;
 
 class UserApiController extends Controller
 {
 
-	/**
-	 * @OA\Post(
-	 *     path="/api/users/register",
-	 *     tags={"Authentification"},
-	 *     summary="Enregistrer un nouvel utilisateur",
-	 *     description="Permet d'enregistrer un nouvel utilisateur avec les informations fournies.",
-	 *     @OA\RequestBody(
-	 *         required=true,
-	 *         @OA\JsonContent(
-	 *             type="object",
-	 *             @OA\Property(property="firstName", type="string", example="Jean"),
-	 *             @OA\Property(property="lastName", type="string", example="Dupont"),
-	 *             @OA\Property(property="phone", type="string", example="1234567890"),
-	 *             @OA\Property(property="email", type="string", example="jean.dupont@example.com"),
-	 *             @OA\Property(property="password", type="string", example="password123"),
-	 *             @OA\Property(property="departmentId", type="integer", example=1),
-	 *             @OA\Property(property="deviceToken", type="string", example="some-device-token"),
-	 *             @OA\Property(property="gender", type="string", example="MALE")
-	 *         )
-	 *     ),
-	 *     @OA\Response(
-	 *         response=200,
-	 *         description="Utilisateur enregistré avec succès",
-	 *         @OA\JsonContent(ref="#/components/schemas/UserResource")
-	 *     ),
-	 *     @OA\Response(
-	 *         response=422,
-	 *         description="Validation échouée",
-	 *         @OA\JsonContent(
-	 *             @OA\Property(property="error", type="string", example="Validation error message")
-	 *         )
-	 *     ),
-	 *     @OA\Response(
-	 *         response=500,
-	 *         description="Erreur interne du serveur",
-	 *         @OA\JsonContent(
-	 *             @OA\Property(property="error", type="string", example="Server error message")
-	 *         )
-	 *     )
-	 * )
-	 */
-
 	use FileManagementTrait;
 
 	private const FOLDER = 'users_id_cards';
 
+	#[OA\Post(
+		path: "/api/users/register",
+		description: "Permet d'enregistrer un nouvel utilisateur avec les informations fournies.",
+		summary: "Enregistrer un nouvel utilisateur",
+		requestBody: new OA\RequestBody(
+			required: true,
+			content: new OA\JsonContent(
+				properties: [
+					new OA\Property(property: "firstName", type: "string", example: "Jean"),
+					new OA\Property(property: "lastName", type: "string", example: "Dupont"),
+					new OA\Property(property: "phone", type: "string", example: "1234567890"),
+					new OA\Property(property: "email", type: "string", example: "jean.dupont@example.com"),
+					new OA\Property(property: "password", type: "string", example: "password123"),
+					new OA\Property(property: "departmentId", type: "integer", example: 1),
+					new OA\Property(property: "deviceToken", type: "string", example: "some-device-token"),
+					new OA\Property(property: "gender", type: "string", example: "MALE")
+				],
+				type: "object"
+			)
+		),
+		tags: ["Authentification"],
+		responses: [
+			new OA\Response(
+				response: 200,
+				description: "Utilisateur enregistré avec succès",
+				content: new OA\JsonContent(ref: UserResource::class)
+			),
+			new OA\Response(
+				response: 422,
+				description: "Validation échouée",
+				content: new OA\JsonContent(
+					properties: [
+						new OA\Property(property: "error", type: "string", example: "Validation error message")
+					]
+				)
+			),
+			new OA\Response(
+				response: 500,
+				description: "Erreur interne du serveur",
+				content: new OA\JsonContent(
+					properties: [
+						new OA\Property(property: "error", type: "string", example: "Server error message")
+					]
+				)
+			)
+		]
+	)]
 	public function register(Request $request): Response|UserResource
 	{
 		if (($validator = UserRegisterApiRequest::validate())->fails()) {
@@ -112,44 +117,23 @@ class UserApiController extends Controller
 		return new UserResource($user->load('department', 'church'));
 	}
 
-	/**
-	 * @OA\Post(
-	 *     path="/api/users/login",
-	 *     tags={"Authentification"},
-	 *     summary="Connecter un utilisateur",
-	 *     description="Permet à un utilisateur de se connecter avec un numéro de téléphone et un mot de passe.",
-	 *     @OA\RequestBody(
-	 *         required=true,
-	 *         @OA\JsonContent(
-	 *             type="object",
-	 *             @OA\Property(property="phone", type="string", example="1234567890"),
-	 *             @OA\Property(property="password", type="string", example="password123"),
-	 *             @OA\Property(property="deviceToken", type="string", example="some-device-token")
-	 *         )
-	 *     ),
-	 *     @OA\Response(
-	 *         response=200,
-	 *         description="Connexion réussie",
-	 *         @OA\JsonContent(ref="#/components/schemas/UserResource")
-	 *     ),
-	 *     @OA\Response(
-	 *         response=422,
-	 *         description="Validation échouée ou informations d'identification incorrectes",
-	 *         @OA\JsonContent(
-	 *             @OA\Property(property="error", type="string", example="Authentication failed")
-	 *         )
-	 *     ),
-	 *     @OA\Response(
-	 *         response=500,
-	 *         description="Erreur interne du serveur",
-	 *         @OA\JsonContent(
-	 *             @OA\Property(property="error", type="string", example="Server error message")
-	 *         )
-	 *     )
-	 * )
-	 */
 
-
+	#[OA\Post(
+		path: "/api/users/login",
+		description: "Permet à un utilisateur de se connecter avec un numéro de téléphone et un mot de passe.",
+		summary: "Connecter un utilisateur",
+		tags: ["Authentification"],
+		parameters: [
+			new RequiredParameter("phone", "Numéro de téléphone de l'utilisateur", "+228 12345678"),
+			new RequiredParameter("password", "Mot de passe de l'utilisateur", "password"),
+			new RequiredParameter("deviceToken", "Le token FCM du téléphone de connexion", "dgDSQFfg...SD6458"),
+		],
+		responses: [
+			new Response200(),
+			new Response422("Le mot de passe est obligatoire"),
+			new Response500(),
+		]
+	)]
 	public function login(Request $request): Response|UserResource
 	{
 		$validator = validator($request->all(), [
@@ -187,72 +171,20 @@ class UserApiController extends Controller
 		return new UserResource($user->load('department', 'church'));
 	}
 
-	/**
-	 * @OA\Post(
-	 *     path="/api/users/logout",
-	 *     tags={"Authentification"},
-	 *     summary="Déconnecter l'utilisateur",
-	 *     description="Permet à l'utilisateur de se déconnecter en supprimant tous les tokens.",
-	 *     @OA\Response(
-	 *         response=200,
-	 *         description="Déconnexion réussie",
-	 *         @OA\JsonContent(
-	 *             @OA\Property(property="message", type="string", example="Déconnexion réussie")
-	 *         )
-	 *     ),
-	 *     @OA\Response(
-	 *         response=500,
-	 *         description="Erreur interne du serveur",
-	 *         @OA\JsonContent(
-	 *             @OA\Property(property="error", type="string", example="Server error message")
-	 *         )
-	 *     )
-	 * )
-	 */
-
-
-	public function logout(): Response
-	{
-		/**
-		 * @var User $user
-		 */
-		$user = request()->user();
-		$tokenId = Str::between(request()->header('Authorization'), ' ', '|');
-
-		$user->tokens()->find($tokenId)->delete();
-		return __200();
-	}
-
-	/**
-	 * @OA\Post(
-	 *     path="/api/users/update-device-token",
-	 *     tags={"Authentification"},
-	 *     summary="Mettre à jour le token FCM de l'appareil",
-	 *     description="Permet de mettre à jour le token de l'appareil de l'utilisateur.",
-	 *     @OA\RequestBody(
-	 *         required=true,
-	 *         @OA\JsonContent(
-	 *             type="object",
-	 *             @OA\Property(property="deviceToken", type="string", example="new-device-token")
-	 *         )
-	 *     ),
-	 *     @OA\Response(
-	 *         response=200,
-	 *         description="Token de l'appareil mis à jour",
-	 *         @OA\JsonContent(
-	 *             @OA\Property(property="message", type="string", example="Token mis à jour avec succès")
-	 *         )
-	 *     ),
-	 *     @OA\Response(
-	 *         response=422,
-	 *         description="Validation échouée",
-	 *         @OA\JsonContent(
-	 *             @OA\Property(property="error", type="string", example="Validation error message")
-	 *         )
-	 *     )
-	 * )
-	 */
-
+	#[OA\Post(
+		path: "/api/users/update-device-token",
+		description: "Permet de mettre à jour le token de l'appareil de l'utilisateur.",
+		summary: "Mettre à jour le token FCM de l'appareil",
+		tags: ['Authentification'],
+		parameters: [
+			new RequiredParameter("deviceToken", "Le token FCM du téléphone", "dgDSQFfg...SD6458")
+		],
+		responses: [
+			new Response200(),
+			new Response500(),
+			new Response422("Le token est obligatoire")
+		]
+	)]
 	public function updateDeviceToken(Request $request): Response
 	{
 		if (UserDeviceTokenUpdateApiRequest::validate()->fails()) {
@@ -263,36 +195,6 @@ class UserApiController extends Controller
 		return __200();
 	}
 
-
-	/**
-	 * @OA\Post(
-	 *     path="/api/users/check-phone",
-	 *     tags={"Authentification"},
-	 *     summary="Vérifier si le numéro de téléphone existe",
-	 *     description="Vérifie si le numéro de téléphone existe déjà dans le système.",
-	 *     @OA\RequestBody(
-	 *         required=true,
-	 *         @OA\JsonContent(
-	 *             type="object",
-	 *             @OA\Property(property="phone", type="string", example="1234567890")
-	 *         )
-	 *     ),
-	 *     @OA\Response(
-	 *         response=200,
-	 *         description="Numéro de téléphone disponible",
-	 *         @OA\JsonContent(
-	 *             @OA\Property(property="message", type="string", example="Numéro de téléphone disponible")
-	 *         )
-	 *     ),
-	 *     @OA\Response(
-	 *         response=422,
-	 *         description="Numéro de téléphone déjà utilisé",
-	 *         @OA\JsonContent(
-	 *             @OA\Property(property="error", type="string", example="Ce numéro de téléphone existe déjà")
-	 *         )
-	 *     )
-	 * )
-	 */
 	public function checkPhoneNumber(): Response
 	{
 		if (UserPhoneCheckApiRequest::validate()->fails()) {
@@ -301,47 +203,20 @@ class UserApiController extends Controller
 		return __422("Ce numéro de téléphone existe déjà");
 	}
 
-	/**
-	 * @OA\Post(
-	 *     path="/api/users/update-password",
-	 *     tags={"Authentification"},
-	 *     summary="Mettre à jour le mot de passe de l'utilisateur",
-	 *     description="Cette méthode permet de mettre à jour le mot de passe de l'utilisateur authentifié.",
-	 *     @OA\RequestBody(
-	 *         required=true,
-	 *         @OA\JsonContent(
-	 *             required={"newPassword"},
-	 *             @OA\Property(property="newPassword", type="string", description="Le nouveau mot de passe", example="NewSecurePassword123")
-	 *         )
-	 *     ),
-	 *     @OA\Response(
-	 *         response=200,
-	 *         description="Mot de passe mis à jour avec succès",
-	 *         @OA\JsonContent(
-	 *             @OA\Property(property="message", type="string", example="Mot de passe mis à jour avec succès")
-	 *         )
-	 *     ),
-	 *     @OA\Response(
-	 *         response=422,
-	 *         description="Données de validation incorrectes",
-	 *         @OA\JsonContent(
-	 *             @OA\Property(property="message", type="string", example="Le mot de passe ne respecte pas les règles de validation.")
-	 *         )
-	 *     ),
-	 *     @OA\Response(
-	 *         response=500,
-	 *         description="Erreur du serveur",
-	 *         @OA\JsonContent(
-	 *             @OA\Property(property="message", type="string", example="Erreur lors de la mise à jour du mot de passe.")
-	 *         )
-	 *     ),
-	 *     security={
-	 *         {"bearerAuth": {}}
-	 *     }
-	 * )
-	 */
-
-
+	#[OA\Post(
+		path: "/api/users/update-password",
+		summary: "Changer le mot de passe de l'utilisateur",
+		tags: ["Authentification"],
+		parameters: [
+			new RequiredParameter("oldPassword", "L'ancien mot de passe", "#old_pass-word"),
+			new RequiredParameter("newPassword", 'Le nouveau mot de passe', '#new_pass-word'),
+			new RequiredParameter("newPassword_confirmation", 'La confirmation du nouveau mot de passe', '#new_pass-word'),
+		],
+		responses: [
+			new Response200(),
+			new Response500()
+		]
+	)]
 	public function updatePassWord(): Response
 	{
 		if (($validator = PasswordUpdateApiRequest::validate())->fails()) {
@@ -351,6 +226,44 @@ class UserApiController extends Controller
 		request()->user()->update(['password' => Hash::make(request()->input('newPassword'))]);
 		$this->logout();
 		return __200(__("Mot de passe mis à jour avec succès"));
+	}
+
+	#[OA\Post(
+		path: '/api/users/logout',
+		description: "Permet à l'utilisateur de se déconnecter en supprimant tous les tokens.",
+		summary: "Déconnecter l'utilisateur",
+		tags: ['Authentification'],
+		responses: [
+			new OA\Response(
+				response: 200,
+				description: "Déconnexion réussie",
+				content: new OA\JsonContent(
+					properties: [
+						new OA\Property(property: 'message', type: 'string', example: 'Déconnexion réussie')
+					]
+				)
+			),
+			new OA\Response(
+				response: 500,
+				description: "Erreur interne du serveur",
+				content: new OA\JsonContent(
+					properties: [
+						new OA\Property(property: 'error', type: 'string', example: 'Server error message')
+					]
+				)
+			)
+		]
+	)]
+	public function logout(): Response
+	{
+		/**
+		 * @var User $user
+		 */
+		$user = request()->user();
+		$tokenId = Str::between(request()->header('Authorization'), ' ', '|');
+
+		$user->tokens()->find($tokenId)->delete();
+		return __200();
 	}
 
 	public function updateProfilePic(Request $request): Response|ImageResource
@@ -395,5 +308,16 @@ class UserApiController extends Controller
 		return __200(data: [
 			"data" => ['status' => request()->user()->status === UserValidationStatutEnum::ACCEPTED]
 		]);
+	}
+
+	public function updateLocale(): Response
+	{
+		try {
+			request()->user()->update(['locale' => getApiUserLocale()]);
+		} catch (Throwable $exception) {
+			return __500($exception->getMessage());
+		}
+
+		return __200(__("Langue mise à jour avec succès"));
 	}
 }
