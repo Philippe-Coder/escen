@@ -5,24 +5,16 @@ use App\Http\Controllers\{ActivityController,
 	ChurchController,
 	DashboardController,
 	DepartmentController,
+	ImpactFamilyController,
 	MobileAppUserController,
 	ProfileController,
 	ProgramController,
 	SetLocaleController,
 	TrajetController,
 	UserController,
-	VehicleController
-};
-use App\Enums\LocaleEnum;
-use App\Mail\AdminCreateMail;
-use App\Mail\UserPasswordResetLinkMail;
-use App\Models\Admin;
+	VehicleController};
 use App\Models\Trajet;
-use App\Models\User;
-use App\Notifications\FcmNotification;
-use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Route;
-use Illuminate\Support\Str;
 
 
 Route::get('test', function () {
@@ -116,6 +108,9 @@ Route::middleware('set-locale')->group(function () {
 			Route::get('{user}', 'show')->name('show');
 		});
 
+		Route::resource('familles-d-impact', ImpactFamilyController::class)
+			->parameter('familles-d-impact', 'impactFamily')
+			->names('impact-families');
 	});
 
 	require __DIR__ . '/auth.php';

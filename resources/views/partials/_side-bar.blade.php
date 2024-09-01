@@ -147,11 +147,11 @@
 				{{-- Départements --}}
 				<li class="pc-item pc-hasmenu">
 					<a href="#!" class="pc-link">
-                        <span class="pc-micon">
-                            <svg class="pc-icon">
-                                <use xlink:href="#custom-document"></use>
-                            </svg>
-                        </span>
+						<span class="pc-micon">
+							<svg class="pc-icon">
+								<use xlink:href="#custom-document"></use>
+							</svg>
+						</span>
 						<span class="pc-mtext">{{ __('Départements') }}</span>
 						<span class="pc-arrow"><i data-feather="chevron-right"></i></span>
 					</a>
@@ -160,6 +160,25 @@
 																	 href="{{ route('departments.index') }}">{{ __('Lister') }}</a></li>
 						<li class="pc-item"><a class="pc-link"
 																	 href="{{ route('departments.create') }}">{{ __('Ajouter') }}</a></li>
+					</ul>
+				</li>
+
+				{{-- Familles d'impact --}}
+				<li class="pc-item pc-hasmenu">
+					<a href="#!" class="pc-link">
+						<span class="pc-micon">
+							<svg class="pc-icon">
+								<use xlink:href="#custom-document"></use>
+							</svg>
+						</span>
+						<span class="pc-mtext">{{ __("Familles d'Impact") }}</span>
+						<span class="pc-arrow"><i data-feather="chevron-right"></i></span>
+					</a>
+					<ul class="pc-submenu">
+						<li class="pc-item"><a class="pc-link"
+																	 href="{{ route('impact-families.index') }}">{{ __('Lister') }}</a></li>
+						<li class="pc-item"><a class="pc-link"
+																	 href="{{ route('impact-families.create') }}">{{ __('Ajouter') }}</a></li>
 					</ul>
 				</li>
 

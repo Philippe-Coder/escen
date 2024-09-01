@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
 /**
@@ -12,7 +13,7 @@ class Location extends Model
 	public $timestamps = false;
 	protected $fillable = ['name'];
 
-	public static function customFirstOrCreate(array $attributes): self
+	public static function customFirstOrCreate(array $attributes): Builder|Model|static
 	{
 		return self::query()->firstOrCreate($attributes);
 	}
