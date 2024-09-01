@@ -2,65 +2,66 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\ImpactFamilyRequest;
 use App\Models\ImpactFamily;
-use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
+use App\Models\Location;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\View\View;
 
 class ImpactFamilyController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
-    {
-        //
-    }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
+	public function index(): View
+	{
+		return view('impact-families.index')
+			->with('impactFamilies', ImpactFamily::query()->orderBy('name')->get());
+	}
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
-    {
-        //
-    }
+	public function store(ImpactFamilyRequest $request): RedirectResponse
+	{
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(ImpactFamily $impactFamily)
-    {
-        //
-    }
+		ImpactFamily::query()->create([
+			...$request->only('name'),
+			'location' => Location::customFirstOrCreate($request->only('location'))->getAttribute('id'),
+			'admin_id' => $request->only('leader'),
+			'church_id' => $request->user()->church_id
+		]);
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(ImpactFamily $impactFamily)
-    {
-        //
-    }
+		return to_route('impact-families.index')->with('success', __("Impact Family created successfully"));
+	}
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, ImpactFamily $impactFamily)
-    {
-        //
-    }
+	public function create(): View
+	{
+		return view('impact-families.create')->with('impactFamily', new ImpactFamily());
+	}
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(ImpactFamily $impactFamily)
-    {
-        //
-    }
+	public function show(ImpactFamily $impactFamily): View
+	{
+		return view('impact-families.show')->with('impactFamily', $impactFamily);
+	}
+
+	public function edit(ImpactFamily $impactFamily): View
+	{
+		return view('impact-families.edit')->with('impactFamily', $impactFamily);
+	}
+
+	public function update(ImpactFamilyRequest $request, ImpactFamily $impactFamily): RedirectResponse
+	{
+		$impactFamily->update([
+			'name' => $request->only('name'),
+			'admin_id' => $request->only('leader'),
+			'location' => Location::customFirstOrCreate($request->only('location'))->getAttribute('id'),
+			'church_id' => $request->user()->church_id,
+		]);
+		return to_route('impact-families.index')->with('success', __("Impact Family updated successfully"));
+	}
+
+	public function destroy(ImpactFamily $impactFamily): RedirectResponse
+	{
+		if ($impactFamily->userMembers->isNotEmpty() or $impactFamily->adminMembers->isNotEmpty()) {
+			return back()->with('error', __('non-deletable-resource'));
+		}
+		$impactFamily->delete();
+		return to_route('impact-families.index')->with('success', __('Impact Family deleted successfully'));
+	}
 }

@@ -24,19 +24,9 @@ class ActivityController extends Controller
 			->get());
 	}
 
-	public function create(): View
-	{
-		return view('activities.create')
-			->with('defaultProgram', Program::query()->firstWhere('slug', request()->query('program'))?->getAttribute('id'))
-			->with('programs', Program::all())
-			->with('locations', Location::query()->pluck('name'))
-			->with('oldNames', Activity::query()->pluck('name'))
-			->with('activity', new Activity());
-	}
-
 	public function store(ActivityRequest $request): RedirectResponse
 	{
-		$location = Location::query()->firstOrCreate(['name' => $request->input('location')]);
+		$location = Location::customFirstOrCreate(['name' => $request->only('location')]);
 
 		Activity::query()->create([
 			...$request->only(['name', 'program_id', 'content', 'maps_location']),
@@ -52,6 +42,16 @@ class ActivityController extends Controller
 //		}
 
 		return to_route('activities.index')->with('success', __('Activité ajoutée avec succès'));
+	}
+
+	public function create(): View
+	{
+		return view('activities.create')
+			->with('defaultProgram', Program::query()->firstWhere('slug', request()->query('program'))?->getAttribute('id'))
+			->with('programs', Program::all())
+			->with('locations', Location::query()->pluck('name'))
+			->with('oldNames', Activity::query()->pluck('name'))
+			->with('activity', new Activity());
 	}
 
 	public function show(Activity $activity): View

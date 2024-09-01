@@ -9,7 +9,11 @@ use Illuminate\Database\Eloquent\Model;
  */
 class Location extends Model
 {
+	public $timestamps = false;
 	protected $fillable = ['name'];
 
-	public $timestamps = false;
+	public static function customFirstOrCreate(array $attributes): self
+	{
+		return self::query()->firstOrCreate($attributes);
+	}
 }

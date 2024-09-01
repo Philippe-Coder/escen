@@ -5,10 +5,17 @@ namespace App\Models;
 use App\Models\Scopes\UserChurchDataOnly;
 use App\Traits\Routing\GenerateUniqueSlugTrait;
 use Illuminate\Database\Eloquent\Attributes\ScopedBy;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+/**
+ * @property Collection<array-key, User> $userMembers
+ * @property Collection<array-key, User> $adminMembers
+ * @property Church $church
+ * @property Admin $leader
+ */
 #[ScopedBy(UserChurchDataOnly::class)]
 class ImpactFamily extends Model
 {
@@ -18,7 +25,7 @@ class ImpactFamily extends Model
 
 	public function leader(): BelongsTo
 	{
-		return $this->belongsTo(User::class);
+		return $this->belongsTo(Admin::class);
 	}
 
 	public function church(): BelongsTo
@@ -26,8 +33,13 @@ class ImpactFamily extends Model
 		return $this->belongsTo(Church::class);
 	}
 
-	public function members(): HasMany
+	public function userMembers(): HasMany
 	{
 		return $this->hasMany(User::class);
+	}
+
+	public function adminMembers(): HasMany
+	{
+		return $this->hasMany(Admin::class);
 	}
 }

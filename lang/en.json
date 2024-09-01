@@ -275,6 +275,8 @@
 	"Activité": "Activity",
 	"Initiateur de trajet": "Trip initiator",
 	"Chiffres": "Numbers",
-	"Développé par" : "Developed by",
-	"Réservations": "Reservations"
+	"Développé par": "Developed by",
+	"Réservations": "Reservations",
+	"Famille d'impact créée avec succès": "Impact Family created successfully",
+	"Famille d'impact mise à jour avec succès": "Impact Family updated successfully"
 }
