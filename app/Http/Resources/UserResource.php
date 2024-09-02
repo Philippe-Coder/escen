@@ -21,6 +21,7 @@ use OpenApi\Attributes as OA;
 		new OA\Property(property: "deviceToken", type: "string", example: "some-device-token"),
 		new OA\Property(property: "church", ref: "#/components/schemas/ChurchResource"),
 		new OA\Property(property: "department", ref: "#/components/schemas/DepartmentResource"),
+		new OA\Property(property: "impactFamily", ref: ImpactFamilyResource::class),
 		new OA\Property(property: "idCard", type: "string", format: "url", example: "https://example.com/path/to/idcard.jpg"),
 		new OA\Property(property: "token", type: "string", example: "auth-token")
 	],
@@ -42,6 +43,7 @@ class UserResource extends JsonResource
 			'deviceToken' => $this->resource->device_token,
 			'church' => new ChurchResource($this->whenLoaded('church')),
 			'department' => new DepartmentResource($this->whenLoaded('department')),
+			'impactFamily' => new ImpactFamilyResource($this->whenLoaded('impactFamily')),
 			'idCard' => $this->getFileUrl($this->resource->getIdCardImage() ?? ''),
 			'token' => $this->resource->token,
 		];

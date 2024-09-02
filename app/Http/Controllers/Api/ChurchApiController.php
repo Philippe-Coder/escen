@@ -6,7 +6,6 @@ use App\Http\Controllers\Controller;
 use App\Http\Resources\ChurchResource;
 use App\Models\Church;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
-use OpenApi\Annotations as OA;
 
 
 class ChurchApiController extends Controller
@@ -37,7 +36,9 @@ class ChurchApiController extends Controller
 	{
 		return ChurchResource::collection(Church::query()
 			->with('departments')
+			->with('impactFamilies')
 			->whereHas('departments')
+			->orWhereHas('impactFamilies')
 			->get());
 	}
 }

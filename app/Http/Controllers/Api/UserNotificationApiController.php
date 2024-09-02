@@ -6,7 +6,6 @@ use App\Http\Controllers\Controller;
 use App\Mappers\NotificationListMapper;
 use Illuminate\Http\Response;
 use Illuminate\Notifications\DatabaseNotification;
-use OpenApi\Annotations as OA;
 
 class UserNotificationApiController extends Controller
 {
@@ -46,13 +45,36 @@ class UserNotificationApiController extends Controller
 	public function index(): Response
 	{
 		$data = request()->user()->notifications()->orderByDesc('created_at')
-			->get(['data', 'created_at', 'slug', 'read_at'])->
+			->get(['id', 'data', 'created_at', 'read_at'])->
 			map(fn(DatabaseNotification $notification) => $notification->setAttribute('date', $notification->getAttribute('created_at')->format('Y-m-d')
 			))->groupBy('date');
 
 		return response([
 			'data' => (new NotificationListMapper($data, app()->getLocale()))->dailyNotifications
 		]);
+	}
+
+	/**
+	 * @OA\Put(
+	 *     path="/api/notifications",
+	 *     tags={"Notifications"},
+	 *     summary="Marquer toutes les notifications comme lues",
+	 *     description="Marque toutes les notifications non lues de l'utilisateur comme lues.",
+	 *     @OA\Response(
+	 *         response=200,
+	 *         description="Toutes les notifications marquées comme lues avec succès",
+	 *     ),
+	 *     @OA\Response(
+	 *         response=500,
+	 *         description="Erreur interne du serveur",
+	 *     )
+	 * )
+	 */
+
+	public function markAllAsRead(): Response
+	{
+		request()->user()->unreadNotifications->each(fn(DatabaseNotification $notification) => $notification->markAsRead());
+		return __200();
 	}
 
 	/**
@@ -86,29 +108,6 @@ class UserNotificationApiController extends Controller
 	public function markAsRead(string $slug): Response
 	{
 		DatabaseNotification::query()->firstWhere('slug', $slug)?->markAsRead();
-		return __200();
-	}
-
-	/**
-	 * @OA\Put(
-	 *     path="/api/notifications",
-	 *     tags={"Notifications"},
-	 *     summary="Marquer toutes les notifications comme lues",
-	 *     description="Marque toutes les notifications non lues de l'utilisateur comme lues.",
-	 *     @OA\Response(
-	 *         response=200,
-	 *         description="Toutes les notifications marquées comme lues avec succès",
-	 *     ),
-	 *     @OA\Response(
-	 *         response=500,
-	 *         description="Erreur interne du serveur",
-	 *     )
-	 * )
-	 */
-
-	public function markAllAsRead(): Response
-	{
-		request()->user()->unreadNotifications->each(fn(DatabaseNotification $notification) => $notification->markAsRead());
 		return __200();
 	}
 

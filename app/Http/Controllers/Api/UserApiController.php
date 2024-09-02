@@ -10,8 +10,8 @@ use App\Http\Requests\Api\User\{PasswordUpdateApiRequest,
 	UserRegisterApiRequest};
 use App\Http\Resources\ImageResource;
 use App\Http\Resources\UserResource;
+use App\Jobs\NewAccountToValidateNotificationJob;
 use App\Models\{User};
-use App\Notifications\FcmNotification;
 use App\OpenApi\{Parameter\RequiredParameter, Response\Response200, Response\Response422, Response\Response500};
 use App\Traits\File\FileManagementTrait;
 use Illuminate\Http\{Request, Response};
@@ -41,6 +41,7 @@ class UserApiController extends Controller
 					new OA\Property(property: "email", type: "string", example: "jean.dupont@example.com"),
 					new OA\Property(property: "password", type: "string", example: "password123"),
 					new OA\Property(property: "departmentId", type: "integer", example: 1),
+					new OA\Property(property: "impactFamilyId", type: "integer", example: 1),
 					new OA\Property(property: "deviceToken", type: "string", example: "some-device-token"),
 					new OA\Property(property: "gender", type: "string", example: "MALE")
 				],
@@ -92,6 +93,7 @@ class UserApiController extends Controller
 				'email' => $request->input('email'),
 				'password' => Hash::make($request->input('password')),
 				'department_id' => $request->get('department')->id,
+				'impact_family_id' => $request->get('impactFamily')->id,
 				'church_id' => $request->get('department')->church_id,
 				'device_token' => $request->input('deviceToken'),
 				'status' => UserValidationStatutEnum::PENDING,
@@ -100,7 +102,7 @@ class UserApiController extends Controller
 			]);
 
 			$user->images()->create([
-				'image_path' => $this->storeFile($request, 'idCard', static::FOLDER),
+				'image_path' => $this->storeFile($request, 'idCard', static::FOLDER, $user->getFullName()),
 				'type' => TypeImageEnum::CNI
 			]);
 
@@ -114,9 +116,14 @@ class UserApiController extends Controller
 			return __500($exception->getMessage());
 		}
 
-		return new UserResource($user->load('department', 'church'));
+		NewAccountToValidateNotificationJob::dispatchAfterResponse(
+			$user->gender,
+			$user->getFullName(),
+			$user->getAttribute('slug'),
+			$request->get('department')->church_id
+		);
+		return new UserResource($user->load('department', 'church', 'impactFamily'));
 	}
-
 
 	#[OA\Post(
 		path: "/api/users/login",
@@ -154,21 +161,18 @@ class UserApiController extends Controller
 				return __422(trans('auth.failed'));
 			}
 
-//			if ($user->getAttribute('status') === UserValidationStatutEnum::PENDING)
-//				return __422(__("Vous ne pouvez accéder à l'application sans que votre compte ne soit validé"));
-
 			$user->update(['device_token' => $request->input('deviceToken')]);
 			$user->setAttribute('token', $user->createToken('auth-token')->plainTextToken);
-			$user->notify(new FcmNotification(
-				'Bonjour',
-				"Bon retour parmi nous",
-				"C'est un plaisir de vous revoir sur votre plateforme"
-			));
+			/*			$user->notify(new FcmNotification(
+							'Bonjour',
+							"Bon retour parmi nous",
+							"C'est un plaisir de vous revoir sur votre plateforme"
+						));*/
 		} catch (Throwable $exception) {
 			return __500($exception->getMessage());
 		}
 
-		return new UserResource($user->load('department', 'church'));
+		return new UserResource($user->load('department', 'church', 'impactFamily'));
 	}
 
 	#[OA\Post(

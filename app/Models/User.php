@@ -3,8 +3,8 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
-use App\Mail\UserPasswordResetLinkMail;
 use App\Enums\{GenderEnum, LocaleEnum, TypeImageEnum, UserValidationStatutEnum};
+use App\Mail\UserPasswordResetLinkMail;
 use App\Models\Scopes\UserChurchDataOnly;
 use App\Traits\Routing\GenerateUniqueSlugTrait;
 use Illuminate\Contracts\Auth\CanResetPassword;
@@ -55,16 +55,6 @@ class User extends Authenticatable implements CanResetPassword
 		return $this->hasMany(Trajet::class);
 	}
 
-	public function getFullName(): string
-	{
-		return $this->getAttribute('lastname') . ' ' . $this->getAttribute('firstname');
-	}
-
-	public function images(): MorphMany
-	{
-		return $this->morphMany(Image::class, 'imageable');
-	}
-
 	public function department(): BelongsTo
 	{
 		return $this->belongsTo(Department::class);
@@ -75,14 +65,19 @@ class User extends Authenticatable implements CanResetPassword
 		return $this->belongsTo(Church::class, 'church_id');
 	}
 
+	public function getIdCardImage(): null|string
+	{
+		return $this->cardImage()->first()?->getAttribute('image_path');
+	}
+
 	public function cardImage(): null|Model|MorphMany
 	{
 		return $this->images()->where('type', TypeImageEnum::CNI)->limit(1);
 	}
 
-	public function getIdCardImage(): null|string
+	public function images(): MorphMany
 	{
-		return $this->cardImage()->first()?->getAttribute('image_path');
+		return $this->morphMany(Image::class, 'imageable');
 	}
 
 	public function validator(): BelongsTo
@@ -90,24 +85,14 @@ class User extends Authenticatable implements CanResetPassword
 		return $this->belongsTo(Admin::class, 'admin_id');
 	}
 
-	public function trajetUsers(): HasMany
-	{
-		return $this->hasMany(TrajetUser::class);
-	}
-
 	public function reservations(): HasMany
 	{
 		return $this->trajetUsers();
 	}
 
-	public function getProfilePictureInstance(): null|Model
+	public function trajetUsers(): HasMany
 	{
-		return $this->images()->firstWhere('type', TypeImageEnum::IMAGE);
-	}
-
-	public function getProfilePicture(): null|string
-	{
-		return $this->getProfilePictureInstance()?->getAttribute('image_path');
+		return $this->hasMany(TrajetUser::class);
 	}
 
 	/**
@@ -123,6 +108,16 @@ class User extends Authenticatable implements CanResetPassword
 	{
 		$profilePic = $this->getProfilePicture();
 		return $profilePic === 'user_profiles/default-male.jpg' or $profilePic === 'user_profiles/default-female.jpg';
+	}
+
+	public function getProfilePicture(): null|string
+	{
+		return $this->getProfilePictureInstance()?->getAttribute('image_path');
+	}
+
+	public function getProfilePictureInstance(): null|Model
+	{
+		return $this->images()->firstWhere('type', TypeImageEnum::IMAGE);
 	}
 
 	public function setDefaultProfilePicture(): self
@@ -145,5 +140,15 @@ class User extends Authenticatable implements CanResetPassword
 			$this->locale,
 			"mobile"
 		));
+	}
+
+	public function getFullName(): string
+	{
+		return $this->getAttribute('lastname') . ' ' . $this->getAttribute('firstname');
+	}
+
+	public function impactFamily(): BelongsTo
+	{
+		return $this->belongsTo(ImpactFamily::class);
 	}
 }

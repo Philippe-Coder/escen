@@ -262,6 +262,10 @@
                                         "type": "integer",
                                         "example": 1
                                     },
+                                    "impactFamilyId": {
+                                        "type": "integer",
+                                        "example": 1
+                                    },
                                     "deviceToken": {
                                         "type": "string",
                                         "example": "some-device-token"
@@ -919,6 +923,21 @@
                 },
                 "type": "object"
             },
+            "ImpactFamily": {
+                "title": "Famille d'impact",
+                "description": "Modèle représentant une famille d'impact",
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "example": "Famille d'impact de Lomé"
+                    },
+                    "slug": {
+                        "type": "string",
+                        "example": "66d586b1c36f7"
+                    }
+                },
+                "type": "object"
+            },
             "ProgramResource": {
                 "title": "Modèle d'un programme",
                 "properties": {
@@ -1017,7 +1036,7 @@
             },
             "UserMiniResource": {
                 "title": "Modèle d'utilisateur",
-                "description": "Model représentant un utilisateur dans l'application",
+                "description": "Modèle représentant un utilisateur dans l'application",
                 "properties": {
                     "lastName": {
                         "type": "string",
@@ -1088,6 +1107,10 @@
                 "title": "Modèle d'utilisateur",
                 "description": "Modèle représentant un utilisateur dans l'application",
                 "properties": {
+                    "slug": {
+                        "type": "string",
+                        "example": "66d226221d1e1"
+                    },
                     "lastName": {
                         "type": "string",
                         "example": "Dupont"
@@ -1106,7 +1129,7 @@
                     },
                     "locale": {
                         "type": "string",
-                        "example": "fr"
+                        "example": "Français"
                     },
                     "deviceToken": {
                         "type": "string",
@@ -1117,6 +1140,9 @@
                     },
                     "department": {
                         "$ref": "#/components/schemas/DepartmentResource"
+                    },
+                    "impactFamily": {
+                        "$ref": "#/components/schemas/ImpactFamily"
                     },
                     "idCard": {
                         "type": "string",

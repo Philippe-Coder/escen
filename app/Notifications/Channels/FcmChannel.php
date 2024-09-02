@@ -33,7 +33,6 @@ class FcmChannel
 				'notifiable_id' => $user->getAttribute('id'),
 				'read_at' => null,
 				'data' => $notification->toDatabase($notification),
-				'slug' => uniqid()
 			]
 		);
 	}

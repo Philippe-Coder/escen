@@ -4,7 +4,6 @@ namespace App\Http\Resources;
 
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
-use OpenApi\Annotations as OA;
 
 /**
  * @OA\Schema(
@@ -24,7 +23,8 @@ class ChurchResource extends JsonResource
 		return [
 			'slug' => $this->resource->slug,
 			'name' => $this->resource->name,
-			'departments' => DepartmentResource::collection($this->whenLoaded('departments'))
+			'departments' => DepartmentResource::collection($this->whenLoaded('departments')),
+			'impactFamilies' => ImpactFamilyResource::collection($this->whenLoaded('impactFamilies')),
 		];
 	}
 }

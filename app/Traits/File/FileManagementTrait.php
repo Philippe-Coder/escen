@@ -14,20 +14,6 @@ trait FileManagementTrait
 	 * @param Request $request
 	 * @param string $fileKey
 	 * @param string $folderName
-	 * @param string|null $fileName
-	 * @return string
-	 */
-	private function storeFile(Request $request, string $fileKey, string $folderName, string $fileName = null): string
-	{
-		$file = $request->file($fileKey);
-		$fileFullName = uniqid($fileName ? $fileName . '_' : '') . '.' . $file->getClientOriginalExtension();
-		return Storage::disk(static::$disk)->putFileAs($folderName, $file, $fileFullName);
-	}
-
-	/**
-	 * @param Request $request
-	 * @param string $fileKey
-	 * @param string $folderName
 	 * @param string $fileOldName
 	 * @param string|null $fileName
 	 * @return string
@@ -37,7 +23,6 @@ trait FileManagementTrait
 		$this->deleteFile($fileOldName);
 		return $this->storeFile($request, $fileKey, $folderName, $fileName);
 	}
-
 
 	/**
 	 * Supprime un fichier sur le disque 'public' sur le serveur
@@ -52,6 +37,19 @@ trait FileManagementTrait
 		}
 	}
 
+	/**
+	 * @param Request $request
+	 * @param string $fileKey
+	 * @param string $folderName
+	 * @param string|null $fileName
+	 * @return string
+	 */
+	private function storeFile(Request $request, string $fileKey, string $folderName, string $fileName = null): string
+	{
+		$file = $request->file($fileKey);
+		$fileFullName = uniqid($fileName ? Str::slug($fileName, '_') . '_' : '') . '.' . $file->getClientOriginalExtension();
+		return Storage::disk(static::$disk)->putFileAs($folderName, $file, $fileFullName);
+	}
 
 	/**
 	 * Retourne l'Url d'accès à un fichier sur le disque 'public' depuis le serveur
