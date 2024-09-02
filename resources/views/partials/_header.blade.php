@@ -13,7 +13,7 @@
 						<i class="ti ti-menu-2"></i>
 					</a>
 				</li>
-				{{--<li class="dropdown pc-h-item">
+				<li class="dropdown pc-h-item">
 					<a
 						class="pc-head-link dropdown-toggle arrow-none m-0 trig-drp-search"
 						data-bs-toggle="dropdown"
@@ -31,13 +31,13 @@
 							<input type="search" class="form-control border-0 shadow-none" placeholder="Search here. . ."/>
 						</form>
 					</div>
-				</li>--}}
+				</li>
 			</ul>
 		</div>
 		<!-- [Mobile Media Block end] -->
-		{{--<div class="ms-auto">
+		<div class="ms-auto">
 			<ul class="list-unstyled">
-				<li class="dropdown pc-h-item">
+				{{--<li class="dropdown pc-h-item">
 					<a
 						class="pc-head-link dropdown-toggle arrow-none me-0"
 						data-bs-toggle="dropdown"
@@ -108,17 +108,17 @@
 					</div>
 				</li>
 				<li class="pc-h-item">
-					<a href="#" class="pc-head-link me-0" data-bs-toggle="offcanvas" data-bs-target="#announcement"
-						 aria-controls="announcement">
+					<a href="#" class="pc-head-link me-0" data-bs-toggle="offcanvas" data-bs-target="#notifications"
+						 aria-controls="notifications">
 						<svg class="pc-icon">
 							<use xlink:href="#custom-flash"></use>
 						</svg>
 					</a>
-				</li>
+				</li>--}}
 				<li class="dropdown pc-h-item">
 					<a
 						class="pc-head-link dropdown-toggle arrow-none me-0"
-						data-bs-toggle="dropdown"
+						data-bs-toggle="offcanvas" data-bs-target="#notifications"
 						href="#"
 						role="button"
 						aria-haspopup="false"
@@ -399,6 +399,6 @@
 					</div>
 				</li>
 			</ul>
-		</div>--}}
+		</div>
 	</div>
 </header>

@@ -22,7 +22,7 @@ final class NotificationPerDay
 		}
 
 		$this->notifications = $notifications->map(function ($notification) use ($locale) {
-			return new SimpleNotification($notification->created_at, $notification->data, $notification->slug, !is_null($notification->read_at), $locale);
+			return new SimpleNotification($notification->created_at, $notification->data, $notification->id, !is_null($notification->read_at), $locale);
 		});
 	}
 }
