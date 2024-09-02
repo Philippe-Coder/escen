@@ -22,7 +22,7 @@
 					<tr>
 						<th>#</th>
 						<th>{{ __('Nom & prénom') }}</th>
-						<th>{{ __('Département') }}</th>
+						<th>{{ __('Appartenances') }}</th>
 						<th>{{ __('Nombre de confirmations') }}</th>
 						<th></th>
 					</tr>
@@ -37,7 +37,8 @@
 									<b>{{__("Nom")}}</b>:  {{ $star->department?->name ?? __('Non assigné') }} <br>
 									<b>{{__("Église")}}</b>:  {{ $star->church->name ?? __('Non assigné') }}
 								@else
-									{{ $star->department?->name ?? __('Non assigné') }}
+								 <b>{{__("Département")}}</b>:	{{ $star->department?->name ?? __('Non assigné') }} <br>
+								 <b>{{__("Famille d'Impact")}}</b>:	{{ $star->impactFamily?->name ?? __('Non assigné') }}
 								@endif
 							</td>
 							<td>{{$star->validated_count. ' ' . __(($star->validated_count <= 1 ? __('Confirmation') : __('Confirmations')))}}</td>
@@ -60,7 +61,7 @@
 					<tr>
 						<th>{{ __('#') }}</th>
 						<th>{{ __('Nom & prénom') }}</th>
-						<th>{{ __('Département') }}</th>
+						<th>{{ __('Appartenances') }}</th>
 						<th>{{ __('Nombre de confirmations') }}</th>
 						<th></th>
 					</tr>

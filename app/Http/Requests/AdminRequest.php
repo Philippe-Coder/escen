@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Models\ImpactFamily;
 use Illuminate\Foundation\Http\FormRequest;
 
 class AdminRequest extends FormRequest
@@ -19,7 +20,8 @@ class AdminRequest extends FormRequest
 			'firstname' => ['required'],
 			'email' => ['required', 'email', 'unique:users'],
 			'phone' => ['nullable'],
-			'department_id' => ['nullable', 'exists:departments,id']
+			'department_id' => ['nullable', 'exists:departments,id'],
+			'impact_family_id' => ['nullable', 'exists:' . ImpactFamily::class . ',id'],
 		];
 	}
 
@@ -28,10 +30,11 @@ class AdminRequest extends FormRequest
 		return [
 			'last_name' => __('Le prénom du star'),
 			'first_name' => __('Le prénom du star'),
-			'phone' => __('Le numero de téléphone du star'),
+			'phone' => __('Le numéro de téléphone du star'),
 			'email' => __("L'adresse mail du star"),
 			'password' => __('Le mot de passe du star'),
-			'department_id' => __('Le département du star')
+			'department_id' => __('Le département du star'),
+			'impact_family_id' => __("La Famille d'Impact du star")
 		];
 	}
 }

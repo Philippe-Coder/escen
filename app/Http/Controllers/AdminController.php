@@ -5,11 +5,9 @@ namespace App\Http\Controllers;
 use App\Enums\TypeRoleEnum;
 use App\Http\Requests\AdminRequest;
 use App\Mail\AdminCreateMail;
-use App\Models\Admin;
-use App\Models\Department;
+use App\Models\{Admin, Department, ImpactFamily};
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\{Hash, Mail};
 use Illuminate\Support\Str;
 use Illuminate\View\View;
 
@@ -22,16 +20,9 @@ class AdminController extends Controller
 			->withCount('validated')
 			->with('department')
 			->with('church')
-			->when(auth()->user()->role !== TypeRoleEnum::SUPERADMIN, fn($builder) => $builder->where('church_id', auth()->user()->church_id))
+			->when(($user = request()->user())->role !== TypeRoleEnum::SUPERADMIN, fn($builder) => $builder->where('church_id', $user->church_id))
 			->get()
 		);
-	}
-
-	public function create(): View
-	{
-		return view('stars.create')
-			->with('star', new Admin())
-			->with('departments', Department::all());
 	}
 
 	public function store(AdminRequest $request): RedirectResponse
@@ -63,6 +54,14 @@ class AdminController extends Controller
 		return to_route('stars.index')->with('success', __('STAR ajouté avec succès'));
 	}
 
+	public function create(): View
+	{
+		return view('stars.create')
+			->with('star', new Admin())
+			->with('departments', Department::all())
+			->with('impactFamilies', ImpactFamily::all());
+	}
+
 	public function show(Admin $star): View
 	{
 		return view('stars.show')
@@ -74,6 +73,7 @@ class AdminController extends Controller
 	{
 		return view('stars.edit')
 			->with('departments', Department::all())
+			->with('impactFamilies', ImpactFamily::all())
 			->with('star', $star);
 	}
 
@@ -85,7 +85,7 @@ class AdminController extends Controller
 
 	public function destroy(Admin $star): RedirectResponse
 	{
-		if ($star->validated->isNotEmpty() or $star->leadOf) {
+		if ($star->validated->isNotEmpty() or $star->administeredDepartment) {
 			return back()->with('warning', __(config('sentences.non-deletable-resource')));
 		}
 

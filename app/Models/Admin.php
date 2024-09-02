@@ -2,20 +2,20 @@
 
 namespace App\Models;
 
-use App\Mail\UserPasswordResetLinkMail;
-use Illuminate\Contracts\Auth\CanResetPassword;
-use Illuminate\Support\Facades\Mail;
 use App\Enums\{LocaleEnum, TypeRoleEnum};
+use App\Mail\UserPasswordResetLinkMail;
 use App\Traits\Routing\GenerateUniqueSlugTrait;
+use Illuminate\Contracts\Auth\CanResetPassword;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Relations\{BelongsTo, HasMany, HasOne};
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\Mail;
 
 /**
  * @property Collection<array-key, User> $validated
  * @property Department $department
- * @property Department $leadOf
+ * @property Department $administeredDepartment
  * @property Church $church
  * @property Church $administratorOf
  * @property LocaleEnum $locale
@@ -25,16 +25,7 @@ class Admin extends Authenticatable implements CanResetPassword
 	use Notifiable;
 	use GenerateUniqueSlugTrait;
 
-	protected $fillable = [
-		'firstname',
-		'lastname',
-		'email',
-		'phone',
-		'password',
-		'locale',
-		'department_id',
-		'church_id'
-	];
+	protected $guarded = ['id', 'created_at', 'updated_at', 'slug'];
 
 	protected $hidden = [
 		'password',
@@ -46,11 +37,6 @@ class Admin extends Authenticatable implements CanResetPassword
 		'locale' => LocaleEnum::class,
 		'role' => TypeRoleEnum::class
 	];
-
-	public function getFullName(): string
-	{
-		return $this->getAttribute('lastname') . ' ' . $this->getAttribute('firstname');
-	}
 
 	public function validated(): HasMany
 	{
@@ -66,23 +52,32 @@ class Admin extends Authenticatable implements CanResetPassword
 	 * Retourne la relation du département dont il est le responsable
 	 * @return HasOne
 	 */
-	public function leadOf(): HasOne
+	public function administeredDepartment(): HasOne
 	{
 		return $this->hasOne(Department::class, 'admin_id');
 	}
 
-	public function church(): BelongsTo
+	/**
+	 * Retourne la relation du département dont il est le responsable
+	 * @return HasOne
+	 */
+	public function administeredImpactFamily(): HasOne
 	{
-		return $this->belongsTo(Church::class);
+		return $this->hasOne(ImpactFamily::class, 'admin_id');
 	}
 
 	/**
 	 * Retour la relation d'accès à l'église dont il est le pasteur
 	 * @return HasOne
 	 */
-	public function administratorOf(): HasOne
+	public function administratedChurch(): HasOne
 	{
 		return $this->hasOne(Church::class);
+	}
+
+	public function church(): BelongsTo
+	{
+		return $this->belongsTo(Church::class);
 	}
 
 	public function fromMyChurch(): Collection
@@ -101,5 +96,15 @@ class Admin extends Authenticatable implements CanResetPassword
 			$token,
 			$this->locale
 		));
+	}
+
+	public function getFullName(): string
+	{
+		return $this->getAttribute('lastname') . ' ' . $this->getAttribute('firstname');
+	}
+
+	public function impactFamily(): BelongsTo
+	{
+		return $this->belongsTo(ImpactFamily::class);
 	}
 }

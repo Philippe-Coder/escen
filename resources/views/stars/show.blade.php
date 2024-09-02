@@ -48,10 +48,10 @@
 			</div>
 
 
-			@if($star->leadOf)
+			@if($star->administeredDepartment)
 				<div class="form-group col-md-6">
 					<x-forms.label :content="__('Département supervisé par le STAR')" for="department_id" required="0"/>
-					<input type="text" class="form-control" id="department_id" value="{{ $star->leadOf->name }}" readonly>
+					<input type="text" class="form-control" id="department_id" value="{{ $star->administeredDepartment->name }}" readonly>
 				</div>
 			@endif
 

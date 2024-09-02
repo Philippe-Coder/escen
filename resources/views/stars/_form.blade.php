@@ -40,7 +40,7 @@
 
 			<div class="form-group col-md-6">
 				<x-forms.label :content="__('Département du STAR')" for="department_id" required="0"/>
-				<select class="form-control" id="department_id" name="department_id">
+				<select class="form-control" id="department_id" name="department_id" data-trigger>
 					@forelse($departments as $department)
 						<option value="{{ $department->id }}"
 							@selected(old('department_id', $star->department_id) === $department->id)>{{ $department->name }}</option>
@@ -49,6 +49,19 @@
 					@endforelse
 				</select>
 				<x-forms.error key="department_id"/>
+			</div>
+
+			<div class="form-group col-md-6">
+				<x-forms.label :content="__('Famille d\'Impact du STAR')" for="impact_family_id" required="0"/>
+				<select class="form-control" id="impact_family_id" name="impact_family_id" data-trigger>
+					@forelse($impactFamilies as $impactFamily)
+						<option value="{{ $impactFamily->id }}"
+							@selected(old('department_id', $star->department_id) === $impactFamily->id)>{{ $impactFamily->name }}</option>
+					@empty
+						<option value>{{ __("Aucun Famille d'Impact n'a encore été enregistrée") }}</option>
+					@endforelse
+				</select>
+				<x-forms.error key="impact_family_id"/>
 			</div>
 		</div>
 		<div class="card-footer text-end">
