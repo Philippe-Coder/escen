@@ -35,7 +35,7 @@
 							<td class="text-wrap">
 								@if(auth()->user()->role === TypeRoleEnum::SUPERADMIN)
 									<b>{{__("Nom")}}</b>:  {{ $star->department?->name ?? __('Non assigné') }} <br>
-									<b>{{__("Église")}}</b>:  {{ $star->church->name ?? __('Non assigné') }}
+									<b>{{__("Église")}}</b>:  {{ $star->church?->name ?? __('Non assigné') }}
 								@else
 								 <b>{{__("Département")}}</b>:	{{ $star->department?->name ?? __('Non assigné') }} <br>
 								 <b>{{__("Famille d'Impact")}}</b>:	{{ $star->impactFamily?->name ?? __('Non assigné') }}
