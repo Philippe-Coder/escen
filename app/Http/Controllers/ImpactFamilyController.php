@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\ImpactFamilyRequest;
+use App\Models\Admin;
 use App\Models\ImpactFamily;
 use App\Models\Location;
 use Illuminate\Http\RedirectResponse;
@@ -22,8 +23,8 @@ class ImpactFamilyController extends Controller
 
 		ImpactFamily::query()->create([
 			...$request->only('name'),
-			'location' => Location::customFirstOrCreate($request->only('location'))->getAttribute('id'),
-			'admin_id' => $request->only('leader'),
+			'location' => Location::firstOrCreate($request->input('location'))->getAttribute('id'),
+			'admin_id' => $request->input('leader'),
 			'church_id' => $request->user()->church_id
 		]);
 
@@ -32,7 +33,15 @@ class ImpactFamilyController extends Controller
 
 	public function create(): View
 	{
-		return view('impact-families.create')->with('impactFamily', new ImpactFamily());
+		return view('impact-families.create')
+			->with('impactFamily', new ImpactFamily())
+			->with('leaders', Admin::query()
+				->where('church_id', request()->user()->church_id)
+				->orderBy('lastname')
+				->orderBy('firstname')
+				->get(['id', 'lastname', 'firstname'])
+			)
+			->with('locations', Location::query()->orderBy('name')->pluck('name'));
 	}
 
 	public function show(ImpactFamily $impactFamily): View

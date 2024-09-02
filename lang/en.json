@@ -277,7 +277,14 @@
 	"Chiffres": "Numbers",
 	"Développé par": "Developed by",
 	"Réservations": "Reservations",
-	"Famille d'impact créée avec succès": "Impact Family created successfully",
-	"Famille d'impact mise à jour avec succès": "Impact Family updated successfully",
-	"Familles d'Impact": "Impact Families"
+	"Famille d'impact créée avec succès": "Impact family successfully created",
+	"Famille d'impact mise à jour avec succès": "Impact family successfully updated",
+	"Le nom de la famille d'impact": "The name of the impact family",
+	"La lieu de rencontre de la famille d'impact": "The meeting place of the impact family",
+	"Le responsable de la famille d'impact": "The leader of the impact family",
+	"Familles d'Impact": "Impact Families",
+	"Ajouter une Famille d'Impact": "Add an Impact Family",
+	"Nom de la famille d'impact": "Name of the impact family",
+	"Lieu de rencontre de la famille d'impact": "Meeting place of the impact family",
+	"Nombre des membres de la Famille d'Impact": ""
 }

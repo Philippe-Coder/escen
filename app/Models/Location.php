@@ -13,8 +13,8 @@ class Location extends Model
 	public $timestamps = false;
 	protected $fillable = ['name'];
 
-	public static function customFirstOrCreate(array $attributes): Builder|Model|static
+	public static function firstOrCreate(string $attributes): Builder|Model|static
 	{
-		return self::query()->firstOrCreate($attributes);
+		return self::query()->firstOrCreate(['name' => $attributes]);
 	}
 }

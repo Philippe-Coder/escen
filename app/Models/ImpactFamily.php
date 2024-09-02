@@ -25,7 +25,7 @@ class ImpactFamily extends Model
 
 	public function leader(): BelongsTo
 	{
-		return $this->belongsTo(Admin::class);
+		return $this->belongsTo(Admin::class, 'admin_id');
 	}
 
 	public function church(): BelongsTo
@@ -41,5 +41,15 @@ class ImpactFamily extends Model
 	public function adminMembers(): HasMany
 	{
 		return $this->hasMany(Admin::class);
+	}
+
+	public function getAllMembers(): Collection
+	{
+		return $this->adminMembers->add($this->userMembers);
+	}
+
+	public function getAllMembersCount(): int
+	{
+		return $this->adminMembers()->count() + $this->userMembers()->count();
 	}
 }

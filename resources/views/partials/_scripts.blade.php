@@ -40,6 +40,14 @@
 			selectable: 'Typeahead-selectable'
 		};
 	}
+
+	let genericExamples = document.querySelectorAll('[data-trigger]');
+	for (let i = 0; i < genericExamples.length; ++i) {
+		let element = genericExamples[i];
+		new Choices(element, {
+			searchPlaceholderValue: '{{__("Rechercher dans la liste")}}'
+		});
+	}
 </script>
 
 @yield('script')
