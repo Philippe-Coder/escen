@@ -10,7 +10,6 @@ use App\Models\{Vehicle};
 use App\Traits\File\FileManagementTrait;
 use Illuminate\Http\{Request, Resources\Json\AnonymousResourceCollection, Response};
 use Illuminate\Support\Str;
-use OpenApi\Annotations as OA;
 use Throwable;
 
 /**
@@ -244,11 +243,14 @@ class VehicleApiController extends Controller
 			return __422(getSentence('non-deletable-resource'));
 
 		foreach ($vehicle->papers as $paper) {
-			$this->deleteFile($paper->getAttribute('image_path'));
+			$this->deleteFile(($image = $paper->image)->getAttribute('image_path'));
+			$image->delete();
+			$paper->delete();
 		}
+
 		$this->deleteFile(($image = $vehicle->getImage())->getAttribute('image_path'));
 
-		$vehicle->papers()->delete();
+//		$vehicle->papers()->delete();
 		$image->delete();
 		$vehicle->delete();
 		return __200();

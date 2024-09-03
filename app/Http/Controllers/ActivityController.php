@@ -26,7 +26,7 @@ class ActivityController extends Controller
 
 	public function store(ActivityRequest $request): RedirectResponse
 	{
-		$location = Location::customFirstOrCreate(['name' => $request->only('location')]);
+		$location = Location::firstOrCreate($request->input('location'));
 
 		Activity::query()->create([
 			...$request->only(['name', 'program_id', 'content', 'maps_location']),

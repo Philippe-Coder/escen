@@ -1,8 +1,8 @@
 @extends('base', [
-	'title' => __('Liste des départements'),
-	'page_name' => __('Liste des départements'),
+	'title' => __("Liste des Familles d'Impact"),
+	'page_name' => __("Liste des Familles d'Impact"),
 	'breadcrumbs' => [
-		__('Départements'),
+		__("Familles d'Impact"),
 		__('Liste')
 	]
 ])
@@ -10,7 +10,7 @@
 @section('content')
 	<div class="card">
 		<div class="card-header text-end">
-			<a href="{{ route('departments.create') }}" class="btn btn-primary">
+			<a href="{{ route('impact-families.create') }}" class="btn btn-primary">
 				{{ __("Ajouter une Famille d'Impact") }}
 			</a>
 		</div>
@@ -39,10 +39,10 @@
 									<i class="ph-duotone ph-dots-three-outline"></i>
 								</span>
 								<div class="dropdown-menu" aria-labelledby="btnGroupDrop1">
-									<x-show-dropdown-item route="{{ route('departments.show', $family) }}"/>
-									<x-edit-dropdown-item route="{{ route('departments.edit', $family) }}"/>
+									<x-show-dropdown-item route="{{ route('impact-families.show', $family) }}"/>
+									<x-edit-dropdown-item route="{{ route('impact-families.edit', $family) }}"/>
 									<x-delete-dropdown-item
-										onclick="showDeleteModal('{{ route('departments.destroy', $family) }}')"/>
+										onclick="showDeleteModal('{{ route('impact-families.destroy', $family) }}')"/>
 								</div>
 							</td>
 						</tr>
@@ -53,7 +53,7 @@
 						<th>#</th>
 						<th>{{ __('Nom') }}</th>
 						<th>{{ __('Responsable') }}</th>
-						<th>{{ __('Nombre des membres du département') }}</th>
+						<th>{{ __("Nombre des membres de la Famille d'Impact") }}</th>
 						<th></th>
 					</tr>
 					</tfoot>

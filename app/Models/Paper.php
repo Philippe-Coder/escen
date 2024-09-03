@@ -7,6 +7,9 @@ use App\Traits\Routing\GenerateUniqueSlugTrait;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphOne;
 
+/**
+ * @property Image $image
+ */
 class Paper extends Model
 {
 	use GenerateUniqueSlugTrait;

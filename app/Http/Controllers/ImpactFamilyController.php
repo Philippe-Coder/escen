@@ -46,7 +46,9 @@ class ImpactFamilyController extends Controller
 
 	public function show(ImpactFamily $impactFamily): View
 	{
-		return view('impact-families.show')->with('impactFamily', $impactFamily);
+		return view('impact-families.show')->with('impactFamily',
+			$impactFamily
+		);
 	}
 
 	public function edit(ImpactFamily $impactFamily): View

@@ -291,5 +291,18 @@
 	"Supprimer toutes les notifications": "Delete all notifications",
 	"Notifications": "Notifications",
 	"Aucune notification à supprimer.": "No notifications to delete.",
-	"Aucune nouvelle notification à afficher": "No new notifications to display"
+	"Aucune nouvelle notification à afficher": "No new notifications to display",
+	"Liste des Familles d'Impact": "List of Impact Families",
+	"Aucun utilisateur ne se revendique de cette famille d'impact": "No user claims to belong to this impact family",
+	"Aucun Star ne se revendique de cette famille d'impact": "No Star claims to belong to this impact family",
+	"Demandes de réservation": "Booking requests",
+	"Propositions de trajet": "Trip proposals",
+	"Score moyen": "Average score",
+	"Passager": "Passenger",
+	"Conducteur": "Driver",
+	"Date de création du compte": "Account creation date",
+	"Date de validation du compte": "Account validation date",
+	"Validateur": "Validator",
+	"Trajets proposés": "Proposed trips",
+	"Garage": "Garage"
 }

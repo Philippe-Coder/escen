@@ -33,9 +33,16 @@ class ImpactFamily extends Model
 		return $this->belongsTo(Church::class);
 	}
 
-	public function userMembers(): HasMany
+	public function getAllMembers(): Collection
 	{
-		return $this->hasMany(User::class);
+		return $this->adminMembers->add($this->userMembers);
+	}
+
+	public function getAllMembersWithColumns(string|array $columns = ['slug', 'firstname', 'lastname']): Collection
+	{
+		$adminMembers = $this->adminMembers()->get($columns)->each(fn($admin) => $admin->type = 'admin');
+		$appUsers = $this->userMembers()->get($columns)->each(fn($user) => $user->type = 'app-user');
+		return $adminMembers->add($appUsers)->groupBy('type');
 	}
 
 	public function adminMembers(): HasMany
@@ -43,9 +50,9 @@ class ImpactFamily extends Model
 		return $this->hasMany(Admin::class);
 	}
 
-	public function getAllMembers(): Collection
+	public function userMembers(): HasMany
 	{
-		return $this->adminMembers->add($this->userMembers);
+		return $this->hasMany(User::class);
 	}
 
 	public function getAllMembersCount(): int
