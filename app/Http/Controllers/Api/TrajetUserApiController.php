@@ -152,7 +152,10 @@ class TrajetUserApiController extends Controller
 			}
 
 			// Application du statut à la demande
-			$reservation->update(['status' => $decision]);
+			$reservation->update([
+				'status' => $decision,
+				'reason' => $request->input('reason')
+			]);
 
 			// Notification du demandeur de la réservation
 			($appliquant = $reservation->appliquant)
