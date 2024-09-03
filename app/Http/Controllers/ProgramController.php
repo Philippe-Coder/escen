@@ -16,7 +16,11 @@ class ProgramController extends Controller
 
 	public function index(): View
 	{
-		return view('programs.index')->with('programs', Program::query()->orderByDesc('name')->get());
+		return view('programs.index')->with('programs', Program::query()
+			->withCount('activities')
+			->orderByDesc('name')
+			->get()
+		);
 	}
 
 	public function store(ProgramRequest $request): RedirectResponse
