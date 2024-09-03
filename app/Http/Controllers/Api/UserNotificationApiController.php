@@ -107,7 +107,7 @@ class UserNotificationApiController extends Controller
 
 	public function markAsRead(string $slug): Response
 	{
-		DatabaseNotification::query()->firstWhere('slug', $slug)?->markAsRead();
+		DatabaseNotification::query()->find($slug)->markAsRead();
 		return __200();
 	}
 

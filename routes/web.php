@@ -7,6 +7,7 @@ use App\Http\Controllers\{ActivityController,
 	DepartmentController,
 	ImpactFamilyController,
 	MobileAppUserController,
+	NotificationController,
 	ProfileController,
 	ProgramController,
 	SetLocaleController,
@@ -111,6 +112,13 @@ Route::middleware('set-locale')->group(function () {
 		Route::resource('familles-d-impact', ImpactFamilyController::class)
 			->parameter('familles-d-impact', 'impactFamily')
 			->names('impact-families');
+
+		Route::controller(NotificationController::class)->prefix('notifications')
+			->name('notifications.')->group(function () {
+				Route::get('tout-supprimer', 'deleteAll')->name('delete-all');
+				Route::get('tout-lire', 'markAllAsRead')->name('read-all');
+				Route::get('{notification}/lire', 'markAsRead')->name('read');
+			});
 	});
 
 	require __DIR__ . '/auth.php';

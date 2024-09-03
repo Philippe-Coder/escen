@@ -8,8 +8,7 @@ use App\Http\Controllers\Api\{ActivityApiController,
 	TrajetUserApiController,
 	UserApiController,
 	UserNotificationApiController,
-	VehicleApiController
-};
+	VehicleApiController};
 use Illuminate\Support\Facades\Route;
 
 

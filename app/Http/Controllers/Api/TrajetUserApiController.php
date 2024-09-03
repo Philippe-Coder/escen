@@ -10,12 +10,10 @@ use App\Http\Resources\TrajetUserResource;
 use App\Models\TrajetUser;
 use App\Notifications\Trips\{ReservationCanceledNotification,
 	TripIntegrationRequestNotification,
-	TripIntegrationValidationNotification
-};
+	TripIntegrationValidationNotification};
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Http\Response;
-use OpenApi\Annotations as OA;
 use Throwable;
 
 class TrajetUserApiController extends Controller
@@ -28,6 +26,15 @@ class TrajetUserApiController extends Controller
 	public function index(): AnonymousResourceCollection
 	{
 		return TrajetUserResource::collection(request()->user()->reservations()->orderByDesc('created_at')->get());
+	}
+
+	public function get(string $slug): Response|TrajetUserResource
+	{
+		if (!$reservation = TrajetUser::query()->firstWhere('slug', $slug)) {
+			return __404();
+		}
+
+		return new TrajetUserResource($reservation->load('user'));
 	}
 
 	/**
@@ -107,75 +114,6 @@ class TrajetUserApiController extends Controller
 		return new TrajetUserResource($reservation);
 	}
 
-	public function get(string $slug): Response|TrajetUserResource
-	{
-		if (!$reservation = TrajetUser::query()->firstWhere('slug', $slug)) {
-			return __404();
-		}
-
-		return new TrajetUserResource($reservation->load('user'));
-	}
-
-	/**
-	 * Permet à l'initiateur du trajet de valider ou non les réservations liées à un de ses trajets
-	 * @param Request $request
-	 * @param string $slug
-	 * @return Response|TrajetUserResource
-	 */
-	public function update(Request $request, string $slug): Response|TrajetUserResource
-	{
-		/**
-		 * @var TrajetUser $reservation
-		 */
-		if (!$reservation = TrajetUser::query()->firstWhere('slug', $slug)) {
-			return __404();
-		}
-
-		if (($validator = TrajetUserApiUpdateRequest::validate())->fails()) {
-			return __422($validator->errors()->first());
-		}
-
-		$trajet = $reservation->trajet;
-
-		try {
-			$decision = $request->enum('status', DemandeStatutEnum::class);
-
-			if ($decision === DemandeStatutEnum::ACCEPTED) {
-				if ($trajet->getAttribute('places') - $trajet->getAttribute('given_places') > $reservation->getAttribute('asked_places')) {
-					return __422(__("Il n'y a plus assez de places disponibles pour cette réservation."));
-				} else {
-					if (!$trajet->getAttribute('has_chat'))
-						$trajet->update(['has_chat' => true]);
-
-					$trajet->update(['given_places' => $trajet->getAttribute('given_places') - $reservation->getAttribute('asked_places')]);
-				}
-			}
-
-			// Application du statut à la demande
-			$reservation->update([
-				'status' => $decision,
-				'reason' => $request->input('reason')
-			]);
-
-			// Notification du demandeur de la réservation
-			($appliquant = $reservation->appliquant)
-				->notify(new TripIntegrationValidationNotification(
-						$decision,
-						$appliquant->getFullName(),
-						$trajet->type,
-						$trajet->activity->getAttribute('name'),
-						formatDateBasedOnLocale($trajet->getAttribute('departure_time')),
-						$request->user()->getFullName(),
-						$appliquant->locale
-					)
-				);
-
-		} catch (Throwable $exception) {
-			return __500($exception->getMessage());
-		}
-		return new TrajetUserResource($reservation);
-	}
-
 	public function cancel(string $slug): Response
 	{
 		/**
@@ -213,5 +151,67 @@ class TrajetUserApiController extends Controller
 			return __500($exception->getMessage());
 		}
 		return __200(__("Réservation annulée avec succès"));
+	}
+
+	/**
+	 * Permet à l'initiateur du trajet de valider ou non les réservations liées à un de ses trajets
+	 * @param Request $request
+	 * @param string $slug
+	 * @return Response|TrajetUserResource
+	 */
+	public function update(Request $request, string $slug): Response|TrajetUserResource
+	{
+		/**
+		 * @var TrajetUser $reservation
+		 */
+		if (!$reservation = TrajetUser::query()->firstWhere('slug', $slug)) {
+			return __404();
+		}
+
+		if (($validator = TrajetUserApiUpdateRequest::validate())->fails()) {
+			return __422($validator->errors()->first());
+		}
+
+		$trajet = $reservation->trajet;
+
+		try {
+			$decision = $request->enum('status', DemandeStatutEnum::class);
+			$reason = $request->str('reason');
+
+			if ($decision === DemandeStatutEnum::ACCEPTED) {
+				if ($trajet->getAttribute('places') - $trajet->getAttribute('given_places') > $reservation->getAttribute('asked_places')) {
+					return __422(__("Il n'y a plus assez de places disponibles pour cette réservation."));
+				} else {
+					$reason = null;
+					if (!$trajet->getAttribute('has_chat'))
+						$trajet->update(['has_chat' => true]);
+
+					$trajet->update(['given_places' => $trajet->getAttribute('given_places') - $reservation->getAttribute('asked_places')]);
+				}
+			}
+
+			// Application du statut à la demande
+			$reservation->update([
+				'status' => $decision,
+				'reason' => $reason
+			]);
+
+			// Notification du demandeur de la réservation
+			($appliquant = $reservation->appliquant)
+				->notify(new TripIntegrationValidationNotification(
+						$decision,
+						$appliquant->getFullName(),
+						$trajet->type,
+						$trajet->activity->getAttribute('name'),
+						formatDateBasedOnLocale($trajet->getAttribute('departure_time')),
+						$request->user()->getFullName(),
+						$appliquant->locale
+					)
+				);
+
+		} catch (Throwable $exception) {
+			return __500($exception->getMessage());
+		}
+		return new TrajetUserResource($reservation);
 	}
 }

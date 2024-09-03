@@ -127,7 +127,9 @@
 						<svg class="pc-icon">
 							<use xlink:href="#custom-notification"></use>
 						</svg>
-						<span class="badge bg-success pc-h-badge">3</span>
+						@if(($count = $userFormatedNotifications->count()) > 0)
+							<span class="badge bg-success pc-h-badge">{{ $count }}</span>
+						@endif
 					</a>
 					<div class="dropdown-menu dropdown-notification dropdown-menu-end pc-h-dropdown">
 						<div class="dropdown-header d-flex align-items-center justify-content-between">
@@ -238,7 +240,7 @@
 						</div>
 					</div>
 				</li>
-				<li class="dropdown pc-h-item header-user-profile">
+				{{--<li class="dropdown pc-h-item header-user-profile">
 					<a
 						class="pc-head-link dropdown-toggle arrow-none me-0"
 						data-bs-toggle="dropdown"
@@ -262,8 +264,8 @@
 										<img src="../assets/images/user/avatar-2.jpg" alt="user-image" class="user-avtar wid-35"/>
 									</div>
 									<div class="flex-grow-1 ms-3">
-										<h6 class="mb-1">Carson Darrin 🖖</h6>
-										<span>carson.darrin@company.io</span>
+										<h6 class="mb-1">{{ $authenticatedUser->getFullName() }}</h6>
+										<span>{{ $authenticatedUser->email }}</span>
 									</div>
 								</div>
 								<hr class="border-secondary border-opacity-50"/>
@@ -397,7 +399,7 @@
 							</div>
 						</div>
 					</div>
-				</li>
+				</li>--}}
 			</ul>
 		</div>
 	</div>

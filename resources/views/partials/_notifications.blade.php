@@ -27,3 +27,19 @@
 	}
 
 </script>
+
+<script>
+	const title = '{{__("Super")}}';
+
+	function readAll() {
+		$.get('{{ route('notifications.read-all') }}').then((response) => {
+			notify(title, response.message, 'success', '{{ asset("assets/images/notification/success.png") }}');
+		})
+	}
+
+	function deleteAll() {
+		$.get('{{ route('notifications.delete-all') }}').then((response) => {
+			notify(title, response.message, 'success', '{{ asset("assets/images/notification/success.png") }}');
+		})
+	}
+</script>

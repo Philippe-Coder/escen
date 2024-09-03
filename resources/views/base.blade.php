@@ -3,6 +3,8 @@
 <html lang="{{ app()->getLocale() }}">
 
 @php($authenticatedUser = Auth::user())
+@php($userFormatedNotifications = getUserFormatedNotifications())
+
 <head>
 	<title> {{ $title ?? 'Title' }} |{{ env('APP_NAME') }}</title>
 	@include('partials._head')

@@ -286,5 +286,10 @@
 	"Ajouter une Famille d'Impact": "Add an Impact Family",
 	"Nom de la famille d'impact": "Name of the impact family",
 	"Lieu de rencontre de la famille d'impact": "Meeting place of the impact family",
-	"Nombre des membres de la Famille d'Impact": ""
+	"Nombre des membres de la Famille d'Impact": "Number of members in the Impact Family",
+	"Marquer toutes les notifications comme lues": "Mark all notifications as read",
+	"Supprimer toutes les notifications": "Delete all notifications",
+	"Notifications": "Notifications",
+	"Aucune notification à supprimer.": "No notifications to delete.",
+	"Aucune nouvelle notification à afficher": "No new notifications to display"
 }
