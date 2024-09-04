@@ -2,7 +2,9 @@
 
 namespace App\Http\Requests;
 
+use App\Enums\ActivityScopesEnum;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class ActivityRequest extends FormRequest
 {
@@ -21,7 +23,9 @@ class ActivityRequest extends FormRequest
 			'location' => ['required'],
 			'maps_location' => ['required'],
 //			'images' => [$this->routeIs('activities.store') ? 'required' : 'nullable'],
-			'date' => ['required']
+			'date' => ['required'],
+			'scope_type' => ['required', Rule::enum(ActivityScopesEnum::class)],
+			'scope_id' => ['nullable'],
 		];
 	}
 
@@ -38,7 +42,7 @@ class ActivityRequest extends FormRequest
 		];
 	}
 
-	protected function passedValidation()
+	protected function passedValidation(): void
 	{
 		$this->merge(['program_id' => $this->input('program')]);
 	}

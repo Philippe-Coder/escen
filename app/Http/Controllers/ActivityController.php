@@ -2,10 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\ActivityScopesEnum;
 use App\Http\Requests\ActivityRequest;
+use App\Http\Resources\DepartmentResource;
 use App\Models\{Activity, Image, Location, Program};
 use App\Traits\File\FileManagementTrait;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
+use Illuminate\Http\Response;
 use Illuminate\View\View;
 
 class ActivityController extends Controller
@@ -32,7 +36,7 @@ class ActivityController extends Controller
 			...$request->only(['name', 'program_id', 'content', 'maps_location']),
 			'location_id' => $location->getAttribute('id'),
 			'date' => $request->date('date'),
-			'church_id' => auth()->user()->church_id,
+			'church_id' => $request->user()->church_id,
 		]);
 
 //		foreach ($request->file('images') as $key => $image) {
@@ -51,6 +55,7 @@ class ActivityController extends Controller
 			->with('programs', Program::all())
 			->with('locations', Location::query()->pluck('name'))
 			->with('oldNames', Activity::query()->pluck('name'))
+			->with('scopes', ActivityScopesEnum::cases())
 			->with('activity', new Activity());
 	}
 
@@ -65,6 +70,7 @@ class ActivityController extends Controller
 			->with('programs', Program::all())
 			->with('oldNames', Activity::query()->pluck('name'))
 			->with('locations', Location::query()->pluck('name'))
+			->with('scopes', ActivityScopesEnum::cases())
 			->with('activity', $activity);
 	}
 
@@ -91,5 +97,21 @@ class ActivityController extends Controller
 		$activity->images()->delete();
 		$activity->delete();
 		return to_route('activities.index')->with('success', __('Activité supprimée avec succès'));
+	}
+
+	public function getScopes(string $scope): AnonymousResourceCollection|Response
+	{
+		if ($scope === 'Un département') {
+			return DepartmentResource::collection(request()->user()
+				->church->departments()
+				->orderBy('name')->get()
+			);
+		} elseif ($scope === "Une Famille d'Impact") {
+			return DepartmentResource::collection(request()->user()
+				->church->impactFamilies()
+				->orderBy('name')->get()
+			);
+		} else
+			return __200(data: ['data' => ["sdfdsf"]]);
 	}
 }

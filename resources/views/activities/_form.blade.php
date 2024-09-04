@@ -1,3 +1,4 @@
+@php use App\Enums\ActivityScopesEnum; @endphp
 <form action="{{ $action }}" method="post" enctype="multipart/form-data">
 	@csrf
 	@isset($method)
@@ -8,7 +9,7 @@
 			{{ __('Enregistrer') }}
 		</button>
 	</div>
-	<div class="card-body">
+	<div class="card-body row">
 
 		<div class="form-group">
 			<x-forms.label :content="__('Le nom de l\'activité')" for="name"/>
@@ -35,6 +36,23 @@
 				@endforelse
 			</select>
 			<x-forms.error key="program"/>
+		</div>
+
+		<div class="form-group col-12" id="je-suis-pouf">
+			<x-forms.label :content="__('Portée du programme')" for="program"/>
+			<select class="form-control" id="scopes" name="scopes">
+				@foreach($scopes as $scope)
+					<option value="{{$scope->value}}">{{ $scope->translated() }}</option>
+				@endforeach
+			</select>
+			<x-forms.error key="program"/>
+		</div>
+
+		<div class="form-group col-md-6" style="display: none" id="scope_id_form_group">
+			<x-forms.label for="scope_id" content="Membres concernés"/>
+			<select class="form-control" name="scope_id" id="scope_id">
+			</select>
+			<x-forms.error key="scope_id"/>
 		</div>
 
 		<div class="form-group">
@@ -76,5 +94,61 @@
 	<script>
 		initTypeAheadInput('location', @json($locations));
 		initTypeAheadInput('name', @json($oldNames));
+
+		const scopesTypesSelect = document.getElementById('scopes');
+		const scopesUrl = '{{ url("activities/get-scopes/{default}") }}';
+		const defaultScope = '{{ActivityScopesEnum::CHURCH}}';
+
+		let data = [];
+
+		const availableScopesSelect = document.getElementById('scope_id');
+		const initOption = document.createElement('option');
+
+		initOption.text = "Choisissez une portée";
+		initOption.setAttribute('id', 'init-option');
+		availableScopesSelect.append(initOption);
+
+		function addScopes() {
+			cleanOptions();
+			availableScopesSelect.value = null;
+			data.forEach(scope => addScope(scope));
+		}
+
+		function cleanOptions() {
+			[...availableScopesSelect.options].forEach(option => {
+				availableScopesSelect.removeChild(option);
+			});
+		}
+
+		function addScope(scope) {
+			console.log('scopes: ', scope)
+			let option = document.createElement('option');
+			option.setAttribute('value', scope.slug);
+			option.innerText = scope.name;
+			availableScopesSelect.appendChild(option);
+		}
+
+		const getScopes = scopeType => {
+			console.log('scopeType: ', scopesUrl.replace(defaultScope, scopeType))
+			$.get(scopesUrl.replace('{default}', scopeType)).then(response => {
+				data = response.data;
+				console.log('data: ', data);
+				addScopes()
+			}).catch((error) => {
+				showToast(error, 'danger')
+			});
+		}
+
+		new Choices(scopesTypesSelect).passedElement.element.addEventListener('choice', (event) => {
+			if (event.detail.choice.value !== "Toute l'église") {
+				document.getElementById('je-suis-pouf').classList.add("col-md-6");
+				document.getElementById('scope_id_form_group').style.display = 'block';
+				scopesTypesSelect.value ? getScopes(event.detail.choice.value) : availableScopesSelect.append(initOption);
+			} else {
+				scopesTypesSelect.classList.remove("col-md-6");
+				document.getElementById('je-suis-pouf').classList.remove("col-md-6");
+				document.getElementById('scope_id_form_group').style.display = 'none';
+			}
+		});
 	</script>
 @endsection
