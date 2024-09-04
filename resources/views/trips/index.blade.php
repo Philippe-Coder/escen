@@ -80,14 +80,6 @@
 					}
 				}
 			},
-			serverSide: true,
-			{{--ajax: '{{ route('paginator.test') }}'--}}
-			ajax: function () {
-				$.get('{{ route('paginator.test') }}').then(function (data) {
-					console.log('data: ', data);
-					console.log('this: ', this);
-				})
-			}
 		});
 	</script>
 @endsection

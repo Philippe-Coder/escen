@@ -150,7 +150,6 @@ return [
         <p>Merci de faire partie de l'équipe et au plaisir de collaborer avec vous sur ce projet de covoiturage.</p>",
 
 
-
 	/**
 	 * ---------------------------------------------------------mail de réinitialisation de mot de passe---------------------------------------------------------
 	 */
@@ -197,6 +196,22 @@ return [
 
 
 	"fr-user-password-reset-bottom-link" => "Si vous avez des difficultés à cliquer sur le bouton \"Réinitialiser mon mot
-		de passe\", copiez et collez l'URL ci-dessous dans votre navigateur web : <a href=':url' style='color: #6610f2;'>:url</a>"
+		de passe\", copiez et collez l'URL ci-dessous dans votre navigateur web : <a href=':url' style='color: #6610f2;'>:url</a>",
+
+
+	/**
+	 * ---------------------------------------------------------Notification de demande de validation d'un nouveau compte---------------------------------------------------------
+	 */
+
+	"fr-new-account-to-validate" => "Bonjour; nouvelle demande de vérification de compote de la part de :fullName. Cliquez sur le bouton ci-dessous pour procéder au traitement.",
+	"en-new-account-to-validate" => "Hello; new account verification request from :fullName. Click the button below to proceed with the processing.",
+
+
+	/**
+	 * ---------------------------------------------------------Notification de demande de validation d'un nouveau compte---------------------------------------------------------
+	 */
+
+	"fr-new-vehicle-to-validate" => "Bonjour; nouvelle demande de vérification de compote de la part de :fullName. Cliquez sur le bouton ci-dessous pour procéder au traitement.",
+	"en-new-vehicle-to-validate" => "Hello; new account verification request from :fullName. Click the button below to proceed with the processing."
 
 ];

@@ -4,7 +4,7 @@ namespace App\Jobs;
 
 use App\Enums\GenderEnum;
 use App\Models\Admin;
-use App\Notifications\NewAccountToValidateNotification;
+use App\Notifications\Validations\Users\NewAccountToValidateNotification;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
@@ -15,7 +15,7 @@ class NewAccountToValidateNotificationJob implements ShouldQueue
 {
 	use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
-	public function __construct(private readonly GenderEnum $gender, private readonly string $fullName, private readonly string $slug, private readonly int $churchId)
+	public function __construct(private readonly string $fullName, private readonly string $slug, private readonly int $churchId)
 	{
 	}
 
@@ -23,7 +23,6 @@ class NewAccountToValidateNotificationJob implements ShouldQueue
 	{
 		Admin::query()->where('church_id', $this->churchId)->get()->each(function (Admin $admin) {
 			$admin->notify(new NewAccountToValidateNotification(
-				$this->gender,
 				$this->fullName,
 				$this->slug,
 				$admin->locale

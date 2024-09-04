@@ -6,6 +6,7 @@ use App\Enums\{PaperEnum, TypeImageEnum, TypeVehicleEnum, VehicleValidationStatu
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\VehicleApiRequest;
 use App\Http\Resources\VehicleResource;
+use App\Jobs\NewVehicleToValidateNotificationJob;
 use App\Models\{Paper, Vehicle};
 use App\Traits\File\FileManagementTrait;
 use Illuminate\Http\{Request, Resources\Json\AnonymousResourceCollection, Response};
@@ -105,7 +106,7 @@ class VehicleApiController extends Controller
 				'model' => $request->input('model'),
 				'immatriculation' => $request->input('immatriculation'),
 				'color' => $request->input('color'),
-				'user_id' => auth()->id(),
+				'user_id' => ($user = $request->user())->id,
 				'type' => $request->enum('type', TypeVehicleEnum::class),
 				'places' => $request->input('places'),
 				'status' => VehicleValidationStatutEnum::PENDING
@@ -219,6 +220,11 @@ class VehicleApiController extends Controller
 			return __500($exception->getMessage());
 		}
 
+		NewVehicleToValidateNotificationJob::dispatchAfterResponse(
+			$user,
+			$vehicle->getAttribute('slug'),
+			$user->church_id
+		);
 		// Retourne une ressource VehicleResource contenant le véhicule avec ses images chargées
 		return new VehicleResource($vehicle->load('image', 'papers.image'));
 	}

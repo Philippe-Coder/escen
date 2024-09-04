@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Notifications;
+namespace App\Notifications\Validations\Users;
 
-use App\Enums\{GenderEnum, LocaleEnum};
+use App\Enums\LocaleEnum;
 use Illuminate\Bus\Queueable;
 use Illuminate\Notifications\Notification;
 
@@ -11,7 +11,6 @@ class NewAccountToValidateNotification extends Notification
 	use Queueable;
 
 	public function __construct(
-		private readonly GenderEnum $gender,
 		private readonly string     $fullName,
 		private readonly string     $slug,
 		private readonly LocaleEnum $localeEnum,
@@ -35,8 +34,7 @@ class NewAccountToValidateNotification extends Notification
 
 	private function generateContent(): string
 	{
-		return getSentence('', LocaleEnum::tryFromAppLocale(app()->getLocale()))
-			->replace(':gender', $this->gender->camelLowerName())
+		return getSentence('new-account-to-validate', LocaleEnum::tryFromAppLocale(app()->getLocale()))
 			->replace(':fullName', $this->fullName);
 	}
 }

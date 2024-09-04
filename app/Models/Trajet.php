@@ -43,16 +43,6 @@ class Trajet extends Model
 		return $this->belongsToMany(User::class)->using(TrajetUser::class);
 	}
 
-	public function trajetUsers(): HasMany
-	{
-		return $this->hasMany(TrajetUser::class);
-	}
-
-	public function reservations(): HasMany
-	{
-		return $this->trajetUsers();
-	}
-
 	public function vehicle(): BelongsTo
 	{
 		return $this->belongsTo(Vehicle::class);
@@ -68,12 +58,19 @@ class Trajet extends Model
 		return $this->hasMany(Message::class);
 	}
 
-	public function getParticipants(): Collection
+	public function participants(): HasMany
 	{
-		return $this->reservations()
-			->with('appliquant')
-			->where('status', DemandeStatutEnum::ACCEPTED)
-			->get();
+		return $this->reservations()->where('status', DemandeStatutEnum::ACCEPTED);
+	}
+
+	public function reservations(): HasMany
+	{
+		return $this->trajetUsers();
+	}
+
+	public function trajetUsers(): HasMany
+	{
+		return $this->hasMany(TrajetUser::class);
 	}
 
 	public function getLatitude(): float

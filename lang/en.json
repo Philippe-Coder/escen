@@ -322,5 +322,10 @@
 	"Votre Famille d'impact": "Your Impact Family",
 	"Vous devez choisir soit une Famille d'Impact ou un département": "You must choose either an Impact Family or a department",
 	"Votre photo de profil": "Your profile pic",
-	"Réservations effectuées": "Completed reservations"
+	"Réservations effectuées": "Completed reservations",
+	"La photo recto de votre permis de conduire": "The front side photo of your driver's license",
+	"La photo verso de votre permis de conduire": "The back side photo of your driver's license",
+	"La référence de votre permis de conduire": "The reference of your driver's license",
+	"La date d'émission de votre permis de conduire": "The issue date of your driver's license",
+	"La date d'expiration de votre permis de conduire": "The expiration date of your driver's license"
 }

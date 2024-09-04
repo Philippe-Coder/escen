@@ -80,7 +80,7 @@ class UserApiController extends Controller
 		if (($validator = UserRegisterApiRequest::validate())->fails()) {
 			return __422($validator->errors()->first());
 		}
-//		dd( $request->get('impactFamily'));
+
 		try {
 			/**
 			 * @var User $user
@@ -94,13 +94,14 @@ class UserApiController extends Controller
 				'password' => Hash::make($request->input('password')),
 				'department_id' => $request->get('department')?->id,
 				'impact_family_id' => $request->get('impactFamily')?->id,
-				'church_id' => $request->get('department')->church_id,
+				'church_id' => $request->get('church')?->church_id,
 				'device_token' => $request->input('deviceToken'),
 				'status' => UserValidationStatutEnum::PENDING,
 				'gender' => $gender = $request->enum('gender', GenderEnum::class),
 				'can_update_profile' => false,
 			]);
 
+			// Création de la pièce d'identité
 			/**
 			 * @var Paper $cni
 			 */
@@ -132,6 +133,39 @@ class UserApiController extends Controller
 				]
 			]);
 
+			// Création du permis de conduire
+
+			/**
+			 * @var Paper $cni
+			 */
+			$permis = $user->papers()->create([
+				'type' => PaperEnum::DRIVER_LICENSE,
+				'issue_date' => $request->input('permisIssueDate'),
+				'expiration_date' => $request->input('permisExpirationDate'),
+				'reference' => $request->input('permisReference'),
+			]);
+
+			$permis->images()->createMany([
+				[
+					'image_path' => $this->storeFile(
+						$request,
+						($type = TypeImageEnum::PERMIS_RECTO)->camelLowerName(),
+						static::FOLDER,
+						$user->getFullName() . '_' . $type->slugged()
+					),
+					'type' => $type
+				],
+				[
+					'image_path' => $this->storeFile(
+						$request,
+						($type = TypeImageEnum::PERMIS_VERSO)->camelLowerName(),
+						static::FOLDER,
+						$user->getFullName() . '_' . $type->slugged()
+					),
+					'type' => $type
+				]
+			]);
+
 			$imagePath = "user_profiles/default-{$gender->camelLowerName()}.jpg";
 
 			if ($request->hasFile('profil'))
@@ -148,7 +182,6 @@ class UserApiController extends Controller
 		}
 
 		NewAccountToValidateNotificationJob::dispatchAfterResponse(
-			$user->gender,
 			$user->getFullName(),
 			$user->getAttribute('slug'),
 			$request->get('department')->church_id
