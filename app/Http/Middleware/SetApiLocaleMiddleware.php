@@ -18,7 +18,7 @@ class SetApiLocaleMiddleware
 	public function handle(Request $request, Closure $next): Response
 	{
 		setAppLocale($request);
-		
+
 		return $next($request);
 	}
 }

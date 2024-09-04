@@ -27,7 +27,6 @@ use OpenApi\Attributes as OA;
 	],
 	type: "object"
 )]
-
 class UserResource extends JsonResource
 {
 	use FileManagementTrait;
@@ -44,7 +43,8 @@ class UserResource extends JsonResource
 			'church' => new ChurchResource($this->whenLoaded('church')),
 			'department' => new DepartmentResource($this->whenLoaded('department')),
 			'impactFamily' => new ImpactFamilyResource($this->whenLoaded('impactFamily')),
-			'idCard' => $this->getFileUrl($this->resource->getIdCardImage() ?? ''),
+			'papers' => PaperResource::collection($this->whenLoaded('papers')),
+			'profil' => $this->getFileUrl($this->resource->getProfilePicture()),
 			'token' => $this->resource->token,
 		];
 	}

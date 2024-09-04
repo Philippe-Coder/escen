@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Enums\{GenderEnum, TypeImageEnum, UserValidationStatutEnum};
+use App\Enums\{GenderEnum, PaperEnum, TypeImageEnum, UserValidationStatutEnum};
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\User\{PasswordUpdateApiRequest,
 	UserDeviceTokenUpdateApiRequest,
@@ -11,7 +11,7 @@ use App\Http\Requests\Api\User\{PasswordUpdateApiRequest,
 use App\Http\Resources\ImageResource;
 use App\Http\Resources\UserResource;
 use App\Jobs\NewAccountToValidateNotificationJob;
-use App\Models\{User};
+use App\Models\{Paper, User};
 use App\OpenApi\{Parameter\RequiredParameter, Response\Response200, Response\Response422, Response\Response500};
 use App\Traits\File\FileManagementTrait;
 use Illuminate\Http\{Request, Response};
@@ -80,7 +80,7 @@ class UserApiController extends Controller
 		if (($validator = UserRegisterApiRequest::validate())->fails()) {
 			return __422($validator->errors()->first());
 		}
-
+//		dd( $request->get('impactFamily'));
 		try {
 			/**
 			 * @var User $user
@@ -92,8 +92,8 @@ class UserApiController extends Controller
 				'phone' => $request->input('phone'),
 				'email' => $request->input('email'),
 				'password' => Hash::make($request->input('password')),
-				'department_id' => $request->get('department')->id,
-				'impact_family_id' => $request->get('impactFamily')->id,
+				'department_id' => $request->get('department')?->id,
+				'impact_family_id' => $request->get('impactFamily')?->id,
 				'church_id' => $request->get('department')->church_id,
 				'device_token' => $request->input('deviceToken'),
 				'status' => UserValidationStatutEnum::PENDING,
@@ -101,13 +101,44 @@ class UserApiController extends Controller
 				'can_update_profile' => false,
 			]);
 
-			$user->images()->create([
-				'image_path' => $this->storeFile($request, 'idCard', static::FOLDER, $user->getFullName()),
-				'type' => TypeImageEnum::CNI
+			/**
+			 * @var Paper $cni
+			 */
+			$cni = $user->papers()->create([
+				'type' => PaperEnum::CNI,
+				'issue_date' => $request->input('cniIssueDate'),
+				'expiration_date' => $request->input('cniExpirationDate'),
+				'reference' => $request->input('cniReference'),
 			]);
 
+			$cni->images()->createMany([
+				[
+					'image_path' => $this->storeFile(
+						$request,
+						($type = TypeImageEnum::CNI_RECTO)->camelLowerName(),
+						static::FOLDER,
+						$user->getFullName() . '_' . $type->slugged()
+					),
+					'type' => $type
+				],
+				[
+					'image_path' => $this->storeFile(
+						$request,
+						($type = TypeImageEnum::CNI_VERSO)->camelLowerName(),
+						static::FOLDER,
+						$user->getFullName() . '_' . $type->slugged()
+					),
+					'type' => $type
+				]
+			]);
+
+			$imagePath = "user_profiles/default-{$gender->camelLowerName()}.jpg";
+
+			if ($request->hasFile('profil'))
+				$imagePath = $this->storeFile($request, 'profil', self::FOLDER, $user->getFullName() . '_');
+
 			$user->images()->create([
-				'image_path' => "user_profiles/default-{$gender->camelLowerName()}.jpg",
+				'image_path' => $imagePath,
 				'type' => TypeImageEnum::IMAGE
 			]);
 
@@ -122,7 +153,7 @@ class UserApiController extends Controller
 			$user->getAttribute('slug'),
 			$request->get('department')->church_id
 		);
-		return new UserResource($user->load('department', 'church', 'impactFamily'));
+		return new UserResource($user->load('department', 'church', 'impactFamily', 'papers.images', 'images'));
 	}
 
 	#[OA\Post(
@@ -172,7 +203,7 @@ class UserApiController extends Controller
 			return __500($exception->getMessage());
 		}
 
-		return new UserResource($user->load('department', 'church', 'impactFamily'));
+		return new UserResource($user->load('department', 'church', 'impactFamily', 'papers'));
 	}
 
 	#[OA\Post(

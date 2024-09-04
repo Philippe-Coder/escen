@@ -2,20 +2,25 @@
 
 namespace App\Models;
 
-use App\Enums\{TypeVehicleEnum, VehiclePaperEnum, VehicleValidationStatutEnum};
+use App\Enums\{TypeVehicleEnum, PaperEnum, VehicleValidationStatutEnum};
 use App\Traits\Routing\GenerateUniqueSlugTrait;
 use Illuminate\Database\Eloquent\{Builder, Collection, Model};
-use Illuminate\Database\Eloquent\Relations\{BelongsTo, HasMany, HasOne, MorphOne};
+use Illuminate\Database\Eloquent\Relations\{BelongsTo, HasMany, MorphMany, MorphOne};
 
 /**
  * @property User $user
  * @property Collection<array-key, Trajet> $trajets
  * @property Collection<array-key, Paper> $papers
+ * @property Paper $tvm
+ * @property Paper $assurance
+ * @property Paper $carteGrise
  */
 class Vehicle extends Model
 {
 
 	use GenerateUniqueSlugTrait;
+
+	private const PAPERS_POLYMORPHIC_RELATION_DATA = [Paper::class, 'identifiable'];
 
 	protected $guarded = ['id', 'slug', 'created_at', 'updated_at'];
 
@@ -26,14 +31,18 @@ class Vehicle extends Model
 		'status' => VehicleValidationStatutEnum::class
 	];
 
+	protected static function booted(): void
+	{
+		self::addGlobalScope('fromMyChurch', function (Builder $builder) {
+			$builder->whereRelation('user', function (Builder $builder) {
+				$builder->where('church_id', auth()->user()->church_id);
+			});
+		});
+	}
+
 	public function user(): BelongsTo
 	{
 		return $this->belongsTo(User::class);
-	}
-
-	public function image(): MorphOne
-	{
-		return $this->morphOne(Image::class, 'imageable');
 	}
 
 	public function getImage(): Model|Image
@@ -41,37 +50,36 @@ class Vehicle extends Model
 		return $this->image()->first();
 	}
 
+	public function image(): MorphOne
+	{
+		return $this->morphOne(Image::class, 'imageable');
+	}
+
 	public function trajets(): HasMany
 	{
 		return $this->hasMany(Trajet::class);
 	}
 
-	public function tvm(): HasOne
+	public function tvm(): MorphOne
 	{
-		return $this->hasOne(Paper::class)->where('type', VehiclePaperEnum::TVM);
+		return $this->morphOne(...self::PAPERS_POLYMORPHIC_RELATION_DATA)
+			->where('type', PaperEnum::TVM);
 	}
 
-	public function assurance(): HasOne
+	public function assurance(): MorphOne
 	{
-		return $this->hasOne(Paper::class)->where('type', VehiclePaperEnum::ASSURANCE);
+		return $this->morphOne(...self::PAPERS_POLYMORPHIC_RELATION_DATA)
+			->where('type', PaperEnum::ASSURANCE);
 	}
 
-	public function carteGrise(): HasOne
+	public function carteGrise(): MorphOne
 	{
-		return $this->hasOne(Paper::class)->where('type', VehiclePaperEnum::CARTE_GRISE);
+		return $this->morphOne(...self::PAPERS_POLYMORPHIC_RELATION_DATA)
+			->where('type', PaperEnum::CARTE_GRISE);
 	}
 
-	public function papers(): HasMany
+	public function papers(): MorphMany
 	{
-		return $this->hasMany(Paper::class);
-	}
-
-	protected static function booted()
-	{
-		self::addGlobalScope('fromMyChurch', function (Builder $builder) {
-			$builder->whereRelation('user', function (Builder $builder) {
-				$builder->where('church_id', auth()->user()->church_id);
-			});
-		});
+		return $this->morphMany(...self::PAPERS_POLYMORPHIC_RELATION_DATA);
 	}
 }

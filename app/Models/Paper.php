@@ -2,20 +2,23 @@
 
 namespace App\Models;
 
-use App\Enums\VehiclePaperEnum;
+use App\Enums\PaperEnum;
 use App\Traits\Routing\GenerateUniqueSlugTrait;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\MorphOne;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
 
 /**
- * @property Image $image
+ * @property Collection<array-key, Image> $images
+ * @property Vehicle|User $identifiable
  */
 class Paper extends Model
 {
 	use GenerateUniqueSlugTrait;
 
 	protected $casts = [
-		'type' => VehiclePaperEnum::class,
+		'type' => PaperEnum::class,
 		'is_valide' => 'bool',
 		'expiration_date' => 'datetime',
 		'issue_date' => 'datetime',
@@ -25,13 +28,25 @@ class Paper extends Model
 		'id', 'created_at', 'updated_at'
 	];
 
-	public function hasSlugBaseKeyProvider(): bool
+	/**
+	 * Cette relation permet d'accéder aux images d'un papier
+	 * Ces images peuvent être un recto ou un verso de la même pièce.
+	 *
+	 * @return MorphMany
+	 */
+	public function images(): MorphMany
 	{
-		return false;
+		return $this->morphMany(Image::class, 'imageable');
 	}
 
-	public function image(): MorphOne
+	/**
+	 * Cette relation permet d'accéder au modèle parent de cette instance.
+	 * Elle peut soit être une instance Vehicle ou de User.
+	 *
+	 * @return MorphTo
+	 */
+	public function identifiable(): MorphTo
 	{
-		return $this->morphOne(Image::class, 'imageable');
+		return $this->morphTo();
 	}
 }

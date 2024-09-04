@@ -3,7 +3,7 @@
 namespace App\Http\Requests\Api\User;
 
 use App\Decorators\ApiRequestDecorator;
-use App\Enums\GenderEnum;
+use App\Enums\{GenderEnum};
 use App\Models\{Department, ImpactFamily};
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -19,9 +19,14 @@ class UserRegisterApiRequest extends ApiRequestDecorator
 			'email' => ['nullable', 'email'],
 			'password' => ['required'],
 			'gender' => ['required', Rule::enum(GenderEnum::class)],
-			'idCard' => ['required', 'image'],
-			'departmentId' => ['nullable', 'required_if:impactFamilyId,null', 'exists:' . Department::class . ',slug'],
-			'impactFamilyId' => ['nullable', 'required_if:departmentId,null', 'exists:' . ImpactFamily::class . ',slug']
+			'cniRecto' => ['required', 'image', 'mimes:jpeg,png,jpg', 'max:5120'],
+			'cniVerso' => ['required', 'image', 'mimes:jpeg,png,jpg', 'max:5120'],
+			'cniIssueDate' => ['required', 'date_format:Y-m-d', 'before_or_equal:today'],
+			'cniExpirationDate' => ['required', 'date_format:Y-m-d', 'after:cniIssueDate'],
+			'cniReference' => ['required'],
+			'departmentId' => ['required_without:impactFamilyId', 'exists:' . Department::class . ',slug'],
+			'impactFamilyId' => ['required_without:departmentId', 'exists:' . ImpactFamily::class . ',slug'],
+			'profil' => ['nullable', 'image', 'mimes:jpeg,png,jpg', 'max:5120'],
 		];
 	}
 
@@ -29,7 +34,13 @@ class UserRegisterApiRequest extends ApiRequestDecorator
 	{
 		return [
 			'email.unique' => 'Cette adresse email est déjà prise',
-			'required_if' => __("vous devez choisir soit un département, soit une Famille d'Impact")
+			'required_if' => __("vous devez choisir soit un département, soit une Famille d'Impact"),
+			'date_format' => __(':attribute est mal formatée', ['attribute' => ':attribute']),
+			'before_or_equal' => __(':attribute doit être une date antérieure ou égale à :date.', [
+				':attribute' => ':attribute',
+//				':today' => __("Aujourd'hui"),
+			]),
+			'required_without' => __("Vous devez choisir soit une Famille d'Impact ou un département")
 		];
 	}
 
@@ -42,9 +53,14 @@ class UserRegisterApiRequest extends ApiRequestDecorator
 			'email' => __('Votre adresse email'),
 			'password' => __('Votre mot de passe'),
 			'gender' => __('Votre genre'),
-			'idCard' => __("Votre photo d'identité"),
+			'cniRecto' => __("La photo recto de votre pièce d'identité"),
+			'cniVerso' => __("La photo verso de votre pièce d'identité"),
+			'cniReference' => __("La référence de votre pièce d'identité"),
+			'cniIssueDate' => __("La date d'émission de votre pièce d'identité"),
+			'cniExpirationDate' => __("La date d'expiration de votre pièce d'identité"),
 			'departmentId' => __('Votre département'),
 			'impactFamilyId' => __("Votre Famille d'impact"),
+			'profil' => __("Votre photo de profil")
 		];
 	}
 

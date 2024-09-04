@@ -16,6 +16,11 @@ trait EnumToolsTrait
 		return $values;
 	}
 
+	public static function except(iterable|int $keys): Collection
+	{
+		return self::all()->except($keys);
+	}
+
 	/**
 	 * @param iterable|int $keys
 	 * @return Collection
@@ -30,6 +35,11 @@ trait EnumToolsTrait
 		return collect(self::cases());
 	}
 
+	public function translated(?LocaleEnum $locale = null): string
+	{
+		return __($this->value, locale: ($locale ?? getUserLocale())->camelLowerName());
+	}
+
 	/**
 	 * Retourne le name de l'instance actuelle en minuscule
 	 * @return string
@@ -37,10 +47,5 @@ trait EnumToolsTrait
 	public function camelLowerName(): string
 	{
 		return str($this->name)->lower()->camel()->toString();
-	}
-
-	public function translated(?LocaleEnum $locale = null): string
-	{
-		return __($this->value, locale: ($locale ?? getUserLocale())->camelLowerName());
 	}
 }

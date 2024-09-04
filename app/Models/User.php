@@ -3,7 +3,7 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
-use App\Enums\{GenderEnum, LocaleEnum, TypeImageEnum, UserValidationStatutEnum};
+use App\Enums\{GenderEnum, LocaleEnum, PaperEnum, TypeImageEnum, UserValidationStatutEnum};
 use App\Mail\UserPasswordResetLinkMail;
 use App\Models\Scopes\UserChurchDataOnly;
 use App\Traits\Routing\GenerateUniqueSlugTrait;
@@ -21,6 +21,8 @@ use Laravel\Sanctum\HasApiTokens;
 /**
  * @property LocaleEnum $locale
  * @property GenderEnum $gender
+ * @property Paper $idCard
+ * @property Paper $driverLicence
  * @property DatabaseNotificationCollection $notifications
  */
 #[ScopedBy(UserChurchDataOnly::class)]
@@ -65,19 +67,34 @@ class User extends Authenticatable implements CanResetPassword
 		return $this->belongsTo(Church::class, 'church_id');
 	}
 
-	public function getIdCardImage(): null|string
+	public function idCardImages(): MorphMany
 	{
-		return $this->cardImage()->first()?->getAttribute('image_path');
-	}
-
-	public function cardImage(): null|Model|MorphMany
-	{
-		return $this->images()->where('type', TypeImageEnum::CNI)->limit(1);
+		return $this->idCard()->images();
 	}
 
 	public function images(): MorphMany
 	{
 		return $this->morphMany(Image::class, 'imageable');
+	}
+
+	public function idCard(): null|Model|Paper
+	{
+		return $this->papers()->firstWhere('type', PaperEnum::CNI);
+	}
+
+	public function papers(): null|Model|MorphMany
+	{
+		return $this->morphMany(Paper::class, 'identifiable');
+	}
+
+	public function driverLicenceImages(): null|string
+	{
+		return $this->driverLicence()->images();
+	}
+
+	public function driverLicence(): null|Model|Paper
+	{
+		return $this->papers()->firstWhere('type', PaperEnum::DRIVER_LICENSE);
 	}
 
 	public function validator(): BelongsTo

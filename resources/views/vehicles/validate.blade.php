@@ -95,7 +95,6 @@
 													<li class="list-inline-item m-0">
 														<a href="#!"
 															 class="avtar avtar-xs text-white text-hover-primary">
-															<i class="ti ti-eye f-18"></i>
 														</a>
 													</li>
 												</ul>
@@ -116,7 +115,7 @@
 											class="carousel-indicators position-relative product-carousel-indicators my-sm-3 mx-0">
 											<li data-bs-target="#carouselExampleCaptions"
 													data-bs-slide-to="0"
-													class="w-25 h-auto active">
+													class="w-25 h-auto active position-relative">
 												<img src="{{ Storage::url($vehicle->image->image_path) }}"
 														 data-lightbox="{{ Storage::url($vehicle->image->image_path) }}"
 														 class="d-block wid-50 rounded" alt="Product images"/>
@@ -126,7 +125,8 @@
 														data-bs-slide-to="{{ ++$key }}"
 														class="w-25 h-auto {{ $key == 0 ? 'active' : '' }}">
 													<img src="{{ Storage::url($paper->image->image_path) }}"
-															 class="d-block wid-50 rounded" alt="Product images"/>
+															 data-lightbox="{{ Storage::url($paper->image->image_path) }}"
+															 class="d-block wid-50 rounded" alt="{{$paper->name}} images"/>
 												</li>
 											@endforeach
 										</ol>
@@ -146,7 +146,7 @@
 									<li class="mb-2">{{ __('Couleur') }}&nbsp;: {{ $vehicle->color }}</li>
 									<li class="mb-2">{{ __('Propriétaire') }}&nbsp;:
 										{{ $vehicle->user->getFullName() }}
-										<a href="{{ route('app-users.show', $vehicle->user) }}"><i class="ph-duotone ph-arrow-square-out"></i></a>
+										<x-blank-link :route="route('app-users.show', $vehicle->user)"/>
 									</li>
 
 								</ul>

@@ -3,6 +3,7 @@
 namespace App\Enums;
 
 use App\Traits\EnumToolsTrait;
+use Illuminate\Support\Stringable;
 
 enum TypeImageEnum: string
 {
@@ -11,13 +12,28 @@ enum TypeImageEnum: string
 
 	case IMAGE = 'default';
 
-	case PERMIS = 'Permis';
+	case PERMIS_RECTO = 'Permis Recto';
 
-	case CNI = 'CNI';
+	case PERMIS_VERSO = 'Permis Verso';
 
-	case CARTE_GRISE = 'Carte grise';
+	case CNI_RECTO = 'CNI Recto';
 
-	case ASSURANCE = "Assurance";
+	case CNI_VERSO = 'CNI Verso';
 
-	case TVM = "Taxe sur les Véhicules à moteur";
+	case CARTE_GRISE_RECTO = 'Carte grise Recto';
+
+	case CARTE_GRISE_VERSO = 'Carte grise Verso';
+
+	case ASSURANCE_RECTO = "Assurance recto";
+
+	case ASSURANCE_VERSO = "Assurance Verso";
+
+	case TVM_RECTO = "Taxe sur les Véhicules à moteur recto";
+
+	case TVM_VERSO = "Taxe sur les Véhicules à moteur Verso";
+
+	public function slugged(): string
+	{
+		return str($this->name)->slug('_')->toString();
+	}
 }

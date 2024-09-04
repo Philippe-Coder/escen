@@ -5,7 +5,7 @@ namespace App\Http\Resources;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
-class VehiclePaperResource extends JsonResource
+class PaperResource extends JsonResource
 {
 
 	public function toArray(Request $request): array
@@ -17,7 +17,7 @@ class VehiclePaperResource extends JsonResource
 			'expirationDate' => $this->resource->expiration_date ? formatDateBasedOnLocale($this->resource->expiration_date) : "",
 			'reference' => ($this->resource->reference),
 			'isValide' => $this->resource->is_valide,
-			'image' => $this->whenLoaded('image', new ImageResource($this->resource->image)),
+			'images' => ImageResource::collection($this->whenLoaded('images')),
 			'remainingDays' => ($delay = today()->diffInDays($this->resource->expiration_date)) > 0 ? $delay : 0
 		];
 	}

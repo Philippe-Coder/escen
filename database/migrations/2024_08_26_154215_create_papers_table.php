@@ -1,6 +1,6 @@
 <?php
 
-use App\Enums\VehiclePaperEnum;
+use App\Enums\PaperEnum;
 use App\Models\Vehicle;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
@@ -12,7 +12,7 @@ return new class extends Migration {
 	{
 		Schema::create('papers', function (Blueprint $table) {
 			$table->id();
-			$table->enum('type', VehiclePaperEnum::values());
+			$table->enum('type', PaperEnum::values());
 			$table->date('issue_date')->nullable();
 			$table->date('expiration_date')->nullable();
 			$table->string('reference');

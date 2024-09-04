@@ -16,7 +16,7 @@
 					<div class="card product-card">
 						<div class="card-img-top">
 							<a href="{{ route('app-users.show', $user) }}">
-								<img src="{{ Storage::url($user->images->first()->image_path) }}" alt="image"
+								<img src="{{ Storage::url($user->getProfilePicture()) }}" alt="image"
 										 class="img-prod img-fluid"/>
 							</a>
 							{{--	TODO À restaure pour la certification des comptes	--}}

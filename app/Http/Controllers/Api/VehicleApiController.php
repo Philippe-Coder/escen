@@ -2,11 +2,11 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Enums\{TypeVehicleEnum, VehiclePaperEnum, VehicleValidationStatutEnum};
+use App\Enums\{PaperEnum, TypeImageEnum, TypeVehicleEnum, VehicleValidationStatutEnum};
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\VehicleApiRequest;
 use App\Http\Resources\VehicleResource;
-use App\Models\{Vehicle};
+use App\Models\{Paper, Vehicle};
 use App\Traits\File\FileManagementTrait;
 use Illuminate\Http\{Request, Resources\Json\AnonymousResourceCollection, Response};
 use Illuminate\Support\Str;
@@ -122,49 +122,96 @@ class VehicleApiController extends Controller
 				)
 			]);
 
-			$vehicle->tvm()->create([
-				'type' => VehiclePaperEnum::TVM,
+			/**
+			 * @var Paper $tvm
+			 */
+			$tvm = $vehicle->tvm()->create([
+				'type' => PaperEnum::TVM,
 				'issue_date' => $request->date('tvmIssueDate'),
 				'expiration_date' => $request->date('tvmExpirationDate'),
 				'reference' => $request->input('tvmReference'),
-			])->image()->create([
-				'image_path' => $this->storeFile(
-					$request,
-					'tvm',
-					self::FOLDER,
-					$fullName . '_tvm'
-				),
-				'image_type' => VehiclePaperEnum::TVM,
 			]);
 
-			$vehicle->assurance()->create([
-				'type' => VehiclePaperEnum::ASSURANCE,
+			$tvm->images()->createMany([
+				[
+					'image_path' => $this->storeFile(
+						$request,
+						($type = TypeImageEnum::TVM_RECTO)->camelLowerName(),
+						self::FOLDER,
+						$fullName . '_' . $type->slugged()
+					),
+					'image_type' => $type,
+				],
+				[
+					'image_path' => $this->storeFile(
+						$request,
+						($type = TypeImageEnum::TVM_VERSO)->camelLowerName(),
+						self::FOLDER,
+						$fullName . '_' . $type->slugged()
+					),
+					'image_type' => $type,
+				]
+			]);
+
+			/**
+			 * @var Paper $assurance
+			 */
+			$assurance = $vehicle->assurance()->create([
+				'type' => PaperEnum::ASSURANCE,
 				'issue_date' => $request->date('assuranceIssueDate'),
 				'expiration_date' => $request->date('assuranceExpirationDate'),
 				'reference' => $request->input('assuranceReference'),
-			])->image()->create([
-				'image_path' => $this->storeFile(
-					$request,
-					'assurance',
-					self::FOLDER,
-					$fullName . '_assurance'
-				),
-				'image_type' => VehiclePaperEnum::ASSURANCE,
 			]);
 
-			$vehicle->carteGrise()->create([
-				'type' => VehiclePaperEnum::CARTE_GRISE,
+			$assurance->images()->createMany([
+				[
+					'image_path' => $this->storeFile(
+						$request,
+						($type = TypeImageEnum::ASSURANCE_RECTO)->camelLowerName(),
+						self::FOLDER,
+						$fullName . '_' . $type->slugged()
+					),
+					'image_type' => $type,
+				], [
+					'image_path' => $this->storeFile(
+						$request,
+						($type = TypeImageEnum::ASSURANCE_VERSO)->camelLowerName(),
+						self::FOLDER,
+						$fullName . '_' . $type->slugged()
+					),
+					'image_type' => $type,
+				]
+			]);
+
+			/**
+			 * @var Paper $carteGrise
+			 */
+			$carteGrise = $vehicle->carteGrise()->create([
+				'type' => PaperEnum::CARTE_GRISE,
 //				'issue_date' => $request->date('carteGriseIssueDate'),
 //				'expiration_date' => $request->date('carteGriseExpirationDate'),
 				'reference' => $request->input('carteGriseReference'),
-			])->image()->create([
-				'image_path' => $this->storeFile(
-					$request,
-					'carteGrise',
-					self::FOLDER,
-					$fullName . '_carte_grise'
-				),
-				'image_type' => VehiclePaperEnum::CARTE_GRISE,
+			]);
+
+			$carteGrise->images()->createMany([
+				[
+					'image_path' => $this->storeFile(
+						$request,
+						($type = TypeImageEnum::CARTE_GRISE_RECTO)->camelLowerName(),
+						self::FOLDER,
+						$fullName . '_' . $type->slugged()
+					),
+					'image_type' => $type,
+				],
+				[
+					'image_path' => $this->storeFile(
+						$request,
+						($type = TypeImageEnum::CARTE_GRISE_VERSO)->camelLowerName(),
+						self::FOLDER,
+						$fullName . '_' . $type->slugged()
+					),
+					'image_type' => $type,
+				]
 			]);
 
 		} catch (Throwable $exception) {

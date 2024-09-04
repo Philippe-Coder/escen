@@ -134,7 +134,7 @@
 			{{--  Églises  --}}
 			<div class="card">
 				<div class="card-header">
-					<h5>{{__("Ministère")}}</h5>
+					<h5>{{__("Communauté")}}</h5>
 				</div>
 				<div class="card-body">
 					<ul class="list-group list-group-flush">
@@ -147,6 +147,19 @@
 								<div class="col-md-6 mb-2 mb-md-0">
 									<p class="mb-1 text-muted">{{__("Département")}}</p>
 									<p class="mb-0">{{$user->department?->name ?? '-'}}</p>
+								</div>
+							</div>
+						</li>
+
+						<li class="list-group-item px-0">
+							<div class="row">
+								<div class="col-md-6 mb-2 mb-md-0">
+									<p class="mb-1 text-muted">{{__("Famille d'Impact")}}</p>
+									<p class="mb-0">{{ $user->impactFamily->name }}</p>
+								</div>
+								<div class="col-md-6 mb-2 mb-md-0">
+									<p class="mb-1 text-muted">{{__("Responsable de la Famille d'Impact")}}</p>
+									<p class="mb-0">{{$user->impactFalimy?->leader?->name ?? '-'}}</p>
 								</div>
 							</div>
 						</li>
@@ -182,9 +195,11 @@
 								<div class="col-md-6 mb-2 mb-md-0">
 									<p class="mb-1 text-muted"></p>
 									<p class="mb-0">
-										<a href="{{ route('users.show-verification', $user) }}" class="btn btn-primary">
-											{{__("Cliquez-ici pour valider son compte")}}
-										</a>
+										@unless($user->admin_id)
+											<a href="{{ route('users.show-verification', $user) }}" class="btn btn-primary">
+												{{__("Cliquez-ici pour valider son compte")}}
+											</a>
+										@endunless
 									</p>
 								</div>
 							</div>

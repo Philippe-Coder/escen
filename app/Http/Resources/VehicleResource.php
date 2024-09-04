@@ -39,7 +39,7 @@ class VehicleResource extends JsonResource
 			'status' => $this->resource->status->translated(),
 			'image' => new ImageResource($this->whenLoaded('image')),
 			'createdAt' => formatDateForApi($this->resource->created_at),
-			'papers' => VehiclePaperResource::collection($this->whenLoaded('papers'))
+			'papers' => PaperResource::collection($this->whenLoaded('papers'))
 		];
 	}
 }

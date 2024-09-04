@@ -4,7 +4,7 @@ namespace App\Http\Requests\Api;
 
 use App\Decorators\ApiRequestDecorator;
 use App\Enums\TypeVehicleEnum;
-use App\Enums\VehiclePaperEnum;
+use App\Enums\PaperEnum;
 use Illuminate\Validation\Rule;
 
 class VehicleApiRequest extends ApiRequestDecorator
@@ -17,7 +17,7 @@ class VehicleApiRequest extends ApiRequestDecorator
 			'immatriculation' => ['required'],
 			'color' => ['required'],
 			'image' => ['required', 'image', 'mimes:jpeg,png,jpg', 'max:5120'],
-			...VehiclePaperEnum::getRules(),
+			...PaperEnum::getRules(),
 			'type' => ['required', Rule::enum(TypeVehicleEnum::class)],
 			'tvmIssueDate' => ['required', 'date_format:Y-m-d', 'before_or_equal:today'],
 			'tvmExpirationDate' => ['required', 'date_format:Y-m-d'],
@@ -25,8 +25,6 @@ class VehicleApiRequest extends ApiRequestDecorator
 			'assuranceIssueDate' => ['required', 'date_format:Y-m-d', 'before_or_equal:today'],
 			'assuranceExpirationDate' => ['required', 'date_format:Y-m-d'],
 			'assuranceReference' => ['required'],
-//			'carteGriseIssueDate' => ['required', 'date_format:Y-m-d'],
-//			'carteGriseExpirationDate' => ['required', 'date_format:Y-m-d'],
 			'carteGriseReference' => ['required'],
 		];
 	}
@@ -40,9 +38,12 @@ class VehicleApiRequest extends ApiRequestDecorator
 			'color' => __("La couleur du véhicule"),
 			'image' => __("La photo de votre véhicule"),
 			'type' => __('Le type du véhicule'),
-			'tvm' => __('La pièce de la Taxe sur Véhicule Motorisé du véhicule'),
-			'assurance' => __("L'assurance du véhicule"),
-			'carteGrise' => __('La carte grise du véhicule'),
+			'tvmRecto' => __("L'image recto de la pièce de la Taxe sur Véhicule Motorisé du véhicule"),
+			'tvmVerso' => __("L'image verso de la pièce de la Taxe sur Véhicule Motorisé du véhicule"),
+			'assuranceRecto' => __("L'image recto de l'assurance du véhicule"),
+			'assuranceVerso' => __("L'image verso de l'assurance du véhicule"),
+			'carteGriseRecto' => __("L'image recto de la carte grise du véhicule"),
+			'carteGriseVerso' => __("L'image verso de la carte grise du véhicule"),
 			'tvmIssueDate' => __("La date d'émission de la Taxe sur Véhicule Motorisé"),
 			'tvmExpirationDate' => __("La date d'expiration de la Taxe sur Véhicule Motorisé"),
 			'tvmReference' => __("La référence de la Taxe sur Véhicule Motorisé"),

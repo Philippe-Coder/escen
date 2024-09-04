@@ -55,11 +55,12 @@
 
 			<div class="form-group col-md-6">
 				<x-forms.label :content="__('Photo d\'identité')" for="name" required="0"/>
-				<button type="button" id="name" class="btn btn-primary col-12" data-pc-animate="blur" data-bs-toggle="modal"
-								data-bs-target="#previewer"
-								onclick='feelPreviewer("{{ Storage::url($user->getIdCardImage()) }}", "{{ __("Carte Nationale d'Identité") }}")'>
-					<i class="ph-duotone ph-eye"></i> {{ __("Voir la pièce d'identité") }}
-				</button>
+				// Corriger l'affichage de la photo d'identité
+{{--				<button type="button" id="name" class="btn btn-primary col-12" data-pc-animate="blur" data-bs-toggle="modal"--}}
+{{--								data-bs-target="#previewer"--}}
+{{--								onclick='feelPreviewer("{{ Storage::url($user->getIdCardImage()) }}", "{{ __("Carte Nationale d'Identité") }}")'>--}}
+{{--					<i class="ph-duotone ph-eye"></i> {{ __("Voir la pièce d'identité") }}--}}
+{{--				</button>--}}
 			</div>
 			@if($user->status === UserValidationStatutEnum::PENDING or $user->status === UserValidationStatutEnum::TEMPORALLY_REFUSED )
 				<div class="card-footer text-end">

@@ -31,7 +31,7 @@
 				<li class="nav-item">
 					<a class="nav-link" id="profile-tab-3" data-bs-toggle="tab" href="#profile-3" role="tab"
 						 aria-selected="true">
-						<i class="ti ti-id me-2"></i>{{__("Réservations")}}
+						<i class="ti ti-id me-2"></i>{{__("Réservations effectuées")}}
 					</a>
 				</li>
 				<li class="nav-item">
