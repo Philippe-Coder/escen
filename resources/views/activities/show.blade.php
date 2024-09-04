@@ -60,6 +60,27 @@
 				<x-forms.error key="maps_location"/>
 			</div>
 
+			<div class="form-group">
+				<x-forms.label :content="__('Lien Youtube de l\'activité')" for="youtube" />
+				<input class="form-control" name="youtube" id="youtube" placeholder="{{ __('') }}"
+							 value="{{ ($activity->youtube) }}" readonly>
+				<x-forms.error key="youtube"/>
+			</div>
+
+			<div class="form-group">
+				<x-forms.label :content="__('Lien Facebook de l\'activité')" for="facebook" />
+				<input class="form-control" name="facebook" id="facebook" placeholder="{{ __('') }}"
+							 value="{{ ($activity->facebook) }}" readonly>
+				<x-forms.error key="facebook"/>
+			</div>
+
+			<div class="form-group">
+				<x-forms.label :content="__('Lien Instagram de l\'activité')" for="instagram" />
+				<input class="form-control" name="instagram" id="instagram" placeholder="{{ __('') }}"
+							 value="{{ ($activity->instagram) }}" readonly>
+				<x-forms.error key="instagram"/>
+			</div>
+
 		</div>
 		<div class="card-footer text-end">
 			<a href="{{ route('activities.edit', $activity) }}" class="btn btn-primary">

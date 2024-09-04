@@ -20,16 +20,9 @@ class Activity extends Model
 {
 	use GenerateUniqueSlugTrait;
 
-	protected $fillable = [
-		'name',
-		'church_id',
-		'program_id',
-		'content',
-		'location_id',
-		'maps_location',
-		'video',
-		'date'
-	];
+	protected $guarded = ['slug', 'created_at', 'updated_at', 'id'];
+		
+	
 
 	protected $casts = [
 		'date' => 'datetime'

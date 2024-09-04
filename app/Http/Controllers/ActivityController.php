@@ -33,7 +33,7 @@ class ActivityController extends Controller
 		$location = Location::firstOrCreate($request->input('location'));
 
 		Activity::query()->create([
-			...$request->only(['name', 'program_id', 'content', 'maps_location']),
+			...$request->only(['name', 'program_id', 'content', 'maps_location', 'youtube', 'instagram', 'facebook']),
 			'location_id' => $location->getAttribute('id'),
 			'date' => $request->date('date'),
 			'church_id' => $request->user()->church_id,

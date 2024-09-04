@@ -76,6 +76,26 @@
 			<x-forms.error key="maps_location"/>
 		</div>
 
+		<div class="form-group">
+			<x-forms.label :content="__('Lien Youtube de l\'activité')" for="youtube"/>
+			<input class="form-control" name="youtube" id="youtube" placeholder="{{ __('') }}"
+			             type="text" value="{{ old('youtube', $activity->youtube) }}">
+			<x-forms.error key="youtube"/>
+		</div>
+
+        <div class="form-group">
+			<x-forms.label :content="__('Lien Facebook de l\'activité')" for="facebook"/>
+			<input class="form-control" name="facebook" id="facebook" placeholder="{{ __('') }}"
+			             type="text" value="{{ old('facebook', $activity->facebook) }}">
+			<x-forms.error key="facebook"/>
+		</div>  
+
+		<div class="form-group">
+			<x-forms.label :content="__('Lien Instagram de l\'activité')" for="instagram"/>
+			<input class="form-control" name="instagram" id="instagram" placeholder="{{ __('') }}"
+			             type="text" value="{{ old('instagram', $activity->instagram) }}">
+			<x-forms.error key="instagram"/>
+		</div>
 		{{--		<div class="form-group">
 					<x-forms.label :content="__('Les images de couverture de l\'activité')" for="images"/>
 					<input class="form-control" multiple name="images[]" type="file" accept="images/*" id="images">
