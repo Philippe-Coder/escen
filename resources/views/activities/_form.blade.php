@@ -39,13 +39,13 @@
 		</div>
 
 		<div class="form-group col-12" id="je-suis-pouf">
-			<x-forms.label :content="__('Portée du programme')" for="program"/>
-			<select class="form-control" id="scopes" name="scopes">
+			<x-forms.label :content="__('Portée du programme')" for="scope_type"/>
+			<select class="form-control" id="scopes" name="scope_type">
 				@foreach($scopes as $scope)
 					<option value="{{$scope->value}}">{{ $scope->translated() }}</option>
 				@endforeach
 			</select>
-			<x-forms.error key="program"/>
+			<x-forms.error key="scope_type"/>
 		</div>
 
 		<div class="form-group col-md-6" style="display: none" id="scope_id_form_group">
