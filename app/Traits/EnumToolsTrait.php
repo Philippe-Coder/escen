@@ -48,4 +48,9 @@ trait EnumToolsTrait
 	{
 		return str($this->name)->lower()->camel()->toString();
 	}
+
+	public function slugged(string $separator = '_'): string
+	{
+		return str($this->name)->slug($separator)->toString();
+	}
 }

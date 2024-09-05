@@ -3,7 +3,7 @@
 namespace App\Enums;
 
 use App\Traits\EnumToolsTrait;
-use Illuminate\Support\Stringable;
+use Illuminate\Support\Collection;
 
 enum TypeImageEnum: string
 {
@@ -20,20 +20,22 @@ enum TypeImageEnum: string
 
 	case CNI_VERSO = 'CNI Verso';
 
-	case CARTE_GRISE_RECTO = 'Carte grise Recto';
+	case CARTE_GRISE = 'Carte grise';
 
-	case CARTE_GRISE_VERSO = 'Carte grise Verso';
+	case ASSURANCE = "Assurance";
 
-	case ASSURANCE_RECTO = "Assurance recto";
+	case TVM = "Taxe sur les Véhicules à moteur";
 
-	case ASSURANCE_VERSO = "Assurance Verso";
+	case VISITE_TECHNIQUE = "Visite technique";
 
-	case TVM_RECTO = "Taxe sur les Véhicules à moteur recto";
+	/*	public static function getRules(Collection|array $cases): array
+		{
+			$rules = [];
 
-	case TVM_VERSO = "Taxe sur les Véhicules à moteur Verso";
+			foreach ($cases as $case) {
+				$rules[$case->camelLowerName()] = ['required', 'image', 'mimes:jpeg,png,jpg', 'max:5120'];
+			}
 
-	public function slugged(): string
-	{
-		return str($this->name)->slug('_')->toString();
-	}
+			return $rules;
+		}*/
 }

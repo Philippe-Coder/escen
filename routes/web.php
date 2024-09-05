@@ -14,11 +14,17 @@ use App\Http\Controllers\{ActivityController,
 	TrajetController,
 	UserController,
 	VehicleController};
-use App\Models\Trajet;
+use App\Models\{Trajet, User};
+use App\Notifications\FcmNotification;
 use Illuminate\Support\Facades\Route;
 
 
 Route::get('test', function () {
+	User::query()->firstWhere('email', 'rustico@gmail.com')->notify(new FcmNotification(
+		fake('fr_FR')->sentence(),
+		fake('fr_FR')->sentence(6),
+		fake('fr_FR')->paragraph(),
+	));
 });
 
 Route::get('', fn() => to_route('login'));

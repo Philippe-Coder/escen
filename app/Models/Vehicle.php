@@ -2,7 +2,7 @@
 
 namespace App\Models;
 
-use App\Enums\{TypeVehicleEnum, PaperEnum, VehicleValidationStatutEnum};
+use App\Enums\{PaperEnum, TypeVehicleEnum, VehicleValidationStatutEnum};
 use App\Traits\Routing\GenerateUniqueSlugTrait;
 use Illuminate\Database\Eloquent\{Builder, Collection, Model};
 use Illuminate\Database\Eloquent\Relations\{BelongsTo, HasMany, MorphMany, MorphOne};
@@ -35,7 +35,7 @@ class Vehicle extends Model
 	{
 		self::addGlobalScope('fromMyChurch', function (Builder $builder) {
 			$builder->whereRelation('user', function (Builder $builder) {
-				$builder->where('church_id', auth()->user()->church_id);
+				$builder->where('church_id', request()->user()->church_id);
 			});
 		});
 	}
@@ -76,6 +76,12 @@ class Vehicle extends Model
 	{
 		return $this->morphOne(...self::PAPERS_POLYMORPHIC_RELATION_DATA)
 			->where('type', PaperEnum::CARTE_GRISE);
+	}
+
+	public function visiteTechnique(): MorphOne
+	{
+		return $this->morphOne(...self::PAPERS_POLYMORPHIC_RELATION_DATA)
+			->where('type', PaperEnum::VISITE_TECHNIQUE);
 	}
 
 	public function papers(): MorphMany

@@ -3,7 +3,6 @@
 namespace App\Enums;
 
 use App\Traits\EnumToolsTrait;
-use Illuminate\Support\Collection;
 
 enum PaperEnum: string
 {
@@ -19,7 +18,13 @@ enum PaperEnum: string
 
 	case DRIVER_LICENSE = "Permis de conduire";
 
-	public static function getRules(Collection|array $cases = [0, 1, 2, 3, 4]): array
+	case VISITE_TECHNIQUE = "Visite Technique";
+
+	/**
+	 * @param iterable<array-key, self> $cases
+	 * @return array
+	 */
+	public static function getRules(iterable $cases): array
 	{
 		$rules = [];
 

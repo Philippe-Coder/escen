@@ -2,13 +2,15 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Enums\{PaperEnum, TypeImageEnum, TypeVehicleEnum, VehicleValidationStatutEnum};
+use App\Enums\{PaperEnum, TypeVehicleEnum, VehicleValidationStatutEnum};
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\VehicleApiRequest;
 use App\Http\Resources\VehicleResource;
 use App\Jobs\NewVehicleToValidateNotificationJob;
 use App\Models\{Paper, Vehicle};
 use App\Traits\File\FileManagementTrait;
+use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\{Request, Resources\Json\AnonymousResourceCollection, Response};
 use Illuminate\Support\Str;
 use Throwable;
@@ -95,10 +97,11 @@ class VehicleApiController extends Controller
 		if ($validator->fails()) {
 			return __422($validator->errors()->first());
 		}
-//			dd($request->all('tvmIssueDate'));
+
 		try {
 			/**
 			 * @var Vehicle $vehicle
+			 * @var Paper $tvm
 			 */
 			// Crée un nouveau véhicule dans la base de données avec les données fournies
 			$vehicle = Vehicle::query()->create([
@@ -109,10 +112,11 @@ class VehicleApiController extends Controller
 				'user_id' => ($user = $request->user())->id,
 				'type' => $request->enum('type', TypeVehicleEnum::class),
 				'places' => $request->input('places'),
-				'status' => VehicleValidationStatutEnum::PENDING
+				'status' => VehicleValidationStatutEnum::PENDING,
+				'company' => $request->input('assuranceCompany'),
 			]);
 
-			$fullName = Str::slug($request->user()->getFullName(), '_');
+			$fullName = Str::slug($user->getFullName(), '_');
 
 			$vehicle->image()->create([
 				'image_path' => $this->storeFile(
@@ -123,97 +127,28 @@ class VehicleApiController extends Controller
 				)
 			]);
 
-			/**
-			 * @var Paper $tvm
-			 */
+
+			// À refaire manuellement
 			$tvm = $vehicle->tvm()->create([
 				'type' => PaperEnum::TVM,
-				'issue_date' => $request->date('tvmIssueDate'),
-				'expiration_date' => $request->date('tvmExpirationDate'),
+				'expiration_date' => Carbon::create(
+					year: $request->input('tvmYear'),
+					month: 12,
+					day: 31,
+					hour: 23,
+					minute: 59,
+					second: 59
+				),
 				'reference' => $request->input('tvmReference'),
 			]);
 
-			$tvm->images()->createMany([
-				[
-					'image_path' => $this->storeFile(
-						$request,
-						($type = TypeImageEnum::TVM_RECTO)->camelLowerName(),
-						self::FOLDER,
-						$fullName . '_' . $type->slugged()
-					),
-					'image_type' => $type,
-				],
-				[
-					'image_path' => $this->storeFile(
-						$request,
-						($type = TypeImageEnum::TVM_VERSO)->camelLowerName(),
-						self::FOLDER,
-						$fullName . '_' . $type->slugged()
-					),
-					'image_type' => $type,
-				]
-			]);
+			$this->storePaperImage($tvm, $request, $fullName);
 
-			/**
-			 * @var Paper $assurance
-			 */
-			$assurance = $vehicle->assurance()->create([
-				'type' => PaperEnum::ASSURANCE,
-				'issue_date' => $request->date('assuranceIssueDate'),
-				'expiration_date' => $request->date('assuranceExpirationDate'),
-				'reference' => $request->input('assuranceReference'),
-			]);
+			PaperEnum::except([2, 3, 4])->each(function (PaperEnum $paperType) use ($vehicle, $request, $fullName) {
+				$paper = $this->storePaper($vehicle, $paperType, $request);
 
-			$assurance->images()->createMany([
-				[
-					'image_path' => $this->storeFile(
-						$request,
-						($type = TypeImageEnum::ASSURANCE_RECTO)->camelLowerName(),
-						self::FOLDER,
-						$fullName . '_' . $type->slugged()
-					),
-					'image_type' => $type,
-				], [
-					'image_path' => $this->storeFile(
-						$request,
-						($type = TypeImageEnum::ASSURANCE_VERSO)->camelLowerName(),
-						self::FOLDER,
-						$fullName . '_' . $type->slugged()
-					),
-					'image_type' => $type,
-				]
-			]);
-
-			/**
-			 * @var Paper $carteGrise
-			 */
-			$carteGrise = $vehicle->carteGrise()->create([
-				'type' => PaperEnum::CARTE_GRISE,
-//				'issue_date' => $request->date('carteGriseIssueDate'),
-//				'expiration_date' => $request->date('carteGriseExpirationDate'),
-				'reference' => $request->input('carteGriseReference'),
-			]);
-
-			$carteGrise->images()->createMany([
-				[
-					'image_path' => $this->storeFile(
-						$request,
-						($type = TypeImageEnum::CARTE_GRISE_RECTO)->camelLowerName(),
-						self::FOLDER,
-						$fullName . '_' . $type->slugged()
-					),
-					'image_type' => $type,
-				],
-				[
-					'image_path' => $this->storeFile(
-						$request,
-						($type = TypeImageEnum::CARTE_GRISE_VERSO)->camelLowerName(),
-						self::FOLDER,
-						$fullName . '_' . $type->slugged()
-					),
-					'image_type' => $type,
-				]
-			]);
+				$this->storePaperImage($paper, $request, $fullName);
+			});
 
 		} catch (Throwable $exception) {
 			// En cas d'exception, retourne une réponse d'erreur 500
@@ -225,8 +160,44 @@ class VehicleApiController extends Controller
 			$vehicle->getAttribute('slug'),
 			$user->church_id
 		);
+
 		// Retourne une ressource VehicleResource contenant le véhicule avec ses images chargées
-		return new VehicleResource($vehicle->load('image', 'papers.image'));
+		return new VehicleResource($vehicle->load('image', 'papers.images'));
+	}
+
+	/**
+	 * @param Paper $paper
+	 * @param Request $request
+	 * @param string $fullName
+	 * @return void
+	 */
+	private function storePaperImage(Paper $paper, Request $request, string $fullName): void
+	{
+		$paper->images()->create([
+			'image_path' => $this->storeFile(
+				request: $request,
+				fileKey: $paper->type->camelLowerName(),
+				folderName: self::FOLDER,
+				fileName: $fullName . '_' . $paper->type->slugged()
+			),
+			'image_type' => $paper->type,
+		]);
+	}
+
+	/**
+	 * @param Vehicle $vehicle
+	 * @param PaperEnum $enum
+	 * @param Request $request
+	 * @return Model|Paper
+	 */
+	private function storePaper(Vehicle $vehicle, PaperEnum $enum, Request $request): Model|Paper
+	{
+		return $vehicle->{($relation = $enum->camelLowerName())}()->create([
+			'type' => $enum,
+			'issue_date' => $request->date($relation . 'IssueDate'),
+			'expiration_date' => $request->date($relation . 'ExpirationDate'),
+			'reference' => $request->input($relation . 'Reference'),
+		]);
 	}
 
 	/**
@@ -249,7 +220,7 @@ class VehicleApiController extends Controller
 
 	public function index(): AnonymousResourceCollection
 	{
-		return VehicleResource::collection(request()->user()->vehicles()->with('image', 'papers.image')->get());
+		return VehicleResource::collection(request()->user()->vehicles()->with('image', 'papers.images')->get());
 	}
 
 	/**

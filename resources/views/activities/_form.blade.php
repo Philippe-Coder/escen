@@ -77,21 +77,21 @@
 		</div>
 
 		<div class="form-group">
-			<x-forms.label :content="__('Lien Youtube de l\'activité')" for="youtube"/>
+			<x-forms.label :content="__('Lien Youtube de l\'activité')" for="youtube" required="0"/>
 			<input class="form-control" name="youtube" id="youtube" placeholder="{{ __('') }}"
 			             type="text" value="{{ old('youtube', $activity->youtube) }}">
 			<x-forms.error key="youtube"/>
 		</div>
 
         <div class="form-group">
-			<x-forms.label :content="__('Lien Facebook de l\'activité')" for="facebook"/>
+			<x-forms.label :content="__('Lien Facebook de l\'activité')" for="facebook" required="0"/>
 			<input class="form-control" name="facebook" id="facebook" placeholder="{{ __('') }}"
 			             type="text" value="{{ old('facebook', $activity->facebook) }}">
 			<x-forms.error key="facebook"/>
-		</div>  
+		</div>
 
 		<div class="form-group">
-			<x-forms.label :content="__('Lien Instagram de l\'activité')" for="instagram"/>
+			<x-forms.label :content="__('Lien Instagram de l\'activité')" for="instagram" required="0"/>
 			<input class="form-control" name="instagram" id="instagram" placeholder="{{ __('') }}"
 			             type="text" value="{{ old('instagram', $activity->instagram) }}">
 			<x-forms.error key="instagram"/>

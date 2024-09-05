@@ -12,6 +12,7 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
 /**
  * @property Collection<array-key, Image> $images
  * @property Vehicle|User $identifiable
+ * @property PaperEnum $type
  */
 class Paper extends Model
 {

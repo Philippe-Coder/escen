@@ -19,7 +19,7 @@ return new class extends Migration {
 	{
 		Schema::table('papers', function (Blueprint $table) {
 			$table->dropMorphs('identifiable');
-			$table->foreignIdFor(Vehicle::class);
+			$table->foreignIdFor(Vehicle::class)->nullable();
 		});
 	}
 };

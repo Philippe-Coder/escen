@@ -3,8 +3,8 @@
 namespace App\Http\Requests\Api;
 
 use App\Decorators\ApiRequestDecorator;
-use App\Enums\TypeVehicleEnum;
 use App\Enums\PaperEnum;
+use App\Enums\TypeVehicleEnum;
 use Illuminate\Validation\Rule;
 
 class VehicleApiRequest extends ApiRequestDecorator
@@ -17,15 +17,22 @@ class VehicleApiRequest extends ApiRequestDecorator
 			'immatriculation' => ['required'],
 			'color' => ['required'],
 			'image' => ['required', 'image', 'mimes:jpeg,png,jpg', 'max:5120'],
-			...PaperEnum::getRules(),
+			...PaperEnum::getRules(PaperEnum::except([3, 4])),
 			'type' => ['required', Rule::enum(TypeVehicleEnum::class)],
-			'tvmIssueDate' => ['required', 'date_format:Y-m-d', 'before_or_equal:today'],
-			'tvmExpirationDate' => ['required', 'date_format:Y-m-d'],
-			'tvmReference' => ['required'],
-			'assuranceIssueDate' => ['required', 'date_format:Y-m-d', 'before_or_equal:today'],
-			'assuranceExpirationDate' => ['required', 'date_format:Y-m-d'],
-			'assuranceReference' => ['required'],
+
 			'carteGriseReference' => ['required'],
+
+			'assuranceIssueDate' => ['required', 'date_format:Y-m-d', 'before_or_equal:' . today()->format('Y-m-d')],
+			'assuranceExpirationDate' => ['required', 'date_format:Y-m-d', 'after:' . request()->date('assuranceIssueDate', 'Y-m-d')],
+			'assuranceReference' => ['required'],
+			'assuranceCompany' => ['required'],
+
+			'visiteTechniqueIssueDate' => ['required', 'date_format:Y-m-d', 'before_or_equal:' . today()->format('Y-m-d')],
+			'visiteTechniqueExpirationDate' => ['required', 'date_format:Y-m-d', 'after:' . request()->date('technicalVisitIssueDate', 'Y-m-d')],
+			'visiteTechniqueReference' => ['required'],
+
+			'tvmYear' => ['required', 'min:4'],
+			'tvmReference' => ['required'],
 		];
 	}
 
@@ -38,21 +45,22 @@ class VehicleApiRequest extends ApiRequestDecorator
 			'color' => __("La couleur du véhicule"),
 			'image' => __("La photo de votre véhicule"),
 			'type' => __('Le type du véhicule'),
-			'tvmRecto' => __("L'image recto de la pièce de la Taxe sur Véhicule Motorisé du véhicule"),
-			'tvmVerso' => __("L'image verso de la pièce de la Taxe sur Véhicule Motorisé du véhicule"),
-			'assuranceRecto' => __("L'image recto de l'assurance du véhicule"),
-			'assuranceVerso' => __("L'image verso de l'assurance du véhicule"),
-			'carteGriseRecto' => __("L'image recto de la carte grise du véhicule"),
-			'carteGriseVerso' => __("L'image verso de la carte grise du véhicule"),
-			'tvmIssueDate' => __("La date d'émission de la Taxe sur Véhicule Motorisé"),
-			'tvmExpirationDate' => __("La date d'expiration de la Taxe sur Véhicule Motorisé"),
+
+			'assurance' => __("La photo de l'assurance de votre véhicule"),
+			'carteGrise' => __("L'image de la carte grise du véhicule"),
+			'tvm' => __("L'image de la pièce de la Taxe sur Véhicule Motorisé du véhicule"),
+
+			'tvmYear' => __("L'année de validité de la Taxe sur Véhicule Motorisé"),
 			'tvmReference' => __("La référence de la Taxe sur Véhicule Motorisé"),
+
 			'assuranceIssueDate' => __("La date d'émission de l'assurance du véhicule"),
 			'assuranceExpirationDate' => __("La date d'expiration de l'assurance"),
 			'assuranceReference' => __("La référence de l'assurance"),
-//			'carteGriseIssueDate' => __("La date d'émission de la carte grise du véhicule"),
-//			'carteGriseExpirationDate' => __("La date d'expiration de la carte grise"),
+			'assuranceCompany' => __("La société d'assurance"),
+
 			'carteGriseReference' => __("La référence de la carte grise"),
+
+			'visiteTechnique' => __("La photo de la visite technique du véhicule")
 		];
 	}
 
