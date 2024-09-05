@@ -52,7 +52,7 @@
 								<div class="col-12">
 									<div class="d-grid">
 										<a class="btn btn-outline-primary" href="{{ $notification->data['url'] }}">
-											{{__("Valider l'identité ")}}
+											{{__("Procéder à la vérification")}}
 										</a>
 									</div>
 								</div>

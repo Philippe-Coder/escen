@@ -30,7 +30,7 @@ final class SimpleNotification
 		} elseif ($createdAt->isCurrentHour()) {
 			$this->formattedDate = $this->formatMinute($createdAt->diffInMinutes(), $locale);
 		} else
-			$this->formattedDate = $createdAt->format('H:i');
+			$this->formattedDate = formatTimeBasedOnLocale($createdAt);
 	}
 
 	private function formatMinute(int $duration, string $locale): string

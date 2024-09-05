@@ -49,7 +49,7 @@ class VehicleApiController extends Controller
 
 	use FileManagementTrait;
 
-	// Constante définissant le dossier où les papiers des véhicules seront stockés
+	// Constante définissant le dossier dans lequel les papiers des véhicules seront stockés
 	private const FOLDER = 'vehicle_papers';
 
 	/**
@@ -122,7 +122,7 @@ class VehicleApiController extends Controller
 				'image_path' => $this->storeFile(
 					$request,
 					'image',
-					self::FOLDER,
+					'vehicles_images',
 					$fullName . '_image'
 				)
 			]);
@@ -156,7 +156,7 @@ class VehicleApiController extends Controller
 		}
 
 		NewVehicleToValidateNotificationJob::dispatchAfterResponse(
-			$user,
+			$user->getFullName(),
 			$vehicle->getAttribute('slug'),
 			$user->church_id
 		);

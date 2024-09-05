@@ -48,9 +48,9 @@ if (!function_exists('formatTimeBasedOnLocale')) {
 	function formatTimeBasedOnLocale(Carbon $date, string $format = 'H:i'): string
 	{
 		if (app()->getLocale() === 'en') {
-			$format = str($format)->replace('H:i', 'ha:i');
+			$format = str($format)->replace('H:i', 'h:i a');
 		}
-		return formatDateBasedOnLocale($date, str($format)->before(' ')) . ' ' . $date->translatedFormat(str($format)->after(' '));
+		return $date->translatedFormat($format);
 //		return $date->translatedFormat($format);
 	}
 }

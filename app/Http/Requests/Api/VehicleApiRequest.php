@@ -16,6 +16,7 @@ class VehicleApiRequest extends ApiRequestDecorator
 			'model' => ['required'],
 			'immatriculation' => ['required'],
 			'color' => ['required'],
+			'places' => ['required'],
 			'image' => ['required', 'image', 'mimes:jpeg,png,jpg', 'max:5120'],
 			...PaperEnum::getRules(PaperEnum::except([3, 4])),
 			'type' => ['required', Rule::enum(TypeVehicleEnum::class)],

@@ -203,7 +203,7 @@ return [
 	 * ---------------------------------------------------------Notification de demande de validation d'un nouveau compte---------------------------------------------------------
 	 */
 
-	"fr-new-account-to-validate" => "Bonjour; nouvelle demande de vérification de compote de la part de :fullName. Cliquez sur le bouton ci-dessous pour procéder au traitement.",
+	"fr-new-account-to-validate" => "Bonjour; nouvelle demande de vérification de compte de la part de :fullName. Cliquez sur le bouton ci-dessous pour procéder au traitement.",
 	"en-new-account-to-validate" => "Hello; new account verification request from :fullName. Click the button below to proceed with the processing.",
 
 
@@ -211,7 +211,7 @@ return [
 	 * ---------------------------------------------------------Notification de demande de validation d'un nouveau compte---------------------------------------------------------
 	 */
 
-	"fr-new-vehicle-to-validate" => "Bonjour; nouvelle demande de vérification de compote de la part de :fullName. Cliquez sur le bouton ci-dessous pour procéder au traitement.",
-	"en-new-vehicle-to-validate" => "Hello; new account verification request from :fullName. Click the button below to proceed with the processing."
+	"fr-new-vehicle-to-validate" => "Bonjour; nouvelle demande de validation de pièces de véhicule de la part de :fullName. Cliquez sur le bouton ci-dessous pour procéder au traitement.",
+	"en-new-vehicle-to-validate" => "Hello; new vehicle document validation request from :fullName. Click the button below to proceed with the process."
 
 ];
