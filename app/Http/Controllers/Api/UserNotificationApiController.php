@@ -4,8 +4,11 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Mappers\NotificationListMapper;
+use App\OpenApi\Response\Response200;
+use App\OpenApi\Response\Response500;
 use Illuminate\Http\Response;
 use Illuminate\Notifications\DatabaseNotification;
+use OpenApi\Attributes as OAt;
 
 class UserNotificationApiController extends Controller
 {
@@ -132,5 +135,24 @@ class UserNotificationApiController extends Controller
 	{
 		request()->user()->notifications()->delete();
 		return __200();
+	}
+
+	#[OAt\Get(
+		path: "/api/notifications/unread-count",
+		description: "Retourne le nombre de notification non lues de l'utilisateur connecté",
+		tags: ["Notifications"],
+		responses: [
+			new Response200(jsonContent: new OAt\JsonContent(
+				properties: [
+					new OAt\Property(property: 'data', type: 'integer', example: 200)
+				]
+			)),
+			new Response500(),
+		],
+
+	)]
+	public function unReadCount(): Response
+	{
+		return __200(data: ['data' => request()->user()->unreadNotifications()->count()]);
 	}
 }

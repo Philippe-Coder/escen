@@ -779,6 +779,57 @@
                 }
             }
         },
+        "/api/notifications/unread-count": {
+            "get": {
+                "tags": [
+                    "Notifications"
+                ],
+                "description": "Retourne le nombre de notification non lues de l'utilisateur connecté",
+                "operationId": "6d4755dab491bca61865302f2ba757b3",
+                "responses": {
+                    "200": {
+                        "description": "La requête s'est bien exécutée",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "type": "integer",
+                                            "example": 200
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Une erreur est survenue lors du traitement",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "status": {
+                                            "type": "string",
+                                            "example": "failed"
+                                        },
+                                        "code": {
+                                            "type": "integer",
+                                            "example": 500
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Une erreur inattendue est survenue"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/api/vehicles/index": {
             "get": {
                 "tags": [
@@ -1152,6 +1203,10 @@
                     "token": {
                         "type": "string",
                         "example": "auth-token"
+                    },
+                    "notifications": {
+                        "type": "integer",
+                        "example": "36"
                     }
                 },
                 "type": "object"

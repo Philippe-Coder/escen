@@ -63,6 +63,7 @@ Route::middleware('set-api-locale')->group(function () {
 
 			Route::controller(UserNotificationApiController::class)->prefix('notifications')->group(function () {
 				Route::get('', 'index');
+				Route::get('unread-count', 'unReadCount');
 				Route::put('{slug}/read', 'markAsRead');
 				Route::put('', 'markAllAsRead');
 				Route::delete('', 'deleteAll');
