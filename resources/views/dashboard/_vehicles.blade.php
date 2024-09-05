@@ -49,7 +49,8 @@
 		</div>
 		<div class="tab-content" id="myTabContent">
 			{{-- Premier onglet	--}}
-			<div class="tab-pane fade show active" id="analytics-tab-1-pane" role="tabpanel" aria-labelledby="analytics-tab-1" tabindex="0">
+			<div class="tab-pane fade show active" id="analytics-tab-1-pane" role="tabpanel" aria-labelledby="analytics-tab-1"
+					 tabindex="0">
 				<!-- Loader Section -->
 				<div id="loader" class="col-12 text-center my-5">
 					<button class="btn btn-primary lh-1" type="button" disabled>
@@ -65,23 +66,23 @@
 							<li class="list-group-item">
 								<div class="d-flex align-items-center">
 									<div class="flex-shrink-0">
-										<div class="avtar avtar-s border" data-bs-toggle="tooltip" data-bs-title="Vehicle Image" style="object-fit: cover">
-												<img style="width: inherit; height: inherit" src="{{ Storage::url($vehicle->image->image_path) }}" alt="{{ $vehicle->brand }}">
+										<div class="avtar avtar-s border" data-bs-toggle="tooltip" data-bs-title="Vehicle Image"
+												 style="object-fit: cover">
+											<img style="width: inherit; height: inherit" src="{{ Storage::url($vehicle->image->image_path) }}"
+													 alt="{{ $vehicle->brand }}">
 										</div>
 									</div>
 									<div class="flex-grow-1 ms-3">
 										<div class="row g-1">
 											<div class="col-6">
 												<h6 class="mb-0">{{ $vehicle->user->getFullName() }}</h6>
-												<a href="" class="text-black">{{ $vehicle->brand }} {{ $vehicle->immatriculation }}</a>
+												<a href="" class="text-black">{{ formatDateBasedOnLocale($vehicle->created_at) }}</a>
 											</div>
 											<div class="col-6 text-end">
 												<div class="row">
-												   <div class="col">
+													<div class="col">
 														<h5 class="text-muted f-12 mb-0">
-															<b>
-																{{ $vehicle->created_at->translatedFormat('d F Y') }}
-															</b>
+															<x-blank-link :route='route("vehicles.show-verification", $vehicle)'/>
 														</h5>
 													</div>
 												</div>
@@ -94,7 +95,6 @@
 					</ul>
 				</div>
 			</div>
-
 
 
 			{{-- Deuxième onglet	--}}
@@ -113,8 +113,8 @@
 		<div class="card-footer">
 			<div class="row g-2 justify-content-center">
 				<div class="col-md-6 d-flex justify-content-center">
-					<a href="{{ route('vehicles.unverified') }}" class="btn btn-primary d-grid" ><span class="text-truncate w-100">
-							{{ __("Voir la liste des véhicules")}}
+					<a href="{{ route('vehicles.unverified') }}" class="btn btn-primary d-grid"><span class="text-truncate w-100">
+						{{ __("Voir la liste des véhicules")}}
 					</a>
 				</div>
 			</div>

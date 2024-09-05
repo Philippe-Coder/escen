@@ -21,6 +21,9 @@ class VehicleApiRequest extends ApiRequestDecorator
 			...PaperEnum::getRules(PaperEnum::except([3, 4])),
 			'type' => ['required', Rule::enum(TypeVehicleEnum::class)],
 
+			'tvmYear' => ['required', 'min:4'],
+			'tvmReference' => ['required'],
+
 			'carteGriseReference' => ['required'],
 
 			'assuranceIssueDate' => ['required', 'date_format:Y-m-d', 'before_or_equal:' . today()->format('Y-m-d')],
@@ -32,8 +35,6 @@ class VehicleApiRequest extends ApiRequestDecorator
 			'visiteTechniqueExpirationDate' => ['required', 'date_format:Y-m-d', 'after:' . request()->date('technicalVisitIssueDate', 'Y-m-d')],
 			'visiteTechniqueReference' => ['required'],
 
-			'tvmYear' => ['required', 'min:4'],
-			'tvmReference' => ['required'],
 		];
 	}
 

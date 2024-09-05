@@ -328,5 +328,12 @@
 	"La référence de votre permis de conduire": "The reference of your driver's license",
 	"La date d'émission de votre permis de conduire": "The issue date of your driver's license",
 	"La date d'expiration de votre permis de conduire": "The expiration date of your driver's license",
-	"Procéder à la vérification": "Proceed with verification"
+	"Procéder à la vérification": "Proceed with verification",
+	"La photo de votre véhicule": "The photo of your vehicle",
+	"La photo de l'assurance de votre véhicule": "The photo of the vehicle's insurance",
+	"L'image de la carte grise du véhicule": "The vehicle's registration document image",
+	"L'image de la pièce de la Taxe sur Véhicule Motorisé du véhicule": "The vehicle's Motor Vehicle Tax document image",
+	"L'année de validité de la Taxe sur Véhicule Motorisé": "The Motor Vehicle Tax validity year",
+	"La société d'assurance": "The insurance company",
+	"La photo de la visite technique du véhicule": "The vehicle's technical inspection photo"
 }

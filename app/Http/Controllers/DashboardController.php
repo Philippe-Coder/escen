@@ -23,7 +23,7 @@ class DashboardController extends Controller
 			->where('status', VehicleValidationStatutEnum::PENDING)
 			->orderByDesc('validated_at')
 			->limit(5)
-			->get(['id', 'brand', 'immatriculation', 'validated_at','user_id', 'created_at']);
+			->get(['brand', 'immatriculation', 'validated_at','user_id', 'created_at', 'slug', 'id']);
 
 
 		return view('dashboard.dashboard')
