@@ -43,6 +43,7 @@
 
 @include('partials._notifications')
 @include('partials._logout-form')
+@include('partials._locale-form')
 {{--@include('partials._off-canvas')--}}
 </body>
 

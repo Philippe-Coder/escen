@@ -29,6 +29,14 @@
 <script>preset_change("preset-3");</script>
 
 <script>
+
+	function changeLocale(target) {
+		let localeInput = document.getElementById('locale-hidden-input');
+		localeInput.value = target.getAttribute('data-locale');
+		localeInput.form.submit();
+		// console.log('form: ', localeInput.form)
+	}
+
 	function initTypeAheadInput(inputId, pluginData) {
 		let element = document.getElementById(inputId);
 		element.setAttribute('autocomplete', 'off');

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\LocaleEnum;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 
@@ -14,6 +15,8 @@ class SetLocaleController extends Controller
 		]);
 
 		session()->put('locale', $request->input('locale', 'fr'));
+
+		$request->user()?->update(['locale' => LocaleEnum::tryFromAppLocale(session('locale'))]);
 
 		return back();
 	}

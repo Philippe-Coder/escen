@@ -105,15 +105,19 @@
 							<span>Logout</span>
 						</a>
 					</div>
-				</li>
-				<li class="pc-h-item">
-					<a href="#" class="pc-head-link me-0" data-bs-toggle="offcanvas" data-bs-target="#notifications"
-						 aria-controls="notifications">
-						<svg class="pc-icon">
-							<use xlink:href="#custom-flash"></use>
-						</svg>
-					</a>
 				</li>--}}
+				@include('partials._locale-form')
+				<style>
+					.fr-flag {
+						background-image: url('https://upload.wikimedia.org/wikipedia/commons/c/c3/Flag_of_France.svg');
+						background-size: 20px;
+					}
+
+					.en-flag {
+						background-image: url('https://upload.wikimedia.org/wikipedia/en/a/a4/Flag_of_the_United_States.svg');
+						background-size: 20px;
+					}
+				</style>
 				<li class="dropdown pc-h-item">
 					<a
 						class="pc-head-link dropdown-toggle arrow-none me-0"
