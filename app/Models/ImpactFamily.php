@@ -33,6 +33,11 @@ class ImpactFamily extends Model
 		return $this->belongsTo(Church::class);
 	}
 
+	public function location(): BelongsTo
+	{
+		return $this->belongsTo(Location::class);
+	}
+
 	public function getAllMembers(): Collection
 	{
 		return $this->adminMembers->add($this->userMembers);

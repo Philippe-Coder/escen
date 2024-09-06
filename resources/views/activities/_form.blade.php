@@ -72,7 +72,7 @@
 		<div class="form-group col-md-6">
 			<x-forms.label :content="__('Coordonnées géographiques')" for="coordinates"/>
 			<input class="form-control" name="coordinates" id="coordinates" placeholder="{{ __('6.171598808800354, 1.2422105821721958') }}"
-						 value="{{ old('coordinates', $activity->location?->coordinates) }}">
+						 value="{{ old('coordinates') }}">
 			<x-forms.error key="coordinates"/>
 		</div>
 

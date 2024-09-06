@@ -77,7 +77,9 @@
                     </td>
                   </tr>
                 @empty
-                  <x-empty-table :content="__('Aucun Star ne se revendique de cette famille d\'impact')"/>
+                  <div class="mt-3">
+										<x-empty-list :content="__('Aucun Star ne se revendique de cette famille d\'impact')"/>
+									</div>
                 @endforelse
                 </tbody>
               </table>
@@ -122,7 +124,9 @@
                     </td>
                   </tr>
                 @empty
-                  <x-empty-table :content="__('Aucun utilisateur ne se revendique de cette famille d\'impact')"/>
+                  <div class="mt-3">
+										<x-empty-list :content="__('Aucun utilisateur ne se revendique de cette famille d\'impact')"/>
+									</div>
                 @endforelse
 								</tbody>
 							</table>
@@ -130,7 +134,46 @@
 					</div>
 				</div>
 			</div>
+			<div id="map" style="height: 300px;" class="rounded"></div>
+
 		</div>
 	</div>
 
+@endsection
+
+@section('script')
+	<script>
+		try {
+			const latitude = {{ $impactFamily->location->getLatitude() }};
+			const longitude = {{ $impactFamily->location->getLongitude() }};
+
+			let map = L.map('map').setView([latitude, longitude], 13);
+
+			L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+				maxZoom: 19,
+				attribution: '© OpenStreetMap'
+			}).addTo(map);
+
+			L.marker([latitude, longitude], {
+				icon: L.icon({
+					iconUrl: '{{ asset('assets/images/location-icon.png') }}',
+					iconSize: [50, 50],
+					iconAnchor: [22, 50],
+					popupAnchor: [-3, -50]
+				})
+			}).addTo(map)
+				.bindPopup('{{ $impactFamily->location->name }}')
+				.openPopup();
+
+		} catch (e) {
+			let errorMessage = '@lang("Une erreur est survenue lors du chargement de la carte")';
+			notify('Oups', errorMessage, 'danger', '{{asset("assets/images/notification/danger.png")}}', 0);
+		}
+	</script>
+
+@endsection
+
+@section('style')
+	<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.3/dist/leaflet.css"/>
+	<script src="https://unpkg.com/leaflet@1.9.3/dist/leaflet.js"></script>
 @endsection

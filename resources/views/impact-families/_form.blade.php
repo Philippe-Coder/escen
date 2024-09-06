@@ -9,17 +9,24 @@
 				{{ __('Enregistrer') }}
 			</button>
 		</div>
-		<div class="card-body">
+		<div class="card-body row">
 			<div class="form-group">
 				<x-forms.label :content="__('Nom de la famille d\'impact')" for="name"/>
 				<input class="form-control" name="name" id="name" value="{{ old('name', $impactFamily->name) }}">
 				<x-forms.error key="name"/>
 			</div>
 
-			<div class="form-group">
+			<div class="form-group col-md-6">
 				<x-forms.label :content="__('Lieu de rencontre de la famille d\'impact')" for="location"/>
 				<input class="form-control" name="location" id="location" value="{{ old('name', $impactFamily->location?->name) }}">
 				<x-forms.error key="name"/>
+			</div>
+
+			<div class="form-group col-md-6">
+				<x-forms.label :content="__('Coordonnées géographiques')" for="coordinates"/>
+				<input class="form-control" name="coordinates" id="coordinates" placeholder="{{ __('6.171598808800354, 1.2422105821721958') }}"
+							 value="{{ old('coordinates') }}">
+				<x-forms.error key="coordinates"/>
 			</div>
 
 			<div class="form-group">
