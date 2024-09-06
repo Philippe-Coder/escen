@@ -7,7 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\VehicleApiRequest;
 use App\Http\Resources\VehicleResource;
 use App\Jobs\NewVehicleToValidateNotificationJob;
-use App\Models\{Paper, Vehicle};
+use App\Models\{Image, Paper, Vehicle};
 use App\Traits\File\FileManagementTrait;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
@@ -266,16 +266,15 @@ class VehicleApiController extends Controller
 		if ($vehicle->trajets->isNotEmpty())
 			return __422(getSentence('non-deletable-resource'));
 
-		foreach ($vehicle->papers as $paper) {
-			$this->deleteFile(($image = $paper->image)->getAttribute('image_path'));
-			$image->delete();
+		$vehicle->papers->each(function (Paper $paper) {
+			$paper->images->each(function (Image $image) {
+				$this->deleteFile($image->getAttribute('image_path'));
+				$image->delete();
+			});
 			$paper->delete();
-		}
+		});
 
-		$this->deleteFile(($image = $vehicle->getImage())->getAttribute('image_path'));
-
-//		$vehicle->papers()->delete();
-		$image->delete();
+		$this->deleteFile($vehicle->getImage()->getAttribute('image_path'));
 		$vehicle->delete();
 		return __200();
 	}

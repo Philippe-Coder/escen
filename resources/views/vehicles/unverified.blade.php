@@ -3,7 +3,10 @@
     'title' => __('Demandes de confirmation'),
     'page_name' => __('Nouvelles demandes'),
     'breadcrumbs' => [
-			__("Véhicules"),
+			[
+				'url' => route('vehicles.unverified'),
+				'text' => __("Véhicules")
+				],
 			__('Nouvelles demandes'),
 			 __('Liste')
 		 ],
@@ -38,11 +41,11 @@
 								</h6>
 								<div class="btn-prod-cart card-body position-absolute end-0 bottom-0"
 										 style="display: flex; justify-content: space-around; align-items: center; flex-direction: row !important; flex-wrap: wrap;">
-										 <a href="{{ route('vehicles.show-verification', $vehicle) }}">
-									<div class="btn btn-primary">
-									   <i class="fas fa-check-circle text-white"></i>
-									</div>
-								</a>
+									<a href="{{ route('vehicles.show-verification', $vehicle) }}">
+										<div class="btn btn-primary">
+											<i class="fas fa-check-circle text-white"></i>
+										</div>
+									</a>
 								</div>
 							</div>
 						</div>

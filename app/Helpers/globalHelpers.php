@@ -15,7 +15,7 @@ if (!function_exists('getSentence')) {
 if (!function_exists('getUserLocale')) {
 	function getUserLocale(): LocaleEnum
 	{
-		return request()->wantsJson() ? LocaleEnum::tryFromAppLocale(request()->header('Locale')) : request()->user()->locale;
+		return request()->wantsJson() ? LocaleEnum::tryFromAppLocale(request()->header('Locale', 'fr')) : request()->user()->locale;
 	}
 }
 

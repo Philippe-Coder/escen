@@ -20,11 +20,15 @@
 						<div class="text-center mt-3">
 							<div class="chat-avtar d-inline-flex mx-auto">
 								<img class="rounded-circle img-fluid wid-70"
-										 src="{{ Storage::url($vehicle->user->getProfilePicture()) }}" alt="User image">
+										 src="{{ Storage::url($vehicle->user->getProfilePicture()) }}"
+										 alt="{{$vehicle->user->getProfilePicture()}} image">
 							</div>
-							<h5 class="mb-0">{{ $vehicle->user->getFullName() }}</h5>
+							<h5 class="mb-0">
+								{{ $vehicle->user->getFullName() }}
+								<x-blank-link :route="route('app-users.show', $vehicle->user)"/>
+							</h5>
 
-							<hr class="my-3 border border-secondary-subtle">
+							<hr>
 							<h5 class="mt-4 mb-3 f-w-500">{{ __('Information supplémentaire') }}</h5>
 
 							<div class="d-inline-flex align-items-center justify-content-start w-100 mb-3">
@@ -39,42 +43,7 @@
 
 							<div class="d-inline-flex align-items-center justify-content-start w-100 mb-3">
 								<i class="fas fa-venus-mars me-2"></i>
-								<p class="mb-0">{{ $vehicle->user->gender }}</p>
-							</div>
-
-							<hr class="my-3 border border-secondary-subtle">
-							<h5 class="mt-4 mb-3 f-w-500">{{ __('Information supplémentaire') }}</h5>
-							<div class="d-inline-flex align-items-center justify-content-start w-100 mb-3">
-								<i class="fas fa-venus-mars me-2"></i>
-								<p class="mb-0">{{ __('Reference') }}&nbsp;: {{ $vehicle->brand }} </p>
-							</div>
-
-							<div class="d-inline-flex align-items-center justify-content-start w-100 mb-3">
-								<i class="fas fa-venus-mars me-2"></i>
-								<p class="mb-0">{{ __('Date délivrance') }}&nbsp;: {{ $vehicle->model }}</p>
-							</div>
-
-							<div class="d-inline-flex align-items-center justify-content-start w-100 mb-3">
-								<i class="fas fa-venus-mars me-2"></i>
-								<p class="mb-0">{{ __("Date d'expiration") }}&nbsp;:
-									{{ $vehicle->immatriculation }}</p>
-							</div>
-
-							<hr class="my-3 border border-secondary-subtle">
-							<h5 class="mt-4 mb-3 f-w-500">{{ __('Permis de conduire') }}</h5>
-							<div class="d-inline-flex align-items-center justify-content-start w-100 mb-3">
-								<i class="fas fa-venus-mars me-2"></i>
-								<p class="mb-0">{{ __('Reference') }}&nbsp;: {{ $vehicle->brand }} </p>
-							</div>
-
-							<div class="d-inline-flex align-items-center justify-content-start w-100 mb-3">
-								<i class="fas fa-venus-mars me-2"></i>
-								<p class="mb-0">{{ __('Date délivrance') }}&nbsp;: {{ $vehicle->model }}</p>
-							</div>
-
-							<div class="d-inline-flex align-items-center justify-content-start w-100 mb-3">
-								<i class="fas fa-venus-mars me-2"></i>
-								<p class="mb-0">{{ __("Date d'expiration") }}&nbsp;: {{ $vehicle->immatriculation }}</p>
+								<p class="mb-0">{{ $vehicle->user->gender->translated() }}</p>
 							</div>
 
 						</div>
@@ -105,10 +74,12 @@
 														 alt="{{ $vehicle->type->name }}"/>
 											</div>
 											@foreach ($vehicle->papers as $key => $paper)
-												<div class="carousel-item">
-													<img src="{{ Storage::url($paper->image->image_path) }}"
-															 class="d-block w-100" alt="{{ $paper->type }}"/>
-												</div>
+												@foreach($paper->images as $image)
+													<div class="carousel-item">
+														<img src="{{ Storage::url($image->image_path) }}"
+																 class="d-block w-100" alt="{{ $paper->type }}"/>
+													</div>
+												@endforeach
 											@endforeach
 										</div>
 										<ol
@@ -120,14 +91,16 @@
 														 data-lightbox="{{ Storage::url($vehicle->image->image_path) }}"
 														 class="d-block wid-50 rounded" alt="Product images"/>
 											</li>
-											@foreach ($vehicle->papers as $key => $paper)
-												<li data-bs-target="#carouselExampleCaptions"
-														data-bs-slide-to="{{ ++$key }}"
-														class="w-25 h-auto {{ $key == 0 ? 'active' : '' }}">
-													<img src="{{ Storage::url($paper->image->image_path) }}"
-															 data-lightbox="{{ Storage::url($paper->image->image_path) }}"
-															 class="d-block wid-50 rounded" alt="{{$paper->name}} images"/>
-												</li>
+											@foreach ($vehicle->papers as $paper)
+												@foreach($paper->images as $key => $image)
+													<li data-bs-target="#carouselExampleCaptions"
+															data-bs-slide-to="{{ ++$key }}"
+															class="w-25 h-auto {{ $key == 0 ? 'active' : '' }}">
+														<img src="{{ Storage::url($image->image_path) }}"
+																 data-lightbox="{{ Storage::url($image->image_path) }}"
+																 class="d-block wid-50 rounded" alt="{{$paper->name}} images"/>
+													</li>
+												@endforeach
 											@endforeach
 										</ol>
 									</div>
@@ -144,24 +117,22 @@
 									<li class="mb-2">{{ __('Immatriculation') }}&nbsp;:
 										{{ $vehicle->immatriculation }}</li>
 									<li class="mb-2">{{ __('Couleur') }}&nbsp;: {{ $vehicle->color }}</li>
-									<li class="mb-2">{{ __('Propriétaire') }}&nbsp;:
-										{{ $vehicle->user->getFullName() }}
-										<x-blank-link :route="route('app-users.show', $vehicle->user)"/>
-									</li>
-
 								</ul>
+
+								<hr>
 
 								<h5 class="mt-4 mb-3 f-w-500">{{ __('Taxe sur Véhicule Motorisé') }}</h5>
 								<ul>
 									<li class="mb-2">{{ __('Reference') }}&nbsp;: {{ $vehicle->tvm->reference }} </li>
-									<li class="mb-2">{{ __('Date délivrance') }}
-										&nbsp;: {{ formatDateBasedOnLocale($vehicle->tvm->issue_date) }}</li>
-									<li class="mb-2">{{ __("Date d'expiration") }}&nbsp;:
-										{{ formatDateBasedOnLocale($vehicle->tvm->expiration_date) }}</li>
+									{{--									<li class="mb-2">{{ __('Date délivrance') }}&nbsp;: -</li>--}}
+									<li class="mb-2">{{ __("Année de validité") }}&nbsp;:
+										{{ $vehicle->tvm->expiration_date->year }}</li>
 									<li class="mb-2">{{ __('Jours restants') }}&nbsp;:
 										{{ ($diff = now()->diffInDays($vehicle->assurance->expiration_date)) > 0 ? $diff : '-' }}
 									</li>
 								</ul>
+
+								<hr>
 
 								<h5 class="mt-4 mb-3 f-w-500">{{ __('Assurance') }}</h5>
 								<ul>
@@ -170,10 +141,37 @@
 										&nbsp;: {{ formatDateBasedOnLocale($vehicle->assurance->issue_date) }}</li>
 									<li class="mb-2">{{ __("Date d'expiration") }}&nbsp;:
 										{{ formatDateBasedOnLocale($vehicle->assurance->expiration_date) }}</li>
-									<li class="mb-2">{{ __('Jours restants') }}&nbsp;:
-										{{ ($diff = now()->diffInDays($vehicle->assurance->expiration_date)) > 0 ? $diff : '-' }}
+									<li class="mb-2
+										{{ now()->isBefore($vehicle->assurance->expiration_date) &&
+												now()->diffInWeeks($vehicle->assurance->expiration_date) <= 2 ? 'text-danger':''
+										}}">
+										{{ __('Jours restants') }}&nbsp;:
+										{{ ($diff = now()->diffInDays($vehicle->assurance->expiration_date)) >= 1 ? $diff : __("Expirée") }}
 									</li>
 								</ul>
+								<hr>
+
+								<h5 class="mt-4 mb-3 f-w-500">{{ __('Visite Technique') }}</h5>
+								<ul>
+
+									<li class="mb-2">{{ __('Reference') }}&nbsp;: {{ $vehicle->visiteTechnique->reference }} </li>
+
+									<li class="mb-2">{{ __('Date délivrance') }}
+										&nbsp;: {{ formatDateBasedOnLocale($vehicle->visiteTechnique->issue_date) }}</li>
+
+									<li class="mb-2">{{ __("Date d'expiration") }}&nbsp;:
+										{{ formatDateBasedOnLocale($vehicle->visiteTechnique->expiration_date) }}</li>
+{{--			@dd(today()->isBefore($vehicle->visiteTechnique->expiration_date))--}}
+									<li class="mb-2
+										{{ today()->isBefore($vehicle->visiteTechnique->expiration_date) &&
+												now()->diffInWeeks($vehicle->visiteTechnique->expiration_date) <= 2 ? 'text-danger':'text-success'
+										}}">
+										{{ __('Jours restants') }}&nbsp;:
+										{{ ($diff = now()->diffInDays($vehicle->visiteTechnique->expiration_date)) > 1 ? $diff : __("Expirée") }}
+									</li>
+								</ul>
+
+								<hr>
 
 								<h5 class="mt-4 mb-3 f-w-500">{{ __('Carte grise') }}</h5>
 								<ul>

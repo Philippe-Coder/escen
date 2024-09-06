@@ -24,7 +24,8 @@ use OpenApi\Attributes as OA;
 		new OA\Property(property: "impactFamily", ref: ImpactFamilyResource::class),
 		new OA\Property(property: "idCard", type: "string", format: "url", example: "https://example.com/path/to/idcard.jpg"),
 		new OA\Property(property: "token", type: "string", example: "auth-token"),
-		new OA\Property(property: "notifications", type: "integer", example: "36")
+		new OA\Property(property: "notifications", type: "integer", example: "36"),
+		new OA\Property(property: "canUpdateProfile", type: "boolean", example: true),
 	],
 	type: "object"
 )]
@@ -47,7 +48,8 @@ class UserResource extends JsonResource
 			'papers' => PaperResource::collection($this->whenLoaded('papers')),
 			'profil' => $this->getFileUrl($this->resource->getProfilePicture()),
 			'token' => $this->resource->token,
-			'notificationsCount' => $this->resource->unreadNotifications()->count()
+			'notificationsCount' => $this->resource->unreadNotifications()->count(),
+			'canUpdateProfile' => $this->resource->can_update_profile
 		];
 	}
 }

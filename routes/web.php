@@ -88,9 +88,9 @@ Route::middleware('set-locale')->group(function () {
 		Route::controller(VehicleController::class)->prefix('vehicles')->name('vehicles.')->group(function () {
 			Route::get('nouvelles-demandes', 'unverified')->name('unverified');
 			Route::get('', 'verified')->name('verified');
-			Route::get('{vehicule}/valider', 'showValidation')->name('show-verification');
-			Route::patch('{vehicule}/valider', 'storeValidation')->name('store-verification');
-			Route::get('{vehicule}/details', 'show')->name('show');
+			Route::get('{vehicle}/valider', 'showValidation')->name('show-verification');
+			Route::patch('{vehicle}/valider', 'storeValidation')->name('store-verification');
+			Route::get('{vehicle}/details', 'show')->name('show');
 			Route::get('mes-validation', 'myValidations')->name('my-verifications');
 			Route::get('en-attente-de-correction', 'temporallyRejected')->name('temporally-rejected');
 			Route::get('categoriquement-rejette', 'categoricallyRejected')->name('categorically-rejected');

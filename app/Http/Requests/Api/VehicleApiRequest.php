@@ -21,7 +21,7 @@ class VehicleApiRequest extends ApiRequestDecorator
 			...PaperEnum::getRules(PaperEnum::except([3, 4])),
 			'type' => ['required', Rule::enum(TypeVehicleEnum::class)],
 
-			'tvmYear' => ['required', 'min:4'],
+			'tvmYear' => ['required', 'size:4'],
 			'tvmReference' => ['required'],
 
 			'carteGriseReference' => ['required'],
@@ -62,7 +62,9 @@ class VehicleApiRequest extends ApiRequestDecorator
 
 			'carteGriseReference' => __("La référence de la carte grise"),
 
-			'visiteTechnique' => __("La photo de la visite technique du véhicule")
+			'visiteTechnique' => __("La photo de la visite technique du véhicule"),
+			'visiteTechniqueIssueDate' => __("La date d'émission de la visite technique du véhicule"),
+			'visiteTechniqueExpirationDate' => __("La d'expiration de la visite technique du véhicule"),
 		];
 	}
 

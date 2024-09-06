@@ -74,6 +74,7 @@ Route::middleware('set-api-locale')->group(function () {
 				Route::post('update-device-token', 'updateDeviceToken');
 				Route::post('update-password', 'updatePassWord');
 				Route::patch('update-locale', 'updateLocale');
+				Route::get('can-update-profile', 'getCanUpdateProfile');
 			});
 
 			Route::controller(MessageApiController::class)->prefix('messages')->group(function () {

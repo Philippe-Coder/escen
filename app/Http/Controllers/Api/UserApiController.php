@@ -12,6 +12,7 @@ use App\Http\Resources\ImageResource;
 use App\Http\Resources\UserResource;
 use App\Jobs\NewAccountToValidateNotificationJob;
 use App\Models\{Paper, User};
+use App\Notifications\FcmNotification;
 use App\OpenApi\{Parameter\RequiredParameter, Response\Response200, Response\Response422, Response\Response500};
 use App\Traits\File\FileManagementTrait;
 use Illuminate\Http\{Request, Response};
@@ -80,6 +81,7 @@ class UserApiController extends Controller
 		if (($validator = UserRegisterApiRequest::validate())->fails()) {
 			return __422($validator->errors()->first());
 		}
+//		dd($request->all());
 
 		try {
 			/**
@@ -94,7 +96,7 @@ class UserApiController extends Controller
 				'password' => Hash::make($request->input('password')),
 				'department_id' => $request->get('department')?->id,
 				'impact_family_id' => $request->get('impactFamily')?->id,
-				'church_id' => $request->get('church')?->church_id,
+				'church_id' => $request->get('church')->id,
 				'device_token' => $request->input('deviceToken'),
 				'status' => UserValidationStatutEnum::PENDING,
 				'gender' => $gender = $request->enum('gender', GenderEnum::class),
@@ -135,36 +137,38 @@ class UserApiController extends Controller
 
 			// Création du permis de conduire
 
-			/**
-			 * @var Paper $cni
-			 */
-			$permis = $user->papers()->create([
-				'type' => PaperEnum::DRIVER_LICENSE,
-				'issue_date' => $request->input('permisIssueDate'),
-				'expiration_date' => $request->input('permisExpirationDate'),
-				'reference' => $request->input('permisReference'),
-			]);
+			if ($request->hasFile('permisRecto') and $request->hasFile('permisVerso')) {
+				/**
+				 * @var Paper $cni
+				 */
+				$permis = $user->papers()->create([
+					'type' => PaperEnum::DRIVER_LICENSE,
+					'issue_date' => $request->input('permisIssueDate'),
+					'expiration_date' => $request->input('permisExpirationDate'),
+					'reference' => $request->input('permisReference'),
+				]);
 
-			$permis->images()->createMany([
-				[
-					'image_path' => $this->storeFile(
-						$request,
-						($type = TypeImageEnum::PERMIS_RECTO)->camelLowerName(),
-						static::FOLDER,
-						$user->getFullName() . '_' . $type->slugged()
-					),
-					'type' => $type
-				],
-				[
-					'image_path' => $this->storeFile(
-						$request,
-						($type = TypeImageEnum::PERMIS_VERSO)->camelLowerName(),
-						static::FOLDER,
-						$user->getFullName() . '_' . $type->slugged()
-					),
-					'type' => $type
-				]
-			]);
+				$permis->images()->createMany([
+					[
+						'image_path' => $this->storeFile(
+							$request,
+							($type = TypeImageEnum::PERMIS_RECTO)->camelLowerName(),
+							static::FOLDER,
+							$user->getFullName() . '_' . $type->slugged()
+						),
+						'type' => $type
+					],
+					[
+						'image_path' => $this->storeFile(
+							$request,
+							($type = TypeImageEnum::PERMIS_VERSO)->camelLowerName(),
+							static::FOLDER,
+							$user->getFullName() . '_' . $type->slugged()
+						),
+						'type' => $type
+					]
+				]);
+			}
 
 			$imagePath = "user_profiles/default-{$gender->camelLowerName()}.jpg";
 
@@ -184,7 +188,7 @@ class UserApiController extends Controller
 		NewAccountToValidateNotificationJob::dispatchAfterResponse(
 			$user->getFullName(),
 			$user->getAttribute('slug'),
-			$request->get('department')->church_id
+			$request->integer('churchId')
 		);
 		return new UserResource($user->load('department', 'church', 'impactFamily', 'papers.images', 'images'));
 	}
@@ -227,16 +231,17 @@ class UserApiController extends Controller
 
 			$user->update(['device_token' => $request->input('deviceToken')]);
 			$user->setAttribute('token', $user->createToken('auth-token')->plainTextToken);
-			/*			$user->notify(new FcmNotification(
-							'Bonjour',
-							"Bon retour parmi nous",
-							"C'est un plaisir de vous revoir sur votre plateforme"
-						));*/
+			/*$user->notify(new FcmNotification(
+				'Bonjour',
+				"Bon retour parmi nous",
+				"C'est un plaisir de vous revoir sur votre plateforme"
+			));*/
+//			abort(403,$user->device_token ?? 'oups');
 		} catch (Throwable $exception) {
 			return __500($exception->getMessage());
 		}
 
-		return new UserResource($user->load('department', 'church', 'impactFamily', 'papers'));
+		return new UserResource($user->load('department', 'church', 'impactFamily', 'papers.images', 'images'));
 	}
 
 	#[OA\Post(
@@ -387,5 +392,10 @@ class UserApiController extends Controller
 		}
 
 		return __200(__("Langue mise à jour avec succès"));
+	}
+
+	public function getCanUpdateProfile(): Response
+	{
+		return __200(data: ['data' => request()->user()->can_update_profile]);
 	}
 }

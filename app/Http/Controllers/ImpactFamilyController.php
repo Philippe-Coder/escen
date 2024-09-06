@@ -23,7 +23,7 @@ class ImpactFamilyController extends Controller
 
 		ImpactFamily::query()->create([
 			...$request->only('name'),
-			'location' => Location::firstOrCreate($request->input('location'))->getAttribute('id'),
+			'location' => Location::firstOrCreate($request->input('location'), $request->input('coordinates'))->getAttribute('id'),
 			'admin_id' => $request->input('leader'),
 			'church_id' => $request->user()->church_id
 		]);

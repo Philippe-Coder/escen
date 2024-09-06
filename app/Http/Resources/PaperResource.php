@@ -18,7 +18,16 @@ class PaperResource extends JsonResource
 			'reference' => ($this->resource->reference),
 			'isValide' => $this->resource->is_valide,
 			'images' => ImageResource::collection($this->whenLoaded('images')),
-			'remainingDays' => ($delay = today()->diffInDays($this->resource->expiration_date)) > 0 ? $delay : 0
+			'remainingDays' => $this->getRemainDays()
 		];
+	}
+
+	private function getRemainDays(): int
+	{
+		if (today()->isAfter($this->resource->expiration_date)) {
+			return 0;
+		}
+
+		return today()->diffInDays($this->resource->expiration_date);
 	}
 }

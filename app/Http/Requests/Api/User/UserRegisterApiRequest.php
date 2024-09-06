@@ -16,7 +16,7 @@ class UserRegisterApiRequest extends ApiRequestDecorator
 			'lastName' => ['required'],
 			'firstName' => ['required'],
 			'phone' => ['required', 'unique:users'],
-			'email' => ['nullable', 'email'],
+			'email' => ['nullable', 'email', 'unique:users'],
 			'password' => ['required'],
 			'gender' => ['required', Rule::enum(GenderEnum::class)],
 
@@ -32,8 +32,8 @@ class UserRegisterApiRequest extends ApiRequestDecorator
 			'permisExpirationDate' => ['nullable', 'date_format:Y-m-d', 'after:permisExpirationDate'],
 			'permisReference' => ['nullable'],
 
-			'departmentId' => ['required_without:impactFamilyId', 'exists:' . Department::class . ',slug'],
-			'impactFamilyId' => ['required_without:departmentId', 'exists:' . ImpactFamily::class . ',slug'],
+			'departmentId' => ['required_without:impactFamilyId', 'nullable', 'exists:' . Department::class . ',slug'],
+			'impactFamilyId' => ['required_without:departmentId', 'nullable', 'exists:' . ImpactFamily::class . ',slug'],
 			'churchId' => ['required', 'exists:' . Church::class . ',slug'],
 
 			'profil' => ['nullable', 'image', 'mimes:jpeg,png,jpg', 'max:5120'],
@@ -78,7 +78,8 @@ class UserRegisterApiRequest extends ApiRequestDecorator
 
 			'departmentId' => __('Votre département'),
 			'impactFamilyId' => __("Votre Famille d'impact"),
-			'profil' => __("Votre photo de profil")
+			'profil' => __("Votre photo de profil"),
+			"churchId" => __("Le campus de provenance")
 		];
 	}
 
@@ -87,5 +88,11 @@ class UserRegisterApiRequest extends ApiRequestDecorator
 		$request->merge(['department' => Department::query()->firstWhere("slug", $request->input('departmentId'))]);
 		$request->merge(['impactFamily' => ImpactFamily::query()->firstWhere("slug", $request->input('impactFamilyId'))]);
 		$request->merge(['church' => Church::query()->firstWhere('slug', $request->input('churchId'))]);
+	}
+
+	public static function beforeValidation(Request $request): void
+	{
+		$request->merge(['departmentId' => $request->input('departmentId') !== "" ? $request->input('departmentId') : null]);
+		$request->merge(['impactFamilyId' => $request->input('departmentId') !== "" ? $request->input('impactFamilyId') : null]);
 	}
 }

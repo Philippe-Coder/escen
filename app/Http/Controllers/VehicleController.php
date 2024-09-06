@@ -61,16 +61,16 @@ class VehicleController extends Controller
 	}
 
 
-	public function showValidation(Vehicle $vehicule): View
+	public function showValidation(Vehicle $vehicle): View
 	{
 
 		return view('vehicles.validate')
-			->with('vehicle', $vehicule)
+			->with('vehicle', $vehicle)
 			->with('images:type,imageable_id,imageable_type,image_path', 'user')
 			->with('types', VehicleValidationStatutEnum::only([2, 3]));
 	}
 
-	public function storeValidation(Request $request, Vehicle $vehicule): RedirectResponse
+	public function storeValidation(Request $request, Vehicle $vehicle): RedirectResponse
 	{
 		$request->validate([
 			'decision' => ['required', 'in:1,0'],
@@ -83,7 +83,7 @@ class VehicleController extends Controller
 
 		$decision = $request->boolean('decision') === true ? VehicleValidationStatutEnum::ACCEPTED : $request->enum('type', VehicleValidationStatutEnum::class);
 
-		$vehicule->update([
+		$vehicle->update([
 			'validated_at' => now(),
 			'admin_id' => $request->user()->id,
 			'status' => $decision,
@@ -91,18 +91,18 @@ class VehicleController extends Controller
 		]);
 
 		if ($decision === VehicleValidationStatutEnum::ACCEPTED) {
-			($user = $vehicule->user)->notify(new VehicleVerifiedNotification(Str::lower($user->locale->name)));
+			($user = $vehicle->user)->notify(new VehicleVerifiedNotification(Str::lower($user->locale->name)));
 		} elseif ($decision === VehicleValidationStatutEnum::TEMPORALLY_REFUSED) {
-			($user = $vehicule->user)->notify(new VehicleVerificationSuspendedNotification(Str::lower($user->locale->name)));
+			($user = $vehicle->user)->notify(new VehicleVerificationSuspendedNotification(Str::lower($user->locale->name)));
 		}
 
 		return to_route('vehicles.unverified')->with('success', __("Les informations du véhicules ont été " . $decision->value));
 	}
 
 
-	public function show(Vehicle $vehicule): View
+	public function show(Vehicle $vehicle): View
 	{
-		return view('vehicles.show')->with('vehicule', $vehicule);
+		return view('vehicles.show')->with('vehicle', $vehicle);
 	}
 
 	public function myValidations(): View

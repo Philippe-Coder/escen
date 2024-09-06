@@ -4,7 +4,6 @@ namespace App\Http\Resources;
 
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
-use OpenApi\Annotations as OA;
 
 /**
  * @OA\Schema(
@@ -28,10 +27,10 @@ class   ActivityResource extends JsonResource
 			'name' => $this->resource->name,
 			'content' => $this->resource->content,
 			'church' => new ChurchResource($this->whenLoaded('church')),
-			'longitude' => $this->resource->getLongitude(),
-			'latitude' => $this->resource->getLatitude(),
+			'longitude' => $this->resource->location->getLongitude(),
+			'latitude' => $this->resource->location->getLatitude(),
 			'date' => formatDateBasedOnLocale($this->resource->date),
-			'time' => $this->resource->date->format('H\Hi'),
+			'time' => formatTimeBasedOnLocale($this->resource->date),
 			'program' => ProgramResource::collection($this->whenLoaded('program')),
 			'trajets' => TrajetResource::collection($this->whenLoaded('trajets')),
 			'reservations' => TrajetUserResource::collection($this->whenLoaded('reservations')), // Vérifier pourquoi ça marche sans le tableau vide comme valeur par défaut

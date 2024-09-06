@@ -11,10 +11,21 @@ use Illuminate\Database\Eloquent\Model;
 class Location extends Model
 {
 	public $timestamps = false;
-	protected $fillable = ['name'];
 
-	public static function firstOrCreate(string $name): Builder|Model|static
+	protected $guarded = ['id'];
+
+	public static function firstOrCreate(string $name, ?string $coordinates): Builder|Model|static
 	{
-		return self::query()->firstOrCreate(['name' => $name]);
+		return self::query()->firstOrCreate(['name' => $name,'coordinates' => $coordinates]);
+	}
+
+	public function getLatitude(): string
+	{
+		return str($this->getAttribute('coordinates'))->before(', ')->toString();
+	}
+
+	public function getLongitude(): string
+	{
+		return str($this->getAttribute('coordinates'))->after(', ')->toString();
 	}
 }

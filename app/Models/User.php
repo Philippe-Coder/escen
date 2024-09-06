@@ -41,6 +41,7 @@ class User extends Authenticatable implements CanResetPassword
 
 	protected $casts = [
 		'email_verified_at' => 'datetime',
+		'can_update_profile' => 'boolean',
 		'validated_at' => 'datetime',
 		'locale' => LocaleEnum::class,
 		'gender' => GenderEnum::class,

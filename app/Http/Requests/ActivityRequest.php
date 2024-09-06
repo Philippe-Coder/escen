@@ -21,7 +21,7 @@ class ActivityRequest extends FormRequest
 			'program' => ['required', 'exists:programs,id'],
 			'content' => ['required'],
 			'location' => ['required'],
-			'maps_location' => ['required'],
+//			'maps_location' => ['required'],
 //			'images' => [$this->routeIs('activities.store') ? 'required' : 'nullable'],
 			'date' => ['required'],
 			'scope_type' => ['required', Rule::enum(ActivityScopesEnum::class)],
