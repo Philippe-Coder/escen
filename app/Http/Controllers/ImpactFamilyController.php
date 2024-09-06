@@ -61,7 +61,7 @@ class ImpactFamilyController extends Controller
 		$impactFamily->update([
 			'name' => $request->only('name'),
 			'admin_id' => $request->only('leader'),
-			'location' => Location::customFirstOrCreate($request->only('location'))->getAttribute('id'),
+			'location' => Location::firstOrCreate($request->input('location'), $request->input('coordinates'))->getAttribute('id'),
 			'church_id' => $request->user()->church_id,
 		]);
 		return to_route('impact-families.index')->with('success', __("Impact Family updated successfully"));
