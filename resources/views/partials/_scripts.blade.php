@@ -37,16 +37,43 @@
 		// console.log('form: ', localeInput.form)
 	}
 
-	function initTypeAheadInput(inputId, pluginData) {
+	function initTypeAheadInput(inputId, pluginData, customControlWhenNothingWasFound = null) {
 		let element = document.getElementById(inputId);
 		element.setAttribute('autocomplete', 'off');
+
 		let newTypeAheadElement = new TypeAhead(element, pluginData);
+
 		newTypeAheadElement.minLength = 1;
 		newTypeAheadElement.classNames = {
 			input: 'Typeahead-input',
 			hint: 'cursor',
 			selectable: 'Typeahead-selectable'
 		};
+
+		console.log('newTypeAheadElement: ', newTypeAheadElement);
+
+		if (customControlWhenNothingWasFound) {
+			// console.log('inputId: ', newTypeAheadElement.element);
+			/*newTypeAheadElement.element.addEventListener('input', event => {
+				console.log("pluginData.includes(event.target.value): ", pluginData.includes(event.target.value))
+				if (pluginData.includes(event.target.value)) {
+					customControlWhenNothingWasFound && customControlWhenNothingWasFound();
+				}
+			});*/
+		}
+
+		/*		console.log('inputId: ', newTypeAheadElement);
+				newTypeAheadElement.on('typeahead:change', function (event, value) {
+
+					console.log("ici")
+					const isSuggestionSelected = pluginData.includes(value);
+
+					if (!isSuggestionSelected) {
+						console.log("Aucune suggestion n'a été choisie.");
+					} else {
+						console.log("Une suggestion a été sélectionnée.");
+					}
+				});*/
 	}
 
 	let genericExamples = document.querySelectorAll('[data-trigger]');

@@ -335,5 +335,14 @@
 	"L'image de la pièce de la Taxe sur Véhicule Motorisé du véhicule": "The vehicle's Motor Vehicle Tax document image",
 	"L'année de validité de la Taxe sur Véhicule Motorisé": "The Motor Vehicle Tax validity year",
 	"La société d'assurance": "The insurance company",
-	"La photo de la visite technique du véhicule": "The vehicle's technical inspection photo"
+	"La photo de la visite technique du véhicule": "The vehicle's technical inspection photo",
+	"Année de validité": "Validity year",
+	"La date d'émission de la visite technique du véhicule": "The vehicle's technical inspection issue date",
+	"La date d'expiration de la visite technique du véhicule": "The vehicle's technical inspection expiration date",
+	"Le campus de provenance": "The originating campus",
+	"Visite Technique": "Technical Visit",
+	"Expirée": "Expired",
+	"Date d'expiration": "Expiration date",
+	"Coordonnées géographiques": "Geographical coordinates",
+	"Une erreur est survenue lors du chargement de la carte": "An error occurred while loading the map"
 }

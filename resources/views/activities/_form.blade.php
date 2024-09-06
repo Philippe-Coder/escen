@@ -62,11 +62,18 @@
 			<x-forms.error key="date"/>
 		</div>
 
-		<div class="form-group">
+		<div class="form-group col-md-6">
 			<x-forms.label :content="__('Lieu de tenu l\'activité')" for="location"/>
 			<input class="form-control" name="location" id="location" placeholder="{{ __('') }}"
 						 value="{{ old('location', $activity->location?->name) }}">
 			<x-forms.error key="location"/>
+		</div>
+
+		<div class="form-group col-md-6">
+			<x-forms.label :content="__('Coordonnées géographiques')" for="coordinates"/>
+			<input class="form-control" name="coordinates" id="coordinates" placeholder="{{ __('6.171598808800354, 1.2422105821721958') }}"
+						 value="{{ old('coordinates', $activity->location?->coordinates) }}">
+			<x-forms.error key="coordinates"/>
 		</div>
 
 		<div class="form-group">
@@ -112,7 +119,12 @@
 
 @section('script')
 	<script>
-		initTypeAheadInput('location', @json($locations));
+
+		const newLocation = () => {
+			console.log("Ok, c'est bon")
+		};
+
+		initTypeAheadInput('location', @json($locations), newLocation);
 		initTypeAheadInput('name', @json($oldNames));
 
 		const scopesTypesSelect = document.getElementById('scopes');

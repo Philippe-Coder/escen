@@ -37,11 +37,11 @@
 
 @include('partials._footer')
 
-@include('partials._scripts')
 
 @include('partials._deleteScript')
-
 @include('partials._notifications')
+
+@include('partials._scripts')
 @include('partials._logout-form')
 @include('partials._locale-form')
 {{--@include('partials._off-canvas')--}}
