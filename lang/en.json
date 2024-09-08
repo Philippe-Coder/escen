@@ -344,5 +344,12 @@
 	"Expirée": "Expired",
 	"Date d'expiration": "Expiration date",
 	"Coordonnées géographiques": "Geographical coordinates",
-	"Une erreur est survenue lors du chargement de la carte": "An error occurred while loading the map"
+	"Une erreur est survenue lors du chargement de la carte": "An error occurred while loading the map",
+	"Nouveaux papiers de véhicule à valider": "New vehicle documents to validate",
+	"Liste des membres": "List of members",
+	"Lieu de rencontre de la Famille d'Impact": "Impact Family meeting place",
+	"Détails d'une Famille d'Impact": "Details of an Impact Family",
+	"Famille d'Impact du STAR": "Famille d'Impact du STAR",
+	"Liste des propositions de trajets": "List of route suggestions",
+	"Trajets": "Trips"
 }

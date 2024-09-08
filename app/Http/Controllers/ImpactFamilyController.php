@@ -46,14 +46,20 @@ class ImpactFamilyController extends Controller
 
 	public function show(ImpactFamily $impactFamily): View
 	{
-		return view('impact-families.show')->with('impactFamily',
-			$impactFamily
-		);
+		return view('impact-families.show')->with('impactFamily', $impactFamily);
 	}
 
 	public function edit(ImpactFamily $impactFamily): View
 	{
-		return view('impact-families.edit')->with('impactFamily', $impactFamily);
+		return view('impact-families.edit')
+			->with('leaders', Admin::query()
+				->where('church_id', request()->user()->church_id)
+				->orderBy('lastname')
+				->orderBy('firstname')
+				->get(['id', 'lastname', 'firstname'])
+			)
+			->with('locations', Location::query()->orderBy('name')->pluck('name'))
+			->with('impactFamily', $impactFamily);
 	}
 
 	public function update(ImpactFamilyRequest $request, ImpactFamily $impactFamily): RedirectResponse

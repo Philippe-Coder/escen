@@ -179,7 +179,7 @@ class TrajetUserApiController extends Controller
 			$reason = $request->str('reason');
 
 			if ($decision === DemandeStatutEnum::ACCEPTED) {
-				if ($trajet->getAttribute('places') - $trajet->getAttribute('given_places') > $reservation->getAttribute('asked_places')) {
+				if ($trajet->getAttribute('places') - $trajet->getAttribute('given_places') < $reservation->getAttribute('asked_places')) {
 					return __422(__("Il n'y a plus assez de places disponibles pour cette réservation."));
 				} else {
 					$reason = null;
@@ -203,7 +203,7 @@ class TrajetUserApiController extends Controller
 						$appliquant->getFullName(),
 						$trajet->type,
 						$trajet->activity->getAttribute('name'),
-						formatDateBasedOnLocale($trajet->getAttribute('departure_time')),
+						$trajet->getAttribute('departure_time'),
 						$request->user()->getFullName(),
 						$appliquant->locale
 					)

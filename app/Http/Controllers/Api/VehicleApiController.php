@@ -155,7 +155,7 @@ class VehicleApiController extends Controller
 			return __500($exception->getMessage());
 		}
 
-		NewVehicleToValidateNotificationJob::dispatchAfterResponse(
+		NewVehicleToValidateNotificationJob::dispatch(
 			$user->getFullName(),
 			$vehicle->getAttribute('slug'),
 			$user->church_id
@@ -218,7 +218,7 @@ class VehicleApiController extends Controller
 	 */
 
 
-	public function index(): AnonymousResourceCollection
+	public function index(): AnonymousResourceCollection|Response
 	{
 		return VehicleResource::collection(request()->user()->vehicles()->with('image', 'papers.images')->get());
 	}

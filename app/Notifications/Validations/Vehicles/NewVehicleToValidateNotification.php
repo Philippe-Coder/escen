@@ -26,7 +26,7 @@ class NewVehicleToValidateNotification extends Notification
 	public function toDatabase(object $notifiable): array
 	{
 		return [
-			'title' => __("Nouvelle identité à valider"),
+			'title' => __("Nouveaux papiers de véhicule à valider"),
 			'content' => $this->generateContent(),
 			'url' => route('vehicles.show-verification', $this->slug)
 		];

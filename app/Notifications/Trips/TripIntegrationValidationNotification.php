@@ -4,6 +4,7 @@ namespace App\Notifications\Trips;
 
 use App\Enums\{DemandeStatutEnum, LocaleEnum, TypeTrajetEnum};
 use App\Notifications\FcmNotification;
+use Carbon\Carbon;
 
 /***
  * Notification de validation d'intégration à un trajet
@@ -17,7 +18,7 @@ class TripIntegrationValidationNotification extends FcmNotification
 		private readonly string            $appliquant,
 		private readonly TypeTrajetEnum    $type,
 		private readonly string            $activity,
-		private readonly string            $date,
+		private readonly Carbon            $date,
 		private readonly string            $giver,
 		LocaleEnum                         $locale
 	)
@@ -38,11 +39,12 @@ class TripIntegrationValidationNotification extends FcmNotification
 
 	public function getContent(LocaleEnum $locale): string
 	{
+		app()->setLocale($locale->camelLowerName());
 		return getSentence('reservation-confirm-message', $locale)
 			->replace(':appliquant', $this->appliquant)
 			->replace(':type', $this->type->translated($locale))
 			->replace(':activity', $this->activity)
-			->replace(':date', $this->date)
+			->replace(':date', formatDateBasedOnLocale($this->date))
 			->replace(':status', $this->status->translated($locale))
 			->replace(':giver', $this->giver);
 	}

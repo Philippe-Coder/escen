@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Enums\{GenderEnum, PaperEnum, TypeImageEnum, UserValidationStatutEnum};
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\User\{PasswordUpdateApiRequest,
+	UserAccountUpdateApiRequest,
 	UserDeviceTokenUpdateApiRequest,
 	UserPhoneCheckApiRequest,
 	UserRegisterApiRequest};
@@ -12,7 +13,6 @@ use App\Http\Resources\ImageResource;
 use App\Http\Resources\UserResource;
 use App\Jobs\NewAccountToValidateNotificationJob;
 use App\Models\{Paper, User};
-use App\Notifications\FcmNotification;
 use App\OpenApi\{Parameter\RequiredParameter, Response\Response200, Response\Response422, Response\Response500};
 use App\Traits\File\FileManagementTrait;
 use Illuminate\Http\{Request, Response};
@@ -185,7 +185,7 @@ class UserApiController extends Controller
 			return __500($exception->getMessage());
 		}
 
-		NewAccountToValidateNotificationJob::dispatchAfterResponse(
+		NewAccountToValidateNotificationJob::dispatch(
 			$user->getFullName(),
 			$user->getAttribute('slug'),
 			$request->integer('churchId')
@@ -397,5 +397,30 @@ class UserApiController extends Controller
 	public function getCanUpdateProfile(): Response
 	{
 		return __200(data: ['data' => request()->user()->can_update_profile]);
+	}
+
+	public function updateAccountInformations(Request $request): Response
+	{
+		if (($validator = UserAccountUpdateApiRequest::validate())->fails()) {
+			return __422($validator->errors()->first());
+		}
+
+		$request->user()->update([
+			'locale' => getApiUserLocale(),
+			'firstname' => $request->input('firstName'),
+			'lastname' => $request->input('lastName'),
+			'phone' => $request->input('phone'),
+			'email' => $request->input('email'),
+			'department_id' => $request->get('department')?->id,
+			'impact_family_id' => $request->get('impactFamily')?->id,
+			'church_id' => $request->get('church')->id,
+			'status' => UserValidationStatutEnum::PENDING,
+			'gender' => $gender = $request->enum('gender', GenderEnum::class),
+			'can_update_profile' => false,
+		]);
+
+		// Todo notifier les admin concernés
+
+		return __200(data: []);
 	}
 }

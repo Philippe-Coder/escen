@@ -6,14 +6,14 @@
 			'text' => __('Départements'),
 			'url' => route('departments.index')
 		],
-		$department->name,
+		$impactFamily->name,
 		__('Modifier')
 	]
 ])
 
 @section('content')
-	@include('departments._form', [
-	'action' => route('departments.update', $department),
+	@include('impact-families._form', [
+	'action' => route('impact-families.update', $impactFamily),
 	'method' => true,
 	])
 @endsection

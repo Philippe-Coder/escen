@@ -20,7 +20,7 @@
 
 			<div class="form-group">
 				<x-forms.label :content="__('Responsable du département')" for="responsable"/>
-				<select class="form-control" id="responsable" name="responsable">
+				<select class="form-control" id="responsable" name="responsable" data-trigger>
 					@forelse($responsables as $responsable)
 						<option
 							value="{{ $responsable->id }}" @selected(old('responsable', $department->admin_id) === $responsable->id)>{{ $responsable->getFullName() }}</option>

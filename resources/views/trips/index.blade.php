@@ -1,6 +1,6 @@
 @extends('base', [
-	'title' => __('Liste des trajets'),
-	'page_name' => __('Liste des trajets'),
+	'title' => __('Liste des propositions de trajets'),
+	'page_name' => __('Liste des propositions de trajets'),
 	'breadcrumbs' => [
 		__('Trajets'),
 		__('Liste')

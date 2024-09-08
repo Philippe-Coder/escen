@@ -1,6 +1,6 @@
 @extends('base', [
-	'title' => __("Détails d'une Familles d'Impact"),
-	'page_name' => __("Détails d'une Familles d'Impact"),
+	'title' => __("Détails d'une Famille d'Impact"),
+	'page_name' => __("Détails d'une Famille d'Impact"),
 	'breadcrumbs' => [
 		__('Activités') => [
 			'url' => route('impact-families.index'),
@@ -134,7 +134,8 @@
 					</div>
 				</div>
 			</div>
-			<div id="map" style="height: 300px;" class="rounded"></div>
+			<label class="form-label mt-3">@lang("Lieu de rencontre de la Famille d'Impact")</label>
+			<div id="map" style="height: 300px;" class="rounded mt-3"></div>
 
 		</div>
 	</div>

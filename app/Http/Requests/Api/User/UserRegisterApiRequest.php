@@ -29,7 +29,7 @@ class UserRegisterApiRequest extends ApiRequestDecorator
 			'permisRecto' => ['nullable', 'image', 'mimes:jpeg,png,jpg', 'max:5120'],
 			'permisVerso' => ['nullable', 'image', 'mimes:jpeg,png,jpg', 'max:5120'],
 			'permisIssueDate' => ['nullable', 'date_format:Y-m-d', 'before_or_equal:today'],
-			'permisExpirationDate' => ['nullable', 'date_format:Y-m-d', 'after:permisExpirationDate'],
+			'permisExpirationDate' => ['nullable', 'date_format:Y-m-d', 'after:permisIssueDate'],
 			'permisReference' => ['nullable'],
 
 			'departmentId' => ['required_without:impactFamilyId', 'nullable', 'exists:' . Department::class . ',slug'],

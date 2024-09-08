@@ -32,7 +32,7 @@ class ActivityApiController extends Controller
 	 *     )
 	 * )
 	 */
-	public function index(): AnonymousResourceCollection
+	public function index(): AnonymousResourceCollection|Response
 	{
 //		dd('ici');
 		return (ActivityResource::collection(Activity::query()

@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
  * Modèle contenant les différents lieux où se tiennent les activités de l'église
@@ -16,16 +17,26 @@ class Location extends Model
 
 	public static function firstOrCreate(string $name, ?string $coordinates): Builder|Model|static
 	{
-		return self::query()->firstOrCreate(['name' => $name,'coordinates' => $coordinates]);
+		return self::query()->firstOrCreate(['name' => $name, 'coordinates' => $coordinates]);
 	}
 
-	public function getLatitude(): string
+	public function activities(): HasMany
 	{
-		return str($this->getAttribute('coordinates'))->before(', ')->toString();
+		return $this->hasMany(Activity::class);
 	}
 
-	public function getLongitude(): string
+	public function impactFamilies(): HasMany
 	{
-		return str($this->getAttribute('coordinates'))->after(', ')->toString();
+		return $this->hasMany(ImpactFamily::class);
+	}
+
+	public function getLatitude(): float
+	{
+		return str($this->getAttribute('coordinates'))->before(', ')->toFloat();
+	}
+
+	public function getLongitude(): float
+	{
+		return str($this->getAttribute('coordinates'))->after(', ')->toFloat();
 	}
 }

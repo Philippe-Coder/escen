@@ -55,12 +55,12 @@
 
 			<div class="form-group col-md-6">
 				<x-forms.label :content="__('Photo d\'identité')" for="name" required="0"/>
-				// Corriger l'affichage de la photo d'identité
-{{--				<button type="button" id="name" class="btn btn-primary col-12" data-pc-animate="blur" data-bs-toggle="modal"--}}
-{{--								data-bs-target="#previewer"--}}
-{{--								onclick='feelPreviewer("{{ Storage::url($user->getIdCardImage()) }}", "{{ __("Carte Nationale d'Identité") }}")'>--}}
-{{--					<i class="ph-duotone ph-eye"></i> {{ __("Voir la pièce d'identité") }}--}}
-{{--				</button>--}}
+
+				<button type="button" id="name" class="btn btn-primary col-12" data-pc-animate="blur" data-bs-toggle="modal"
+								data-bs-target="#previewer"
+								onclick='feelPreviewer("")'>
+					<i class="ph-duotone ph-eye"></i> {{ __("Voir la pièce d'identité") }}
+				</button>
 			</div>
 			@if($user->status === UserValidationStatutEnum::PENDING or $user->status === UserValidationStatutEnum::TEMPORALLY_REFUSED )
 				<div class="card-footer text-end">
@@ -119,8 +119,8 @@
 
 @section('script')
 	<script>
-		const validationText = "{!! getSentence("account-validation-confirm-message") !!}";
-		const unValidationText = "{!! getSentence("account-unValidation-confirm-message")  !!}";
+		const validationText = "{!! getSentence("account-validation-confirm-message", auth()->user()->locale) !!}";
+		const unValidationText = "{!! getSentence("account-unValidation-confirm-message", auth()->user()->locale)  !!}";
 
 		let decisionInput = document.getElementById('decision');
 		let decisionText = document.getElementById('decision-text');

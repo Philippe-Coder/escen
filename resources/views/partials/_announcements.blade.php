@@ -17,13 +17,13 @@
 		@forelse($userFormatedNotifications as $date => $notifications)
 			<p class="text-span">
 				@php
-					if(($date = Carbon::createFromFormat('Y-m-d', $date))->diffInDays() > 1){
+					/*if(($date = Carbon::createFromFormat('Y-m-d', $date))->diffInDays() > 1){
 						echo formatDateBasedOnLocale(Carbon::createFromFormat('Y-m-d', $date));
 					} elseif ($date->diffInDays() === 1){
 						echo __("Hier");
 					} else {
 						echo __("Aujourd'hui");
-					}
+					}*/
 				@endphp
 			</p>
 			@foreach($notifications as $notification)

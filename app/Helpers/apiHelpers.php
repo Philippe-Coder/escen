@@ -6,7 +6,6 @@ use Illuminate\Http\Response;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
-use OpenApi\Annotations as OA;
 use Symfony\Component\HttpFoundation\Response as ResponseAlias;
 
 if (!function_exists('__200')) {
@@ -28,12 +27,13 @@ if (!function_exists('__200')) {
 	 *
 	 * @param string $message
 	 * @param array|null $data
+	 * @param bool $spread
 	 * @return Response|ResponseFactory
 	 * @package IAI-SITE
 	 * @author SOSSOU-GAH Ézéchiel
 	 * @created 2024-07-10
 	 */
-	function __200(string $message = 'No special message for this response', array $data = null): Response|ResponseFactory
+	function __200(string $message = 'No special message for this response', array $data = null, bool $spread = true): Response|ResponseFactory
 	{
 		$content = [
 			'status' => 'ok',
@@ -42,7 +42,11 @@ if (!function_exists('__200')) {
 		];
 
 		if ($data) {
-			$content = [...$content, ...$data];
+			if ($spread) {
+				$content = [...$content, ...$data];
+			} else {
+				$content = [...$content, $data];
+			}
 		}
 
 		return response($content, ResponseAlias::HTTP_OK);

@@ -13,8 +13,7 @@ return [
 	"fr-account-validation-confirm-message" => "Cela activera immédiatement le compte de l'utilisateur, lui permettant d'accéder à toutes les fonctionnalités de l'application mobile.",
 	"en-account-validation-confirm-message" => "This will immediately activate the user's account, allowing them to access all features of the mobile application.",
 	"fr-account-unValidation-confirm-message" => "Cette action empêchera la création du compte et l'utilisateur recevra une notification l'informant que sa demande a été rejetée.",
-	"fr-account-verified-notification-content" => "Nous sommes ravis de te compter parmi nous. Que cette application soit
-		pour toi un moyen pratique et agréable de voyager en toute fraternité. Nous prions que chaque trajet soit béni et
+	"fr-account-verified-notification-content" => "Nous sommes ravis de te compter parmi nous. Que cette application soit		pour toi un moyen pratique et agréable de voyager en toute fraternité. Nous prions que chaque trajet soit béni et
 		que tu puisses rencontrer des personnes formidables au service de notre Seigneur. Si vous avez besoin d'aide ou si vous
 		souhaitez en savoir plus sur le fonctionnement de l'application, n'hésiter pas à nous contacter. Ensemble, avançons
 		sur la route de la foi !",
@@ -23,7 +22,7 @@ return [
 
 	"fr-account-suspended-notification-content" => "La validation de votre compte a été suspendue pour le motif suivant : <br>
     <p style='font-weight: bold'><b>:motif</b></p>Nous vous invitons à nous contacter pour toute aide ou information supplémentaire. Merci pour votre
-    compréhension . <br>
+    compréhension. <br>
 		Fraternellement.",
 
 	// Langue Anglaise
@@ -76,7 +75,7 @@ return [
 	 */
 
 	// Langue Française
-	"fr-reservation-confirm-message" => "Bonjour :appliquant, votre réservation de trajet :type à pour l'activité :activity du :date a été :status par :giver.", // Cliquer ici pour prendre contact.
+	"fr-reservation-confirm-message" => "Bonjour :appliquant, votre réservation de trajet :type pour l'activité :activity du :date a été :status par :giver.", // Cliquer ici pour prendre contact.
 
 	// Langue Anglaise
 	"en-reservation-confirm-message" => "Hello :appliquant, your :type's ride booking for the activity :activity on :date has been :status by :giver.", // Click here to get in touch.

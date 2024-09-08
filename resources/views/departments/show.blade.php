@@ -15,11 +15,11 @@
 	<div class="card">
 		<div class="card-header text-end">
 			<a href="{{ route('departments.edit', $department) }}" class="btn btn-primary">
-				Modifier
+				@lang("Modifier")
 			</a>
 
 			<button class="btn btn-danger" onclick="showDeleteModal('{{ route('departments.destroy', $department  ) }}')">
-				Supprimer
+				@lang("Supprimer")
 			</button>
 		</div>
 		<div class="card-body">
