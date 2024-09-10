@@ -34,6 +34,7 @@ class TrajetController extends Controller
 		}]);
 
 		$passagersAcceptes = $trajet->participants()->with('appliquant')->get();
+
 		// Passer les passagers acceptés à la vue
 		return view('trips.show', [
 			'trajet' => $trajet,

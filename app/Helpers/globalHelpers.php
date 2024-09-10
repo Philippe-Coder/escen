@@ -29,18 +29,36 @@ if (!function_exists('formatDateForApi')) {
 if (!function_exists('formatDateBasedOnLocale')) {
 	function formatDateBasedOnLocale(Carbon $date, string $format = 'dS M Y'): string
 	{
+//		dd($date->translatedFormat("dS M Y "));
 		return $date->translatedFormat($format);
 	}
 }
 
 if (!function_exists('formatDatetimeBasedOnLocale')) {
-	function formatDatetimeBasedOnLocale(Carbon $date, string $format = 'dS M Y H:i'): string
+	function formatDatetimeBasedOnLocale(Carbon $date, string $dateFormat = 'dS M Y', string $timeFormat = 'H:i', bool $join = false): string
 	{
 		if (app()->getLocale() === 'en') {
-			$format = str($format)->replace('H:i', 'ha:i');
+			$format = str($timeFormat)->replace('H:i', 'h:i a');
 		}
-		return formatDateBasedOnLocale($date, str($format)->before(' ')) . ' ' . formatTimeBasedOnLocale($date, str($format)->after(' '));
-//		return $date->translatedFormat($format);
+
+		$formattedDate = formatDateBasedOnLocale($date, $dateFormat);
+
+		if ($join) {
+			$formattedDate .= getJoin();
+		} else {
+			$formattedDate .= ' ';
+		}
+
+		$formattedDate .= formatTimeBasedOnLocale($date, $timeFormat);
+		return $formattedDate;
+
+	}
+}
+
+if (!function_exists('getJoin')) {
+	function getJoin(): string
+	{
+		return app()->getLocale() === 'en' ? ' at ' : ' à ';
 	}
 }
 

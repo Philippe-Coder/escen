@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Relations\Pivot;
  * @property User $appliquant
  * @property User $user
  * @property Trajet $trajet
+ * @property DemandeStatutEnum $status
  */
 class TrajetUser extends Pivot
 {
@@ -23,6 +24,10 @@ class TrajetUser extends Pivot
 		'status' => DemandeStatutEnum::class,
 		'departure_time' => 'datetime',
 		'places' => 'integer'
+	];
+
+	protected $attributes = [
+		'updated_at' => null
 	];
 
 	public function appliquant(): BelongsTo

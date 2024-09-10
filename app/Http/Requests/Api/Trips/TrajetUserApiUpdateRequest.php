@@ -12,14 +12,16 @@ class TrajetUserApiUpdateRequest extends ApiRequestDecorator
 	public static function rules(): array
 	{
 		return [
-			'status' => ['required', Rule::enum(DemandeStatutEnum::class)]
+			'status' => ['required', Rule::enum(DemandeStatutEnum::class)],
+			'reason' => ['nullable']
 		];
 	}
 
 	public static function attributes(): array
 	{
 		return [
-			'status' => __("Votre décision")
+			'status' => __("Votre décision"),
+			'reason' => __("Le motif de votre rejet"),
 		];
 	}
 

@@ -37,6 +37,7 @@ class UserMiniResource extends JsonResource
 			'firstName' => $this->resource->firstname,
 			'email' => $this->resource->email,
 			'phone' => $this->resource->phone,
+			'gender' => $this->resource->gender,
 			'church' => $this->resource->church->name,
 			'profile' => $this->getFileUrl($this->resource->getProfilePicture()),
 		];

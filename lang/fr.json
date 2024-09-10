@@ -214,7 +214,7 @@
 	"Showing": "Affichage de",
 	"to": "à",
 	"of": "sur",
-	"Aucune de disponible donnée à afficher ici": "Aucune de disponible donnée à afficher ici",
+	"Aucune donnée de disponible à afficher ici": "Aucune donnée de disponible à afficher ici",
 	"Véhicules en attente de validation": "Véhicules en attente de validation",
 	"Nom du conducteur": "Nom du conducteur",
 	"Cet trajet ne peut pas être supprimé car il est associé à des réservations.": "Cet trajet ne peut pas être supprimé car il est associé à des réservations.",
@@ -351,5 +351,12 @@
 	"Détails d'une Famille d'Impact": "Détails d'une Famille d'Impact",
 	"Famille d'Impact du STAR": "Famille d'Impact du STAR",
 	"Liste des propositions de trajets": "Liste des propositions de trajets",
-	"Trajets": "Trajets"
+	"Trajets": "Trajets",
+	"Lieu de départ": "Lieu de départ",
+	"Date et heure de départ": "Date et heure de départ",
+	"Nombre de passager": "Nombre de passager",
+	"Nombre de places proposées": "Nombre de places proposées",
+	"Le motif de votre rejet": "Le motif de votre rejet",
+	"Vous ne pouvez effectuer cette action!": "Vous ne pouvez effectuer cette action!",
+	"À l'instant": 	"À l'instant"
 }

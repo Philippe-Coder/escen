@@ -172,6 +172,10 @@ class TrajetUserApiController extends Controller
 			return __422($validator->errors()->first());
 		}
 
+		if($reservation->getAttribute('updated_at')) {
+			return __422(__("Vous ne pouvez effectuer cette action!"));
+		}
+
 		$trajet = $reservation->trajet;
 
 		try {

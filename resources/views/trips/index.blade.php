@@ -20,7 +20,7 @@
 							<th>#</th>
 							<th>{{ __('Activité') }}</th>
 							<th>{{ __('Initiateur de trajet') }}</th>
-							<th>{{ __('Chiffres') }}</th>
+							<th>{{ __('Détails') }}</th>
 							<th></th>
 						</tr>
 						</thead>
@@ -51,13 +51,13 @@
 						@endforeach
 						</tbody>
 						<tfoot>
-						{{--<tr>
+						<tr>
 							<th>#</th>
 							<th>{{ __('Activité') }}</th>
 							<th>{{ __('Initiateur de trajet') }}</th>
-							<th>{{ __('Chiffres') }}</th>
+							<th>{{ __('Détails') }}</th>
 							<th></th>
-						</tr>--}}
+						</tr>
 						</tfoot>
 					</table>
 				</div>

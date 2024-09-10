@@ -20,11 +20,25 @@ use Illuminate\Support\Facades\Route;
 
 
 Route::get('test', function () {
-	User::query()->firstWhere('email', 'rustico@gmail.com')->notify(new FcmNotification(
+//	return (fake('fr_FR')->randomHtml);
+	$content = "<p>
+		The validation of your automobile parts has been suspended for the following reasons:
+		<p><strong>
+		<ul>
+		<li>Motif1 </li>
+		<li>Motif2</li>
+</ul>
+</strong></p>
+			We invite you to contact us for any assistance or additional information.
+		</p>";
+	User::query()->firstWhere('email', 'kokou@gmail.com')->notify(new FcmNotification(
 		fake('fr_FR')->sentence(),
-		fake('fr_FR')->sentence(6),
-		fake('fr_FR')->paragraph(),
+//		"<p>Bonjour; nouvelle demande de vérification de compte de la part de :fullName. Cliquez sur le bouton ci-dessous pour procéder au traitement.
+//		</p>",
+		fake()->sentence,
+		$content,
 	));
+	return $content;
 });
 
 Route::get('', fn() => to_route('login'));

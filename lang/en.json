@@ -201,7 +201,7 @@
 	"Showing": "Showing",
 	"to": "to",
 	"of": "of",
-	"Aucune de disponible donnée à afficher ici": "None available data to display here",
+	"Aucune donnée de disponible à afficher ici": "None available data to display here",
 	"Véhicule": "Vehicle",
 	"Véhicules en attente de validation": "Vehicles awaiting validation",
 	"Nom du conducteur": "Driver's name",
@@ -351,5 +351,12 @@
 	"Détails d'une Famille d'Impact": "Details of an Impact Family",
 	"Famille d'Impact du STAR": "Famille d'Impact du STAR",
 	"Liste des propositions de trajets": "List of route suggestions",
-	"Trajets": "Trips"
+	"Trajets": "Trips",
+	"Lieu de départ": "Departure location",
+	"Date et heure de départ": "Departure date and time",
+	"Nombre de places proposées": "Number of places offered",
+	"Nombre de passager": "Number of passengers",
+	"Le motif de votre rejet": "The reason for your rejection",
+	"Vous ne pouvez effectuer cette action!": "You cannot perform this action!",
+	"À l'instant": "Right now"
 }

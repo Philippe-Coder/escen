@@ -60,6 +60,7 @@ class ProgramController extends Controller
 	public function edit(Program $program): View
 	{
 		return view('programs.edit')->with('program', $program)
+			->with('oldData', Program::query()->select('name', 'theme')->get())
 			->with('churches', Church::all())
 			->with('types', ProgramTypeEnum::cases());
 	}
