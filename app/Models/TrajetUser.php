@@ -18,7 +18,9 @@ class TrajetUser extends Pivot
 
 	use GenerateUniqueSlugTrait;
 
-	protected $guarded = ['slug', 'created_at', 'updated_at', 'id'];
+	public $timestamps = false;
+
+	protected $guarded = ['slug', 'id'];
 
 	protected $casts = [
 		'status' => DemandeStatutEnum::class,
@@ -27,7 +29,7 @@ class TrajetUser extends Pivot
 	];
 
 	protected $attributes = [
-		'updated_at' => null
+		'updated_at' => null,
 	];
 
 	public function appliquant(): BelongsTo

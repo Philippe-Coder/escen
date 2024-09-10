@@ -103,7 +103,8 @@ class TrajetUserApiController extends Controller
 				'user_id' => auth()->id(),
 				'trajet_id' => $request->input('trajet')->id,
 				'asked_places' => $request->input('places'),
-				'status' => DemandeStatutEnum::PENDING
+				'status' => DemandeStatutEnum::PENDING,
+				'created_at' => now()
 			]);
 
 			($initiator = $request->get('trajet')->initiator)->notify(new TripIntegrationRequestNotification($initiator->locale));
@@ -131,21 +132,22 @@ class TrajetUserApiController extends Controller
 				$trajet->update([
 					'given_places' => $trajet->getAttribute('given_places') + $reservation->getAttribute('asked_places'),
 				]);
-
-				// Notification de l'initiateur du trajet
-				($initiator = $trajet->initiator)->notify(new ReservationCanceledNotification(
-					$initiator->locale,
-					($appliquant = request()->user())->getFullName(),
-					$appliquant->gender,
-					$initiator->getFullName(),
-					$trajet->type,
-					$trajet->activity
-				));
 			}
+
+			// Notification de l'initiateur du trajet
+			($initiator = $trajet->initiator)->notify(new ReservationCanceledNotification(
+				$initiator->locale,
+				($appliquant = request()->user())->getFullName(),
+				$appliquant->gender,
+				$initiator->getFullName(),
+				$trajet->type,
+				$trajet->activity
+			));
 
 			// Annuler la demande
 			$reservation->update([
 				'status' => DemandeStatutEnum::CANCELED,
+				'updated_at' => now()
 			]);
 		} catch (Throwable $exception) {
 			return __500($exception->getMessage());
@@ -172,7 +174,7 @@ class TrajetUserApiController extends Controller
 			return __422($validator->errors()->first());
 		}
 
-		if($reservation->getAttribute('updated_at')) {
+		if ($reservation->getAttribute('updated_at')) {
 			return __422(__("Vous ne pouvez effectuer cette action!"));
 		}
 
@@ -197,7 +199,8 @@ class TrajetUserApiController extends Controller
 			// Application du statut à la demande
 			$reservation->update([
 				'status' => $decision,
-				'reason' => $reason
+				'reason' => $reason,
+				'updated_at' => now()
 			]);
 
 			// Notification du demandeur de la réservation

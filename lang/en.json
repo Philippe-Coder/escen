@@ -358,5 +358,12 @@
 	"Nombre de passager": "Number of passengers",
 	"Le motif de votre rejet": "The reason for your rejection",
 	"Vous ne pouvez effectuer cette action!": "You cannot perform this action!",
-	"À l'instant": "Right now"
+	"À l'instant": "Right now",
+	"Date et heure de validation": "Date and time validation",
+	"Date et heure de demande": "Validation date and time",
+	"Nombre de places demandées": "Number of places requested",
+	"Marque du véhicule": "Vehicle brand",
+	"Modèle du véhicule": "Vehicle model",
+	"Détail du trajet": "Journey details",
+	"A propos de l'activité": "About the activity"
 }

@@ -358,5 +358,12 @@
 	"Nombre de places proposées": "Nombre de places proposées",
 	"Le motif de votre rejet": "Le motif de votre rejet",
 	"Vous ne pouvez effectuer cette action!": "Vous ne pouvez effectuer cette action!",
-	"À l'instant": 	"À l'instant"
+	"À l'instant": 	"À l'instant",
+	"Date et heure de validation": "Date et heure de validation",
+	"Date et heure de demande": "Date et heure de demande",
+	"Nombre de places demandées": "Nombre de places demandées",
+	"Marque du véhicule": "Marque du véhicule",
+	"Modèle du véhicule": "Modèle du véhicule",
+	"Détail du trajet": "Détail du trajet",
+	"A propos de l'activité": "A propos de l'activité"
 }
