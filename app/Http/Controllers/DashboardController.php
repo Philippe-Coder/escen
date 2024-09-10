@@ -42,7 +42,7 @@ class DashboardController extends Controller
 //				->whereDate('created_at', today())
 				->limit(5)->get()
 				->map(function (Trajet $trajet) {
-					dd($trajet->activity->images);
+//					dd($trajet->activity->images);
 					$data = new stdClass();
 					$data->image = Storage::url($trajet->activity->getImage()?->getAttribute('image_path') ?? '');
 					$data->initiator = $trajet->initiator->getFullName();

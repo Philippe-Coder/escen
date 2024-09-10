@@ -14,31 +14,33 @@ use App\Http\Controllers\{ActivityController,
 	TrajetController,
 	UserController,
 	VehicleController};
-use App\Models\{Trajet, User};
+use App\Models\{User};
 use App\Notifications\FcmNotification;
 use Illuminate\Support\Facades\Route;
 
 
 Route::get('test', function () {
-//	return (fake('fr_FR')->randomHtml);
-	$content = "<p>
-		The validation of your automobile parts has been suspended for the following reasons:
-		<p><strong>
-		<ul>
-		<li>Motif1 </li>
-		<li>Motif2</li>
-</ul>
-</strong></p>
+	dispatch(function () {
+		User::query()->firstWhere('email', 'kokou@gmail.com')->notify(new FcmNotification(
+			fake('fr_FR')->sentence(),
+			fake()->sentence,
+			"
+		<p>
+			The validation of your automobile parts has been suspended for the following reasons:
+			<p>
+				<strong>
+					<ul>
+						<li>Motif1 </li>
+						<li>Motif2</li>
+					</ul>
+				</strong>
+			</p>
 			We invite you to contact us for any assistance or additional information.
-		</p>";
-	User::query()->firstWhere('email', 'kokou@gmail.com')->notify(new FcmNotification(
-		fake('fr_FR')->sentence(),
-//		"<p>Bonjour; nouvelle demande de vérification de compte de la part de :fullName. Cliquez sur le bouton ci-dessous pour procéder au traitement.
-//		</p>",
-		fake()->sentence,
-		$content,
-	));
-	return $content;
+		</p>",
+		));
+	});
+
+	return "La notification sera envoyée dans quelques minutes";
 });
 
 Route::get('', fn() => to_route('login'));
@@ -115,16 +117,6 @@ Route::middleware('set-locale')->group(function () {
 			Route::get('{trajet}', 'show')->name('show');
 			Route::get('/paginated', 'paginate')->name('paginate');
 		});
-
-		Route::get('paginate', function () {
-			return response([Trajet::query()
-				->with('initiator:id,lastname,firstname')
-				->with('activity:id,name,date')
-				->with('vehicle:id,type,brand,model')
-				->withCount('reservations')
-//				->whereDate('created_at', today())
-				->paginate(2)]);
-		})->name('paginator.test');
 
 		Route::controller(MobileAppUserController::class)->prefix('utilisateurs-mobile')->name('app-users.')->group(function () {
 			Route::get('', 'index')->name('index');
