@@ -34,7 +34,9 @@ class   ActivityResource extends JsonResource
 			'program' => ProgramResource::collection($this->whenLoaded('program')),
 			'trajets' => TrajetResource::collection($this->whenLoaded('trajets')),
 			'reservations' => TrajetUserResource::collection($this->whenLoaded('reservations')), // Vérifier pourquoi ça marche sans le tableau vide comme valeur par défaut
-			'reservationsCount' => $this->whenCounted('reservations_count')
+			'reservationsCount' => $this->whenCounted('reservations_count'),
+			'specialDepartment' => fake()->randomElement([true, false]),
+			'specialImpactFamily' => fake()->randomElement([true, false])
 		];
 	}
 }

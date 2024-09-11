@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Enums\ActivityScopesEnum;
 use App\Http\Requests\ActivityRequest;
 use App\Http\Resources\DepartmentResource;
-use App\Models\{Activity, Image, Location, Program};
+use App\Models\{Activity, Department, Image, ImpactFamily, Location, Program};
 use App\Traits\File\FileManagementTrait;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
@@ -50,12 +50,14 @@ class ActivityController extends Controller
 
 	public function create(): View
 	{
+//		$parentables->dd();
 		return view('activities.create')
 			->with('defaultProgram', Program::query()->firstWhere('slug', request()->query('program'))?->getAttribute('id'))
 			->with('programs', Program::all())
 			->with('locations', Location::query()->pluck('name'))
 			->with('oldNames', Activity::query()->pluck('name'))
 			->with('scopes', ActivityScopesEnum::cases())
+//			->with(compact('parentables'))
 			->with('activity', new Activity());
 	}
 
@@ -113,5 +115,20 @@ class ActivityController extends Controller
 			);
 		} else
 			return __200(data: ['data' => ["sdfdsf"]]);
+	}
+
+	public function getParentables(): Response
+	{
+		$callBack = function ($parent, $type) {
+			$parent->type = $type;
+			$parent->shortType = str($type)->upper()->charAt(0);
+
+			return $parent;
+		};
+
+		$parentables = Department::query()->select('id', 'name')->get()->map(fn($department) => $callBack($department, 'departments'));
+		$parentables->add(...ImpactFamily::query()->select('id', 'name')->get()->map(fn($impactFamily) => $callBack($impactFamily, 'impact_Families')));
+
+		return __200(data: ['data' => $parentables]);
 	}
 }

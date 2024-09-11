@@ -86,12 +86,12 @@ return [
 
 	// Langue Française
 	"fr-reservation-confirm-message" => "<p>
-		Bonjour :appliquant, votre réservation de trajet :type pour l'activité <span style='text-decoration: underline'>:activity</span> du :date a été :status par :giver.
+		Bonjour :appliquant, votre réservation de trajet :type pour l'activité <b>:activity</b> du :date a été :status par :giver.
 		</p>", // Cliquer ici pour prendre contact.
 
 	// Langue Anglaise
 	"en-reservation-confirm-message" => "<p>
-		Hello :appliquant, your :type's ride booking for the activity <span style='text-decoration: underline'>:activity</span> on :date has been :status by :giver.
+		Hello :appliquant, your :type's ride booking for the activity <b>:activity</b> on :date has been :status by :giver.
 		</p>", // Click here to get in touch.
 
 	/**
@@ -101,12 +101,12 @@ return [
 	// Français
 	"fr-canceling-reservation-message-body" => "Retrait de :appliquant",
 	"fr-canceling-reservation-message-content" => "
-		<p>bonjour :initiator, :appliquant s'est <span style='text-decoration: underline'>:retired</span> du trajet :type de l'activité <span style='text-decoration: underline'>:activity</span> du :date</p>
+		<p>bonjour :initiator, :appliquant s'est <p>:retired</p> du trajet :type de l'activité <span style='text-decoration: underline'>:activity</span> du :date</p>
 	",
 
 	// Anglais
 	"en-canceling-reservation-message-body" => "Withdrawal of :appliquant",
-	"en-canceling-reservation-message-content" => "<p>Hello :initiator, :appliquant has <span style='text-decoration: underline'>:retired</span> from the :type ride of the <span style='text-decoration: underline'>:activity</span> activity on :date</p>",
+	"en-canceling-reservation-message-content" => "<p>Hello :initiator, :appliquant has <p>:retired</p> from the :type ride of the <span style='text-decoration: underline'>:activity</span> activity on :date</p>",
 
 
 	/**

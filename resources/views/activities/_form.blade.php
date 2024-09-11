@@ -11,6 +11,9 @@
 	</div>
 	<div class="card-body row">
 
+		<input type="hidden" name="departments[]" id="departments">
+		<input type="hidden" name="impactFamilies[]" id="impactFamilies">
+
 		<div class="form-group">
 			<x-forms.label :content="__('Le nom de l\'activité')" for="name"/>
 			<input class="form-control" name="name" id="name" placeholder="{{ __('Le nom de l\'activité') }}"
@@ -38,14 +41,30 @@
 			<x-forms.error key="program"/>
 		</div>
 
-		<div class="form-group col-12" id="je-suis-pouf">
-			<x-forms.label :content="__('Portée du programme')" for="scope_type"/>
-			<select class="form-control" id="scopes" name="scope_type">
-				@foreach($scopes as $scope)
-					<option value="{{$scope->value}}">{{ $scope->translated() }}</option>
-				@endforeach
+		{{--		<div class="form-group col-12" id="je-suis-pouf">
+					<x-forms.label :content="__('Portée du programme')" for="scope_type"/>
+					<select class="form-control" id="scopes" name="scope_type">
+						@foreach($parentables as $parentable)
+							<option value="{{$parentable->id}}" data-type{{$parentable->type}}>{{ $parentable->name }}</option>
+						@endforeach
+					</select>
+					<x-forms.error key="scope_type"/>
+				</div>--}}
+
+		<div class="form-group col-12">
+			<x-forms.label content="With remove button" for="ok"/>
+			<select
+				class="form-control"
+				name="choices-multiple-remove-button"
+				id="choices-multiple-remove-button"
+				multiple
+			>
+				{{--@foreach($parentables as $parentable)
+					<option value="{{$parentable->id}}" data-type{{$parentable->type}}>
+						{{ $parentable->name }} ({{ $parentable->shortType }})
+					</option>
+				@endforeach--}}
 			</select>
-			<x-forms.error key="scope_type"/>
 		</div>
 
 		<div class="form-group col-md-6" style="display: none" id="scope_id_form_group">
@@ -71,36 +90,30 @@
 
 		<div class="form-group col-md-6">
 			<x-forms.label :content="__('Coordonnées géographiques')" for="coordinates"/>
-			<input class="form-control" name="coordinates" id="coordinates" placeholder="{{ __('6.171598808800354, 1.2422105821721958') }}"
+			<input class="form-control" name="coordinates" id="coordinates"
+						 placeholder="{{ __('6.171598808800354, 1.2422105821721958') }}"
 						 value="{{ old('coordinates') }}">
 			<x-forms.error key="coordinates"/>
 		</div>
 
-		{{--		<div class="form-group">
-					<x-forms.label :content="__('Coordonnées GOOGLE MAP du lieu de tenu de l\'activité')" for="maps_location"/>
-					<input class="form-control" name="maps_location" id="maps_location" placeholder="{{ __('https://...') }}"
-								 type="text" value="{{ old('maps_location', $activity->maps_location) }}">
-					<x-forms.error key="maps_location"/>
-				</div>--}}
-
 		<div class="form-group">
 			<x-forms.label :content="__('Lien Youtube de l\'activité')" for="youtube" required="0"/>
 			<input class="form-control" name="youtube" id="youtube" placeholder="{{ __('') }}"
-			             type="text" value="{{ old('youtube', $activity->youtube) }}">
+						 type="text" value="{{ old('youtube', $activity->youtube) }}">
 			<x-forms.error key="youtube"/>
 		</div>
 
-        <div class="form-group">
+		<div class="form-group">
 			<x-forms.label :content="__('Lien Facebook de l\'activité')" for="facebook" required="0"/>
 			<input class="form-control" name="facebook" id="facebook" placeholder="{{ __('') }}"
-			             type="text" value="{{ old('facebook', $activity->facebook) }}">
+						 type="text" value="{{ old('facebook', $activity->facebook) }}">
 			<x-forms.error key="facebook"/>
 		</div>
 
 		<div class="form-group">
 			<x-forms.label :content="__('Lien Instagram de l\'activité')" for="instagram" required="0"/>
 			<input class="form-control" name="instagram" id="instagram" placeholder="{{ __('') }}"
-			             type="text" value="{{ old('instagram', $activity->instagram) }}">
+						 type="text" value="{{ old('instagram', $activity->instagram) }}">
 			<x-forms.error key="instagram"/>
 		</div>
 		{{--		<div class="form-group">
@@ -119,6 +132,64 @@
 
 @section('script')
 	<script>
+		let multipleCancelButton = new Choices('#choices-multiple-remove-button', {
+			removeItemButton: true
+		});
+
+		let parentables = [];
+		let departmentsElementsInput = document.getElementById('departments');
+		let impactFamiliesElementsInput = document.getElementById('impactFamilies');
+
+		let departmentsElements = [];
+		let impactFamiliesElements = [];
+
+		function loadParentables() {
+			$.get('{{route('activities.get-parentables')}}')
+				.then(response => {
+					console.log('response.data: ', response.data)
+					response.data.forEach(parent => {
+						parentables.push({
+							value: parent.id,
+							label: `${parent.name} (${parent.shortType})`,
+							customProperties: {
+								type: parent.type
+							}
+						})
+					});
+				}).then(() => {
+				multipleCancelButton.setChoices(parentables, 'value', 'label', true);
+			}).catch(error => console.log('error: ', error))
+		}
+
+		loadParentables();
+
+		multipleCancelButton.passedElement.element.addEventListener('change', () => {
+			// console.log('multipleCancelButton.getValue(): ', multipleCancelButton.getValue())
+			/*console.log('id: ', event.detail.id);
+			console.log('value: ', event.detail.value);
+			console.log('label: ', event.detail.label);
+			console.log('customProperties: ', event.detail.customProperties);
+			console.log('groupValue: ', event.detail.groupValue);*/
+
+			departmentsElements = [];
+			impactFamiliesElements = [];
+
+			multipleCancelButton.getValue().forEach(element => {
+				if (element.customProperties.type === 'departments') {
+					departmentsElements.push(element.value);
+				} else if (element.customProperties.type === 'impact_Families') {
+					impactFamiliesElements.push(element.value);
+				}
+			});
+
+			console.log('departments: ', departmentsElements)
+			console.log('departmentsElements: ', departmentsElements.join(','))
+			impactFamiliesElementsInput.value = impactFamiliesElements.join(',');
+			departmentsElementsInput.value = departmentsElements.join(',');
+
+			console.log('impactFamiliesElementsInput: ', impactFamiliesElementsInput.value);
+			console.log('departmentsElements: ', departmentsElements.value);
+		})
 
 		const newLocation = () => {
 			console.log("Ok, c'est bon")

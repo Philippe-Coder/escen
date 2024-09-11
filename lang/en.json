@@ -365,5 +365,6 @@
 	"Marque du véhicule": "Vehicle brand",
 	"Modèle du véhicule": "Vehicle model",
 	"Détail du trajet": "Journey details",
-	"A propos de l'activité": "About the activity"
+	"A propos de l'activité": "About the activity",
+	"Vous avez déjà fait une demande de réservation pour ce trajet.": "You have already made a reservation request for this trip."
 }

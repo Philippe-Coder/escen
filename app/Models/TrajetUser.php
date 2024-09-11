@@ -25,6 +25,8 @@ class TrajetUser extends Pivot
 	protected $casts = [
 		'status' => DemandeStatutEnum::class,
 		'departure_time' => 'datetime',
+		'created_at' => 'datetime',
+		'updated_at' => 'datetime',
 		'places' => 'integer'
 	];
 

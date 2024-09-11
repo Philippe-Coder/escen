@@ -88,7 +88,7 @@ class TrajetUserApiController extends Controller
 			->where('trajet_id', $request->input('trajet')->id)
 			->where('status', DemandeStatutEnum::PENDING->value)
 			->exists()) {
-			return __404('Vous avez déjà fait une demande de réservation pour ce trajet.');
+			return __404(__('Vous avez déjà fait une demande de réservation pour ce trajet.'));
 		}
 
 		if (auth()->id() === $request->input('trajet')->user_id) {
