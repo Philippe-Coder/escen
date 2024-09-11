@@ -13,6 +13,7 @@
 
 		<input type="hidden" name="departments[]" id="departments">
 		<input type="hidden" name="impactFamilies[]" id="impactFamilies">
+		<input type="hidden" name="churches[]" id="churches">
 
 		<div class="form-group">
 			<x-forms.label :content="__('Le nom de l\'activité')" for="name"/>
@@ -41,29 +42,14 @@
 			<x-forms.error key="program"/>
 		</div>
 
-		{{--		<div class="form-group col-12" id="je-suis-pouf">
-					<x-forms.label :content="__('Portée du programme')" for="scope_type"/>
-					<select class="form-control" id="scopes" name="scope_type">
-						@foreach($parentables as $parentable)
-							<option value="{{$parentable->id}}" data-type{{$parentable->type}}>{{ $parentable->name }}</option>
-						@endforeach
-					</select>
-					<x-forms.error key="scope_type"/>
-				</div>--}}
-
 		<div class="form-group col-12">
-			<x-forms.label content="With remove button" for="ok"/>
+			<x-forms.label :content="__('Sélectionnez les portés de l\'activité')" for="activity-scopes"/>
 			<select
 				class="form-control"
-				name="choices-multiple-remove-button"
-				id="choices-multiple-remove-button"
+				name="activity_scopes"
+				id="activity-scopes"
 				multiple
 			>
-				{{--@foreach($parentables as $parentable)
-					<option value="{{$parentable->id}}" data-type{{$parentable->type}}>
-						{{ $parentable->name }} ({{ $parentable->shortType }})
-					</option>
-				@endforeach--}}
 			</select>
 		</div>
 
@@ -116,11 +102,6 @@
 						 type="text" value="{{ old('instagram', $activity->instagram) }}">
 			<x-forms.error key="instagram"/>
 		</div>
-		{{--		<div class="form-group">
-					<x-forms.label :content="__('Les images de couverture de l\'activité')" for="images"/>
-					<input class="form-control" multiple name="images[]" type="file" accept="images/*" id="images">
-					<x-forms.error key="images"/>
-				</div>--}}
 
 	</div>
 	<div class="card-footer text-end">
@@ -132,16 +113,14 @@
 
 @section('script')
 	<script>
-		let multipleCancelButton = new Choices('#choices-multiple-remove-button', {
+		let multipleCancelButton = new Choices('#activity-scopes', {
 			removeItemButton: true
 		});
 
 		let parentables = [];
 		let departmentsElementsInput = document.getElementById('departments');
 		let impactFamiliesElementsInput = document.getElementById('impactFamilies');
-
-		let departmentsElements = [];
-		let impactFamiliesElements = [];
+		let churchesElementsInput = document.getElementById('churches');
 
 		function loadParentables() {
 			$.get('{{route('activities.get-parentables')}}')
@@ -164,94 +143,27 @@
 		loadParentables();
 
 		multipleCancelButton.passedElement.element.addEventListener('change', () => {
-			// console.log('multipleCancelButton.getValue(): ', multipleCancelButton.getValue())
-			/*console.log('id: ', event.detail.id);
-			console.log('value: ', event.detail.value);
-			console.log('label: ', event.detail.label);
-			console.log('customProperties: ', event.detail.customProperties);
-			console.log('groupValue: ', event.detail.groupValue);*/
 
-			departmentsElements = [];
-			impactFamiliesElements = [];
+			let departmentsElements = [];
+			let impactFamiliesElements = [];
+			let churchesElements = [];
 
 			multipleCancelButton.getValue().forEach(element => {
 				if (element.customProperties.type === 'departments') {
 					departmentsElements.push(element.value);
 				} else if (element.customProperties.type === 'impact_Families') {
 					impactFamiliesElements.push(element.value);
+				} else if(element.customProperties.type === 'churches'){
+					churchesElements.push(element.value);
 				}
 			});
 
-			console.log('departments: ', departmentsElements)
-			console.log('departmentsElements: ', departmentsElements.join(','))
 			impactFamiliesElementsInput.value = impactFamiliesElements.join(',');
 			departmentsElementsInput.value = departmentsElements.join(',');
-
-			console.log('impactFamiliesElementsInput: ', impactFamiliesElementsInput.value);
-			console.log('departmentsElements: ', departmentsElements.value);
-		})
-
-		const newLocation = () => {
-			console.log("Ok, c'est bon")
-		};
-
-		initTypeAheadInput('location', @json($locations), newLocation);
-		initTypeAheadInput('name', @json($oldNames));
-
-		const scopesTypesSelect = document.getElementById('scopes');
-		const scopesUrl = '{{ url("activities/get-scopes/{default}") }}';
-		const defaultScope = '{{ActivityScopesEnum::CHURCH}}';
-
-		let data = [];
-
-		const availableScopesSelect = document.getElementById('scope_id');
-		const initOption = document.createElement('option');
-
-		initOption.text = "Choisissez une portée";
-		initOption.setAttribute('id', 'init-option');
-		availableScopesSelect.append(initOption);
-
-		function addScopes() {
-			cleanOptions();
-			availableScopesSelect.value = null;
-			data.forEach(scope => addScope(scope));
-		}
-
-		function cleanOptions() {
-			[...availableScopesSelect.options].forEach(option => {
-				availableScopesSelect.removeChild(option);
-			});
-		}
-
-		function addScope(scope) {
-			console.log('scopes: ', scope)
-			let option = document.createElement('option');
-			option.setAttribute('value', scope.slug);
-			option.innerText = scope.name;
-			availableScopesSelect.appendChild(option);
-		}
-
-		const getScopes = scopeType => {
-			console.log('scopeType: ', scopesUrl.replace(defaultScope, scopeType))
-			$.get(scopesUrl.replace('{default}', scopeType)).then(response => {
-				data = response.data;
-				console.log('data: ', data);
-				addScopes()
-			}).catch((error) => {
-				showToast(error, 'danger')
-			});
-		}
-
-		new Choices(scopesTypesSelect).passedElement.element.addEventListener('choice', (event) => {
-			if (event.detail.choice.value !== "Toute l'église") {
-				document.getElementById('je-suis-pouf').classList.add("col-md-6");
-				document.getElementById('scope_id_form_group').style.display = 'block';
-				scopesTypesSelect.value ? getScopes(event.detail.choice.value) : availableScopesSelect.append(initOption);
-			} else {
-				scopesTypesSelect.classList.remove("col-md-6");
-				document.getElementById('je-suis-pouf').classList.remove("col-md-6");
-				document.getElementById('scope_id_form_group').style.display = 'none';
-			}
+			churchesElementsInput.value = churchesElements.join(',');
 		});
+
+		initTypeAheadInput('location', @json($locations));
+		initTypeAheadInput('name', @json($oldNames));
 	</script>
 @endsection

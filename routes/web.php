@@ -78,7 +78,6 @@ Route::middleware('set-locale')->group(function () {
 				->names('churches');
 		});
 
-		Route::get('activities/get-scopes/{scope}', [ActivityController::class, 'getScopes'])->name('activities.get-scopes');
 		Route::get('activities/get-parentables', [ActivityController::class, 'getParentables'])->name('activities.get-parentables');
 
 		Route::resource('activites', ActivityController::class)

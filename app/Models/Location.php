@@ -17,7 +17,7 @@ class Location extends Model
 
 	public static function firstOrCreate(string $name, ?string $coordinates): Builder|Model|static
 	{
-		return self::query()->firstOrCreate(['name' => $name, 'coordinates' => $coordinates]);
+		return self::query()->firstOrCreate(['name' => $name], ['coordinates' => $coordinates]);
 	}
 
 	public function activities(): HasMany

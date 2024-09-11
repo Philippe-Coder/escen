@@ -21,8 +21,7 @@ class Activity extends Model
 	use GenerateUniqueSlugTrait;
 
 	protected $guarded = ['slug', 'created_at', 'updated_at', 'id'];
-		
-	
+
 
 	protected $casts = [
 		'date' => 'datetime'
@@ -38,11 +37,6 @@ class Activity extends Model
 		return $this->hasMany(Trajet::class);
 	}
 
-	public function images(): MorphMany
-	{
-		return $this->morphMany(Image::class, 'imageable');
-	}
-
 	public function location(): BelongsTo
 	{
 		return $this->belongsTo(Location::class);
@@ -53,19 +47,24 @@ class Activity extends Model
 		return $this->belongsTo(Church::class);
 	}
 
-	public function trajetUsers(): HasManyThrough
-	{
-		return $this->hasManyThrough(TrajetUser::class, Trajet::class);
-	}
-
 	public function reservations(): HasManyThrough
 	{
 		return $this->trajetUsers();
 	}
 
+	public function trajetUsers(): HasManyThrough
+	{
+		return $this->hasManyThrough(TrajetUser::class, Trajet::class);
+	}
+
 	public function getImage(): Model|MorphMany|null
 	{
 		return $this->images()->first();
+	}
+
+	public function images(): MorphMany
+	{
+		return $this->morphMany(Image::class, 'imageable');
 	}
 
 	public function getLongitude(): float
@@ -76,5 +75,10 @@ class Activity extends Model
 	public function getLatitude(): float
 	{
 		return str($this->getAttribute('maps_location'))->before(',')->toFloat();
+	}
+
+	public function activityables(): HasMany
+	{
+		return $this->hasMany(Activityable::class);
 	}
 }

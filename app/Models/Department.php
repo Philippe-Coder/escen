@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 
 /**
  * @property Collection<array-key, User> $stars
@@ -31,5 +32,10 @@ class Department extends Model
 	public function stars(): HasMany
 	{
 		return $this->hasMany(Admin::class, 'department_id');
+	}
+
+	public function activities(): MorphMany
+	{
+		return $this->morphMany(Activity::class, 'parentable');
 	}
 }

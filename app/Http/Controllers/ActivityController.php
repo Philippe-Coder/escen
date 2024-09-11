@@ -5,12 +5,13 @@ namespace App\Http\Controllers;
 use App\Enums\ActivityScopesEnum;
 use App\Http\Requests\ActivityRequest;
 use App\Http\Resources\DepartmentResource;
-use App\Models\{Activity, Department, Image, ImpactFamily, Location, Program};
+use App\Models\{Activity, Activityable, Department, Image, ImpactFamily, Location, Program};
 use App\Traits\File\FileManagementTrait;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Http\Response;
 use Illuminate\View\View;
+use stdClass;
 
 class ActivityController extends Controller
 {
@@ -30,20 +31,41 @@ class ActivityController extends Controller
 
 	public function store(ActivityRequest $request): RedirectResponse
 	{
-		$location = Location::firstOrCreate($request->input('location'), $request->input('coordinates'));
+//		$request->collect(['departments', 'churches', 'impactFamilies'])->dd();
 
-		Activity::query()->create([
+		/**
+		 * @var Activity $activity
+		 */
+		$activity = Activity::query()->create([
 			...$request->only(['name', 'program_id', 'content', 'maps_location', 'youtube', 'instagram', 'facebook']),
-			'location_id' => $location->getAttribute('id'),
+			'location_id' => Location::firstOrCreate(
+				$request->input('location'),
+				$request->input('coordinates')
+			)->getAttribute('id'),
 			'date' => $request->date('date'),
-			'church_id' => $request->user()->church_id,
+			'church_id' => $churchId = $request->user()->church_id,
 		]);
 
-//		foreach ($request->file('images') as $key => $image) {
-//			$activity->images()->create([
-//				'image_path' => $this->storeFile($request, 'images.' . $key, self::FOLDER)
-//			]);
-//		}
+
+		$activityables = $request->collect('departments')->map(function ($item) use ($churchId) {
+			return new Activityable([
+				'church_id' => $churchId,
+				'activityable_type' => Department::class,
+				'activityable_id' => $item,
+			]);
+		});
+
+		$activityables->add(...$request->collect('impactFamilies')->map(function ($item) use ($churchId) {
+			return new Activityable([
+				'church_id' => $churchId,
+				'activityable_type' => ImpactFamily::class,
+				'activityable_id' => $item,
+			]);
+		}));
+
+//		$activityables->dd();
+
+		$activity->activityables()->saveMany($activityables);
 
 		return to_route('activities.index')->with('success', __('Activité ajoutée avec succès'));
 	}
@@ -101,22 +123,6 @@ class ActivityController extends Controller
 		return to_route('activities.index')->with('success', __('Activité supprimée avec succès'));
 	}
 
-	public function getScopes(string $scope): AnonymousResourceCollection|Response
-	{
-		if ($scope === 'Un département') {
-			return DepartmentResource::collection(request()->user()
-				->church->departments()
-				->orderBy('name')->get()
-			);
-		} elseif ($scope === "Une Famille d'Impact") {
-			return DepartmentResource::collection(request()->user()
-				->church->impactFamilies()
-				->orderBy('name')->get()
-			);
-		} else
-			return __200(data: ['data' => ["sdfdsf"]]);
-	}
-
 	public function getParentables(): Response
 	{
 		$callBack = function ($parent, $type) {
@@ -126,7 +132,15 @@ class ActivityController extends Controller
 			return $parent;
 		};
 
-		$parentables = Department::query()->select('id', 'name')->get()->map(fn($department) => $callBack($department, 'departments'));
+		$church = new stdClass();
+
+		$church->id = ($userChurch = request()->user()->church)->id;
+		$church->name = $userChurch->name;
+		$church->type = 'churches';
+		$church->shortType = 'E';
+
+		$parentables = collect([$church])
+			->add(...Department::query()->select('id', 'name')->get()->map(fn($department) => $callBack($department, 'departments')));
 		$parentables->add(...ImpactFamily::query()->select('id', 'name')->get()->map(fn($impactFamily) => $callBack($impactFamily, 'impact_Families')));
 
 		return __200(data: ['data' => $parentables]);
