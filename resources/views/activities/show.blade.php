@@ -1,3 +1,4 @@
+@php use App\Enums\ActivityScopesEnum; @endphp
 @extends('base', [
 	'title' => __("Détails d'une activité"),
 	'page_name' => __("Détails d'une activité"),
@@ -12,7 +13,6 @@
 ])
 
 @section('content')
-
 	<div class="card">
 		<div class="card-header text-end">
 			<a href="{{ route('activities.edit', $activity) }}" class="btn btn-primary">
@@ -24,57 +24,131 @@
 			</button>
 		</div>
 
-		<div class="card-body">
-			<div class="form-group">
+		<div class="card-body row">
+
+			<div class="form-group col-md-6">
 				<x-forms.label :content="__('Nom de l\'activité')" for="name" required="0"/>
 				<input class="form-control" name="name" id="name" placeholder="{{ __('ICC LOMÉ') }}"
 							 value="{{ ( $activity->name) }}" readonly>
-				<x-forms.error key="name"/>
 			</div>
 
-			<div class="form-group">
-				<x-forms.label :content="__('Description l\'activité')" for="content" required="0"/>
+			<div class="form-group col-md-6">
+				<x-forms.label :content="__('Description de l\'activité')" for="content" required="0"/>
 				<textarea class="form-control" name="content" id="content" placeholder="{{ __('') }}"
 									readonly>{{( $activity->content)}}</textarea>
-				<x-forms.error key="content"/>
 			</div>
 
-			<div class="form-group">
+			<div class="form-group col-md-6">
 				<x-forms.label :content="__('Lieu de tenu l\'activité')" for="location" required="0"/>
 				<input class="form-control" name="location" id="location" placeholder="{{ __('') }}"
 							 value="{{ ( $activity->location->name) }}" readonly>
-				<x-forms.error key="location"/>
 			</div>
 
-			<div class="form-group">
+			<div class="form-group col-md-6">
 				<x-forms.label :content="__('Date et heure de tenu l\'activité')" for="date" required="0"/>
 				<input class="form-control" name="date" id="date" placeholder="{{ __('') }}"
 							 value="{{ ( $activity->date->translatedFormat('dS M Y Ha:i')) }}" readonly>
-				<x-forms.error key="date"/>
 			</div>
 
-			<div class="form-group">
-				<x-forms.label :content="__('Lien Youtube de l\'activité')" for="youtube"/>
-				<input class="form-control" name="youtube" id="youtube" placeholder="{{ __('') }}"
-							 value="{{ ($activity->youtube) }}" readonly>
-				<x-forms.error key="youtube"/>
+			<div class="form-group col-md-4">
+				<x-forms.label :content="__('Lien Youtube de l\'activité')" for="youtube" required="0"/>
+				<div class="input-group">
+					<input type="text" name="youtube" id="youtube" class="form-control" aria-label="youtube"
+								 aria-describedby="youtube" value="{{ $link = $activity->youtube }}" readonly>
+					@if($link)
+						<span class="input-group-text cursor-pointer" id="youtube">
+							<x-blank-link :route="$link" blank class="ph-duotone ph-youtube-logo"/>
+						</span>
+					@endif
+				</div>
 			</div>
 
-			<div class="form-group">
-				<x-forms.label :content="__('Lien Facebook de l\'activité')" for="facebook"/>
-				<input class="form-control" name="facebook" id="facebook" placeholder="{{ __('') }}"
-							 value="{{ ($activity->facebook) }}" readonly>
-				<x-forms.error key="facebook"/>
+			<div class="form-group col-md-4">
+				<x-forms.label :content="__('Lien Facebook de l\'activité')" for="facebook" required="0"/>
+				<div class="input-group">
+					<input type="text" name="facebook" id="facebook" class="form-control" aria-label="facebook"
+								 aria-describedby="facebook" value="{{ $link =$activity->facebook }}" readonly>
+					@if($link)
+						<span class="input-group-text 'cursor-pointer" id="facebook"
+									onclick="window.location.href = '{{$activity->facebook}}'">
+							<x-blank-link :route="$link" blank class="ph-duotone ph-facebook-logo"/>
+					</span>
+					@endif
+				</div>
 			</div>
 
-			<div class="form-group">
-				<x-forms.label :content="__('Lien Instagram de l\'activité')" for="instagram"/>
-				<input class="form-control" name="instagram" id="instagram" placeholder="{{ __('') }}"
-							 value="{{ ($activity->instagram) }}" readonly>
-				<x-forms.error key="instagram"/>
+			<div class="form-group col-md-4">
+				<x-forms.label :content="__('Lien Instagram de l\'activité')" for="instagram" required="0"/>
+				<div class="input-group">
+					<input type="text" name="instagram" id="instagram" class="form-control" aria-label="instagram"
+								 aria-describedby="instagram" value="{{ $link = $activity->instagram }}" readonly>
+					@if($link)
+						<span class="input-group-text cursor-pointer" id="instagram">
+							<x-blank-link :route="$link" blank class="ph-duotone ph-instagram-logo"/>
+						</span>
+					@endif
+				</div>
 			</div>
 
-			<div id="map" style="height: 300px;" class="rounded"></div>
+			<div class="col-md-6">
+				<div class="accordion card" id="accordionExample">
+					@foreach($activity->activityables->groupBy('activityable_type') as $key => $type)
+						<div class="accordion-item">
+							<h2 class="accordion-header" id="heading-{{$sluggedKey = str($key)->slug()}}">
+								<button class="accordion-button" type="button" data-bs-toggle="collapse"
+												data-bs-target="#collapse-{{$sluggedKey}}"
+												aria-expanded="{{ $loop->first ? 'true' : 'false'}}" aria-controls="collapse-{{$sluggedKey}}">
+									{{($prettyKey = ActivityScopesEnum::tryFrom($key))->getName()}}
+								</button>
+							</h2>
+
+							<div id="collapse-{{$sluggedKey}}" class="accordion-collapse collapse {{ $loop->first ? 'show' : ''}}"
+									 aria-labelledby="heading-{{$sluggedKey}}"
+									 data-bs-parent="#accordionExample">
+								<div class="accordion-body">
+									<div class="table-responsive table-hover">
+										<table class="table mb-0 border-0">
+											<thead hidden="">
+											<tr>
+												<th>MEMBER</th>
+												<th class="text-end">STATUS</th>
+												<th></th>
+											</tr>
+											</thead>
+											<tbody>
+											@forelse($type as $scope)
+												@php($scope = $scope->activityable)
+												<tr>
+													<td>
+														<div class="row">
+															<div class="col">
+																<h5 class="mb-0">{{ $scope->name }}</h5>
+																<p class="text-muted f-12 mb-0">{{ $scope->leader?->getFullName() }}</p>
+															</div>
+														</div>
+													</td>
+													<td class="text-end">
+														<a href="{{ $prettyKey->asRoute($scope) }}" class="avtar avtar-s btn-link-secondary">
+															<i class="ti ti-external-link f-18"></i>
+														</a>
+													</td>
+												</tr>
+											@empty
+												<x-empty-table/>
+											@endforelse
+											</tbody>
+										</table>
+									</div>
+								</div>
+							</div>
+						</div>
+					@endforeach
+				</div>
+			</div>
+
+			<div class="col-md-6">
+				<div id="map" style="height: 400px;" class="rounded"></div>
+			</div>
 
 		</div>
 		<div class="card-footer text-end">
@@ -124,5 +198,10 @@
 @section('style')
 	<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.3/dist/leaflet.css"/>
 	<script src="https://unpkg.com/leaflet@1.9.3/dist/leaflet.js"></script>
+	<style>
+		.cursor-pointer:hover {
+			cursor: pointer;
+		}
+	</style>
 @endsection
 

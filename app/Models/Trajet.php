@@ -15,6 +15,7 @@ use Illuminate\Database\Eloquent\Relations\{BelongsTo, BelongsToMany, HasMany};
  * @property User $initiator
  * @property Activity $activity
  * @property TypeTrajetEnum $type
+ * @property Location $location
  * @property Collection<array-key, Message> $messages
  * @property Collection<array-key, User> $participants
  */
@@ -23,7 +24,7 @@ class Trajet extends Model
 {
 	use GenerateUniqueSlugTrait;
 
-	protected $guarded = [];
+	protected $guarded = ['id', 'created_at', 'updated_at'];
 
 	protected $casts = [
 		'places' => 'integer',
@@ -31,6 +32,10 @@ class Trajet extends Model
 		'departure_time' => 'datetime',
 //		'departure_time' => ApiDateTimeCast::class,
 		'type' => TypeTrajetEnum::class,
+	];
+
+	protected $with = [
+		'location'
 	];
 
 	public function activity(): BelongsTo
@@ -71,6 +76,11 @@ class Trajet extends Model
 	public function trajetUsers(): HasMany
 	{
 		return $this->hasMany(TrajetUser::class);
+	}
+
+	public function location(): BelongsTo
+	{
+		return $this->belongsTo(Location::class);
 	}
 
 	public function getLatitude(): float

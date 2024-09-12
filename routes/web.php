@@ -14,31 +14,17 @@ use App\Http\Controllers\{ActivityController,
 	TrajetController,
 	UserController,
 	VehicleController};
-use App\Models\{User};
-use App\Notifications\FcmNotification;
+use App\Models\Activity;
+use App\Notifications\Activities\NewActivityPlannedNotification;
 use Illuminate\Support\Facades\Route;
 
 
 Route::get('test', function () {
-	dispatch(function () {
-		User::query()->firstWhere('email', 'kokou@gmail.com')->notify(new FcmNotification(
-			fake('fr_FR')->sentence(),
-			fake()->sentence,
-			"
-		<p>
-			The validation of your automobile parts has been suspended for the following reasons:
-			<p>
-				<strong>
-					<ul>
-						<li>Motif1 </li>
-						<li>Motif2</li>
-					</ul>
-				</strong>
-			</p>
-			We invite you to contact us for any assistance or additional information.
-		</p>",
-		));
-	});
+	$user = \App\Models\User::query()->firstWhere('email', 'kokou@gmail.com');
+	$user->source = "impact_family";
+	$activity = Activity::query()->first();
+
+	$user->notify(new NewActivityPlannedNotification($user, $activity));
 
 	return "La notification sera envoyée dans quelques minutes";
 });

@@ -20,7 +20,8 @@ class TripIntegrationValidationNotification extends FcmNotification
 		private readonly string            $activity,
 		private readonly Carbon            $date,
 		private readonly string            $giver,
-		LocaleEnum                         $locale
+		LocaleEnum                         $locale,
+		private readonly ?string           $reason,
 	)
 	{
 		$this->locale = $locale->camelLowerName();
@@ -37,15 +38,22 @@ class TripIntegrationValidationNotification extends FcmNotification
 		return __($this->status === DemandeStatutEnum::ACCEPTED ? "Réservation confirmée" : "Réservation déclinée", locale: $this->locale);
 	}
 
-	public function getContent(LocaleEnum $locale): string
+	private function getContent(LocaleEnum $locale): string
 	{
 		app()->setLocale($locale->camelLowerName());
-		return getSentence('reservation-confirm-message', $locale)
+		$content = getSentence('reservation-confirm-message', $locale)
 			->replace(':appliquant', $this->appliquant)
 			->replace(':type', $this->type->translated($locale))
 			->replace(':activity', $this->activity)
 			->replace(':date', formatDateBasedOnLocale($this->date))
 			->replace(':status', $this->status->translated($locale))
 			->replace(':giver', $this->giver);
+
+		if ($this->reason) {
+			$content .= getSentence("reservation-rejection-reason", $locale)
+				->replace(':reason', $this->reason);
+		}
+
+		return $content;
 	}
 }

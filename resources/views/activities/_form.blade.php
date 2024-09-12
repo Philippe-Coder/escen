@@ -1,4 +1,3 @@
-@php use App\Enums\ActivityScopesEnum; @endphp
 <form action="{{ $action }}" method="post" enctype="multipart/form-data">
 	@csrf
 	@isset($method)

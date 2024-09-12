@@ -31,7 +31,7 @@
 						<tr>
 							<td class="text-wrap">{{ ++$key }}</td>
 							<td class="text-wrap">{{ $department->name }}</td>
-							<td class="text-wrap">{{ $department->admin?->getFullName() ?? __('Non assigné')}}</td>
+							<td class="text-wrap">{{ $department->leader?->getFullName() ?? __('Non assigné')}}</td>
 							<td>{{ $department->stars_count }} </td>
 							<td class="text-center">
 								<span id="btnGroupDrop1" type="button" class=""

@@ -70,13 +70,15 @@ return [
 	 */
 
 	// Langue Française
-	"fr-reservation-asking-message" => "<p>
-			Bonjour :giver, vous avez une nouvelle réservation de <span style='text-decoration: underline'>:appliquant</span> pour le trajet de :departure à :arrival le :date. Cliquer ici pour voir les détails de la demande.
+	"fr-reservation-asking-message" => "<p style='text-align: justify'>
+			Bonjour :giver, vous avez une nouvelle réservation de la part de <b>:appliquant</b> pour le trajet :type pour l'activité :activity du :date.
+			<a href=':url' style='text-decoration: underline'>Cliquer ici pour voir les détails de la demande</a>.
 			</p>",
 
 	// Langue Anglaise
 	"en-reservation-asking-message" => "<p>
-		Hello :giver, you have a new reservation from <span style='text-decoration: underline'>:appliquant</span> for the trip from :departure to :arrival on :date. Click here to view the details of the request.
+		Hello :giver, you have a new reservation from <b>:appliquant</b> for the trip :type for the activity :activity on :date.
+		<a href=':url'>Click here to view the details of the request.</a>
 		</p>",
 
 
@@ -93,6 +95,9 @@ return [
 	"en-reservation-confirm-message" => "<p>
 		Hello :appliquant, your :type's ride booking for the activity <b>:activity</b> on :date has been :status by :giver.
 		</p>", // Click here to get in touch.
+
+	"fr-reservation-rejection-reason" => "Le motif est le suivant: <p>:reason</p>",
+	"en-reservation-rejection-reason" => "The reason is: <p>:reason</p>",
 
 	/**
 	 * ---------------------------------------------------------ANNULATION D'INTÉGRATION À UN TRAJET---------------------------------------------------------
@@ -227,6 +232,14 @@ return [
 	 */
 
 	"fr-new-vehicle-to-validate" => "Bonjour; nouvelle demande de validation de pièces de véhicule de la part de :fullName. Cliquez sur le bouton ci-dessous pour procéder au traitement.",
-	"en-new-vehicle-to-validate" => "Hello; new vehicle document validation request from :fullName. Click the button below to proceed with the process."
+	"en-new-vehicle-to-validate" => "Hello; new vehicle document validation request from :fullName. Click the button below to proceed with the process.",
+
+
+	/**
+	 * ---------------------------------------------------------Notification de création d'une nouvelle activité---------------------------------------------------------
+	 */
+
+	"fr-new-activity-scheduled" => "<p style='text-align: justify'>Bonjour :fullName, l'activité <b>:activity</b> concernant particulièrement votre :source vient d'être programmée à la date du <b>:date</b>.</p>",
+	"en-new-activity-scheduled" => "<p style='text-align: justify'>Hello :fullName, the activity <b>:activity</b> specifically concerning your :source has just been scheduled for the date of <b>:date</b>.</p>",
 
 ];

@@ -367,5 +367,20 @@
 	"Détail du trajet": "Journey details",
 	"A propos de l'activité": "About the activity",
 	"Vous avez déjà fait une demande de réservation pour ce trajet.": "You have already made a reservation request for this trip.",
-	"Sélectionnez les portés de l'activité": "Select the scopes of the activity"
+	"Sélectionnez les portés de l'activité": "Select the scopes of the activity",
+	"Programmation d'activité": "Activity programming",
+	"Une nouvelle activité vient d'être programmée": "A new activity has just been scheduled",
+	"département": "department",
+	"église": "church",
+	"famille d'impact": "impact family",
+	"Cette action n'est plus disponible": "This action is no longer available",
+	"L'adresse du lieu de départ": "The address of the place of departure",
+	"Églises concernées": "Churches concerned",
+	"Départements concernées": "Departments concerned",
+	"Familles d'impact concernées": "Affected impact families",
+	"Lien Youtube de l'activité": "Youtube link of the activity",
+	"Lien Facebook de l'activité": "Facebook link of the activity",
+	"Lien Instagram de l'activité": "Instagram link of the activity",
+	"Date et heure de tenu l'activité": "Date and time the activity was held",
+	"Nom de l'activité": "Name of the activity"
 }

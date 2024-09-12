@@ -2,13 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use App\Enums\ActivityScopesEnum;
 use App\Http\Requests\ActivityRequest;
-use App\Http\Resources\DepartmentResource;
-use App\Models\{Activity, Activityable, Department, Image, ImpactFamily, Location, Program};
+use App\Jobs\NotifyConcernedPeopleJob;
+use App\Models\{Activity, Activityable, Church, Department, Image, ImpactFamily, Location, Program};
 use App\Traits\File\FileManagementTrait;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Http\Response;
 use Illuminate\View\View;
 use stdClass;
@@ -43,44 +41,75 @@ class ActivityController extends Controller
 				$request->input('coordinates')
 			)->getAttribute('id'),
 			'date' => $request->date('date'),
-			'church_id' => $churchId = $request->user()->church_id,
+			'church_id' => $request->user()->church_id,
 		]);
 
+		$this->saveActivityables($request, $activity);
 
-		$activityables = $request->collect('departments')->map(function ($item) use ($churchId) {
-			return new Activityable([
-				'church_id' => $churchId,
-				'activityable_type' => Department::class,
-				'activityable_id' => $item,
-			]);
-		});
-
-		$activityables->add(...$request->collect('impactFamilies')->map(function ($item) use ($churchId) {
-			return new Activityable([
-				'church_id' => $churchId,
-				'activityable_type' => ImpactFamily::class,
-				'activityable_id' => $item,
-			]);
-		}));
-
-//		$activityables->dd();
-
-		$activity->activityables()->saveMany($activityables);
+		NotifyConcernedPeopleJob::dispatch(
+			$request->collect(['departments', 'churches', 'impactFamilies']), // Les publics cibles,
+			$activity
+		);
 
 		return to_route('activities.index')->with('success', __('Activité ajoutée avec succès'));
 	}
 
 	public function create(): View
 	{
-//		$parentables->dd();
 		return view('activities.create')
 			->with('defaultProgram', Program::query()->firstWhere('slug', request()->query('program'))?->getAttribute('id'))
 			->with('programs', Program::all())
 			->with('locations', Location::query()->pluck('name'))
 			->with('oldNames', Activity::query()->pluck('name'))
-			->with('scopes', ActivityScopesEnum::cases())
-//			->with(compact('parentables'))
 			->with('activity', new Activity());
+	}
+
+	/**
+	 * @param ActivityRequest $request
+	 * @param Activity $activity
+	 * @return void
+	 */
+	public function saveActivityables(ActivityRequest $request, Activity $activity): void
+	{
+		$churchId = $activity->getAttribute('church_id');
+
+		$activityables = collect();
+		$activityables->add(...$request->collect('departments')->map(function ($item) use ($churchId) {
+			if (!is_null($item)) {
+				return new Activityable([
+					'church_id' => $churchId,
+					'activityable_type' => Department::class,
+					'activityable_id' => $item,
+				]);
+			}
+			return null;
+		}));
+
+		$activityables->add(...$request->collect('impactFamilies')->map(function ($item) use ($churchId) {
+			if (!is_null($item)) {
+				return new Activityable([
+					'church_id' => $churchId,
+					'activityable_type' => ImpactFamily::class,
+					'activityable_id' => $item,
+				]);
+			}
+			return null;
+		}));
+
+		$activityables->add(...$request->collect('churches')->map(function ($item) use ($churchId) {
+			if (!is_null($item)) {
+				return new Activityable([
+					'church_id' => $churchId,
+					'activityable_type' => Church::class,
+					'activityable_id' => $item,
+				]);
+			}
+			return null;
+		}));
+
+		$activity->activityables()->delete();
+
+		$activity->activityables()->saveMany($activityables->whereNotNull());
 	}
 
 	public function show(Activity $activity): View
@@ -94,7 +123,6 @@ class ActivityController extends Controller
 			->with('programs', Program::all())
 			->with('oldNames', Activity::query()->pluck('name'))
 			->with('locations', Location::query()->pluck('name'))
-			->with('scopes', ActivityScopesEnum::cases())
 			->with('activity', $activity);
 	}
 
@@ -106,6 +134,8 @@ class ActivityController extends Controller
 			...$request->all(),
 			'location_id' => $location->getAttribute('id'),
 		]);
+
+		$this->saveActivityables($request, $activity);
 
 		return to_route('activities.show', $activity)->with('success', __('Activité mise à jour avec succès'));
 	}

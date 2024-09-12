@@ -13,7 +13,7 @@ use Illuminate\Database\Eloquent\Relations\MorphMany;
 
 /**
  * @property Collection<array-key, User> $stars
- * @property User $admin
+ * @property User $leader
  */
 #[ScopedBy(UserChurchDataOnly::class)]
 class Department extends Model
@@ -24,9 +24,9 @@ class Department extends Model
 
 	public $timestamps = false;
 
-	public function admin(): BelongsTo
+	public function leader(): BelongsTo
 	{
-		return $this->belongsTo(Admin::class);
+		return $this->belongsTo(Admin::class, 'admin_id');
 	}
 
 	public function stars(): HasMany

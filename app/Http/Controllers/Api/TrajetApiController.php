@@ -7,6 +7,7 @@ use App\Enums\VehicleValidationStatutEnum;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\Trips\TrajetApiRequest;
 use App\Http\Resources\TrajetResource;
+use App\Models\Location;
 use App\Models\Scopes\UserChurchDataOnly;
 use App\Models\Trajet;
 use App\Models\User;
@@ -106,6 +107,9 @@ class TrajetApiController extends Controller
 			return __422("Vous ne pouvez faire deux propositions de trajet pour une même activité");
 
 		try {
+
+			$locationId = Location::firstOrCreate($request->input('address'), $request->input('departure'))->id;
+
 			$trajet = Trajet::query()->create([
 				'departure' => $request->input('departure'),
 				'departure_time' => $time,
@@ -116,6 +120,7 @@ class TrajetApiController extends Controller
 				'activity_id' => $request->input('activity')->id,
 				'church_id' => $request->input('activity')->church_id,
 				'vehicle_id' => $request->input('vehicle')->id,
+				'location_id' => $locationId
 			]);
 		} catch (Throwable $exception) {
 			return __500($exception->getMessage());

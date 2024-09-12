@@ -28,7 +28,7 @@ class DepartmentRequest extends FormRequest
 		];
 	}
 
-	protected function passedValidation()
+	protected function passedValidation(): void
 	{
 		$this->merge(['admin_id' => $this->input('responsable')]);
 	}

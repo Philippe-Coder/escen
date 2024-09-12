@@ -989,6 +989,9 @@
                 },
                 "type": "object"
             },
+            "Location": {
+                "$ref": "Location"
+            },
             "ProgramResource": {
                 "title": "Modèle d'un programme",
                 "properties": {
@@ -1207,6 +1210,10 @@
                     "notifications": {
                         "type": "integer",
                         "example": "36"
+                    },
+                    "canUpdateProfile": {
+                        "type": "boolean",
+                        "example": true
                     }
                 },
                 "type": "object"

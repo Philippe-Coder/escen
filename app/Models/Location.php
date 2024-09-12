@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
  * Modèle contenant les différents lieux où se tiennent les activités de l'église
+ * @property integer $id Id du lieu
  */
 class Location extends Model
 {

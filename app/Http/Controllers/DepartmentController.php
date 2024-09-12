@@ -37,7 +37,7 @@ class DepartmentController extends Controller
 			'church_id' => $request->user()->church_id
 		]);
 
-		$department->admin()->update(['department_id' => $department->getAttribute('id')]);
+		$department->leader()->update(['department_id' => $department->getAttribute('id')]);
 
 		return to_route('departments.index')->with('success', __('Département ajouté avec succès'));
 	}

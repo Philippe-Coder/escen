@@ -9,7 +9,6 @@ use App\Models\Activity;
 use App\Models\Scopes\UserChurchDataOnly;
 use Illuminate\Http\{Response};
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
-use OpenApi\Annotations as OA;
 
 class ActivityApiController extends Controller
 {
@@ -41,8 +40,8 @@ class ActivityApiController extends Controller
 			->without('reservations')
 			->whereDate('date', '>=', today())
 			->orderByDesc('date')
-			->get())
-		);
+			->get()
+		));
 	}
 
 	/**
@@ -119,7 +118,6 @@ class ActivityApiController extends Controller
 	 */
 	public function withReservations(): AnonymousResourceCollection
 	{
-
 		$callback = fn($builder) => $builder->whereRelation('trajet.initiator', 'id', auth()->id())->where('status', DemandeStatutEnum::PENDING);
 
 		$activities = (Activity::query()

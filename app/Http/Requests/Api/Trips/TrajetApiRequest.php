@@ -18,7 +18,8 @@ class TrajetApiRequest extends ApiRequestDecorator
 			'departureDate' => ['required'],
 			'places' => ['required', 'integer', 'min:1'],
 			'type' => ['required', Rule::enum(TypeTrajetEnum::class)],
-			'vehicleId' => ['required', 'exists:' . Vehicle::class . ',slug']
+			'vehicleId' => ['required', 'exists:' . Vehicle::class . ',slug'],
+			'address' => ['required'],
 		];
 	}
 
@@ -26,12 +27,12 @@ class TrajetApiRequest extends ApiRequestDecorator
 	{
 		return [
 			'departure' => __("Le lieu de départ"),
-//			'departureTime' => __("L'heure de départ"),
 			'departureDate' => __("La date de départ"),
 			'places' => __("Le nombre de place"),
 			'type' => __("Le type de trajet"),
 			'activityId' => __("L'activité concernée par le trajet"),
-			'vehicleId' => __("Le véhicule mis à disposition")
+			'vehicleId' => __("Le véhicule mis à disposition"),
+			'address' => __("L'adresse du lieu de départ"),
 		];
 	}
 

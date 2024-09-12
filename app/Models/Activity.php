@@ -14,6 +14,7 @@ use Illuminate\Database\Eloquent\Relations\{BelongsTo, HasMany, HasManyThrough, 
  * @property Collection<array-key, Image> $images
  * @property Collection<array-key, TrajetUser> $reservations
  * @property Collection<array-key, TrajetUser> $trajetUsers
+ * @property Collection<array-key, Department|ImpactFamily> $activityables
  */
 #[ScopedBy(UserChurchDataOnly::class)]
 class Activity extends Model

@@ -91,10 +91,6 @@ class TrajetUserApiController extends Controller
 			return __404(__('Vous avez déjà fait une demande de réservation pour ce trajet.'));
 		}
 
-		if (auth()->id() === $request->input('trajet')->user_id) {
-			return __422(__("Vous ne pouvez faire de réservation sur votre propre trajet"));
-		}
-
 		try {
 			/**
 			 * @var TrajetUser $reservation
@@ -107,7 +103,13 @@ class TrajetUserApiController extends Controller
 				'created_at' => now()
 			]);
 
-			($initiator = $request->get('trajet')->initiator)->notify(new TripIntegrationRequestNotification($initiator->locale));
+			($initiator = $request->get('trajet')->initiator)
+				->notify(new TripIntegrationRequestNotification(
+					$initiator->getFullName(),
+					$request->user()->getFullName(),
+					$request->get('trajet')->activity,
+					$initiator->locale
+				));
 
 		} catch (Throwable $exception) {
 			return __500($exception->getMessage());
@@ -127,11 +129,18 @@ class TrajetUserApiController extends Controller
 		try {
 			$trajet = $reservation->trajet;
 
+			if (now()->isAfter($trajet->activity->getAttribute('date'))) {
+				return __422(__("Cette action n'est plus disponible"));
+			}
+
+			$newData = [
+				'status' => DemandeStatutEnum::CANCELED,
+				'updated_at' => now()
+			];
+
 			// Augmenter le nombre de places disponibles avec le nombre de places demandées
 			if ($reservation->getAttribute("status") === DemandeStatutEnum::ACCEPTED) {
-				$trajet->update([
-					'given_places' => $trajet->getAttribute('given_places') + $reservation->getAttribute('asked_places'),
-				]);
+				$newData['given_places'] = $trajet->getAttribute('given_places') + $reservation->getAttribute('asked_places');
 			}
 
 			// Notification de l'initiateur du trajet
@@ -145,10 +154,7 @@ class TrajetUserApiController extends Controller
 			));
 
 			// Annuler la demande
-			$reservation->update([
-				'status' => DemandeStatutEnum::CANCELED,
-				'updated_at' => now()
-			]);
+			$reservation->update($newData);
 		} catch (Throwable $exception) {
 			return __500($exception->getMessage());
 		}
@@ -212,7 +218,8 @@ class TrajetUserApiController extends Controller
 						$trajet->activity->getAttribute('name'),
 						$trajet->getAttribute('departure_time'),
 						$request->user()->getFullName(),
-						$appliquant->locale
+						$appliquant->locale,
+						$reason->toString(),
 					)
 				);
 

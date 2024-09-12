@@ -30,7 +30,10 @@ class TrajetUserApiRequest extends ApiRequestDecorator
 
 	public static function passedValidation(Request $request): void
 	{
-		$trajet = Trajet::query()->firstWhere('slug', $request->input('trajetId'));
+		$trajet = Trajet::query()->firstWhere('slug', $request->input('trajetId'))
+			->load('initiator')
+			->load('activity');
+
 		if ($trajet->getAttribute('places') < $request->input('places')) {
 			abort(422, __("Le nombre de place que vous demandez ne peut dépasser") . ' ' . $trajet->getAttribute('places'));
 		}
@@ -39,7 +42,7 @@ class TrajetUserApiRequest extends ApiRequestDecorator
 			abort(422, __("Vous ne pouvez faire de réservation sur votre propre trajet"));
 
 		$request->merge([
-			'trajet' => $trajet
+			'trajet' => $trajet,
 		]);
 	}
 }
