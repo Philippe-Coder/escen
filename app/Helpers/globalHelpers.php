@@ -72,3 +72,20 @@ if (!function_exists('formatTimeBasedOnLocale')) {
 //		return $date->translatedFormat($format);
 	}
 }
+
+if (!function_exists('getFirstCharacters')) {
+	function getFirstCharacters(string $string): string {
+		$str = str($string)
+			->replace('_',' ')
+			->replace('\'',' ')
+			->explode(' ')
+			->take(2)
+			->map(fn($string) => str($string)->upper()->take(1));
+
+		$newString = '';
+		foreach ($str as $item) {
+			$newString .= $item;
+		}
+		return $newString;
+	}
+}

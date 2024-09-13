@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
+use Illuminate\Database\Eloquent\Relations\MorphToMany;
 
 /**
  * @property Collection<array-key, User> $userMembers
@@ -66,8 +67,8 @@ class ImpactFamily extends Model
 		return $this->adminMembers()->count() + $this->userMembers()->count();
 	}
 
-	public function activities(): MorphMany
+	public function activities(): MorphToMany
 	{
-		return $this->morphMany(Activity::class, 'parentable');
+		return $this->morphToMany(Activity::class, 'parentable');
 	}
 }

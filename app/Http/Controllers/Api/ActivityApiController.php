@@ -33,10 +33,10 @@ class ActivityApiController extends Controller
 	 */
 	public function index(): AnonymousResourceCollection|Response
 	{
-//		dd('ici');
 		return (ActivityResource::collection(Activity::query()
 			->withoutGlobalScope(UserChurchDataOnly::class)
 			->with('church')
+			->with('activityables')
 			->without('reservations')
 			->whereDate('date', '>=', today())
 			->orderByDesc('date')

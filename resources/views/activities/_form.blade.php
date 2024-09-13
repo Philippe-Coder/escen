@@ -10,27 +10,33 @@
 	</div>
 	<div class="card-body row">
 
-		<input type="hidden" name="departments[]" id="departments">
-		<input type="hidden" name="impactFamilies[]" id="impactFamilies">
-		<input type="hidden" name="churches[]" id="churches">
+		<input type="hidden" name="departments[]" id="departments"
+					 value="@foreach($activity->departments as $department){{$department->id . ($loop->last ? '':',')}}@endforeach"
+		>
+		<input type="hidden" name="impactFamilies[]" id="impactFamilies"
+					 value="@foreach($activity->impactFamilies as $impactFamily){{$impactFamily->id . ($loop->last ? '':',')}}@endforeach"
+		>
+		<input type="hidden" name="churches[]" id="churches"
+					 value="@foreach($activity->churches as $church){{$church->id . ($loop->last ? '':',')}}@endforeach"
+		>
 
-		<div class="form-group">
+		<div class="form-group col-md-6">
 			<x-forms.label :content="__('Le nom de l\'activité')" for="name"/>
 			<input class="form-control" name="name" id="name" placeholder="{{ __('Le nom de l\'activité') }}"
 						 value="{{ old('name', $activity->name) }}">
 			<x-forms.error key="name"/>
 		</div>
 
-		<div class="form-group">
+		<div class="form-group col-md-6">
 			<x-forms.label :content="__('Description de l\'activité')" for="content"/>
 			<textarea class="form-control" name="content" id="content" placeholder="{{ __('') }}"
 			>{{old('content', $activity->content)}}</textarea>
 			<x-forms.error key="content"/>
 		</div>
 
-		<div class="form-group">
+		<div class="form-group col-md-6">
 			<x-forms.label :content="__('Programme')" for="program"/>
-			<select class="form-control" id="program" name="program">
+			<select class="form-control" data-trigger id="program" name="program">
 				@forelse($programs as $program)
 					<option
 						value="{{ $program->id }}" @selected(old('program', $activity->user_id) === $program->id)>{{ $program->name }}</option>
@@ -41,29 +47,26 @@
 			<x-forms.error key="program"/>
 		</div>
 
-		<div class="form-group col-12">
-			<x-forms.label :content="__('Sélectionnez les portés de l\'activité')" for="activity-scopes"/>
-			<select
-				class="form-control"
-				name="activity_scopes"
-				id="activity-scopes"
-				multiple
-			>
-			</select>
-		</div>
-
-		<div class="form-group col-md-6" style="display: none" id="scope_id_form_group">
-			<x-forms.label for="scope_id" content="Membres concernés"/>
-			<select class="form-control" name="scope_id" id="scope_id">
-			</select>
-			<x-forms.error key="scope_id"/>
-		</div>
-
-		<div class="form-group">
+		<div class="form-group col-md-6">
 			<x-forms.label :content="__('Date et heure de tenue de l\'activité')" for="date"/>
 			<input class="form-control" type="datetime-local" name="date" id="date"
 						 value="{{ old('date', $activity->date?->format('Y-m-d H:i')) }}">
 			<x-forms.error key="date"/>
+		</div>
+
+		<div class="form-group">
+			<x-forms.label :content="__('Sélectionnez les portés de l\'activité')" for="activity-scopes"/>
+			<select class="form-control" name="activity_scopes" id="activity-scopes" multiple>
+				@foreach($activity->departments as $department)
+					<option value="{{ $department->id }}" selected>{{ $department->name }}</option>
+				@endforeach
+				@foreach($activity->impactFamilies as $impactFamily)
+					<option value="{{ $impactFamily->id }}" selected>{{ $impactFamily->name }}</option>
+				@endforeach
+{{--				@foreach($activity->departments as $department)--}}
+{{--					<option value="{{ $department->id }}" selected>{{ $department->name }}</option>--}}
+{{--				@endforeach--}}
+			</select>
 		</div>
 
 		<div class="form-group col-md-6">
@@ -81,25 +84,45 @@
 			<x-forms.error key="coordinates"/>
 		</div>
 
-		<div class="form-group">
+
+		<div class="form-group col-md-4">
 			<x-forms.label :content="__('Lien Youtube de l\'activité')" for="youtube" required="0"/>
-			<input class="form-control" name="youtube" id="youtube" placeholder="{{ __('') }}"
-						 type="text" value="{{ old('youtube', $activity->youtube) }}">
-			<x-forms.error key="youtube"/>
+			<div class="input-group">
+				<input type="text" name="youtube" id="youtube" class="form-control" aria-label="youtube"
+							 aria-describedby="youtube" value="{{ $link = $activity->youtube }}">
+				@if($link)
+					<span class="input-group-text cursor-pointer" id="youtube">
+							<x-blank-link :route="$link" blank class="ph-duotone ph-youtube-logo"/>
+						</span>
+				@endif
+			</div>
 		</div>
 
-		<div class="form-group">
+		<div class="form-group col-md-4">
 			<x-forms.label :content="__('Lien Facebook de l\'activité')" for="facebook" required="0"/>
-			<input class="form-control" name="facebook" id="facebook" placeholder="{{ __('') }}"
-						 type="text" value="{{ old('facebook', $activity->facebook) }}">
-			<x-forms.error key="facebook"/>
+			<div class="input-group">
+				<input type="text" name="facebook" id="facebook" class="form-control" aria-label="facebook"
+							 aria-describedby="facebook" value="{{ $link =$activity->facebook }}">
+				@if($link)
+					<span class="input-group-text 'cursor-pointer" id="facebook"
+								onclick="window.location.href = '{{$activity->facebook}}'">
+							<x-blank-link :route="$link" blank class="ph-duotone ph-facebook-logo"/>
+					</span>
+				@endif
+			</div>
 		</div>
 
-		<div class="form-group">
+		<div class="form-group col-md-4">
 			<x-forms.label :content="__('Lien Instagram de l\'activité')" for="instagram" required="0"/>
-			<input class="form-control" name="instagram" id="instagram" placeholder="{{ __('') }}"
-						 type="text" value="{{ old('instagram', $activity->instagram) }}">
-			<x-forms.error key="instagram"/>
+			<div class="input-group">
+				<input type="text" name="instagram" id="instagram" class="form-control" aria-label="instagram"
+							 aria-describedby="instagram" value="{{ $link = $activity->instagram }}">
+				@if($link)
+					<span class="input-group-text cursor-pointer" id="instagram">
+							<x-blank-link :route="$link" blank class="ph-duotone ph-instagram-logo"/>
+						</span>
+				@endif
+			</div>
 		</div>
 
 	</div>
@@ -124,7 +147,6 @@
 		function loadParentables() {
 			$.get('{{route('activities.get-parentables')}}')
 				.then(response => {
-					console.log('response.data: ', response.data)
 					response.data.forEach(parent => {
 						parentables.push({
 							value: parent.id,
@@ -152,7 +174,7 @@
 					departmentsElements.push(element.value);
 				} else if (element.customProperties.type === 'impact_Families') {
 					impactFamiliesElements.push(element.value);
-				} else if(element.customProperties.type === 'churches'){
+				} else if (element.customProperties.type === 'churches') {
 					churchesElements.push(element.value);
 				}
 			});

@@ -157,7 +157,7 @@ class ActivityController extends Controller
 	{
 		$callBack = function ($parent, $type) {
 			$parent->type = $type;
-			$parent->shortType = str($type)->upper()->charAt(0);
+			$parent->shortType = getFirstCharacters($type);
 
 			return $parent;
 		};
@@ -167,7 +167,7 @@ class ActivityController extends Controller
 		$church->id = ($userChurch = request()->user()->church)->id;
 		$church->name = $userChurch->name;
 		$church->type = 'churches';
-		$church->shortType = 'E';
+		$church->shortType = getFirstCharacters('churches');
 
 		$parentables = collect([$church])
 			->add(...Department::query()->select('id', 'name')->get()->map(fn($department) => $callBack($department, 'departments')));

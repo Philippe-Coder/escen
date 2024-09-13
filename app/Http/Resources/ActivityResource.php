@@ -22,6 +22,8 @@ class   ActivityResource extends JsonResource
 {
 	public function toArray(Request $request): array
 	{
+//		(new Activity())->departments()->where('id', $request->user()->department_id)->exists();
+//		dd($this->resource->activityables);
 		return [
 			'slug' => $this->resource->slug,
 			'name' => $this->resource->name,
@@ -35,8 +37,8 @@ class   ActivityResource extends JsonResource
 			'trajets' => TrajetResource::collection($this->whenLoaded('trajets')),
 			'reservations' => TrajetUserResource::collection($this->whenLoaded('reservations')), // Vérifier pourquoi ça marche sans le tableau vide comme valeur par défaut
 			'reservationsCount' => $this->whenCounted('reservations_count'),
-			'specialDepartment' => fake()->randomElement([true, false]),
-			'specialImpactFamily' => fake()->randomElement([true, false])
+			'specialImpactFamily' => $this->resource->impactFamilies()->where('impact_families.id', $request->user()->department_id)->exists(),
+			'specialDepartment' => $this->resource->departments()->where('departments.id', $request->user()->department_id)->exists()
 		];
 	}
 }

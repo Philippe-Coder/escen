@@ -5,7 +5,7 @@ namespace App\Models;
 use App\Models\Scopes\UserChurchDataOnly;
 use App\Traits\Routing\GenerateUniqueSlugTrait;
 use Illuminate\Database\Eloquent\{Attributes\ScopedBy, Collection, Model};
-use Illuminate\Database\Eloquent\Relations\{BelongsTo, HasMany, HasManyThrough, MorphMany};
+use Illuminate\Database\Eloquent\Relations\{BelongsTo, HasMany, HasManyThrough, MorphMany, MorphToMany};
 
 /**
  * @property Program $program
@@ -81,5 +81,20 @@ class Activity extends Model
 	public function activityables(): HasMany
 	{
 		return $this->hasMany(Activityable::class);
+	}
+
+	public function departments(): MorphToMany
+	{
+		return $this->morphedByMany(Department::class, 'activityable', 'activityable');
+	}
+
+	public function impactFamilies(): MorphToMany
+	{
+		return $this->morphedByMany(ImpactFamily::class, 'activityable', 'activityable');
+	}
+
+	public function churches(): MorphToMany
+	{
+		return $this->morphedByMany(Church::class, 'activityable', 'activityable');
 	}
 }
