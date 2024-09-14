@@ -26,16 +26,14 @@ class TrajetUserResource extends JsonResource
 		return [
 			'slug' => $this->resource->slug,
 			'activity' => ActivityResource::collection($this->whenLoaded('activity')),
-			'status' => $this->resource->status->translated(LocaleEnum::tryFromAppLocale($request->getLocale())),
+			'status' => $this->resource->status->translated(),
 			'places' => $this->resource->asked_places,
 			'date' => formatDateBasedOnLocale($this->resource->created_at),
-			'time' => $this->resource->created_at->format('H:i'),
-			'giver' => new UserResource($this->whenLoaded('giver', $this->resource->getGiver())),
+			'time' => formatTimeBasedOnLocale($this->resource->created_at),
+			'giver' => new UserMiniResource($this->whenLoaded('giver', $this->resource->getGiver())),
 			'vehicle' => new VehicleResource($this->whenLoaded('vehicle')),
 			'trajet' => new TrajetResource($this->whenLoaded('trajet')),
-			'author' => new UserResource($this->whenLoaded('user')),
-			'appliquant' => new UserMiniResource($this->whenLoaded('appliquant'))
+			'appliquant' => new UserMiniResource($this->whenLoaded('appliquant')),
 		];
 	}
-
 }

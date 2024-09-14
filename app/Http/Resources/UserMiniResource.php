@@ -31,6 +31,7 @@ class UserMiniResource extends JsonResource
 
 	public function toArray(Request $request): array
 	{
+		// dump($this->resource->reservations);
 		return [
 			'slug' => $this->resource->slug,
 			'lastName' => $this->resource->lastname,
@@ -40,6 +41,7 @@ class UserMiniResource extends JsonResource
 			'gender' => $this->resource->gender,
 			'church' => $this->resource->church->name,
 			'profile' => $this->getFileUrl($this->resource->getProfilePicture()),
+			'reservations' => TrajetUserResource::collection($this->whenLoaded('reservations'))
 		];
 	}
 }

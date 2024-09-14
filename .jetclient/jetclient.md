@@ -12,7 +12,8 @@ environments = ['dev']
 ```json5
 {
   dev: {
-    baseUerl: 'https://4bae-102-64-146-35.ngrok-free.app/api'
+    baseUerl: "https://034c-2c0f-f0f8-613-f400-1c33-a275-9d9c-b9c0.ngrok-free.app/api",
+//    baseUerl: "http://localhost:8000/api",
   }
 }
 ```

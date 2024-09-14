@@ -12,7 +12,6 @@ use App\Models\Scopes\UserChurchDataOnly;
 use App\Models\Trajet;
 use App\Models\User;
 use Illuminate\Http\{Request, Resources\Json\AnonymousResourceCollection, Response};
-use OpenApi\Annotations as OA;
 use Throwable;
 
 class TrajetApiController extends Controller
@@ -73,6 +72,59 @@ class TrajetApiController extends Controller
 	 *     }
 	 * )
 	 */
+
+	/**
+	 * @OA\Get(
+	 *     path="/api/trajets/{slug}",
+	 *     tags={"Trajet"},
+	 *     summary="Récupérer un trajet avec son activité",
+	 *     description="Cette méthode permet de récupérer les détails d'un trajet, y compris les informations sur l'activité associée et le véhicule utilisé.",
+	 *     @OA\Parameter(
+	 *         name="slug",
+	 *         in="path",
+	 *         required=true,
+	 *         description="Slug du trajet",
+	 *         @OA\Schema(type="string")
+	 *     ),
+	 *     @OA\Response(
+	 *         response=200,
+	 *         description="Détails du trajet récupérés avec succès",
+	 *         @OA\JsonContent(ref="#/components/schemas/TrajetResource")
+	 *     ),
+	 *     @OA\Response(
+	 *         response=404,
+	 *         description="Trajet non trouvé",
+	 *         @OA\JsonContent(
+	 *             @OA\Property(property="message", type="string", example="Trajet non trouvé.")
+	 *         )
+	 *     ),
+	 *     security={
+	 *         {"bearerAuth": {}}
+	 *     }
+	 * )
+	 */
+
+	public function get(string $slug): Response|TrajetResource
+	{
+
+		if (!$trajet = Trajet::query()->firstWhere('slug', $slug)) {
+			return __404();
+		}
+
+		return new TrajetResource($trajet
+			->load('activity', 'vehicle')
+			->load(['reservations' => fn($builder) => $builder->without('trajet')])
+			->load('reservations.appliquant')
+		);
+	}
+
+
+	/**
+	 * Récupération d'un trajet avec son activité
+	 * @param string $slug
+	 * @return Response|TrajetResource
+	 */
+
 	/** Enregistrement d'une proposition de trajet
 	 *
 	 * @param Request $request
@@ -127,53 +179,6 @@ class TrajetApiController extends Controller
 		}
 
 		return new TrajetResource($trajet->load('activity'));
-	}
-
-
-	/**
-	 * Récupération d'un trajet avec son activité
-	 * @param string $slug
-	 * @return Response|TrajetResource
-	 */
-
-	/**
-	 * @OA\Get(
-	 *     path="/api/trajets/{slug}",
-	 *     tags={"Trajet"},
-	 *     summary="Récupérer un trajet avec son activité",
-	 *     description="Cette méthode permet de récupérer les détails d'un trajet, y compris les informations sur l'activité associée et le véhicule utilisé.",
-	 *     @OA\Parameter(
-	 *         name="slug",
-	 *         in="path",
-	 *         required=true,
-	 *         description="Slug du trajet",
-	 *         @OA\Schema(type="string")
-	 *     ),
-	 *     @OA\Response(
-	 *         response=200,
-	 *         description="Détails du trajet récupérés avec succès",
-	 *         @OA\JsonContent(ref="#/components/schemas/TrajetResource")
-	 *     ),
-	 *     @OA\Response(
-	 *         response=404,
-	 *         description="Trajet non trouvé",
-	 *         @OA\JsonContent(
-	 *             @OA\Property(property="message", type="string", example="Trajet non trouvé.")
-	 *         )
-	 *     ),
-	 *     security={
-	 *         {"bearerAuth": {}}
-	 *     }
-	 * )
-	 */
-
-	public function get(string $slug): Response|TrajetResource
-	{
-		if (!$trajet = Trajet::query()->firstWhere('slug', $slug)) {
-			return __404();
-		}
-
-		return new TrajetResource($trajet->load('activity', 'vehicle'));
 	}
 
 	public function update(string $slug): Response|TrajetResource
