@@ -22,13 +22,4 @@ class MessageApiRequest extends ApiRequestDecorator
 			'trajetId' => __("Le trajet"),
 		];
 	}
-
-	public static function passedValidation($request): void
-	{
-		$trip = Trajet::query()->firstWhere('slug', $request->input('trajetId'));
-
-		$request->merge([
-			'trajet' => $trip
-		]);
-	}
 }

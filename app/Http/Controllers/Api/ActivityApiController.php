@@ -95,7 +95,10 @@ class ActivityApiController extends Controller
 			->trajets()
 			->withoutGlobalScope(UserChurchDataOnly::class)
 			->with('initiator')
-//			->whereColumn('places', '>', 'given_places')
+			->with('vehicle')
+			->with('activity')
+			->whereNull('ended_at')
+			->whereColumn('places', '>', 'given_places') // Ne pas afficher les trajets déjà pleins
 			->get()
 		);
 	}

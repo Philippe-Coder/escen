@@ -382,5 +382,8 @@
 	"Lien Facebook de l'activité": "Facebook link of the activity",
 	"Lien Instagram de l'activité": "Instagram link of the activity",
 	"Date et heure de tenu l'activité": "Date and time the activity was held",
-	"Nom de l'activité": "Name of the activity"
+	"Nom de l'activité": "Name of the activity",
+	"Trajet annulé avec succès": "Trip canceled successfully",
+	"Trajet supprimé avec succès": "Trip deleted successfully",
+	"Vous ne pouvez annuler un trajet déjà annulé": "You cannot cancel a trip that has already been canceled"
 }

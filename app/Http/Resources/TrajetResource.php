@@ -69,7 +69,11 @@ class TrajetResource extends JsonResource
 			'activity' => new ActivityResource($this->whenLoaded('activity')),
 			'initiator' => new UserMiniResource($this->whenLoaded('initiator')),
 			'location' => new LocationResource($this->resource->location),
-			'reservations' => TrajetUserResource::collection($this->whenLoaded('reservations'))
+			'reservations' => $this->whenLoaded(
+				'reservations',
+				TrajetUserResource::collection($this->whenLoaded('reservations')),
+				[]
+			)
 		];
 	}
 }

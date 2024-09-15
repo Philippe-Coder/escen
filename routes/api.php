@@ -3,6 +3,7 @@
 use App\Http\Controllers\Api\{ActivityApiController,
 	Auth\ApiPasswordResetController,
 	ChurchApiController,
+	LocationApiController,
 	MessageApiController,
 	TrajetApiController,
 	TrajetUserApiController,
@@ -14,6 +15,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::middleware('set-api-locale')->group(function () {
 	Route::get('churches', ChurchApiController::class);
+	Route::get('locations', LocationApiController::class);
 
 	Route::middleware('guest')->prefix('users')->group(function () {
 		Route::controller(UserApiController::class)->group(function () {
@@ -49,7 +51,8 @@ Route::middleware('set-api-locale')->group(function () {
 				Route::post('', 'store');
 				Route::get('', 'index');
 				Route::get('{slug}', 'get');
-				Route::patch('{slug}', 'update');
+				Route::patch('{slug}/end', 'end');
+				Route::patch('{slug}/cancel', 'cancel');
 				Route::delete('{slug}', 'destroy');
 			});
 

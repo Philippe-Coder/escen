@@ -15,16 +15,14 @@ use App\Http\Controllers\{ActivityController,
 	UserController,
 	VehicleController};
 use App\Models\Activity;
-use App\Notifications\Activities\NewActivityPlannedNotification;
+use App\Notifications\FcmNotification;
 use Illuminate\Support\Facades\Route;
 
 
 Route::get('test', function () {
-	$user = \App\Models\User::query()->firstWhere('email', 'kokou@gmail.com');
-	$user->source = "impact_family";
-	$activity = Activity::query()->first();
+	$user = \App\Models\User::query()->first();
 
-	$user->notify(new NewActivityPlannedNotification($user, $activity));
+	$user->notify(new FcmNotification("Hi", "Comment vas-tu", "Ceci est un test"));
 
 	return "La notification sera envoyée dans quelques minutes";
 });

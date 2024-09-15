@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Attributes\ScopedBy;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\{BelongsTo, BelongsToMany, HasMany};
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
  * @property User $initiator
@@ -18,13 +19,16 @@ use Illuminate\Database\Eloquent\Relations\{BelongsTo, BelongsToMany, HasMany};
  * @property Location $location
  * @property Collection<array-key, Message> $messages
  * @property Collection<array-key, User> $participants
+ * @property Collection<array-key, User> $users
  */
 #[ScopedBy(UserChurchDataOnly::class)]
 class Trajet extends Model
 {
-	use GenerateUniqueSlugTrait;
+	use GenerateUniqueSlugTrait, SoftDeletes;
 
-	protected $guarded = ['id', 'created_at', 'updated_at'];
+	protected $guarded = ['id'];
+
+	public $timestamps = false;
 
 	protected $casts = [
 		'places' => 'integer',
@@ -32,6 +36,8 @@ class Trajet extends Model
 		'departure_time' => 'datetime',
 //		'departure_time' => ApiDateTimeCast::class,
 		'type' => TypeTrajetEnum::class,
+		'created_at' => 'datetime',
+		'updated_at' => 'datetime',
 	];
 
 	protected $with = [

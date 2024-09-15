@@ -242,4 +242,17 @@ return [
 	"fr-new-activity-scheduled" => "<p style='text-align: justify'>Bonjour :fullName, l'activité <b>:activity</b> concernant particulièrement votre :source vient d'être programmée à la date du <b>:date</b>.</p>",
 	"en-new-activity-scheduled" => "<p style='text-align: justify'>Hello :fullName, the activity <b>:activity</b> specifically concerning your :source has just been scheduled for the date of <b>:date</b>.</p>",
 
+
+	/**
+	 * ---------------------------------------------------------SUPPRESSION OU ANNULATION D'UN TRAJET---------------------------------------------------------
+	 */
+
+	"fr-trip-deleting-or-canceling" => "<p>
+	Bonjour :appliquant, :initiator vient <b>d'annuler</b> son trajet <b>:type</b> pour l'activité :activity initialement prévu pour le :date.
+	</p>",
+
+	"en-trip-deleting-or-canceling" => "<p>
+	Hello :applicant, :initiator has just <b>cancelled</b> its journey <b>:type</b> for activity :activity initially planned for :date.
+	</p>",
+
 ];

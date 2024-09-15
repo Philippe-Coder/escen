@@ -4,8 +4,7 @@ namespace App\Http\Requests\Api\Trips;
 
 use App\Decorators\ApiRequestDecorator;
 use App\Enums\TypeTrajetEnum;
-use App\Models\Activity;
-use App\Models\Vehicle;
+use App\Models\{Activity, Vehicle};
 use Illuminate\Validation\Rule;
 
 class TrajetApiRequest extends ApiRequestDecorator
@@ -13,9 +12,9 @@ class TrajetApiRequest extends ApiRequestDecorator
 	public static function rules(): array
 	{
 		return [
-			'departure' => ['required'],
+			'coordinates' => ['required'], // Latitude, longitude
 			'activityId' => ['required', 'exists:' . Activity::class . ',slug'],
-			'departureDate' => ['required'],
+			'departureDate' => ['required', 'date', 'date_format:Y-m-d'],
 			'places' => ['required', 'integer', 'min:1'],
 			'type' => ['required', Rule::enum(TypeTrajetEnum::class)],
 			'vehicleId' => ['required', 'exists:' . Vehicle::class . ',slug'],
@@ -26,7 +25,7 @@ class TrajetApiRequest extends ApiRequestDecorator
 	public static function attributes(): array
 	{
 		return [
-			'departure' => __("Le lieu de départ"),
+			'coordinates' => __("Le lieu de départ"),
 			'departureDate' => __("La date de départ"),
 			'places' => __("Le nombre de place"),
 			'type' => __("Le type de trajet"),

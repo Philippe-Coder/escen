@@ -2,15 +2,12 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Enums\TypeTrajetEnum;
-use App\Enums\VehicleValidationStatutEnum;
+use App\Enums\{DemandeStatutEnum, TypeTrajetEnum, VehicleValidationStatutEnum};
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\Trips\TrajetApiRequest;
 use App\Http\Resources\TrajetResource;
-use App\Models\Location;
-use App\Models\Scopes\UserChurchDataOnly;
-use App\Models\Trajet;
-use App\Models\User;
+use App\Jobs\DeletingOrCancelingTripJob;
+use App\Models\{Location, Scopes\UserChurchDataOnly, Trajet, User};
 use Illuminate\Http\{Request, Resources\Json\AnonymousResourceCollection, Response};
 use Throwable;
 
@@ -24,7 +21,14 @@ class TrajetApiController extends Controller
 		 * @var User $user
 		 */
 		$user = request()->user();
-		return TrajetResource::collection($user->trajets()->withoutGlobalScope(UserChurchDataOnly::class)->orderByDesc('created_at')->get());
+		return TrajetResource::collection(
+			$user->trajets()
+				->with('vehicle')
+				->with('reservations.appliquant')
+				->withoutGlobalScope(UserChurchDataOnly::class)
+				->orderByDesc('created_at')
+				->get()
+		);
 	}
 
 	/**
@@ -112,7 +116,7 @@ class TrajetApiController extends Controller
 		}
 
 		return new TrajetResource($trajet
-			->load('activity', 'vehicle')
+			->load('activity', 'vehicle', 'initiator')
 			->load(['reservations' => fn($builder) => $builder->without('trajet')])
 			->load('reservations.appliquant')
 		);
@@ -160,19 +164,19 @@ class TrajetApiController extends Controller
 
 		try {
 
-			$locationId = Location::firstOrCreate($request->input('address'), $request->input('departure'))->id;
+			$locationId = Location::firstOrCreate($request->input('address'), $request->input('coordinates'))->id;
 
 			$trajet = Trajet::query()->create([
-				'departure' => $request->input('departure'),
+				'location_id' => $locationId,
 				'departure_time' => $time,
 				'places' => $request->input('places'),
-				'given_places' => 0,
 				'type' => $request->enum('type', TypeTrajetEnum::class),
 				'user_id' => auth()->id(),
 				'activity_id' => $request->input('activity')->id,
 				'church_id' => $request->input('activity')->church_id,
 				'vehicle_id' => $request->input('vehicle')->id,
-				'location_id' => $locationId
+				'given_places' => 0,
+				'created_at' => now()
 			]);
 		} catch (Throwable $exception) {
 			return __500($exception->getMessage());
@@ -181,11 +185,15 @@ class TrajetApiController extends Controller
 		return new TrajetResource($trajet->load('activity'));
 	}
 
-	public function update(string $slug): Response|TrajetResource
+	public function end(string $slug): Response|TrajetResource
 	{
 		if (!$trajet = Trajet::query()->firstWhere('slug', $slug)) {
 			return __404();
 		}
+
+		$trajet->update([
+			'ended_at' => now()
+		]);
 
 		return new TrajetResource($trajet->load('activity', 'vehicle'));
 	}
@@ -199,11 +207,38 @@ class TrajetApiController extends Controller
 			return __404();
 		}
 
-		if ($trajet->reservations()->count() > 0) {
-			return __422(__("Cet trajet ne peut pas être supprimé car il est associé à des réservations."));
+		// Si le trajet a déjà des réservations acceptées, on contraint l'utilisateur à annuler la réservation d'abord
+		if ($trajet->reservations()->where('status', '=', DemandeStatutEnum::ACCEPTED)->exists()) {
+			if (!$trajet->getAttribute('updated_at')) {
+				return __422(__("Cet trajet ne peut pas être supprimé s'il n'a été annulé."));
+			}
 		}
 
 		$trajet->delete();
-		return __200();
+		return __200(__("Trajet supprimé avec succès"));
+	}
+
+	public function cancel(string $slug): Response
+	{
+		/**
+		 * @var Trajet $trajet
+		 */
+		if (!$trajet = Trajet::query()->firstWhere('slug', $slug)) {
+			return __404();
+		}
+
+		if ($trajet->getAttribute('updated_at')) {
+			return __422("Vous ne pouvez annuler un trajet déjà annulé");
+		}
+
+		$trajet->reservations()->update(['status' => DemandeStatutEnum::CANCELED]);
+
+		$trajet->update([
+			'updated_at' => now()
+		]);
+
+		DeletingOrCancelingTripJob::dispatch($trajet);
+
+		return __200(__("Trajet annulé avec succès"));
 	}
 }

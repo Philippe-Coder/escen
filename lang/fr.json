@@ -382,5 +382,8 @@
 	"Lien Facebook de l'activité": "Lien Facebook de l'activité",
 	"Lien Instagram de l'activité": "Lien Instagram de l'activité",
 	"Date et heure de tenu l'activité": "Date et heure de tenu l'activité",
-	"Nom de l'activité": "Nom de l'activité "
+	"Nom de l'activité": "Nom de l'activité ",
+	"Trajet annulé avec succès": "Trajet annulé avec succès",
+	"Trajet supprimé avec succès": "Trajet supprimé avec succès",
+	"Vous ne pouvez annuler un trajet déjà annulé": "Vous ne pouvez annuler un trajet déjà annulé"
 }

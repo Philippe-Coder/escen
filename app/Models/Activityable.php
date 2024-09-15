@@ -28,9 +28,9 @@ class Activityable extends Pivot
 		{
 			return $this->morphedByMany(Church::class, 'activityable');
 		}
-
+*/
 		public function activityable(): MorphTo
 		{
 			return $this->morphTo();
-		}*/
+		}
 }
