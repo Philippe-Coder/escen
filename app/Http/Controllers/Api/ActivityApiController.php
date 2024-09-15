@@ -31,7 +31,7 @@ class ActivityApiController extends Controller
 	 *     )
 	 * )
 	 */
-	public function index(): AnonymousResourceCollection|Response
+	public function index(): AnonymousResourceCollection|Response|string
 	{
 		return (ActivityResource::collection(Activity::query()
 			->withoutGlobalScope(UserChurchDataOnly::class)
@@ -39,6 +39,7 @@ class ActivityApiController extends Controller
 			->with('activityables')
 			->without('reservations')
 			->whereDate('date', '>=', today())
+			->whereDate('date', '<=', today()->addMonth())
 			->orderByDesc('date')
 			->get()
 		));

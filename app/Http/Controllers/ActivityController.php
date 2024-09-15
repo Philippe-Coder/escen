@@ -29,8 +29,6 @@ class ActivityController extends Controller
 
 	public function store(ActivityRequest $request): RedirectResponse
 	{
-//		$request->collect(['departments', 'churches', 'impactFamilies'])->dd();
-
 		/**
 		 * @var Activity $activity
 		 */

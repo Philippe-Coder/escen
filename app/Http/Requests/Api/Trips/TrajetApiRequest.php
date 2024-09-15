@@ -12,13 +12,13 @@ class TrajetApiRequest extends ApiRequestDecorator
 	public static function rules(): array
 	{
 		return [
-			'coordinates' => ['required'], // Latitude, longitude
+//			'coordinates' => ['required'],
 			'activityId' => ['required', 'exists:' . Activity::class . ',slug'],
-			'departureDate' => ['required', 'date', 'date_format:Y-m-d'],
+			'departureDate' => ['required', 'date'],
 			'places' => ['required', 'integer', 'min:1'],
 			'type' => ['required', Rule::enum(TypeTrajetEnum::class)],
 			'vehicleId' => ['required', 'exists:' . Vehicle::class . ',slug'],
-			'address' => ['required'],
+//			'address' => ['required'],
 		];
 	}
 

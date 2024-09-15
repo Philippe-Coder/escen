@@ -38,7 +38,10 @@ class   ActivityResource extends JsonResource
 			'reservations' => TrajetUserResource::collection($this->whenLoaded('reservations')), // Vérifier pourquoi ça marche sans le tableau vide comme valeur par défaut
 			'reservationsCount' => $this->whenCounted('reservations_count'),
 			'specialImpactFamily' => $this->resource->impactFamilies()->where('impact_families.id', $request->user()->department_id)->exists(),
-			'specialDepartment' => $this->resource->departments()->where('departments.id', $request->user()->department_id)->exists()
+			'specialDepartment' => $this->resource->departments()->where('departments.id', $request->user()->department_id)->exists(),
+			'youtubeLink' => $this->whenNotNull($this->resource->youtube, ""),
+			'instagramLink' => $this->whenNotNull($this->resource->instagram, ""),
+			'facebookLink' => $this->whenNotNull($this->resource->facebook, ""),
 		];
 	}
 }

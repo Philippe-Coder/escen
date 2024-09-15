@@ -73,7 +73,8 @@ class TrajetResource extends JsonResource
 				'reservations',
 				TrajetUserResource::collection($this->whenLoaded('reservations')),
 				[]
-			)
+			),
+			'endedAt' => !is_null($this->resource->ended_at) ? formatDatetimeBasedOnLocale($this->resource->ended_at) : "",
 		];
 	}
 }

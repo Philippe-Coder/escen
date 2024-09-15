@@ -26,7 +26,7 @@ class MessageApiController extends Controller
 		if (!$trajet = Trajet::query()->firstWhere('slug', $slug)) {
 			return __404();
 		}
-
+		dd(request()->query('limite'));
 		return MessageResource::collection($trajet
 			->messages()
 			->orderByDesc('created_at')
