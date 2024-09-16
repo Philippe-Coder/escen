@@ -88,7 +88,7 @@ class TrajetUserApiController extends Controller
 			->where('trajet_id', $request->input('trajet')->id)
 			->where('status', DemandeStatutEnum::PENDING->value)
 			->exists()) {
-			return __404(__('Vous avez déjà fait une demande de réservation pour ce trajet.'));
+			return __422(__('Vous avez déjà fait une demande de réservation pour ce trajet.'));
 		}
 
 		try {
@@ -106,8 +106,10 @@ class TrajetUserApiController extends Controller
 			($initiator = $request->get('trajet')->initiator)
 				->notify(new TripIntegrationRequestNotification(
 					$initiator->getFullName(),
+					$request->input('places'),
 					$request->user()->getFullName(),
 					$request->get('trajet')->activity,
+					$request->get('trajet')->type,
 					$initiator->locale
 				));
 
@@ -173,7 +175,7 @@ class TrajetUserApiController extends Controller
 		 * @var TrajetUser $reservation
 		 */
 		if (!$reservation = TrajetUser::query()->firstWhere('slug', $slug)) {
-			return __404();
+			return __404(__("La demande de réservation que vous souhaitez manipuler n'existe pas"));
 		}
 
 		if (($validator = TrajetUserApiUpdateRequest::validate())->fails()) {
@@ -219,7 +221,7 @@ class TrajetUserApiController extends Controller
 						$trajet->getAttribute('departure_time'),
 						$request->user()->getFullName(),
 						$appliquant->locale,
-						$reason->toString(),
+						$reason?->toString(),
 					)
 				);
 

@@ -45,7 +45,7 @@ class TripIntegrationValidationNotification extends FcmNotification
 			->replace(':appliquant', $this->appliquant)
 			->replace(':type', $this->type->translated($locale))
 			->replace(':activity', $this->activity)
-			->replace(':date', formatDateBasedOnLocale($this->date))
+			->replace(':date', formatDatetimeBasedOnLocale($this->date))
 			->replace(':status', $this->status->translated($locale))
 			->replace(':giver', $this->giver);
 

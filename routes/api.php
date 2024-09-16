@@ -81,8 +81,9 @@ Route::middleware('set-api-locale')->group(function () {
 			});
 
 			Route::controller(MessageApiController::class)->prefix('messages')->group(function () {
-				Route::get('{slug}', 'index');
+				Route::get('{slug}/load', 'index');
 				Route::post('', 'store');
+				Route::get('my-boxes', 'myBoxes');
 			});
 		});
 	});

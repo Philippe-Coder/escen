@@ -336,6 +336,7 @@ class UserApiController extends Controller
 		$tokenId = Str::between(request()->header('Authorization'), ' ', '|');
 
 		$user->tokens()->find($tokenId)->delete();
+		$user->update(['device_token' => null]); // TODO Dynamiser la suppression des device_token comme pour les auth tokens
 		return __200();
 	}
 

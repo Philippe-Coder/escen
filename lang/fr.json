@@ -385,5 +385,6 @@
 	"Nom de l'activité": "Nom de l'activité ",
 	"Trajet annulé avec succès": "Trajet annulé avec succès",
 	"Trajet supprimé avec succès": "Trajet supprimé avec succès",
-	"Vous ne pouvez annuler un trajet déjà annulé": "Vous ne pouvez annuler un trajet déjà annulé"
+	"Vous ne pouvez annuler un trajet déjà annulé": "Vous ne pouvez annuler un trajet déjà annulé",
+	"La demande de réservation que vous souhaitez manipuler n'existe pas": "La demande de réservation que vous souhaitez manipuler n'existe pas"
 }

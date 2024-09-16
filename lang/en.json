@@ -385,5 +385,6 @@
 	"Nom de l'activité": "Name of the activity",
 	"Trajet annulé avec succès": "Trip canceled successfully",
 	"Trajet supprimé avec succès": "Trip deleted successfully",
-	"Vous ne pouvez annuler un trajet déjà annulé": "You cannot cancel a trip that has already been canceled"
+	"Vous ne pouvez annuler un trajet déjà annulé": "You cannot cancel a trip that has already been canceled",
+	"La demande de réservation que vous souhaitez manipuler n'existe pas": "The reservation request you wish to handle does not exist"
 }

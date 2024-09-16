@@ -4,6 +4,7 @@ namespace App\Http\Requests\Api\Trips;
 
 use App\Decorators\ApiRequestDecorator;
 use App\Models\Trajet;
+use Illuminate\Http\Request;
 
 class MessageApiRequest extends ApiRequestDecorator
 {

@@ -3,6 +3,7 @@
 namespace App\Notifications\Trips;
 
 use App\Enums\LocaleEnum;
+use App\Enums\TypeTrajetEnum;
 use App\Models\Activity;
 use App\Notifications\FcmNotification;
 
@@ -14,13 +15,15 @@ use App\Notifications\FcmNotification;
 class TripIntegrationRequestNotification extends FcmNotification
 {
 	public function __construct(
-		private readonly string     $giver,
-		private readonly string     $appliquant,
-		private readonly Activity   $activity,
-		private readonly LocaleEnum $giverLocale
+		private readonly string         $giver,
+		private readonly string         $places,
+		private readonly string         $appliquant,
+		private readonly Activity       $activity,
+		private readonly TypeTrajetEnum $type,
+		private readonly LocaleEnum     $giverLocale
 	)
 	{
-		$this->locale = $giverLocale->camelLowerName();
+		$this->locale = $this->giverLocale->camelLowerName();
 
 		parent::__construct(
 			__("Demande de réservation", locale: $this->locale),
@@ -33,8 +36,9 @@ class TripIntegrationRequestNotification extends FcmNotification
 	{
 		return getSentence("reservation-asking-message", $giverLocale)
 			->replace(':giver', $this->giver)
+			->replace(':places', $this->places)
 			->replace(':appliquant', $this->appliquant)
-			->replace(':type', $this->activity->getAttribute('type')->translated())
+			->replace(':type', $this->type->translated())
 			->replace(':activity', $this->activity->getAttribute('name'))
 			->replace(':date', formatDatetimeBasedOnLocale($this->activity->getAttribute('date'), join: true))
 			->replace(':url', route('activities.show', $this->activity));
