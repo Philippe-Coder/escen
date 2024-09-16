@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Enums\DemandeStatutEnum;
 use App\Traits\Routing\GenerateUniqueSlugTrait;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\Pivot;
 
 /**
@@ -39,18 +40,23 @@ class TrajetUser extends Pivot
 		return $this->user();
 	}
 
-	public function trajet(): BelongsTo
-	{
-		return $this->belongsTo(Trajet::class);
-	}
-
 	public function user(): BelongsTo
 	{
 		return $this->belongsTo(User::class, 'user_id');
 	}
 
+	public function trajet(): BelongsTo
+	{
+		return $this->belongsTo(Trajet::class);
+	}
+
 	public function getGiver(): null|User
 	{
 		return $this->trajet->initiator;
+	}
+
+	public function boxUser(): HasOne
+	{
+		return $this->hasOne(BoxUser::class);
 	}
 }

@@ -128,6 +128,9 @@ class ActivityApiController extends Controller
 			->whereHas('trajets', function ($builder) {
 				return $builder->where('user_id', auth()->id());
 			})
+			->whereHas('trajets.reservations', function ($builder) {
+				return $builder->where('status', DemandeStatutEnum::PENDING);
+			})
 			->with(['reservations' => ['appliquant']])
 			->with('reservations', $callback)
 			->with('church')

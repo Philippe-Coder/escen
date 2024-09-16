@@ -17,20 +17,20 @@ class FcmChannel
 	/**
 	 * @throws Exception
 	 */
-	public function send(User $user, FcmNotification $notification): void
+	public function send($notifiable, FcmNotification $notification): void
 	{
-		$this->sendNotification($notification->basicData(), $user->getAttribute('device_token'));
-		$this->storeToDatabase($user, $notification);
+		$this->sendNotification($notification->basicData(), $notifiable->getAttribute('device_token'));
+		$this->storeToDatabase($notifiable, $notification);
 	}
 
-	private function storeToDatabase(User $user, FcmNotification $notification): Builder|Model|DatabaseNotification
+	private function storeToDatabase(User $notifiable, FcmNotification $notification): Builder|Model|DatabaseNotification
 	{
 		return DatabaseNotification::query()->create(
 			[
 				'id' => $notification->id,
 				'type' => $notification::class,
-				'notifiable_type' => User::class,
-				'notifiable_id' => $user->getAttribute('id'),
+				'notifiable_type' => $notifiable::class,
+				'notifiable_id' => $notifiable->getAttribute('id'),
 				'read_at' => null,
 				'data' => $notification->toDatabase($notification),
 			]

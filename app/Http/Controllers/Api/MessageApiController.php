@@ -5,9 +5,8 @@ namespace App\Http\Controllers\Api;
 use App\Enums\DemandeStatutEnum;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\Trips\MessageApiRequest;
-use App\Http\Resources\MessageResource;
-use App\Http\Resources\TrajetResource;
-use App\Models\{Message, Trajet, User};
+use App\Http\Resources\{MessageResource, TrajetResource};
+use App\Models\{Box, BoxUser, Message, Trajet, User};
 use App\Notifications\Messages\NewMessageNotification;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\{Request, Response};
@@ -45,16 +44,21 @@ class MessageApiController extends Controller
 			return __422($validator->errors()->first());
 
 		/**
-		 * @var Trajet $trajet
+		 * @var Box $box
 		 */
-		$trajet = Trajet::query()->firstWhere('slug', $request->input('trajetId'));
+		$box = $request->get('box');
 
-		$targets = $trajet->users()
+		$targets = $box->trajet->users()
 			->whereNot('users.id', ($user = $request->user())->id)
 			->wherePivot('status', DemandeStatutEnum::ACCEPTED)
-			->get();
+			->get(['device_token']);
 
-		$targets->add($trajet->initiator);
+		$trajet = $box->trajet;
+
+		if ($trajet->initiator->getAttribute('id') !== auth()->id())
+			$targets->add($trajet->initiator);
+
+		BoxUser::setUnreadMessageCountForList($box->getAttribute('uuid'));
 
 		Notification::send($targets, new NewMessageNotification(
 			$trajet->activity->getAttribute('name'),
@@ -62,10 +66,12 @@ class MessageApiController extends Controller
 			$request->input('content')
 		));
 
+
 		return new MessageResource(Message::query()->create([
-			'user_id' => auth()->id(),
-			'trajet_id' => $trajet->getAttribute('id'),
 			'content' => $request->input('content'),
+			'user_id' => auth()->id(),
+			'created_at' => now(),
+			'box_uuid' => $box->getAttribute('uuid'),
 		]));
 	}
 

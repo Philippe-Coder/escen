@@ -263,6 +263,7 @@ class VehicleApiController extends Controller
 		if (!$vehicle = Vehicle::query()->firstWhere('slug', $slug)) {
 			return __404();
 		}
+
 		if ($vehicle->trajets->isNotEmpty())
 			return __422(getSentence('non-deletable-resource'));
 

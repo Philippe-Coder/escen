@@ -9,7 +9,7 @@ use App\Traits\Routing\GenerateUniqueSlugTrait;
 use Illuminate\Database\Eloquent\Attributes\ScopedBy;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\{BelongsTo, BelongsToMany, HasMany};
+use Illuminate\Database\Eloquent\Relations\{BelongsTo, BelongsToMany, HasMany, HasOne};
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
@@ -17,6 +17,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property Activity $activity
  * @property TypeTrajetEnum $type
  * @property Location $location
+ * @property Box $box
  * @property Collection<array-key, Message> $messages
  * @property Collection<array-key, User> $participants
  * @property Collection<array-key, User> $users
@@ -26,10 +27,8 @@ class Trajet extends Model
 {
 	use GenerateUniqueSlugTrait, SoftDeletes;
 
-	protected $guarded = ['id'];
-
 	public $timestamps = false;
-
+	protected $guarded = ['id'];
 	protected $casts = [
 		'places' => 'integer',
 		'given_places' => 'integer',
@@ -97,5 +96,10 @@ class Trajet extends Model
 	public function getLongitude(): float
 	{
 		return str($this->getAttribute('departure'))->after(',')->toFloat();
+	}
+
+	public function box(): HasOne
+	{
+		return $this->hasOne(Box::class);
 	}
 }

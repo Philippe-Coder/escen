@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\{ActivityApiController,
 	Auth\ApiPasswordResetController,
+	BoxUserApiController,
 	ChurchApiController,
 	LocationApiController,
 	MessageApiController,
@@ -81,9 +82,13 @@ Route::middleware('set-api-locale')->group(function () {
 			});
 
 			Route::controller(MessageApiController::class)->prefix('messages')->group(function () {
-				Route::get('{slug}/load', 'index');
 				Route::post('', 'store');
-				Route::get('my-boxes', 'myBoxes');
+			});
+
+			Route::controller(BoxUserApiController::class)->prefix('my-boxes')->group(function () {
+				Route::get('', 'index');
+				Route::get('{slug}', 'get');
+				Route::patch('{slug}', 'markAsRead');
 			});
 		});
 	});

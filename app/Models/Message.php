@@ -2,28 +2,42 @@
 
 namespace App\Models;
 
-use App\Traits\Routing\GenerateUniqueSlugTrait;
-use Illuminate\Database\Eloquent\Relations\{BelongsTo, Pivot};
+use Illuminate\Database\Eloquent\Concerns\HasUuids;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\{BelongsTo};
 
 /**
  * @property User $author
  * @property Trajet $trajet
  */
-class Message extends Pivot
+class Message extends Model
 {
-	use GenerateUniqueSlugTrait;
+	use HasUuids;
 
-	protected $guarded = ['id', 'created_at', 'updated_at', 'slug'];
+	public $timestamps = false;
 
-	protected $with = ['author:phone,firstname,lastname'];
+	protected $keyType = "string";
+
+	protected $primaryKey = "uuid";
+
+	protected $guarded = false;
+
+	protected $with = ['author' => [
+		'profilePictureInstance',
+		'church'
+	]];
+
+	protected $casts = [
+		'created_at' => 'datetime'
+	];
 
 	public function author(): BelongsTo
 	{
-		return $this->belongsTo(User::class);
+		return $this->belongsTo(User::class, 'user_id');
 	}
 
-	public function trajet(): BelongsTo
+	public function box(): BelongsTo
 	{
-		return $this->belongsTo(Trajet::class);
+		return $this->belongsTo(Box::class);
 	}
 }

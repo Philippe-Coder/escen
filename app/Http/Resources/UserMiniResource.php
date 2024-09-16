@@ -31,7 +31,6 @@ class UserMiniResource extends JsonResource
 
 	public function toArray(Request $request): array
 	{
-		// dump($this->resource->reservations);
 		return [
 			'slug' => $this->resource->slug,
 			'lastName' => $this->resource->lastname,

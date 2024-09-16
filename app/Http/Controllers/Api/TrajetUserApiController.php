@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\Trips\TrajetUserApiRequest;
 use App\Http\Requests\Api\Trips\TrajetUserApiUpdateRequest;
 use App\Http\Resources\TrajetUserResource;
+use App\Models\Box;
 use App\Models\TrajetUser;
 use App\Notifications\Trips\{ReservationCanceledNotification,
 	TripIntegrationRequestNotification,
@@ -142,7 +143,7 @@ class TrajetUserApiController extends Controller
 
 			// Augmenter le nombre de places disponibles avec le nombre de places demandées
 			if ($reservation->getAttribute("status") === DemandeStatutEnum::ACCEPTED) {
-				$newData['given_places'] = $trajet->getAttribute('given_places') + $reservation->getAttribute('asked_places');
+				$newData['given_places'] = $trajet->getAttribute('given_places') - $reservation->getAttribute('asked_places');
 			}
 
 			// Notification de l'initiateur du trajet
@@ -197,10 +198,19 @@ class TrajetUserApiController extends Controller
 					return __422(__("Il n'y a plus assez de places disponibles pour cette réservation."));
 				} else {
 					$reason = null;
-					if (!$trajet->getAttribute('has_chat'))
-						$trajet->update(['has_chat' => true]);
 
-					$trajet->update(['given_places' => $trajet->getAttribute('given_places') - $reservation->getAttribute('asked_places')]);
+					/**
+					 * @var Box $box
+					 */
+					$box = Box::query()->firstOrCreate(['trajet_id' => $trajet->getAttribute('id')]);
+
+					$box->boxUsers()->create([
+						'user_id' => auth()->id(),
+						'trajet_user_id' => $reservation->getAttribute('id'),
+						'activity_id' => $trajet->activity->getAttribute('id'),
+					]);
+
+					$trajet->update(['given_places' => $trajet->getAttribute('given_places') + $reservation->getAttribute('asked_places')]);
 				}
 			}
 

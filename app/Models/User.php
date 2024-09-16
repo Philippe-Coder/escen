@@ -11,7 +11,7 @@ use Illuminate\Contracts\Auth\CanResetPassword;
 use Illuminate\Database\Eloquent\Attributes\ScopedBy;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\{BelongsTo, HasMany, MorphMany};
+use Illuminate\Database\Eloquent\Relations\{BelongsTo, HasMany, MorphMany, MorphOne};
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\DatabaseNotificationCollection;
 use Illuminate\Notifications\Notifiable;
@@ -135,7 +135,12 @@ class User extends Authenticatable implements CanResetPassword
 
 	public function getProfilePictureInstance(): null|Model
 	{
-		return $this->images()->firstWhere('type', TypeImageEnum::IMAGE);
+		return $this->profilePictureInstance()->first();
+	}
+
+	public function profilePictureInstance(): MorphOne
+	{
+		return $this->morphOne(Image::class, 'imageable')->where('type', TypeImageEnum::IMAGE);
 	}
 
 	public function setDefaultProfilePicture(): self

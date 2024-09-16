@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources;
 
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -11,11 +12,23 @@ class MessageResource extends JsonResource
 	public function toArray(Request $request): array
 	{
 		return [
-			'slug' => $this->resource->slug,
+			'slug' => $this->resource->uuid,
 			'content' => $this->resource->content,
-			'createdAt' => formatDatetimeBasedOnLocale($this->resource->created_at),
+			'createdAt' => $this->formatDateBasedOnInterval($this->resource->created_at),
 			'author' => new UserMiniResource($this->resource->author),
 			'isMine' => $this->resource->user_id === auth()->id()
 		];
+	}
+
+	private function formatDateBasedOnInterval(Carbon $dateTime): string
+	{
+		if ($dateTime->isToday())
+			$string = formatTimeBasedOnLocale($dateTime);
+		elseif ($dateTime->isYesterday())
+			$string = __("Hier");
+		else
+			$string = formatDateBasedOnLocale($dateTime);
+
+		return $string;
 	}
 }
