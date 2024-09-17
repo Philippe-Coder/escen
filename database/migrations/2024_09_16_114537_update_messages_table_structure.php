@@ -1,6 +1,6 @@
 <?php
 
-use App\Models\Box;
+use App\Models\{Box, User};
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -9,21 +9,18 @@ return new class extends Migration {
 
 	public function up(): void
 	{
-		Schema::table('messages', function (Blueprint $table) {
-			$table->dropColumn('trajet_id', 'slug', 'updated_at', 'id');
+		Schema::dropIfExists('messages');
+
+		Schema::create('messages', function (Blueprint $table) {
 			$table->uuid()->primary();
+			$table->string('content');
+			$table->timestamp('created_at');
+			$table->foreignIdFor(User::class);
 			$table->foreignIdFor(Box::class);
 		});
 	}
 
 	public function down(): void
 	{
-		Schema::table('messages', function (Blueprint $table) {
-			$table->dropColumn('uuid', 'box_uuid');
-			$table->timestamp('updated_at')->nullable();
-			$table->integer('trajet_id');
-			$table->id();
-			$table->string('slug');
-		});
 	}
 };
