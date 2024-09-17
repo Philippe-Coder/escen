@@ -81,9 +81,7 @@ Route::middleware('set-api-locale')->group(function () {
 				Route::get('can-update-profile', 'getCanUpdateProfile');
 			});
 
-			Route::controller(MessageApiController::class)->prefix('messages')->group(function () {
-				Route::post('', 'store');
-			});
+			Route::post('messages', MessageApiController::class);
 
 			Route::controller(BoxUserApiController::class)->prefix('my-boxes')->group(function () {
 				Route::get('', 'index');

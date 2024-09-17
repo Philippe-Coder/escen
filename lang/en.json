@@ -389,5 +389,6 @@
 	"La demande de réservation que vous souhaitez manipuler n'existe pas": "The reservation request you wish to handle does not exist",
 	"La discussion": "The discussion",
 	"Demande de réservation": "Reservation request",
-	"Le contenu du message": "The content of the message"
+	"Le contenu du message": "The content of the message",
+	"Un nouveau message de: ": "A new message from: "
 }

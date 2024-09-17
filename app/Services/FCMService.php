@@ -5,8 +5,8 @@ namespace App\Services;
 use App\Notifications\FcmNotificationBasicData;
 use Google\Client as GoogleClient;
 use Google\Exception;
-use Illuminate\Support\Facades\{Http, Storage};
 use Illuminate\Http\Client\PendingRequest;
+use Illuminate\Support\Facades\{Http, Storage};
 
 class FCMService
 {
@@ -15,7 +15,6 @@ class FCMService
 	 */
 	public static function sendNotification(FcmNotificationBasicData $fcmNotificationBasicData, iterable|string $tokens): void
 	{
-
 		$access_token = self::initGoogleClient()->getAccessToken()['access_token'];
 
 		$tokens = is_iterable($tokens) ? $tokens : [$tokens];
@@ -55,13 +54,11 @@ class FCMService
 					"title" => $basicData->title,
 					"body" => $basicData->body,
 				],
-				"data" => [
-					"content1" => "Ceci est une donnée de test",
-				]
+				"data" => $basicData->data
 			]
 		];
-
 		$response = $request->post(env('FIREBASE_API_URL'), $data);
+//		dd($response->body());
 		$response->body();
 	}
 }

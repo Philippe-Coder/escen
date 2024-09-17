@@ -38,7 +38,6 @@ class BoxUserApiController extends Controller
 		return new BoxUserResource($boxUser->load([
 			'messages' => fn(HasManyThrough $builder) => $builder
 				->orderByDesc('created_at')
-//				->paginate(20)
 		]));
 	}
 

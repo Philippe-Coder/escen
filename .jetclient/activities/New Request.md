@@ -1,7 +1,7 @@
 ```toml
 name = 'New Request'
-method = 'POST'
-url = 'https://bad6-102-64-148-10.ngrok-free.app/api/messages'
+method = 'GET'
+url = 'https://91ed-102-64-148-10.ngrok-free.app/api/my-boxes/9d06a55f-e86f-4389-b42a-6061b56b3293'
 sortWeight = 1000000
 id = 'c820f5c4-1512-40a2-b7cd-9d0e867c4913'
 
