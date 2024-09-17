@@ -35,19 +35,23 @@ class MessageApiController extends Controller
 
 		BoxUser::setUnreadMessageCountForList($box->getAttribute('uuid'));
 
-		SendNewMessageJob::dispatch(
-			$targets,
-			$user->getFullName(),
-			$request->str('content')->limit(25),
-			$trajet->activity->getAttribute('name'),
-			$request->input('boxUserId'),
-		);
-
-		return new MessageResource(Message::query()->create([
+		$message = Message::query()->create([
 			'content' => $request->input('content'),
 			'user_id' => auth()->id(),
 			'created_at' => now(),
 			'box_uuid' => $box->getAttribute('uuid'),
-		]));
+		]);
+
+		SendNewMessageJob::dispatch(
+			$targets,
+			$user->getFullName(),
+//			$request->input('content'),
+			$resource = new MessageResource($message),
+			$trajet->activity->getAttribute('name'),
+			$request->input('boxUserId'),
+		);
+
+//			$resource = new MessageResource($message);
+		return $resource;
 	}
 }

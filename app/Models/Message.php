@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Relations\{BelongsTo};
 /**
  * @property User $author
  * @property Trajet $trajet
+ * @property string $content
  */
 class Message extends Model
 {

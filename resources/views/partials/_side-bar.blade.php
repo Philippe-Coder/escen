@@ -15,7 +15,7 @@
 					<div class="d-flex align-items-center">
 						<div class="flex-shrink-0">
 							<span class="avtar bg-primary text-white rounded-circle img-fluid wid-70 mb-2">
-									{{ ($fullName = str($authenticatedUser->getFullName()))->ucfirst()->charAt(0) . $fullName->after(' ')->charAt(0) }}
+									{{ getFirstCharacters($fullName = $authenticatedUser->getFullName()) }}
 							</span>
 						</div>
 						<div class="flex-grow-1 ms-3 me-2">
@@ -190,6 +190,24 @@
 																	 href="{{ route('stars.index') }}">{{ __('Lister') }}</a></li>
 						<li class="pc-item"><a class="pc-link"
 																	 href="{{ route('stars.create') }}">{{ __('Ajouter') }}</a></li>
+					</ul>
+				</li>
+
+
+				{{--	Titres	--}}
+				<li class="pc-item pc-hasmenu">
+					<a href="#!" class="pc-link">
+						<span class="pc-micon">
+							<svg class="pc-icon">
+									<use xlink:href="#custom-document"></use>
+							</svg>
+						</span>
+						<span class="pc-mtext">{{ __('Titres') }}</span>
+						<span class="pc-arrow"><i data-feather="chevron-right"></i></span>
+					</a>
+					<ul class="pc-submenu">
+						<li class="pc-item"><a class="pc-link" href="{{ route('titles.index') }}">{{ __('Lister') }}</a></li>
+						<li class="pc-item"><a class="pc-link" href="{{ route('titles.create') }}">{{ __('Ajouter') }}</a></li>
 					</ul>
 				</li>
 

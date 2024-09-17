@@ -11,6 +11,7 @@ use App\Http\Controllers\{ActivityController,
 	ProfileController,
 	ProgramController,
 	SetLocaleController,
+	TitleController,
 	TrajetController,
 	UserController,
 	VehicleController};
@@ -72,6 +73,8 @@ Route::middleware('set-locale')->group(function () {
 		Route::resource('departements', DepartmentController::class)
 			->parameter('departements', 'department')
 			->names('departments');
+
+		Route::resource('titles', TitleController::class);
 
 		Route::resource('stars', AdminController::class);
 

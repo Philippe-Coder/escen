@@ -11,7 +11,7 @@ class MessageApiRequest extends ApiRequestDecorator
 	public static function rules(): array
 	{
 		return [
-			'content' => ['required'],
+			'content' => ['required', 'string', 'max:255'],
 			'boxUserId' => ['required', 'exists:' . BoxUser::class . ',uuid']
 		];
 	}
