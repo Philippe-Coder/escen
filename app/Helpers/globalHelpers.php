@@ -3,12 +3,34 @@
 
 use App\Enums\LocaleEnum;
 use Carbon\Carbon;
+use Illuminate\Support\Stringable;
 
 if (!function_exists('getSentence')) {
-	function getSentence(string $key, ?LocaleEnum $locale = null): null|string|\Illuminate\Support\Stringable
+	function getSentence(string $key, ?LocaleEnum $locale = null): null|string|Stringable
 	{
 		if (!$locale) $locale = getApiUserLocale();
 		return str(config('sentences.' . $locale->camelLowerName() . '-' . $key));
+	}
+}
+
+if (!function_exists('getApiSentence')) {
+	function getApiSentence(string $key, ?LocaleEnum $locale = null): null|string|Stringable
+	{
+		($sentence = getSentence($key, $locale));
+
+		if (is_null($sentence)) {
+			return null;
+		}
+
+		if (!$sentence->startsWith('<p>')) {
+			$sentence = str('<p>' . $sentence);
+		}
+
+		if (!$sentence->endsWith('</p>')) {
+			str($sentence .= '</p>');
+		}
+
+		return $sentence;
 	}
 }
 
@@ -74,10 +96,11 @@ if (!function_exists('formatTimeBasedOnLocale')) {
 }
 
 if (!function_exists('getFirstCharacters')) {
-	function getFirstCharacters(string $string): string {
+	function getFirstCharacters(string $string): string
+	{
 		$str = str($string)
-			->replace('_',' ')
-			->replace('\'',' ')
+			->replace('_', ' ')
+			->replace('\'', ' ')
 			->explode(' ')
 			->take(2)
 			->map(fn($string) => str($string)->upper()->take(1));

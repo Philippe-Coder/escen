@@ -2,7 +2,7 @@
 
 namespace App\Notifications\Trips;
 
-use App\Enums\{LocaleEnum};
+use App\Enums\LocaleEnum;
 use App\Models\Trajet;
 use App\Notifications\FcmNotification;
 
@@ -32,7 +32,7 @@ class TripDeletedOrCanceledNotification extends FcmNotification
 	{
 		app()->setLocale($this->locale);
 
-		return getSentence('trip-deleting-or-canceling', $locale)
+		return getApiSentence('trip-deleting-or-canceling', $locale)
 			->replace(':appliquant', $this->appliquant)
 			->replace(':initiator', $this->trajet->initiator->getFullName())
 			->replace(':type', $this->trajet->type->translated($locale))

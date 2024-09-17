@@ -12,8 +12,8 @@ class AccountVerificationSuspendedNotification extends FcmNotification
 
 		parent::__construct(
 			__("Validation d'identité suspendue", locale: $this->locale),
-			config("sentences.{$this->locale}-account-suspended-notification-title"),
-			config("sentences.{$this->locale}-account-suspended-notification-content"),
+			getApiSentence("account-suspended-notification-title"),
+			getApiSentence("account-suspended-notification-content"),
 		);
 	}
 }

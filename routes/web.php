@@ -14,17 +14,18 @@ use App\Http\Controllers\{ActivityController,
 	TrajetController,
 	UserController,
 	VehicleController};
-use App\Models\Activity;
+use App\Models\User;
 use App\Notifications\FcmNotification;
 use Illuminate\Support\Facades\Route;
 
 
 Route::get('test', function () {
-	$user = \App\Models\User::query()->first();
+	/**
+	 * @var User $user
+	 */
+	$user = User::query()->first();
 
 	$user->notify(new FcmNotification("Hi", "Comment vas-tu", "Ceci est un test"));
-
-	return "La notification sera envoyée dans quelques minutes";
 });
 
 Route::get('', fn() => to_route('login'));

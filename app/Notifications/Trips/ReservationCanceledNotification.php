@@ -35,7 +35,7 @@ class ReservationCanceledNotification extends FcmNotification
 	{
 		app()->setLocale($this->locale);
 
-		return getSentence('canceling-reservation-message-content', $locale)
+		return getApiSentence('canceling-reservation-message-content', $locale)
 			->replace(':initiator', $this->initiator)
 			->replace(':appliquant', $this->appliquant)
 			->replace(':retired', __($this->appliquantGender === GenderEnum::MALE ? "retiré" : "retirée", locale: $this->locale))

@@ -34,7 +34,7 @@ class TripIntegrationRequestNotification extends FcmNotification
 
 	private function getContent(LocaleEnum $giverLocale): string
 	{
-		return getSentence("reservation-asking-message", $giverLocale)
+		return getApiSentence("reservation-asking-message", $giverLocale)
 			->replace(':giver', $this->giver)
 			->replace(':places', $this->places)
 			->replace(':appliquant', $this->appliquant)

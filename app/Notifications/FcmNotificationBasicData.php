@@ -4,8 +4,16 @@ namespace App\Notifications;
 
 class FcmNotificationBasicData
 {
-  public function __construct(
-    public string $title,
-    public string $body,
-  ) {}
+	/**
+	 * @param string $title
+	 * @param string $body
+	 * @param array|null $data
+	 */
+	final public function __construct(
+		public string $title,
+		public string $body,
+		public ?array $data = null
+	)
+	{
+	}
 }

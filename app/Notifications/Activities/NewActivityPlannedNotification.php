@@ -3,8 +3,7 @@
 namespace App\Notifications\Activities;
 
 use App\Jobs\NotifyConcernedPeopleJob;
-use App\Models\Activity;
-use App\Models\User;
+use App\Models\{Activity, User};
 use App\Notifications\FcmNotification;
 
 class NewActivityPlannedNotification extends FcmNotification
@@ -25,7 +24,7 @@ class NewActivityPlannedNotification extends FcmNotification
 
 	private function getContent(): string
 	{
-		return getSentence('new-activity-scheduled', $this->user->locale)
+		return getApiSentence('new-activity-scheduled', $this->user->locale)
 			->replace(':fullName', $this->user->getFullName())
 			->replace(':source', $this->getSource())
 			->replace(':activity', $this->activity->getAttribute('name'))

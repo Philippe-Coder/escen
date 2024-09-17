@@ -54,6 +54,9 @@ class FCMService
 				"notification" => [
 					"title" => $basicData->title,
 					"body" => $basicData->body,
+				],
+				"data" => [
+					"content1" => "Ceci est une donnée de test",
 				]
 			]
 		];

@@ -34,7 +34,7 @@ class NewAccountToValidateNotification extends Notification
 
 	private function generateContent(): string
 	{
-		return getSentence('new-account-to-validate', LocaleEnum::tryFromAppLocale(app()->getLocale()))
+		return getApiSentence('new-account-to-validate', LocaleEnum::tryFromAppLocale(app()->getLocale()))
 			->replace(':fullName', $this->fullName);
 	}
 }

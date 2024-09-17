@@ -41,7 +41,7 @@ class TripIntegrationValidationNotification extends FcmNotification
 	private function getContent(LocaleEnum $locale): string
 	{
 		app()->setLocale($locale->camelLowerName());
-		$content = getSentence('reservation-confirm-message', $locale)
+		$content = getApiSentence('reservation-confirm-message', $locale)
 			->replace(':appliquant', $this->appliquant)
 			->replace(':type', $this->type->translated($locale))
 			->replace(':activity', $this->activity)
@@ -50,7 +50,7 @@ class TripIntegrationValidationNotification extends FcmNotification
 			->replace(':giver', $this->giver);
 
 		if ($this->reason) {
-			$content .= getSentence("reservation-rejection-reason", $locale)
+			$content .= getApiSentence("reservation-rejection-reason", $locale)
 				->replace(':reason', $this->reason);
 		}
 

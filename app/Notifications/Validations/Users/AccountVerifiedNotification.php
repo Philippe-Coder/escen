@@ -12,8 +12,8 @@ class AccountVerifiedNotification extends FcmNotification
 
 		parent::__construct(
 			__('Identité validée avec succès', locale:  $this->locale),
-			config("sentences.{$this->locale}-account-verified-notification-title"),
-			config("sentences.{$this->locale}-account-verified-notification-content"),
+			getSentence("account-verified-notification-title"),
+			getApiSentence("account-verified-notification-content"),
 		);
 	}
 }

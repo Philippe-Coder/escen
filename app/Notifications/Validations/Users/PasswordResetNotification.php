@@ -14,7 +14,7 @@ class PasswordResetNotification extends FcmNotification
 		parent::__construct(
 			__("Mot de passe réinitialisé", locale: $this->locale),
 			__("Votre mot de passe a été réinitialisé avec succès", locale: $this->locale),
-			__("Votre mot de passe a été réinitialisé avec succès. Merci pour votre confiance", locale: $this->locale),
+			"<p>" . __("Votre mot de passe a été réinitialisé avec succès. Merci pour votre confiance", locale: $this->locale) . "</p>",
 		);
 	}
 }
