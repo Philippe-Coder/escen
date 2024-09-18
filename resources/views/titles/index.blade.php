@@ -10,9 +10,10 @@
 @section('content')
 	<div class="card">
 		<div class="card-header text-end">
-			<a href="{{ route('stars.create') }}" class="btn btn-primary">
-				{{ __('Ajouter une Star') }}
-			</a>
+			<button data-pc-animate="blur" type="button" class="btn btn-primary" data-bs-toggle="modal"
+							data-bs-target="#animateModal">
+				@lang('Ajouter un titre')
+			</button>
 		</div>
 		<div class="card-body">
 			<div class="dt-responsive">
@@ -22,6 +23,7 @@
 						<th>#</th>
 						<th>{{ __('Nom') }}</th>
 						<th>{{ __('Nombre de détenteurs') }}</th>
+						<th>{{ __('Date de création') }}</th>
 						<th></th>
 					</tr>
 					</thead>
@@ -30,7 +32,8 @@
 						<tr>
 							<td class="text-wrap">{{ ++$key }}</td>
 							<td class="text-wrap">{{ $title->name }}</td>
-							<td>{{$title->holders_count. ' ' . __(($title->validated_count <= 1 ? __('Confirmation') : __('Confirmations')))}}</td>
+							<td>{{$title->holders_count. ' ' . __(($title->validated_count <= 1 ? __('Détenteur') : __('Détenteurs')))}}</td>
+							<td class="text-wrap">{{ formatDateBasedOnLocale($title->created_at) }}</td>
 							<td class="text-center">
 								<span id="btnGroupDrop1" type="button" class=""
 											data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
@@ -51,6 +54,7 @@
 						<th>{{ __('#') }}</th>
 						<th>{{ __('Nom') }}</th>
 						<th>{{ __('Nombre de détenteurs') }}</th>
+						<th>{{ __('Date de création') }}</th>
 						<th></th>
 					</tr>
 					</tfoot>
@@ -58,10 +62,14 @@
 			</div>
 		</div>
 	</div>
+	@include('titles._form')
 @endsection
 
 @section('script')
 	@include('partials._dt-scripts')
+	<script>
+		animatePcModal('animateModal')
+	</script>
 @endsection
 
 @section('style')

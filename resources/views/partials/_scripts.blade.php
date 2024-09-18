@@ -59,4 +59,30 @@
 	}
 </script>
 
+<script>
+	function animatePcModal(modalId) {
+		let animateModal = document.getElementById(modalId);
+		animateModal.addEventListener('show.bs.modal', function (event) {
+			let button = event.relatedTarget;
+			let recipient = button.getAttribute('data-pc-animate');
+			let modalTitle = animateModal.querySelector('.modal-title');
+			modalTitle.textContent = 'Animate Modal : ' + recipient;
+			animateModal.classList.add('anim-' + recipient);
+		});
+		animateModal.addEventListener('hidden.bs.modal', function (event) {
+			removeClassByPrefix(animateModal, 'anim-');
+			removeClassByPrefix(document.body, 'anim-');
+		});
+
+		function removeClassByPrefix(node, prefix) {
+			for (let i = 0; i < node.classList.length; i++) {
+				let value = node.classList[i];
+				if (value.startsWith(prefix)) {
+					node.classList.remove(value);
+				}
+			}
+		}
+	}
+</script>
+
 @yield('script')

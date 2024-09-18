@@ -16,6 +16,10 @@ class Title extends Model
 
 	protected $fillable = ['name', 'uuid'];
 
+	protected $keyType = "string";
+
+	protected $primaryKey = "uuid";
+
 	public function holders(): BelongsToMany
 	{
 		return $this->belongsToMany(Admin::class);
