@@ -64,8 +64,12 @@ Route::middleware('set-locale')->group(function () {
 				->names('churches');
 		});
 
-		Route::get('activities/get-parentables', [ActivityController::class, 'getParentables'])->name('activities.get-parentables');
-
+	
+		Route::controller(ActivityController::class)->prefix('activities')-> name('activities.')->group(function (){
+			Route::get('parentables','getParentables')->name('get-parentables');
+			Route::post('search', 'search')->name('search');
+		});
+		
 		Route::resource('activites', ActivityController::class)
 			->parameter('activites', 'activity')
 			->names('activities');

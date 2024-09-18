@@ -3,9 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\ActivityRequest;
+use App\Http\Requests\SearchInDateintervalRequest;
 use App\Jobs\NotifyConcernedPeopleJob;
 use App\Models\{Activity, Activityable, Church, Department, Image, ImpactFamily, Location, Program};
 use App\Traits\File\FileManagementTrait;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Response;
 use Illuminate\View\View;
@@ -24,7 +26,9 @@ class ActivityController extends Controller
 			->with('program')
 			->with('location')
 			->orderByDesc('date')
-			->get());
+			->get())
+			->with('start', now()->format('Y-m-d H:i'))
+			->with('end', now()->format('Y-m-d H:i'));
 	}
 
 	public function store(ActivityRequest $request): RedirectResponse
@@ -172,5 +176,20 @@ class ActivityController extends Controller
 		$parentables->add(...ImpactFamily::query()->select('id', 'name')->get()->map(fn($impactFamily) => $callBack($impactFamily, 'impact_Families')));
 
 		return __200(data: ['data' => $parentables]);
+	}
+
+	public function search(SearchInDateintervalRequest $request)
+	{
+		$query = Activity::query()->with('program')->with('location');
+
+		$query->whereDate('date', '>=', $request->date('start'));
+		$query->whereDate('date', '<=', $request->date('end'));
+
+		$query->when($request->input('direction') === 'asc', fn(Builder $builder) => $builder->orderBy('date'));
+		$query->when($request->input('direction') === 'desc', fn(Builder $builder) => $builder->orderByDesc('date'));
+
+		return view('activities.index')->with('activities', $query->get())
+		->with('start', $request->date('start'))
+		->with('end', $request->date('end'));
 	}
 }
