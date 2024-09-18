@@ -38,7 +38,7 @@
 				<x-forms.error key="phone"/>
 			</div>
 
-			<div class="form-group col-md-6">
+			<div class="form-group col-md-3">
 				<x-forms.label :content="__('Département du STAR')" for="department_id" required="0"/>
 				<select class="form-control" id="department_id" name="department_id" data-trigger>
 					@forelse($departments as $department)
@@ -51,7 +51,7 @@
 				<x-forms.error key="department_id"/>
 			</div>
 
-			<div class="form-group col-md-6">
+			<div class="form-group col-md-3">
 				<x-forms.label :content="__('Famille d\'Impact du STAR')" for="impact_family_id" required="0"/>
 				<select class="form-control" id="impact_family_id" name="impact_family_id" data-trigger>
 					@forelse($impactFamilies as $impactFamily)
@@ -62,6 +62,20 @@
 					@endforelse
 				</select>
 				<x-forms.error key="impact_family_id"/>
+			</div>
+
+			@php($pivots = $star->adminTitles->pluck('title_uuid'))
+
+			<div class="form-group col-md-6">
+				<x-forms.label :content="__('Titres du STAR')" for="titles" required="0"/>
+				<select class="form-control" id="titles" multiple name="titles[]" data-trigger>
+					@forelse($titles as $title)
+						<option value="{{ $title->uuid }}" @selected($pivots->contains($title->uuid))>{{ $title->name }}</option>
+					@empty
+						<option value>{{ __("Aucun titre n'a encore été enregistré") }}</option>
+					@endforelse
+				</select>
+				<x-forms.error key="titles"/>
 			</div>
 		</div>
 		<div class="card-footer text-end">

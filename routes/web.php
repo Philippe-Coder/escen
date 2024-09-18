@@ -74,7 +74,9 @@ Route::middleware('set-locale')->group(function () {
 			->parameter('departements', 'department')
 			->names('departments');
 
-		Route::resource('titles', TitleController::class);
+		Route::get('titles/{title}/holders', [TitleController::class, 'holders'])->name('titles.holders');
+
+		Route::resource('titles', TitleController::class)->only(['index', 'store', 'destroy']);
 
 		Route::resource('stars', AdminController::class);
 

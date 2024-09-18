@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\TitleRequest;
 use App\Models\Title;
-use Illuminate\Http\{RedirectResponse};
+use Illuminate\Http\{RedirectResponse, Response};
 use Illuminate\View\View;
 
 class TitleController extends Controller
@@ -36,8 +36,9 @@ class TitleController extends Controller
 		return to_route('titles.index')->with('success', __('Le titre a été supprimé avec succès.'));
 	}
 
-	public function loadHolders()
+	public function holders(Title $title): Response
 	{
-
+		$users = $title->holders()->with('church')->get()->groupBy('church_id');
+		return __200(data: ['data' => $users->toArray()]);
 	}
 }

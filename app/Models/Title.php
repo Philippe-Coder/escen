@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
@@ -19,6 +20,11 @@ class Title extends Model
 	protected $keyType = "string";
 
 	protected $primaryKey = "uuid";
+
+	protected static function booted(): void
+	{
+		static::addGlobalScope('orderTitleByName', fn(Builder $builder) => $builder->orderBy('name'));
+	}
 
 	public function holders(): BelongsToMany
 	{

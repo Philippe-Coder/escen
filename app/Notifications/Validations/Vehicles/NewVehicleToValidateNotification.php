@@ -34,7 +34,7 @@ class NewVehicleToValidateNotification extends Notification
 
 	private function generateContent(): string
 	{
-		return getApiSentence('new-vehicle-to-validate', LocaleEnum::tryFromAppLocale(app()->getLocale()))
+		return getSentence('new-vehicle-to-validate', LocaleEnum::tryFromAppLocale(app()->getLocale()))
 			->replace(':fullName', $this->fullName);
 	}
 }

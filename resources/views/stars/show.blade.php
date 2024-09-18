@@ -51,10 +51,19 @@
 			@if($star->administeredDepartment)
 				<div class="form-group col-md-6">
 					<x-forms.label :content="__('Département supervisé par le STAR')" for="department_id" required="0"/>
-					<input type="text" class="form-control" id="department_id" value="{{ $star->administeredDepartment->name }}" readonly>
+					<input type="text" class="form-control" id="department_id" value="{{ $star->administeredDepartment->name }}"
+								 readonly>
 				</div>
 			@endif
 
+			<div class="d-inline mb-3">
+				<b>@lang("Les titres de l'utilisateur ")</b>:
+				@forelse($star->titles as $title)
+					@unless($loop->first) | @endunless {{$title->name}}
+				@empty
+					@lang("Aucun titre de particulier n'est attribué à cet utilisateur")
+				@endforelse
+			</div>
 			<div class="card-footer text-end">
 				<a href="{{ route('stars.edit', $star) }}" class="btn btn-primary">
 					{{ __('Modifier') }}

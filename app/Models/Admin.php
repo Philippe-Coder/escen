@@ -7,13 +7,14 @@ use App\Mail\UserPasswordResetLinkMail;
 use App\Traits\Routing\GenerateUniqueSlugTrait;
 use Illuminate\Contracts\Auth\CanResetPassword;
 use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Database\Eloquent\Relations\{BelongsTo, HasMany, HasOne};
+use Illuminate\Database\Eloquent\Relations\{BelongsTo, BelongsToMany, HasMany, HasOne};
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\Mail;
 
 /**
  * @property Collection<array-key, User> $validated
+ * @property Collection<array-key, Title> $titles
  * @property Department $department
  * @property Department $administeredDepartment
  * @property Church $church
@@ -78,6 +79,16 @@ class Admin extends Authenticatable implements CanResetPassword
 	public function church(): BelongsTo
 	{
 		return $this->belongsTo(Church::class);
+	}
+
+	public function titles(): BelongsToMany
+	{
+		return $this->belongsToMany(Title::class)->using(AdminTitle::class);
+	}
+
+	public function adminTitles(): HasMany
+	{
+		return $this->hasMany(AdminTitle::class);
 	}
 
 	public function fromMyChurch(): Collection

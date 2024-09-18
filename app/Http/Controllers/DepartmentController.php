@@ -14,7 +14,7 @@ class DepartmentController extends Controller
 	public function index(): View
 	{
 		return view('departments.index')->with('departments', Department::query()
-			->with('admin')
+			->with('leader')
 			->withCount('stars')
 			->get()
 		);

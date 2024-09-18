@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Enums\TypeRoleEnum;
 use App\Http\Requests\AdminRequest;
 use App\Mail\AdminCreateMail;
-use App\Models\{Admin, Department, ImpactFamily};
+use App\Models\{Admin, Department, ImpactFamily, Title};
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\{Hash, Mail};
 use Illuminate\Support\Str;
@@ -27,6 +27,7 @@ class AdminController extends Controller
 
 	public function store(AdminRequest $request): RedirectResponse
 	{
+		$request->collect('titles')->dd();
 		/**
 		 * @var Admin $admin
 		 */
@@ -59,6 +60,7 @@ class AdminController extends Controller
 		return view('stars.create')
 			->with('star', new Admin())
 			->with('departments', Department::all())
+			->with('titles', Title::all())
 			->with('impactFamilies', ImpactFamily::all());
 	}
 
@@ -74,12 +76,16 @@ class AdminController extends Controller
 		return view('stars.edit')
 			->with('departments', Department::all())
 			->with('impactFamilies', ImpactFamily::all())
+			->with('titles', Title::all())
 			->with('star', $star);
 	}
 
 	public function update(AdminRequest $request, Admin $star): RedirectResponse
 	{
-		$star->update($request->all());
+		$star->titles()->sync($request->collect('titles'));
+
+		$star->update($request->except('_token', 'titles'));
+
 		return to_route('stars.index')->with('success', 'STAR modifiée avec succès');
 	}
 
@@ -88,6 +94,8 @@ class AdminController extends Controller
 		if ($star->validated->isNotEmpty() or $star->administeredDepartment) {
 			return back()->with('warning', __(config('sentences.non-deletable-resource')));
 		}
+
+		$star->titles()->detach();
 
 		$star->delete();
 		return to_route('stars.index')->with('success', __('Compte supprimé avec succès'));

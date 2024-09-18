@@ -2,8 +2,12 @@
 
 namespace App\Mappers;
 
+use App\Traits\File\FileManagementTrait;
+
 class MiniUserMapper
 {
+	use FileManagementTrait;
+
 	public readonly string $slug;
 	public readonly string $lastName;
 	public readonly string $firstName;
@@ -11,6 +15,7 @@ class MiniUserMapper
 	public readonly string $phone;
 	public readonly string $gender;
 	public readonly string $church;
+	public readonly string $profile;
 
 	public function __construct($user)
 	{
@@ -21,5 +26,6 @@ class MiniUserMapper
 		$this->phone = $user->phone;
 		$this->gender = $user->gender->value;
 		$this->church = $user->church->name;
+		$this->profile = $this->getFileUrl($user->getProfilePicture());
 	}
 }

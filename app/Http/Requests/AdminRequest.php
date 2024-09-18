@@ -22,6 +22,7 @@ class AdminRequest extends FormRequest
 			'phone' => ['nullable'],
 			'department_id' => ['nullable', 'exists:departments,id'],
 			'impact_family_id' => ['nullable', 'exists:' . ImpactFamily::class . ',id'],
+			'titles' => ['required']
 		];
 	}
 
@@ -34,7 +35,8 @@ class AdminRequest extends FormRequest
 			'email' => __("L'adresse mail du star"),
 			'password' => __('Le mot de passe du star'),
 			'department_id' => __('Le département du star'),
-			'impact_family_id' => __("La Famille d'Impact du star")
+			'impact_family_id' => __("La Famille d'Impact du star"),
+			'titles' => __("Les titres de l'utilisateur")
 		];
 	}
 }

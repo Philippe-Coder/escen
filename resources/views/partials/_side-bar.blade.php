@@ -207,7 +207,7 @@
 					</a>
 					<ul class="pc-submenu">
 						<li class="pc-item"><a class="pc-link" href="{{ route('titles.index') }}">{{ __('Lister') }}</a></li>
-						<li class="pc-item"><a class="pc-link" href="{{ route('titles.create') }}">{{ __('Ajouter') }}</a></li>
+{{--						<li class="pc-item"><a class="pc-link" href="{{ route('titles.create') }}">{{ __('Ajouter') }}</a></li>--}}
 					</ul>
 				</li>
 
