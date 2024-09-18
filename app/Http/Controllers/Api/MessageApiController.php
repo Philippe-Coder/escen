@@ -45,13 +45,11 @@ class MessageApiController extends Controller
 		SendNewMessageJob::dispatch(
 			$targets,
 			$user->getFullName(),
-//			$request->input('content'),
-			$resource = new MessageResource($message),
+			$message,
 			$trajet->activity->getAttribute('name'),
 			$request->input('boxUserId'),
 		);
 
-//			$resource = new MessageResource($message);
-		return $resource;
+		return new MessageResource($message);
 	}
 }

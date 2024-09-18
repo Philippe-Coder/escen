@@ -20,7 +20,7 @@ class MessageResource extends JsonResource
 		];
 	}
 
-	private function formatDateBasedOnInterval(Carbon $dateTime): string
+	public static function formatDateBasedOnInterval(Carbon $dateTime): string
 	{
 		if ($dateTime->isToday())
 			$string = formatTimeBasedOnLocale($dateTime);

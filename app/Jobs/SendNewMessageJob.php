@@ -2,7 +2,8 @@
 
 namespace App\Jobs;
 
-use App\Http\Resources\MessageResource;
+use App\Mappers\MessageMapper;
+use App\Models\Message;
 use App\Notifications\FcmNotificationBasicData;
 use App\Services\FCMService;
 use Google\Exception;
@@ -17,12 +18,11 @@ class SendNewMessageJob implements ShouldQueue
 	use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
 	public function __construct(
-		public readonly iterable        $targets,
-		public readonly string          $author,
-//		public readonly string   $message,
-		public readonly MessageResource $messageResource,
-		public readonly string          $activity,
-		public readonly string          $boxUuid
+		public readonly iterable $targets,
+		public readonly string   $author,
+		public readonly Message  $message,
+		public readonly string   $activity,
+		public readonly string   $boxUuid
 	)
 	{
 	}
@@ -35,11 +35,10 @@ class SendNewMessageJob implements ShouldQueue
 		FCMService::sendNotification(
 			new FcmNotificationBasicData(
 				title: $this->activity,
-//				body: $this->author . ': ' . $this->message,
-				body: $this->author . ': ' . $this->messageResource->resource->content,
+				body: $this->author . ': ' . $this->message->content,
 				data: [
 					"boxUserId" => $this->boxUuid,
-					"message" => $this->messageResource
+					"message" => (new MessageMapper($this->message))->toJson()
 				]
 			),
 			$this->targets
