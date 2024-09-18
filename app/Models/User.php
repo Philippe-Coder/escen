@@ -11,7 +11,7 @@ use Illuminate\Contracts\Auth\CanResetPassword;
 use Illuminate\Database\Eloquent\Attributes\ScopedBy;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\{BelongsTo, HasMany, MorphMany, MorphOne};
+use Illuminate\Database\Eloquent\Relations\{BelongsTo, BelongsToMany, HasMany, MorphMany, MorphOne};
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\DatabaseNotificationCollection;
 use Illuminate\Notifications\Notifiable;
@@ -173,5 +173,15 @@ class User extends Authenticatable implements CanResetPassword
 	public function impactFamily(): BelongsTo
 	{
 		return $this->belongsTo(ImpactFamily::class);
+	}
+
+	public function boxes(): BelongsToMany
+	{
+		return $this->belongsToMany(Box::class)->using(BoxUser::class);
+	}
+
+	public function boxUsers(): HasMany
+	{
+		return $this->hasMany(BoxUser::class);
 	}
 }

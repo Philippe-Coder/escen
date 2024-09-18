@@ -33,7 +33,7 @@ class MessageApiController extends Controller
 		if ($trajet->initiator->getAttribute('id') !== auth()->id())
 			$targets->add($trajet->initiator->getAttribute('device_token'));
 
-		BoxUser::setUnreadMessageCountForList($box->getAttribute('uuid'));
+		BoxUser::incrementUnreadMessageCount($box->getAttribute('uuid'));
 
 		$message = Message::query()->create([
 			'content' => $request->input('content'),

@@ -13,13 +13,6 @@ class BoxUserResource extends JsonResource
 		return [
 			'slug' => $this->resource->uuid,
 			'unreadMessagesCount' => $this->resource->unread_messages_count,
-			'activity' => new ActivityResource($this->resource->activity),
-			'trajet' => new TrajetResource($this->resource->box->trajet),
-			'messages' => $this->when(
-				$this->resource->box->messages->isNotEmpty(),
-				MessageResource::collection($this->resource->messages),
-				[]
-			),
 		];
 	}
 }

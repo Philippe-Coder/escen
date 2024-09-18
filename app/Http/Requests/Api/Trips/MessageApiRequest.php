@@ -3,7 +3,7 @@
 namespace App\Http\Requests\Api\Trips;
 
 use App\Decorators\ApiRequestDecorator;
-use App\Models\{Box, BoxUser};
+use App\Models\{Box};
 use Illuminate\Http\Request;
 
 class MessageApiRequest extends ApiRequestDecorator
@@ -12,7 +12,7 @@ class MessageApiRequest extends ApiRequestDecorator
 	{
 		return [
 			'content' => ['required', 'string', 'max:255'],
-			'boxUserId' => ['required', 'exists:' . BoxUser::class . ',uuid']
+			'boxUserId' => ['required', 'exists:' . Box::class . ',uuid']
 		];
 	}
 
@@ -27,7 +27,7 @@ class MessageApiRequest extends ApiRequestDecorator
 	public static function passedValidation(Request $request): void
 	{
 		$request->merge([
-			'box' => Box::query()->whereRelation('boxUsers', 'uuid', $request->input('boxUserId'))->first()
+			'box' => Box::query()->find($request->input('boxUserId'))
 		]);
 	}
 }

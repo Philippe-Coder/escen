@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\{BelongsTo};
@@ -31,6 +32,11 @@ class Message extends Model
 	protected $casts = [
 		'created_at' => 'datetime'
 	];
+
+	protected static function booted(): void
+	{
+		static::addGlobalScope('fromLatest', fn(Builder $builder) => $builder->orderByDesc('created_at'));
+	}
 
 	public function author(): BelongsTo
 	{

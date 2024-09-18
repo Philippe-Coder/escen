@@ -48,4 +48,9 @@ class Box extends Model
 	{
 		return $this->hasMany(BoxUser::class);
 	}
+
+	public function activity(): BelongsTo
+	{
+		return $this->belongsTo(Activity::class);
+	}
 }
