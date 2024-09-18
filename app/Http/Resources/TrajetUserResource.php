@@ -27,7 +27,7 @@ class TrajetUserResource extends JsonResource
 			'slug' => $this->resource->slug,
 			'activity' => ActivityResource::collection($this->whenLoaded('activity')),
 			'status' => $this->resource->status->translated(),
-			'places' => $this->resource->asked_places,
+			'places' => $this->resource->asked_places - $this->resource->trajet->given_places,
 			'date' => formatDateBasedOnLocale($this->resource->created_at),
 			'time' => formatTimeBasedOnLocale($this->resource->created_at),
 			'giver' => new UserMiniResource($this->whenLoaded('giver', $this->resource->getGiver())),

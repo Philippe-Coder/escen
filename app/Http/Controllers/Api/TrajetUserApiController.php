@@ -202,20 +202,22 @@ class TrajetUserApiController extends Controller
 					/**
 					 * @var Box $box
 					 */
-					$box = Box::query()->firstOrCreate(['trajet_id' => $trajet->getAttribute('id')]);
+					$box = Box::query()->firstOrCreate([
+						'trajet_id' => $trajet->getAttribute('id')
+					], [
+						'activity_id' => $trajet->activity->getAttribute('id')
+					]);
 
 					$box->boxUsers()->firstOrCreate([
 						'user_id' => auth()->id()
 					], [
 							'trajet_user_id' => $reservation->getAttribute('id'),
-							'activity_id' => $trajet->activity->getAttribute('id'),
 						]
 					);
 
 					$box->boxUsers()->create([
 						'user_id' => $reservation->getAttribute('user_id'),
 						'trajet_user_id' => $reservation->getAttribute('id'),
-						'activity_id' => $trajet->activity->getAttribute('id'),
 					]);
 
 					$trajet->update(['given_places' => $trajet->getAttribute('given_places') + $reservation->getAttribute('asked_places')]);

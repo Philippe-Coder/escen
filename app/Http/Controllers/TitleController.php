@@ -35,4 +35,9 @@ class TitleController extends Controller
 		$title->delete();
 		return to_route('titles.index')->with('success', __('Le titre a été supprimé avec succès.'));
 	}
+
+	public function loadHolders()
+	{
+
+	}
 }

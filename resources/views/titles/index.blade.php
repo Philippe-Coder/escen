@@ -68,7 +68,19 @@
 @section('script')
 	@include('partials._dt-scripts')
 	<script>
+
+		const holdersRequestUrl = '{{""}}';
 		animatePcModal('animateModal')
+
+		$('animateModal').on('show.bs.modal', function () {
+			$.get(holdersRequestUrl)
+				.then(response => {
+					console.log("response: ", response)
+				})
+				.catch(error => {
+					console.log('error: ', error)
+				});
+		})
 	</script>
 @endsection
 

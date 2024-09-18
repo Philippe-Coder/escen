@@ -10,7 +10,7 @@
 				<form action="{{ route('titles.store') }}" id="title-form" method="post">
 					@csrf
 					<x-forms.label :content="__('Intitulé du titre')" for="title"/>
-					<input type="text" class="form-control" name="name" id="title" value="{{ old('title') }}" required>
+					<input type="text" class="form-control" name="name" id="title" value="{{ old('title') }}" required autofocus>
 				</form>
 			</div>
 			<div class="modal-footer">

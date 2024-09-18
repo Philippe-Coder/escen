@@ -14,7 +14,6 @@ value = 'Application/Json'
 [[headers]]
 key = 'Accept'
 value = 'Application/json'
-disabled = true
 
 [auth.bearer]
 token = '85|bTyL2YU3qRxkBtlStbVd1a1nAO4D0tq5WtkjsB564c83b15e'
