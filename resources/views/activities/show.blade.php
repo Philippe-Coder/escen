@@ -96,7 +96,27 @@
 				</div>
 			</div>
 
+			
 			<div class="col-md-6">
+				<div class="form-group mb-4">
+					<label class="col-sm-3 text-start col-form-label pt-0">Type</label>
+					<div class="col-12 row">
+						<div class="col-6">
+							<div class="form-check form-check-inline">
+								<input class="form-check-input" name="types[]" type="checkbox"
+											 @checked(old('is_in_person', $activity->is_in_person))  value="in_person" id="in-person" readonly>
+								<label class="form-check-label" for="in-person"> @lang("En présentiel") </label>
+							</div>
+						</div>
+						<div class="col-6">
+							<div class="form-check form-check-inline">
+								<input class="form-check-input" name="types[]" type="checkbox"
+											 @checked(old('is_online', $activity->is_online)) value="online" id="online" readonly>
+								<label class="form-check-label" for="online"> @lang("En ligne") </label>
+							</div>
+						</div>
+					</div>
+				</div>
 				<div class="accordion card" id="accordionExample">
 					@foreach($activity->activityables->groupBy('activityable_type') as $key => $type)
 						<div class="accordion-item">

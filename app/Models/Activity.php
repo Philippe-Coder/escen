@@ -6,6 +6,7 @@ use App\Models\Scopes\UserChurchDataOnly;
 use App\Traits\Routing\GenerateUniqueSlugTrait;
 use Illuminate\Database\Eloquent\{Attributes\ScopedBy, Collection, Model};
 use Illuminate\Database\Eloquent\Relations\{BelongsTo, HasMany, HasManyThrough, MorphMany, MorphToMany};
+use phpDocumentor\Reflection\Types\Boolean;
 
 /**
  * @property Program $program
@@ -25,7 +26,9 @@ class Activity extends Model
 
 
 	protected $casts = [
-		'date' => 'datetime'
+		'date' => 'datetime',
+		'is_online'=> "boolean",
+		'is_person'=> "boolean",
 	];
 
 	public function program(): BelongsTo
