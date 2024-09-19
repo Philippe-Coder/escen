@@ -97,4 +97,9 @@ class Activity extends Model
 	{
 		return $this->morphedByMany(Church::class, 'activityable', 'activityable');
 	}
+
+	public function room(): BelongsTo
+	{
+		return $this->belongsTo(Room::class);
+	}
 }

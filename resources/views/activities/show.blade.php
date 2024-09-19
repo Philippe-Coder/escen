@@ -34,20 +34,26 @@
 
 			<div class="form-group col-md-6">
 				<x-forms.label :content="__('Description de l\'activité')" for="content" required="0"/>
-				<textarea class="form-control" name="content" id="content" placeholder="{{ __('') }}"
+				<textarea class="form-control" name="content" id="content" "
 									readonly>{{( $activity->content)}}</textarea>
 			</div>
 
-			<div class="form-group col-md-6">
-				<x-forms.label :content="__('Lieu de tenu l\'activité')" for="location" required="0"/>
-				<input class="form-control" name="location" id="location" placeholder="{{ __('') }}"
-							 value="{{ ( $activity->location->name) }}" readonly>
+			<div class="form-group col-md-4">
+				<x-forms.label :content="__('Date et heure de tenu l\'activité')" for="date" required="0"/>
+				<input class="form-control" name="date" id="date" "
+							 value="{{ ( $activity->date->translatedFormat('dS M Y Ha:i')) }}" readonly>
 			</div>
 
-			<div class="form-group col-md-6">
-				<x-forms.label :content="__('Date et heure de tenu l\'activité')" for="date" required="0"/>
-				<input class="form-control" name="date" id="date" placeholder="{{ __('') }}"
-							 value="{{ ( $activity->date->translatedFormat('dS M Y Ha:i')) }}" readonly>
+			<div class="form-group col-md-4">
+				<x-forms.label :content="__('Salle')" for="room" required="0"/>
+				<input class="form-control" name="room" id="room" "
+							 value="{{ ( $activity->room?->name ?? '-') }}" readonly>
+			</div>
+
+			<div class="form-group col-md-4">
+				<x-forms.label :content="__('Lieu de tenu l\'activité')" for="location" required="0"/>
+				<input class="form-control" name="location" id="location" "
+							 value="{{ ( $activity->location->name) }}" readonly>
 			</div>
 
 			<div class="form-group col-md-4">

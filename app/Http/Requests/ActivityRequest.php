@@ -22,7 +22,7 @@ class ActivityRequest extends FormRequest
 //			'maps_location' => ['required'],
 //			'images' => [$this->routeIs('activities.store') ? 'required' : 'nullable'],
 			'date' => ['required'],
-			'room' => ['nullable', 'exists:rooms,name'],
+			'room' => ['nullable'],
 		];
 	}
 
