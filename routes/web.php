@@ -64,12 +64,12 @@ Route::middleware('set-locale')->group(function () {
 				->names('churches');
 		});
 
-	
+
 		Route::controller(ActivityController::class)->prefix('activities')-> name('activities.')->group(function (){
 			Route::get('parentables','getParentables')->name('get-parentables');
 			Route::post('search', 'search')->name('search');
 		});
-		
+
 		Route::resource('activites', ActivityController::class)
 			->parameter('activites', 'activity')
 			->names('activities');
@@ -80,7 +80,7 @@ Route::middleware('set-locale')->group(function () {
 
 		Route::get('titles/{title}/holders', [TitleController::class, 'holders'])->name('titles.holders');
 
-		Route::resource('titles', TitleController::class)->only(['index', 'store', 'destroy']);
+		Route::resource('titles', TitleController::class)->only(['index', 'store', 'destroy', 'show']);
 
 		Route::resource('stars', AdminController::class);
 

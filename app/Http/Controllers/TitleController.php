@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\TitleRequest;
 use App\Models\Title;
-use Illuminate\Http\{RedirectResponse, Response};
+use Illuminate\Http\{RedirectResponse};
 use Illuminate\View\View;
 
 class TitleController extends Controller
@@ -13,18 +13,36 @@ class TitleController extends Controller
 	{
 		return view('titles.index')->with(
 			'titles',
-			Title::query()->withCount('holders')->orderBy('name')->get()
+			Title::query()
+				->with('holders.church')
+				->orderBy('name')->get()
 		);
 	}
 
 	public function store(TitleRequest $request): RedirectResponse
 	{
-
-		Title::query()->firstOrCreate([
+		/**
+		 * @var Title $newTitle
+		 * @var Title $oldTitle
+		 */
+		$newTitle = Title::query()->firstOrCreate([
 			'name' => $request->input('name'),
 		]);
 
+		if ($newTitle->wasRecentlyCreated) {
+			$oldTitle = Title::query()->firstWhere('title', $request->input('name'));
+			$holders = $oldTitle->holders()->pluck('id');
+			$newTitle->holders()->sync($holders);
+			$oldTitle->holders()->detach();
+			dump('ici');
+		}
+
 		return to_route('titles.index')->with('success', __('Le titre a été créé avec succès.'));
+	}
+
+	public function show(Title $title): View
+	{
+		return view('titles.show')->with('title', $title->load('holders.church'));
 	}
 
 	public function destroy(Title $title): RedirectResponse
@@ -34,22 +52,5 @@ class TitleController extends Controller
 
 		$title->delete();
 		return to_route('titles.index')->with('success', __('Le titre a été supprimé avec succès.'));
-	}
-
-	public function holders(Title $title): Response
-	{
-		$users = $title
-			->holders()
-			->with('church')
-			->get()
-			->each(function ($user) {
-				$user->churchName = $user->church->name;
-				$user->createdAt = formatDateBasedOnLocale($user->created_at);
-				$user->fullName = $user->getFullName();
-				return $user;
-			})
-			->groupBy('churchName');
-
-		return __200(data: ['data' => $users]);
 	}
 }

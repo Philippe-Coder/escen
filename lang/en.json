@@ -402,5 +402,8 @@
 	"Les titres de l'utilisateur": "Les titres de l'utilisateur",
 	"Aucune Famille d'Impact n'a encore été enregistrée": "No Impact Families have been registered yet",
 	"Aucun titre n'a encore été enregistré": "No titles have been recorded yet",
-	"Aucun titre de particulier n'est attribué à cet utilisateur": "No individual title is assigned to this user"
+	"Aucun titre de particulier n'est attribué à cet utilisateur": "No individual title is assigned to this user",
+	"Liste des détenteurs": "List of holders",
+	"Date d'ajout du titre": "Date title added",
+	"Aucun utilisateur ne détient encore ce titre": "No user holds this title yet"
 }
