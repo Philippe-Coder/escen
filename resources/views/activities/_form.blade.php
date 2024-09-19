@@ -69,21 +69,28 @@
 			</select>
 		</div>
 
-		<div class="form-group col-md-6">
+		<div class="form-group col-md-4">
+			<x-forms.label :content="__('Room')" for="room"/>
+			<input class="form-control" name="room" id="room"
+						 value="{{ old('room') }}">
+			<x-forms.error key="room"/>
+		</div>
+
+		<div class="form-group col-md-4">
 			<x-forms.label :content="__('Lieu de tenu l\'activité')" for="location"/>
 			<input class="form-control" name="location" id="location" placeholder="{{ __('') }}"
 						 value="{{ old('location', $activity->location?->name) }}">
 			<x-forms.error key="location"/>
 		</div>
 
-		<div class="form-group col-md-6">
+		
+		<div class="form-group col-md-4">
 			<x-forms.label :content="__('Coordonnées géographiques')" for="coordinates"/>
 			<input class="form-control" name="coordinates" id="coordinates"
 						 placeholder="{{ __('6.171598808800354, 1.2422105821721958') }}"
 						 value="{{ old('coordinates') }}">
 			<x-forms.error key="coordinates"/>
 		</div>
-
 
 		<div class="form-group col-md-4">
 			<x-forms.label :content="__('Lien Youtube de l\'activité')" for="youtube" required="0"/>
@@ -186,5 +193,6 @@
 
 		initTypeAheadInput('location', @json($locations));
 		initTypeAheadInput('name', @json($oldNames));
+		initTypeAheadInput('room', @json($rooms));
 	</script>
 @endsection

@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\ActivityRequest;
 use App\Http\Requests\SearchInDateintervalRequest;
 use App\Jobs\NotifyConcernedPeopleJob;
-use App\Models\{Activity, Activityable, Church, Department, Image, ImpactFamily, Location, Program};
+use App\Models\{Activity, Activityable, Church, Department, Image, ImpactFamily, Location, Program, Room};
 use App\Traits\File\FileManagementTrait;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
@@ -44,6 +44,7 @@ class ActivityController extends Controller
 			)->getAttribute('id'),
 			'date' => $request->date('date'),
 			'church_id' => $request->user()->church_id,
+			'room_uuid' => Room::firstOrCreate($request->input('room'))->getAttribute('id')
 		]);
 
 		$this->saveActivityables($request, $activity);
@@ -62,6 +63,7 @@ class ActivityController extends Controller
 			->with('defaultProgram', Program::query()->firstWhere('slug', request()->query('program'))?->getAttribute('id'))
 			->with('programs', Program::all())
 			->with('locations', Location::query()->pluck('name'))
+			->with('rooms', Room::query()->pluck('name'))
 			->with('oldNames', Activity::query()->pluck('name'))
 			->with('activity', new Activity());
 	}
