@@ -71,16 +71,20 @@
 
 		<div class="form-group col-md-4">
 			<label class="col-sm-3 text-start col-form-label pt-0">Type</label>
-			<div class="col-12">
-				<div class="form-check form-check-inline">
-					<input class="form-check-input" name="is_in_person" type="checkbox"
-								 @checked(old('is_in_person', $activity->is_in_person))  value="In person" id="in-person">
-					<label class="form-check-label" for="in-person"> @lang("En présentiel") </label>
+			<div class="col-12 row">
+				<div class="col-6">
+					<div class="form-check form-check-inline">
+						<input class="form-check-input" name="is_in_person" type="checkbox"
+									 @checked(old('is_in_person', $activity->is_in_person))  value="In person" id="in-person">
+						<label class="form-check-label" for="in-person"> @lang("En présentiel") </label>
+					</div>
 				</div>
-				<div class="form-check form-check-inline">
-					<input class="form-check-input" name="is_online" type="checkbox"
-								 @checked(old('is_online', $activity->is_online)) value="online" id="online">
-					<label class="form-check-label" for="online"> @lang("En ligne") </label>
+				<div class="col-6">
+					<div class="form-check form-check-inline">
+						<input class="form-check-input" name="is_online" type="checkbox"
+									 @checked(old('is_online', $activity->is_online)) value="online" id="online">
+						<label class="form-check-label" for="online"> @lang("En ligne") </label>
+					</div>
 				</div>
 			</div>
 		</div>
