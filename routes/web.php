@@ -65,8 +65,8 @@ Route::middleware('set-locale')->group(function () {
 		});
 
 
-		Route::controller(ActivityController::class)->prefix('activities')-> name('activities.')->group(function (){
-			Route::get('parentables','getParentables')->name('get-parentables');
+		Route::controller(ActivityController::class)->prefix('activities')->name('activities.')->group(function () {
+			Route::get('parentables', 'getParentables')->name('get-parentables');
 			Route::post('search', 'search')->name('search');
 		});
 
@@ -80,7 +80,7 @@ Route::middleware('set-locale')->group(function () {
 
 		Route::get('titles/{title}/holders', [TitleController::class, 'holders'])->name('titles.holders');
 
-		Route::resource('titles', TitleController::class)->only(['index', 'store', 'destroy', 'show']);
+		Route::resource('titles', TitleController::class)->except(['edit', 'create']);
 
 		Route::resource('stars', AdminController::class);
 

@@ -14,8 +14,8 @@
 
 @section('content')
 	<div class="card">
-		<form action="{{ route('titles.store') }}" method="post">
-			@csrf
+		<form action="{{ route('titles.update', $title) }}" method="post">
+			@csrf @method('put')
 			<div class="card-header text-end">
 				<button class="btn btn-primary">@lang('Modifier')</button>
 			</div>

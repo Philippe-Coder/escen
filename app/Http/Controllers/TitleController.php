@@ -21,21 +21,9 @@ class TitleController extends Controller
 
 	public function store(TitleRequest $request): RedirectResponse
 	{
-		/**
-		 * @var Title $newTitle
-		 * @var Title $oldTitle
-		 */
-		$newTitle = Title::query()->firstOrCreate([
+		Title::query()->firstOrCreate([
 			'name' => $request->input('name'),
 		]);
-
-		if ($newTitle->wasRecentlyCreated) {
-			$oldTitle = Title::query()->firstWhere('title', $request->input('name'));
-			$holders = $oldTitle->holders()->pluck('id');
-			$newTitle->holders()->sync($holders);
-			$oldTitle->holders()->detach();
-			dump('ici');
-		}
 
 		return to_route('titles.index')->with('success', __('Le titre a été créé avec succès.'));
 	}
@@ -43,6 +31,12 @@ class TitleController extends Controller
 	public function show(Title $title): View
 	{
 		return view('titles.show')->with('title', $title->load('holders.church'));
+	}
+
+	public function update(TitleRequest $request, Title $title): RedirectResponse
+	{
+		$title->update($request->only('name'));
+		return back()->with('success', __("Intitulé du titre mis à jour avec succès"));
 	}
 
 	public function destroy(Title $title): RedirectResponse

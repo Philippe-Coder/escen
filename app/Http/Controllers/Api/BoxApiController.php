@@ -41,7 +41,7 @@ class BoxApiController extends Controller
 		/**
 		 * @var BoxUser $boxUser
 		 */
-		if (!$boxUser = BoxUser::query()->find($slug)) {
+		if (!$boxUser = BoxUser::query()->where('box_uuid', $slug)->where('user_id', auth()->id())->first()) {
 			return __404();
 		}
 
