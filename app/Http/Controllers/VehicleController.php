@@ -19,10 +19,10 @@ class VehicleController extends Controller
 		return view('vehicles.unverified')
 			->with('vehicles', Vehicle::query()
 				->with('image')
-				->with('user')
-				->whereNull('validated_at')
-				->orderByDesc('created_at')
-				->paginate(6)
+				->with('user')->paginate()
+//				->whereNull('validated_at')
+//				->orderByDesc('created_at')
+//				->paginate(6)
 			);
 	}
 
