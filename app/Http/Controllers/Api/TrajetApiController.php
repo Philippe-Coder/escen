@@ -188,17 +188,31 @@ class TrajetApiController extends Controller
 		return new TrajetResource($trajet->load('activity'));
 	}
 
-	public function end(string $slug): Response|TrajetResource
+	public function end(Request $request, string $slug): Response|TrajetResource
 	{
+		/**
+		 * @var Trajet $trajet
+		 */
 		if (!$trajet = Trajet::query()->firstWhere('slug', $slug)) {
 			return __404();
 		}
 
-		$trajet->update([
-			'ended_at' => now()
-		]);
+		if ($trajet->getAttribute('is_ended')) {
+			return __422("Ce trajet est déjà marqué comme terminé");
+		}
 
-		return new TrajetResource($trajet->load('activity', 'vehicle'));
+//		$trajet->update([
+//			'ended_at' => now()
+//		]);
+
+
+		$evaluations = $request->collect('evaluations');
+		$participants = $request->collect('evaluations')->pluck('user');
+
+		$participants = User::query()->whereIn('slug', $participants)->pluck('id')->dd();
+
+		return __200();
+//		return new TrajetResource($trajet->load('activity', 'vehicle'));
 	}
 
 	public function destroy(string $slug): Response
@@ -211,7 +225,7 @@ class TrajetApiController extends Controller
 		}
 
 		// Si le trajet a déjà des réservations acceptées, on contraint l'utilisateur à annuler la réservation d'abord
-		if ($trajet->reservations()->where('status', '=', DemandeStatutEnum::ACCEPTED)->exists()) {
+		if ($trajet->reservations()->where('status', DemandeStatutEnum::ACCEPTED)->exists()) {
 			if (!$trajet->getAttribute('updated_at')) {
 				return __422(__("Cet trajet ne peut pas être supprimé s'il n'a été annulé."));
 			}

@@ -1,31 +1,30 @@
 ```toml
 name = 'New Request'
 method = 'PATCH'
-url = 'https://b575-102-64-148-10.ngrok-free.app/api/reservations/66eaf8bfc1fc0'
+url = 'https://abe4-102-64-148-10.ngrok-free.app/api/trajets/66eaf7e29e4d6/end'
 sortWeight = 1000000
 id = 'c820f5c4-1512-40a2-b7cd-9d0e867c4913'
 
-[[body.formData]]
-key = 'phone'
-value = '+228 99245958'
-disabled = true
-
-[[body.formData]]
-key = 'password'
-value = 'password'
-disabled = true
-
-[[body.formData]]
-key = 'userBoxId'
-value = '9d0674fe-a5ea-4604-ab53-e28b634261fd'
-disabled = true
-
-[[body.formData]]
-key = 'content'
-value = "C'est une immense joie pour moi"
-disabled = true
-
-[[body.formData]]
-key = 'status'
-value = 'Acceptée'
+[body]
+type = 'JSON'
+raw = '''
+{
+  "evaluations": [
+    {
+      "user": "66db297f14b20",
+      "rate":  4,
+      "comment": "Passager très courtois"
+    },
+    {
+      "user": "66e07e97adcb9",
+      "rate": 4,
+      "comment": ""
+    },
+    {
+      "user": "66db3517152e3",
+      "rate": 4,
+      "comment": "Cet homme est complotiste. il croit à un gouvernment \"secret\" lol"
+    }
+  ]
+}'''
 ```

@@ -1,0 +1,23 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration {
+	public function up(): void
+	{
+		Schema::table('trajet_user', function (Blueprint $table) {
+			$table->renameColumn('avis', 'rate');
+			$table->string('comment')->nullable();
+		});
+	}
+
+	public function down(): void
+	{
+		Schema::table('trajet_user', function (Blueprint $table) {
+			$table->renameColumn('rate', 'avis');
+			$table->dropColumn('comment');
+		});
+	}
+};
