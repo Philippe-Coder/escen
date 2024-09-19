@@ -12,6 +12,7 @@ class MessageMapper
 	public readonly string $content;
 
 	public readonly MiniUserMapper $author;
+
 	public readonly string $createdAt;
 	public readonly bool $isMine;
 

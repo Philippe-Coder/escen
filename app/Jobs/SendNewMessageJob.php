@@ -37,7 +37,7 @@ class SendNewMessageJob implements ShouldQueue
 				title: $this->activity,
 				body: $this->author . ': ' . $this->message->content,
 				data: [
-					"boxUserId" => $this->boxUuid,
+					"boxId" => $this->boxUuid,
 					"message" => (new MessageMapper($this->message))->toJson()
 				]
 			),

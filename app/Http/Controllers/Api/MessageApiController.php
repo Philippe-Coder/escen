@@ -47,7 +47,7 @@ class MessageApiController extends Controller
 			$user->getFullName(),
 			$message,
 			$trajet->activity->getAttribute('name'),
-			$request->input('boxUserId'),
+			$request->input('boxId'),
 		);
 
 		return new MessageResource($message);

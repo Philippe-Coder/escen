@@ -12,7 +12,7 @@ class MessageApiRequest extends ApiRequestDecorator
 	{
 		return [
 			'content' => ['required', 'string', 'max:255'],
-			'boxUserId' => ['required', 'exists:' . Box::class . ',uuid']
+			'boxId' => ['required', 'exists:' . Box::class . ',uuid']
 		];
 	}
 
@@ -20,14 +20,14 @@ class MessageApiRequest extends ApiRequestDecorator
 	{
 		return [
 			'content' => __("Le contenu du message"),
-			'boxUserId' => __("La discussion"),
+			'boxId' => __("La discussion"),
 		];
 	}
 
 	public static function passedValidation(Request $request): void
 	{
 		$request->merge([
-			'box' => Box::query()->find($request->input('boxUserId'))
+			'box' => Box::query()->find($request->input('boxId'))
 		]);
 	}
 }
