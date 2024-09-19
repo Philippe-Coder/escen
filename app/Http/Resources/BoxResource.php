@@ -20,6 +20,7 @@ class BoxResource extends JsonResource
 				[]
 			),
 			'boxUser' => new BoxUserResource($this->resource->pivot),
+			'users' => UserMiniResource::collection($this->resource->messages?->pluck('author')->unique('slug') ?? []),
 		];
 	}
 }
