@@ -57,7 +57,9 @@
 		<div class="form-group col-md-8">
 			<x-forms.label :content="__('Sélectionnez les portés de l\'activité')" for="activity-scopes"/>
 			<select class="form-control" name="activity_scopes" id="activity-scopes" multiple>
-				<option value="{{ $activity->church_id }}" selected>{{ $activity->church->name }}</option>
+				@if($activity->church)
+					<option value="{{ $activity->church_id }}" selected>{{ $activity->church->name }}</option>
+				@endif
 				@foreach($activity->departments as $department)
 					<option value="{{ $department->id }}" selected>{{ $department->name }}</option>
 				@endforeach
