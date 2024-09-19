@@ -35,7 +35,8 @@
 							</td>
 							<td class="text-wrap col-auto">
 								<b>{{ __('Lieu') }}</b>: {{ $activity->location->name }} <br>
-								<b>{{ __('Date') }}</b>: {{ formatDatetimeBasedOnLocale($activity->date) }}
+								<b>{{ __('Date') }}</b>: {{ formatDatetimeBasedOnLocale($activity->date) }}<br>
+								<b>{{ __('Salle') }}</b>: {{ ($activity->room?->name  ?? '-') }}
 							</td>
 							<td class="text-wrap">{{ Str::limit($activity->content, 75) }}</td>
 							<td class="text-center">

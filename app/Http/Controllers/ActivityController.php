@@ -44,7 +44,7 @@ class ActivityController extends Controller
 			)->getAttribute('id'),
 			'date' => $request->date('date'),
 			'church_id' => $request->user()->church_id,
-			'room_uuid' => Room::firstOrCreate($request->input('room'))->getAttribute('id')
+			'room_uuid' => Room::firstOrCreate($request->input('room'))->getAttribute('uuid')
 		]);
 
 		$this->saveActivityables($request, $activity);
@@ -127,7 +127,8 @@ class ActivityController extends Controller
 			->with('programs', Program::all())
 			->with('oldNames', Activity::query()->pluck('name'))
 			->with('locations', Location::query()->pluck('name'))
-			->with('activity', $activity);
+			->with('activity', $activity)
+			->with('rooms', Room::query()->pluck('name'));
 	}
 
 	public function update(ActivityRequest $request, Activity $activity): RedirectResponse
@@ -137,6 +138,7 @@ class ActivityController extends Controller
 		$activity->update([
 			...$request->all(),
 			'location_id' => $location->getAttribute('id'),
+			'room_uuid' => Room::firstOrCreate($request->input('room'))->getAttribute('uuid')
 		]);
 
 		$this->saveActivityables($request, $activity);

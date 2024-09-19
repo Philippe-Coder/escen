@@ -10,6 +10,9 @@ class Room extends Model
 {
     use HasUuids;
 
+    
+    public $timestamps =false;
+    
     protected $fillable = ['name'];
 
     protected $primaryKey = "uuid";
