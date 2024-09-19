@@ -178,7 +178,7 @@ class ActivityController extends Controller
 		return __200(data: ['data' => $parentables]);
 	}
 
-	public function search(SearchInDateintervalRequest $request)
+	public function search(SearchInDateintervalRequest $request): View
 	{
 		$query = Activity::query()->with('program')->with('location');
 
@@ -189,7 +189,7 @@ class ActivityController extends Controller
 		$query->when($request->input('direction') === 'desc', fn(Builder $builder) => $builder->orderByDesc('date'));
 
 		return view('activities.index')->with('activities', $query->get())
-		->with('start', $request->date('start'))
-		->with('end', $request->date('end'));
+			->with('start', $request->date('start'))
+			->with('end', $request->date('end'));
 	}
 }

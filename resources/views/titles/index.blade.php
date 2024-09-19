@@ -116,7 +116,7 @@
             groupes.forEach((groupe, index) => {
 				const collapseId = `collapse${index}`;
                 const headingId = `heading${index}`;
-				
+
                 const groupeHtml = `
 				<div class="accordion-item">
 					<h2 class="accordion-header" id="${headingId}">
@@ -145,7 +145,7 @@
 
 
         $('#title-show-modal').on('show.bs.modal', function() {
-			
+
             genererGroupes();
 
 
@@ -160,7 +160,7 @@
 
 		$('#title-show-modal').on('hidden.bs.modal', function() {
 			document.getElementById("accordionExample").innerHTML="";
-			
+
         })
     </script>
 @endsection

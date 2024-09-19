@@ -38,7 +38,18 @@ class TitleController extends Controller
 
 	public function holders(Title $title): Response
 	{
-		$users = $title->holders()->with('church')->get()->groupBy('church_id');
-		return __200(data: ['data' => $users->toArray()]);
+		$users = $title
+			->holders()
+			->with('church')
+			->get()
+			->each(function ($user) {
+				$user->churchName = $user->church->name;
+				$user->createdAt = formatDateBasedOnLocale($user->created_at);
+				$user->fullName = $user->getFullName();
+				return $user;
+			})
+			->groupBy('churchName');
+
+		return __200(data: ['data' => $users]);
 	}
 }
