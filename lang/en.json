@@ -405,5 +405,9 @@
 	"Aucun titre de particulier n'est attribué à cet utilisateur": "No individual title is assigned to this user",
 	"Liste des détenteurs": "List of holders",
 	"Date d'ajout du titre": "Date title added",
-	"Aucun utilisateur ne détient encore ce titre": "No user holds this title yet"
+	"Aucun utilisateur ne détient encore ce titre": "No user holds this title yet",
+	"Salle": "Room",
+	"Salles": "Rooms",
+	"En ligne": "Online",
+	"En présentiel": "In person"
 }

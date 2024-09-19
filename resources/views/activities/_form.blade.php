@@ -54,19 +54,33 @@
 			<x-forms.error key="date"/>
 		</div>
 
-		<div class="form-group">
+		<div class="form-group col-md-8">
 			<x-forms.label :content="__('Sélectionnez les portés de l\'activité')" for="activity-scopes"/>
 			<select class="form-control" name="activity_scopes" id="activity-scopes" multiple>
+				<option value="{{ $activity->church_id }}" selected>{{ $activity->church->name }}</option>
 				@foreach($activity->departments as $department)
 					<option value="{{ $department->id }}" selected>{{ $department->name }}</option>
 				@endforeach
 				@foreach($activity->impactFamilies as $impactFamily)
 					<option value="{{ $impactFamily->id }}" selected>{{ $impactFamily->name }}</option>
 				@endforeach
-{{--				@foreach($activity->departments as $department)--}}
-{{--					<option value="{{ $department->id }}" selected>{{ $department->name }}</option>--}}
-{{--				@endforeach--}}
 			</select>
+		</div>
+
+		<div class="form-group col-md-4">
+			<label class="col-sm-3 text-start col-form-label pt-0">Type</label>
+			<div class="col-12">
+				<div class="form-check form-check-inline">
+					<input class="form-check-input" name="is_in_person" type="checkbox"
+								 @checked(old('is_in_person', $activity->is_in_person))  value="In person" id="in-person">
+					<label class="form-check-label" for="in-person"> @lang("En présentiel") </label>
+				</div>
+				<div class="form-check form-check-inline">
+					<input class="form-check-input" name="is_online" type="checkbox"
+								 @checked(old('is_online', $activity->is_online)) value="online" id="online">
+					<label class="form-check-label" for="online"> @lang("En ligne") </label>
+				</div>
+			</div>
 		</div>
 
 		<div class="form-group col-md-4">
@@ -83,7 +97,7 @@
 			<x-forms.error key="location"/>
 		</div>
 
-		
+
 		<div class="form-group col-md-4">
 			<x-forms.label :content="__('Coordonnées géographiques')" for="coordinates"/>
 			<input class="form-control" name="coordinates" id="coordinates"

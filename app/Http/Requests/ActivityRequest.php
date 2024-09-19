@@ -14,6 +14,7 @@ class ActivityRequest extends FormRequest
 
 	public function rules(): array
 	{
+		$this->dd();
 		return [
 			'name' => ['required'],
 			'program' => ['required', 'exists:programs,id'],

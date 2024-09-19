@@ -4,7 +4,7 @@
 	'breadcrumbs' => [
 				[
 			'text' => __('Activités'),
-			'url' => route('churches.index')
+			'url' => route('activities.index')
     ],
 		__('Ajouter')
 	]
