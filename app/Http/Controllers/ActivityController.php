@@ -44,8 +44,11 @@ class ActivityController extends Controller
 			)->getAttribute('id'),
 			'date' => $request->date('date'),
 			'church_id' => $request->user()->church_id,
-			'room_uuid' => Room::firstOrCreate($request->input('room'))->getAttribute('uuid')
+			'room_uuid' => $request->input('room') ? Room::firstOrCreate($request->input('room'))->getAttribute('uuid') : null,
+			'is_online' => $request->collect('types')->contains('online'),
+			'is_in_person' => $request->collect('types')->contains('in_person'),
 		]);
+
 
 		$this->saveActivityables($request, $activity);
 
@@ -138,7 +141,9 @@ class ActivityController extends Controller
 		$activity->update([
 			...$request->all(),
 			'location_id' => $location->getAttribute('id'),
-			'room_uuid' => Room::firstOrCreate($request->input('room'))->getAttribute('uuid')
+			'room_uuid' => $request->input('room') ? Room::firstOrCreate($request->input('room'))->getAttribute('uuid') : null,
+			'is_online' => $request->collect('types')->contains('online'),
+			'is_in_person' => $request->collect('types')->contains('in_person'),
 		]);
 
 		$this->saveActivityables($request, $activity);
