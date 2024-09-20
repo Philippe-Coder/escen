@@ -17,7 +17,7 @@ class FcmChannel
 	 */
 	public function send(object $notifiable, FcmNotification $notification): void
 	{
-		$this->sendNotification($notification->basicData(), $notifiable->getAttribute('device_token'));
+		$this->sendNotification($notification->basicData(), $notifiable->getDeviceTokens());
 		$this->storeToDatabase($notifiable, $notification);
 	}
 
