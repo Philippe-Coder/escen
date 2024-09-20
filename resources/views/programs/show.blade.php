@@ -22,26 +22,26 @@
 				@lang("Supprimer")
 			</button>
 		</div>
-		<div class="card-body">
-			<div class="form-group">
+		<div class="card-body row">
+			<div class="form-group col-md-6">
 				<x-forms.label :content="__('Nom du programme')" for="name" required="0"/>
 				<input class="form-control" name="name" id="name" placeholder="{{ __('') }}"
 							 value="{{ ( $program->name) }}" readonly>
 			</div>
 
-			<div class="form-group">
+			<div class="form-group col-md-6">
 				<x-forms.label :content="__('Thème du programme')" for="theme" required="0"/>
 				<input class="form-control" name="theme" id="theme"
 							 value="{{ ($program->theme) }}" readonly>
 			</div>
 
-			<div class="form-group">
+			<div class="form-group col-md-6">
 				<x-forms.label :content="__('Type du programme')" for="type" required="0"/>
 				<input class="form-control" name="type" id="type"
 							 value="{{ ($program->type?->value) }}" readonly>
 			</div>
 
-			<div class="form-group">
+			<div class="form-group col-md-6">
 				<x-forms.label :content="__('Église')" for="church" required="0"/>
 				<input class="form-control" name="church" id="church"
 							 value="{{ ($program->church->name) }}" readonly>
