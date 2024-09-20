@@ -22,12 +22,13 @@ class MessageResource extends JsonResource
 
 	public static function formatDateBasedOnInterval(Carbon $dateTime): string
 	{
+		$string = formatTimeBasedOnLocale($dateTime);
 		if ($dateTime->isToday())
-			$string = formatTimeBasedOnLocale($dateTime);
-		elseif ($dateTime->isYesterday())
-			$string = __("Hier");
+			return $string;
+		if ($dateTime->isYesterday())
+			$string = __("Hier") . ', ' . $string;
 		else
-			$string = formatDateBasedOnLocale($dateTime);
+			$string = formatDateBasedOnLocale($dateTime) . ', ' . $string;
 
 		return $string;
 	}
