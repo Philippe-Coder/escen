@@ -123,7 +123,7 @@
                                     <td>{{ $key + 1 }}</td>
                                     <td>
                                         <b>{{ __('Type') }}</b>: {{ $vehicle->type->translated() }}<br>
-                                        <b>{{ __('Marque & Model') }}&nbsp;: {{ $vehicle->brand }}, {{ $vehicle->model }} </b>
+                                        <b>{{ __('Marque & Model') }}</b>: {{ $vehicle->brand }}, {{ $vehicle->model }} <br>
                                         <b>{{ __('Immatriculation') }}</b>: {{ $vehicle->immatriculation }}<br> 
                                         <b>{{ __('Couleur') }}</b>: {{ $vehicle->color }}
                                     </td>
