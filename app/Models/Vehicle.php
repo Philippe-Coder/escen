@@ -13,6 +13,7 @@ use Illuminate\Database\Eloquent\Relations\{BelongsTo, HasMany, MorphMany, Morph
  * @property Collection<array-key, Paper> $papers
  * @property Paper $tvm
  * @property Paper $assurance
+ * @property Paper $visiteTechnique
  * @property Paper $carteGrise
  */
 class Vehicle extends Model
@@ -30,6 +31,9 @@ class Vehicle extends Model
 		'places' => 'integer',
 		'status' => VehicleValidationStatutEnum::class
 	];
+	protected $with = [
+		'image'
+	];
 
 	protected static function booted(): void
 	{
@@ -39,10 +43,6 @@ class Vehicle extends Model
 			});
 		});
 	}
-
-	protected $with = [
-		'image'
-	];
 
 	public function user(): BelongsTo
 	{
@@ -91,5 +91,19 @@ class Vehicle extends Model
 	public function papers(): MorphMany
 	{
 		return $this->morphMany(...self::PAPERS_POLYMORPHIC_RELATION_DATA);
+	}
+
+	public function getTvmColor(): string
+	{
+		if (!today()->isBefore($this->visiteTechnique->expiration_date)) {
+			$color = "text-danger";
+		} // Is la pièce est valide, mais qu'il lui reste moins de 2 semaines
+		elseif (today()->diffInWeeks($this->tvm->expiration_date) <= 2) {
+			$color = "text-danger";
+		} else {
+			$color = "text-success";
+		}
+
+		return $color;
 	}
 }
