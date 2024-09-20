@@ -28,7 +28,7 @@ class Activity extends Model
 	protected $casts = [
 		'date' => 'datetime',
 		'is_online'=> "boolean",
-		'is_person'=> "boolean",
+		'is_in_person'=> "boolean",
 	];
 
 	public function program(): BelongsTo

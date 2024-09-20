@@ -24,7 +24,7 @@ Route::get('test', function () {
 	/**
 	 * @var User $user
 	 */
-	$user = User::query()->first();
+	$user = User::query()->firstWhere('phone', '+228 92410092');
 
 	$user->notify(new FcmNotification("Hi", "Comment vas-tu", "Ceci est un test"));
 });
