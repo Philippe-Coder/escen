@@ -93,13 +93,27 @@ class Vehicle extends Model
 		return $this->morphMany(...self::PAPERS_POLYMORPHIC_RELATION_DATA);
 	}
 
-	public function getTvmColor(): string
+	public function getVisiteTechniqueColor(): string
 	{
 		if (!today()->isBefore($this->visiteTechnique->expiration_date)) {
 			$color = "text-danger";
 		} // Is la pièce est valide, mais qu'il lui reste moins de 2 semaines
-		elseif (today()->diffInWeeks($this->tvm->expiration_date) <= 2) {
+		elseif (today()->diffInWeeks($this->visiteTechnique->expiration_date) <= 2) {
+			$color = "text-warning";
+		} else {
+			$color = "text-success";
+		}
+
+		return $color;
+	}
+
+	public function getAssuranceColor(): string
+	{
+		if (!today()->isBefore($this->assurance->expiration_date)) {
 			$color = "text-danger";
+		} // Si l'assurance est valide, mais qu'il lui reste moins de 2 semaines
+		elseif (today()->diffInWeeks($this->assurance->expiration_date) <= 2) {
+			$color = "text-warning";
 		} else {
 			$color = "text-success";
 		}

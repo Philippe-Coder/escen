@@ -1,4 +1,4 @@
-@php use Illuminate\Support\Facades\Storage; @endphp
+@php use Illuminate\Support\Facades\Storage; use Carbon\Carbon; @endphp
 @extends('base', [
     'title' => __('Demandes de confirmation'),
     'page_name' => __('Nouvelles demandes'),
@@ -15,27 +15,27 @@
 @section('content')
     <div class="col-12 file-manger-wrapper">
         <div class="row my-2">
-            <div class="col">
-                <ul class="list-inline ms-auto mb-3">
-                    <li class="list-inline-item">
-                        <div class="form-search my-1">
-                            <i class="ti ti-search"></i>
-                            <input type="search" class="form-control" placeholder="Search Followers" />
-                        </div>
-                    </li>
-                    <li class="list-inline-item">
-                        <select class="form-select my-1">
-                            <option>All Type</option>
-                            <option>Documents</option>
-                            <option>Videos</option>
-                            <option>Images</option>
-                        </select>
-                    </li>
-                    <li class="list-inline-item">
-                        <input type="date" class="form-control my-1" id="example-datemax" max="1979-12-31" />
-                    </li>
-                </ul>
-            </div>
+                <div class="col">
+                    <ul class="list-inline ms-auto mb-3">
+                        <li class="list-inline-item">
+                            <div class="form-search my-1">
+                                <i class="ti ti-search"></i>
+                                <input type="search" class="form-control" placeholder="Search Followers" name=""/>
+                            </div>
+                        </li>
+                        <li class="list-inline-item">
+                            <select class="form-select my-1">
+                                <option>All Type</option>
+                                {{--  <option>{{ $vehicle->type->translated() }}</option>  --}}
+                            </select>
+                        </li>
+                        <li class="list-inline-item">
+                            <input type="date" class="form-control my-1" id="example-datemax" max="1979-12-31" />
+                        </li>
+                    </ul>
+                </div>
+            </form>
+            @csrf
             <div class="col-auto">
                 <ul class="nav nav-pills nav-files" id="pills-tab" role="tablist">
                     <li class="nav-item" role="presentation">
@@ -136,11 +136,8 @@
                                         <b>{{ __('Reference') }}</b>: {{ $vehicle->tvm->reference }} <br>
                                         <b>{{ __('Année de validité') }}</b>: {{ $vehicle->tvm->expiration_date->year }}
                                         <br>
-                                        <b class="mb-2
-										{{ today()->isBefore($vehicle->visiteTechnique->expiration_date) &&
-												now()->diffInWeeks($vehicle->visiteTechnique->expiration_date) <= 2 ? 'text-danger':'text-success'
-										}}">{{ __('Jours restants') }} &nbsp;:
-                                        {{ ($diff = now()->diffInDays($vehicle->assurance->expiration_date)) > 0 ? $diff : '-' }}
+                                        <b class="">{{ __('Jours restants') }} &nbsp;:
+                                        {{ ($diff = now()->diffInDays(Carbon::create(today()->year, 12,31))) > 0 ? $diff : '-' }}
                                         </b>
                                     </td>
                                     <td>
@@ -150,10 +147,7 @@
                                         <b>{{ __('Date d\'expiration') }}</b>:
                                         {{ formatDateBasedOnLocale($vehicle->visiteTechnique->expiration_date) }} <br>
 
-                                        <b class="mb-2
-										{{ today()->isBefore($vehicle->visiteTechnique->expiration_date) &&
-												now()->diffInWeeks($vehicle->visiteTechnique->expiration_date) <= 2 ? 'text-danger':'text-success'
-										}}">
+                                        <b class="mb-2 {{ $vehicle->getVisiteTechniqueColor()}}">
 										{{ __('Jours restants') }}&nbsp;:
 										{{ ($diff = now()->diffInDays($vehicle->visiteTechnique->expiration_date)) > 1 ? $diff : __("Expirée") }}
 									    </b>
@@ -164,10 +158,7 @@
                                         {{ formatDateBasedOnLocale($vehicle->assurance->issue_date) }} <br>
                                         <b>{{ __('Date d\'expiration') }}</b>:
                                         {{ formatDateBasedOnLocale($vehicle->assurance->expiration_date) }} <br>
-                                        <b class="mb-2
-										{{ today()->isBefore($vehicle->visiteTechnique->expiration_date) &&
-												now()->diffInWeeks($vehicle->visiteTechnique->expiration_date) <= 2 ? 'text-danger':'text-success'
-										}}">{{ __('Jours restants') }}&nbsp;:
+                                        <b class="mb-2 {{$vehicle->getAssuranceColor()}}">{{ __('Jours restants') }}&nbsp;:
                                         {{ ($diff = now()->diffInDays($vehicle->assurance->expiration_date)) >= 1 ? $diff : __('Expirée') }}
                                         </b>
                                     </td>
