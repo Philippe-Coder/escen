@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\PaperEnum;
 use App\Traits\Routing\GenerateUniqueSlugTrait;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
@@ -13,6 +14,8 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
  * @property Collection<array-key, Image> $images
  * @property Vehicle|User $identifiable
  * @property PaperEnum $type
+ * @property Carbon $expiration_date
+ * @property Carbon $issue_date
  */
 class Paper extends Model
 {
