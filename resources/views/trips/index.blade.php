@@ -11,6 +11,7 @@
 	@if($trajets->isEmpty())
 		<x-empty-list/>
 	@else
+		@include('partials._search', ['searchRoute' => route('trips.search')])
 		<div class="card">
 			<div class="card-body">
 				<div class="dt-responsive">
