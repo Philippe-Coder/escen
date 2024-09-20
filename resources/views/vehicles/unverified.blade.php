@@ -108,7 +108,7 @@
                         <thead>
                             <tr>
                                 <th>#</th>
-                                <th>{{__('Type')}}</th>
+                                <th>{{__('Vehicule')}}</th>
                                 <th>{{ __('Information sur utilisateur') }}</th>
                                 <th>{{ __('Taxe sur Véhicule Motorisé') }}</th>
                                 <th>{{ __('Visite technique') }}</th>
@@ -121,9 +121,14 @@
                             @forelse ($vehicles as $key => $vehicle)
                                 <tr>
                                     <td>{{ $key + 1 }}</td>
-                                    <td><b>{{ __('Type') }}</b>: {{ $vehicle->type->translated() }}</td>
                                     <td>
-                                        <b>{{ __('Nom & prénom') }}</b>: {{ $vehicle->user->getFullName() }} <br>
+                                        <b>{{ __('Type') }}</b>: {{ $vehicle->type->translated() }}<br>
+                                        <b>{{ __('Marque & Model') }}&nbsp;: {{ $vehicle->brand }}, {{ $vehicle->model }} </b>
+                                        <b>{{ __('Immatriculation') }}</b>: {{ $vehicle->immatriculation }}<br> 
+                                        <b>{{ __('Couleur') }}</b>: {{ $vehicle->color }}
+                                    </td>
+                                    <td>
+                                        <b>{{ __('Nom & prénoms') }}</b>: {{ $vehicle->user->getFullName() }} <br>
                                         <b>{{ __('Téléphone') }}</b>: {{ $vehicle->user->phone }} <br>
                                         <b>{{ __('Email') }}</b>: {{ $vehicle->user->email }} <br>
                                     </td>
@@ -131,9 +136,12 @@
                                         <b>{{ __('Reference') }}</b>: {{ $vehicle->tvm->reference }} <br>
                                         <b>{{ __('Année de validité') }}</b>: {{ $vehicle->tvm->expiration_date->year }}
                                         <br>
-                                        <b>{{ __('Jours restants') }}</b>:
+                                        <b class="mb-2
+										{{ today()->isBefore($vehicle->visiteTechnique->expiration_date) &&
+												now()->diffInWeeks($vehicle->visiteTechnique->expiration_date) <= 2 ? 'text-danger':'text-success'
+										}}">{{ __('Jours restants') }} &nbsp;:
                                         {{ ($diff = now()->diffInDays($vehicle->assurance->expiration_date)) > 0 ? $diff : '-' }}
-                                        <br>
+                                        </b>
                                     </td>
                                     <td>
                                         <b>{{ __('Reference') }}</b>: {{ $vehicle->visiteTechnique->reference }} <br>
@@ -141,9 +149,14 @@
                                         {{ formatDateBasedOnLocale($vehicle->visiteTechnique->issue_date) }}<br>
                                         <b>{{ __('Date d\'expiration') }}</b>:
                                         {{ formatDateBasedOnLocale($vehicle->visiteTechnique->expiration_date) }} <br>
-                                        <b>{{ __('Jours restants') }}</b>:
-                                        {{ ($diff = now()->diffInDays($vehicle->visiteTechnique->expiration_date)) > 1 ? $diff : __('Expirée') }}
-                                        <br>
+
+                                        <b class="mb-2
+										{{ today()->isBefore($vehicle->visiteTechnique->expiration_date) &&
+												now()->diffInWeeks($vehicle->visiteTechnique->expiration_date) <= 2 ? 'text-danger':'text-success'
+										}}">
+										{{ __('Jours restants') }}&nbsp;:
+										{{ ($diff = now()->diffInDays($vehicle->visiteTechnique->expiration_date)) > 1 ? $diff : __("Expirée") }}
+									    </b>
                                     </td>
                                     <td>
                                         <b>{{ __('Reference') }}</b>: {{ $vehicle->assurance->reference }} <br>
@@ -151,12 +164,15 @@
                                         {{ formatDateBasedOnLocale($vehicle->assurance->issue_date) }} <br>
                                         <b>{{ __('Date d\'expiration') }}</b>:
                                         {{ formatDateBasedOnLocale($vehicle->assurance->expiration_date) }} <br>
-                                        <b>{{ __('Jours restants') }}</b>:
+                                        <b class="mb-2
+										{{ today()->isBefore($vehicle->visiteTechnique->expiration_date) &&
+												now()->diffInWeeks($vehicle->visiteTechnique->expiration_date) <= 2 ? 'text-danger':'text-success'
+										}}">{{ __('Jours restants') }}&nbsp;:
                                         {{ ($diff = now()->diffInDays($vehicle->assurance->expiration_date)) >= 1 ? $diff : __('Expirée') }}
-                                        <br>
+                                        </b>
                                     </td>
                                     <td>
-                                        <b>{{ __('Reference') }}</b>: {{ __('Reference') }}&nbsp;:
+                                        <b>{{ __('Reference') }}</b>&nbsp;:
                                         {{ $vehicle->carteGrise->reference }}<br>
                                     </td>
                                     <td>
