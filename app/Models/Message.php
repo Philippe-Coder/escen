@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Casts\MessageEncryptedContentCast;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
@@ -30,7 +31,8 @@ class Message extends Model
 	]];
 
 	protected $casts = [
-		'created_at' => 'datetime'
+		'created_at' => 'datetime',
+		'content' => MessageEncryptedContentCast::class
 	];
 
 	protected static function booted(): void
