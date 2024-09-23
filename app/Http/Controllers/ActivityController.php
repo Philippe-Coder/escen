@@ -24,11 +24,13 @@ class ActivityController extends Controller
 	{
 		return view('activities.index')->with('activities', Activity::query()
 			->with('program')
+			->with('room')
 			->with('location')
 			->orderByDesc('date')
 			->get())
-			->with('start', now()->format('Y-m-d H:i'))
-			->with('end', now()->format('Y-m-d H:i'));
+			->with('start', now())
+			->with('end', now())
+			->with('direction', 'asc');
 	}
 
 	public function store(ActivityRequest $request): RedirectResponse
@@ -199,6 +201,7 @@ class ActivityController extends Controller
 
 		return view('activities.index')->with('activities', $query->get())
 			->with('start', $request->date('start'))
-			->with('end', $request->date('end'));
+			->with('end', $request->date('end'))
+			->with('direction', $request->input('direction'));
 	}
 }

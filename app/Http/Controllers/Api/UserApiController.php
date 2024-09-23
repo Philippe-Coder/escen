@@ -28,6 +28,7 @@ class UserApiController extends Controller
 
 	private const FOLDER = 'users_id_cards';
 
+	/** @noinspection DuplicatedCode */
 	#[OA\Post(
 		path: "/api/users/register",
 		description: "Permet d'enregistrer un nouvel utilisateur avec les informations fournies.",
@@ -81,7 +82,6 @@ class UserApiController extends Controller
 		if (($validator = UserRegisterApiRequest::validate())->fails()) {
 			return __422($validator->errors()->first());
 		}
-//		dd($request->all());
 
 		try {
 			/**
@@ -140,6 +140,7 @@ class UserApiController extends Controller
 			if ($request->hasFile('permisRecto') and $request->hasFile('permisVerso')) {
 				/**
 				 * @var Paper $cni
+				 * @var Paper $permis
 				 */
 				$permis = $user->papers()->create([
 					'type' => PaperEnum::DRIVER_LICENSE,
@@ -180,7 +181,13 @@ class UserApiController extends Controller
 				'type' => TypeImageEnum::IMAGE
 			]);
 
-			$user->setAttribute('token', $user->createToken('auth-token')->plainTextToken);
+			$user->setAttribute('token', $authToken = $user->createToken('auth-token')->plainTextToken);
+
+			$user->deviceTokens()->create([
+				'device_token' => $request->input('deviceToken'),
+				'auth_token' => str($authToken)->before('|')
+			]);
+
 		} catch (Throwable $exception) {
 			return __500($exception->getMessage());
 		}
@@ -230,13 +237,13 @@ class UserApiController extends Controller
 			}
 
 			$user->update(['device_token' => $request->input('deviceToken')]);
-			$user->setAttribute('token', $user->createToken('auth-token')->plainTextToken);
-			/*$user->notify(new FcmNotification(
-				'Bonjour',
-				"Bon retour parmi nous",
-				"C'est un plaisir de vous revoir sur votre plateforme"
-			));*/
-//			abort(403,$user->device_token ?? 'oups');
+			$user->setAttribute('token', $authToken = $user->createToken('auth-token')->plainTextToken);
+
+			$user->deviceTokens()->create([
+				'device_token' => $request->input('deviceToken'),
+				'auth_token' => str($authToken)->before('|')
+			]);
+
 		} catch (Throwable $exception) {
 			return __500($exception->getMessage());
 		}
@@ -336,7 +343,7 @@ class UserApiController extends Controller
 		$tokenId = Str::between(request()->header('Authorization'), ' ', '|');
 
 		$user->tokens()->find($tokenId)->delete();
-		$user->update(['device_token' => null]); // TODO Dynamiser la suppression des device_token comme pour les auth tokens
+		$user->deviceTokens()->firstWhere('auth_token', $tokenId)?->delete();
 		return __200();
 	}
 
@@ -416,7 +423,7 @@ class UserApiController extends Controller
 			'impact_family_id' => $request->get('impactFamily')?->id,
 			'church_id' => $request->get('church')->id,
 			'status' => UserValidationStatutEnum::PENDING,
-			'gender' => $gender = $request->enum('gender', GenderEnum::class),
+			'gender' => $request->enum('gender', GenderEnum::class),
 			'can_update_profile' => false,
 		]);
 

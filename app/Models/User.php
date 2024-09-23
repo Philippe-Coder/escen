@@ -184,4 +184,14 @@ class User extends Authenticatable implements CanResetPassword
 	{
 		return $this->hasMany(BoxUser::class);
 	}
+
+	public function getDeviceTokens(): \Illuminate\Support\Collection
+	{
+		return $this->deviceTokens()->pluck('device_token');
+	}
+
+	public function deviceTokens(): MorphMany
+	{
+		return $this->morphMany(FcmDeviceToken::class, 'tokenable', null, 'tokenable_id');
+	}
 }

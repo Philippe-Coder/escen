@@ -26,7 +26,7 @@ Route::get('test', function () {
 	/**
 	 * @var User $user
 	 */
-	$user = User::query()->first();
+	$user = User::query()->firstWhere('phone', '+228 92410092');
 
 	$user->notify(new FcmNotification("Hi", "Comment vas-tu", "Ceci est un test"));
 });
@@ -113,7 +113,8 @@ Route::middleware('set-locale')->group(function () {
 		Route::controller(TrajetController::class)->prefix('trajets')->name('trips.')->group(function () {
 			Route::get('', 'index')->name('index');
 			Route::get('{trajet}', 'show')->name('show');
-			Route::get('/paginated', 'paginate')->name('paginate');
+			Route::post('', 'search')->name('search');
+//			Route::get('/paginated', 'paginate')->name('paginate');
 		});
 
 		Route::controller(MobileAppUserController::class)->prefix('utilisateurs-mobile')->name('app-users.')->group(function () {

@@ -7,7 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\Trips\TrajetApiRequest;
 use App\Http\Resources\TrajetResource;
 use App\Jobs\DeletingOrCancelingTripJob;
-use App\Models\{Location, Scopes\UserChurchDataOnly, Trajet, User};
+use App\Models\{Location, Scopes\UserChurchDataOnly, Trajet, TrajetUser, User};
 use Illuminate\Http\{Request, Resources\Json\AnonymousResourceCollection, Response};
 use Throwable;
 
@@ -201,18 +201,27 @@ class TrajetApiController extends Controller
 			return __422("Ce trajet est déjà marqué comme terminé");
 		}
 
-//		$trajet->update([
-//			'ended_at' => now()
-//		]);
-
-
 		$evaluations = $request->collect('evaluations');
-		$participants = $request->collect('evaluations')->pluck('user');
 
-		$participants = User::query()->whereIn('slug', $participants)->pluck('id')->dd();
+		$trajet->participants()->with('appliquant')->each(function (TrajetUser $reservation) use ($evaluations) {
+
+			$item = $evaluations->where(function ($item) use ($reservation) {
+				return $item['user'] === $reservation->appliquant->getAttribute('slug');
+			});
+
+			$item = $item->first();
+
+			$reservation->update([
+				'rate' => $item['rate'],
+				'comment' => $item['comment']
+			]);
+		});
+
+		$trajet->update([
+			'ended_at' => now()
+		]);
 
 		return __200();
-//		return new TrajetResource($trajet->load('activity', 'vehicle'));
 	}
 
 	public function destroy(string $slug): Response

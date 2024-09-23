@@ -22,15 +22,12 @@ class   ActivityResource extends JsonResource
 {
 	public function toArray(Request $request): array
 	{
-//		(new Activity())->departments()->where('id', $request->user()->department_id)->exists();
-//		dd($this->resource->activityables);
 		return [
 			'slug' => $this->resource->slug,
 			'name' => $this->resource->name,
 			'content' => $this->resource->content,
 			'church' => new ChurchResource($this->whenLoaded('church')),
-			'longitude' => $this->resource->location->getLongitude(),
-			'latitude' => $this->resource->location->getLatitude(),
+			'location' => new LocationResource($this->resource->location),
 			'date' => formatDateBasedOnLocale($this->resource->date),
 			'time' => formatTimeBasedOnLocale($this->resource->date),
 			'program' => ProgramResource::collection($this->whenLoaded('program')),
@@ -42,6 +39,8 @@ class   ActivityResource extends JsonResource
 			'youtubeLink' => $this->whenNotNull($this->resource->youtube, ""),
 			'instagramLink' => $this->whenNotNull($this->resource->instagram, ""),
 			'facebookLink' => $this->whenNotNull($this->resource->facebook, ""),
+			'online' => $this->resource->is_online,
+			'inPerson' => $this->resource->is_in_person,
 		];
 	}
 }

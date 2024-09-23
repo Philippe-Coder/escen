@@ -88,16 +88,6 @@ class Trajet extends Model
 		return $this->belongsTo(Location::class);
 	}
 
-	public function getLatitude(): float
-	{
-		return str($this->getAttribute('departure'))->before(',')->toFloat();
-	}
-
-	public function getLongitude(): float
-	{
-		return str($this->getAttribute('departure'))->after(',')->toFloat();
-	}
-
 	public function box(): HasOne
 	{
 		return $this->hasOne(Box::class);
