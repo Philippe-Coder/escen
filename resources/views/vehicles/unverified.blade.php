@@ -1,4 +1,4 @@
-@php use Illuminate\Support\Facades\Storage; use Carbon\Carbon; @endphp
+@php use Illuminate\Support\Facades\Storage; use Carbon\Carbon; use App\Enums\TypeVehicleEnum; @endphp
 @extends('base', [
     'title' => __('Demandes de confirmation'),
     'page_name' => __('Nouvelles demandes'),
@@ -16,23 +16,31 @@
     <div class="col-12 file-manger-wrapper">
         <div class="row my-2">
                 <div class="col">
-                    <ul class="list-inline ms-auto mb-3">
-                        <li class="list-inline-item">
-                            <div class="form-search my-1">
-                                <i class="ti ti-search"></i>
-                                <input type="search" class="form-control" placeholder="Search Followers" name=""/>
-                            </div>
-                        </li>
-                        <li class="list-inline-item">
-                            <select class="form-select my-1">
-                                <option>All Type</option>
-                                {{--  <option>{{ $vehicle->type->translated() }}</option>  --}}
-                            </select>
-                        </li>
-                        <li class="list-inline-item">
-                            <input type="date" class="form-control my-1" id="example-datemax" max="1979-12-31" />
-                        </li>
-                    </ul>
+                    <form method="POST" action="{{ route('vehicles.search') }}">
+                        @csrf
+                        <ul class="list-inline ms-auto mb-3">
+                            <li class="list-inline-item">
+                                <div class="form-search my-1">
+                                    <i class="ti ti-search"></i>
+                                    <input type="search" class="form-control" placeholder="Rechercher un véhicule" id="searchInput" name="search" value=""/>
+                                </div>
+                            </li>
+                            <li class="list-inline-item">
+                                <select class="form-select my-1" name="type" id="type" onchange="this.form.submit()">
+                                    <option value="all" selected>{{ __('Tous les types') }}</option>
+                                    @foreach(TypeVehicleEnum::cases() as $case)
+                                        <option value="{{ $case->value }}" {{ request('type') == $case->value? 'selected' : '' }}>
+                                            {{ $case->translated() }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </li>
+                            <li class="list-inline-item">
+                                <input type="date" class="form-control my-1" id="example-datemax" max="1979-12-31" />
+                            </li>
+                        </ul>
+                    </form>
+                    
                 </div>
             </form>
             @csrf
@@ -241,6 +249,77 @@
                 }
             });
         }
+
+
+
+        document.getElementById('searchInput').addEventListener('input', function() {
+            const searchValue = this.value.trim();
+            if (searchValue.length > 0) {
+                searchVehicles(searchValue);
+            } else {
+                clearVehicleList(); // Si le champ est vide, effacez la liste
+            }
+        });
+        
+        function searchVehicles(searchValue) {
+            const form = document.getElementById('searchForm');
+            const formData = new FormData(form);
+            formData.set('search', searchValue); // Mettre à jour la valeur de recherche
+            
+            fetch(form.action, {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest'
+                }
+            })
+            console.log('ccc');
+            .then(response => response.json())
+            .then(data => {
+                updateVehicleList(data.vehicles);
+            })
+            .catch(error => console.error('Erreur:', error));
+        }
+        
+        function updateVehicleList(vehicles) {
+            const container = document.getElementById('vehicleList');
+            container.innerHTML = ''; // Réinitialiser la liste
+        
+            if (vehicles.length > 0) {
+                vehicles.forEach(vehicle => {
+                    const card = `
+                        <div class="col-sm-6 col-xl-4">
+                            <div class="card product-card">
+                                <div class="card-img-top position-relative">
+                                    <a href="/vehicles/${vehicle.id}/verification">
+                                        <img src="${vehicle.image}" alt="${vehicle.brand} ${vehicle.immatriculation}" class="img-prod img-fluid lazyload" style="width: 100%; height: 280px; object-fit: cover" />
+                                    </a>
+                                </div>
+                                <div class="card-body">
+                                    <p class="prod-content mb-0 text-muted">
+                                        <b><i class="ti ti-current-location bold"></i></b>:
+                                        ${vehicle.brand} ${vehicle.immatriculation}
+                                    </p>
+                                    <h6 class="mb-0 text-truncate">
+                                        <i class="ti ti-calendar"></i>: <b>${new Date(vehicle.created_at).toLocaleDateString()}</b>
+                                    </h6>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    container.insertAdjacentHTML('beforeend', card);
+                });
+            } else {
+                container.innerHTML = '<p>Aucun véhicule trouvé.</p>';
+            }
+        }
+        
+        function clearVehicleList() {
+            const container = document.getElementById('vehicleList');
+            container.innerHTML = ''; // Effacez la liste des véhicules
+        }
+        
+        
     </script>
 @endsection
 
