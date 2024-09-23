@@ -2,10 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\TypeVehicleEnum;
 use App\Enums\VehicleValidationStatutEnum;
 use App\Models\Vehicle;
 use App\Notifications\Validations\Vehicles\VehicleVerificationSuspendedNotification;
 use App\Notifications\Validations\Vehicles\VehicleVerifiedNotification;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\{RedirectResponse, Request};
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
@@ -17,22 +19,26 @@ class VehicleController extends Controller
 	{
 		session()->put('ShowButton', true);
 		return view('vehicles.unverified')
-			->with('vehicles', Vehicle::query()
-				->with('image')
-				->with('user')->paginate()
-//				->whereNull('validated_at')
-//				->orderByDesc('created_at')
-//				->paginate(6)
+			->with(
+				'vehicles',
+				Vehicle::query()
+					->with('image')
+					->with('user')->paginate()
+				//				->whereNull('validated_at')
+				//				->orderByDesc('created_at')
+				//				->paginate(6)
 			);
 	}
 
 	public function verified(): View
 	{
 		return view('vehicles.verified')
-			->with('vehicle', Vehicle::query()
-				->whereNotNull('validated_at')
-				->with('image', 'user')
-				->get()
+			->with(
+				'vehicle',
+				Vehicle::query()
+					->whereNotNull('validated_at')
+					->with('image', 'user')
+					->get()
 			);
 	}
 
@@ -41,22 +47,26 @@ class VehicleController extends Controller
 	{
 
 		return view('vehicles.rejected')
-			->with('vehicles', Vehicle::query()
-				->with('images')
-				->where('status', VehicleValidationStatutEnum::TEMPORALLY_REFUSED)
-				->orderBy('validated_at')
-				->get()
+			->with(
+				'vehicles',
+				Vehicle::query()
+					->with('images')
+					->where('status', VehicleValidationStatutEnum::TEMPORALLY_REFUSED)
+					->orderBy('validated_at')
+					->get()
 			);
 	}
 
 	public function categoricallyRejected(): View
 	{
 		return view('vehicles.show')
-			->with('vehicles', Vehicle::query()
-				->with('images')
-				->where('status', VehicleValidationStatutEnum::REFUSED)
-				->orderBy('validated_at')
-				->get()
+			->with(
+				'vehicles',
+				Vehicle::query()
+					->with('images')
+					->where('status', VehicleValidationStatutEnum::REFUSED)
+					->orderBy('validated_at')
+					->get()
 			);
 	}
 
@@ -108,10 +118,27 @@ class VehicleController extends Controller
 	public function myValidations(): View
 	{
 		session()->put('ShowButton', false);
-		return view('vehicles.verified')->with('vehicles',
+		return view('vehicles.verified')->with(
+			'vehicles',
 			Vehicle::query()->whereNotNull('validated_at')
 				->where('admin_id', auth()->id())
 				->paginate()
 		);
 	}
+
+
+
+	public function search(Request $request): View
+	{
+		return view('vehicles.unverified')->with([
+			'vehicles' => Vehicle::query()
+				->when(
+					$request->input('type') !== 'all',
+					fn(Builder $builder) => $builder->where('type', $request->enum('type', TypeVehicleEnum::class)),
+				)
+				->paginate(),
+		]);
+	}
+
+	
 }

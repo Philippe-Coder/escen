@@ -1,6 +1,7 @@
 <?php
 
-use App\Http\Controllers\{ActivityController,
+use App\Http\Controllers\{
+	ActivityController,
 	AdminController,
 	ChurchController,
 	DashboardController,
@@ -14,7 +15,8 @@ use App\Http\Controllers\{ActivityController,
 	TitleController,
 	TrajetController,
 	UserController,
-	VehicleController};
+	VehicleController
+};
 use App\Models\User;
 use App\Notifications\FcmNotification;
 use Illuminate\Support\Facades\Route;
@@ -104,6 +106,8 @@ Route::middleware('set-locale')->group(function () {
 			Route::get('mes-validation', 'myValidations')->name('my-verifications');
 			Route::get('en-attente-de-correction', 'temporallyRejected')->name('temporally-rejected');
 			Route::get('categoriquement-rejette', 'categoricallyRejected')->name('categorically-rejected');
+			Route::get('vehicles-unverified', 'unverifiedfiter')->name('vehicles.unverified');
+			Route::post('search', 'search')->name('search');
 		});
 
 		Route::controller(TrajetController::class)->prefix('trajets')->name('trips.')->group(function () {
