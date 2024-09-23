@@ -40,6 +40,7 @@ class MessageApiController extends Controller
 			'user_id' => auth()->id(),
 			'created_at' => now(),
 			'box_uuid' => $box->getAttribute('uuid'),
+			'identifier' => $request->input('identifier')
 		]);
 
 		SendNewMessageJob::dispatch(

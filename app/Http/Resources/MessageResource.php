@@ -16,7 +16,9 @@ class MessageResource extends JsonResource
 			'content' => $this->resource->content,
 			'createdAt' => $this->formatDateBasedOnInterval($this->resource->created_at),
 			'author' => new UserMiniResource($this->resource->author),
-			'isMine' => $this->resource->user_id === auth()->id()
+			'isMine' => $this->resource->user_id === auth()->id(),
+			'isSent' => true,
+			'identifier' => $this->resource->identifier
 		];
 	}
 
