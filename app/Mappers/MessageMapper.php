@@ -14,7 +14,13 @@ class MessageMapper
 	public readonly MiniUserMapper $author;
 
 	public readonly string $createdAt;
+
+	public readonly string $date;
 	public readonly bool $isMine;
+
+	public readonly bool $isSent;
+
+	public readonly string $identifier;
 
 	public function __construct(Message $message)
 	{
@@ -23,6 +29,9 @@ class MessageMapper
 		$this->author = new MiniUserMapper($author = $message->author);
 		$this->createdAt = MessageResource::formatDateBasedOnInterval($message->getAttribute('created_at'));
 		$this->isMine = $author->getAttribute('id') === auth()->id();
+		$this->isSent = true;
+		$this->identifier = $message->getAttribute('identifier');
+		$this->date = formatDateForApi($message->getAttribute('created_at'));
 	}
 
 	public function toJson(): string

@@ -414,5 +414,9 @@
 	"Ce trajet est déjà marqué comme terminé": "This ride is already marked as completed",
 	"Du": "From",
 	"Au": "To",
-	"Filtrer": "Filter"
+	"Filtrer": "Filter",
+	"Suspension de véhicule": "Vehicle suspension",
+	"Expiration de pièce et suspension de véhicule": "Part Expiration and Vehicle Suspension",
+	"immatriculé": "registered",
+	"la": "the"
 }

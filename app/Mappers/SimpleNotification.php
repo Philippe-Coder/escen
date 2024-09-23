@@ -27,7 +27,7 @@ final class SimpleNotification
 
 		if ($createdAt->isCurrentMinute()) {
 			$this->formattedDate = __("À l'instant");
-		} elseif ($createdAt->isCurrentHour()) {
+		} elseif ($createdAt->isCurrentHour() && !$createdAt->isCurrentMinute()) {
 			$this->formattedDate = $this->formatMinute($createdAt->diffInMinutes(), $locale);
 		} else
 			$this->formattedDate = formatTimeBasedOnLocale($createdAt);

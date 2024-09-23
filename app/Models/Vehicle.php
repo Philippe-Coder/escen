@@ -31,17 +31,21 @@ class Vehicle extends Model
 		'places' => 'integer',
 		'status' => VehicleValidationStatutEnum::class
 	];
+
 	protected $with = [
 		'image'
 	];
 
 	protected static function booted(): void
 	{
-		self::addGlobalScope('fromMyChurch', function (Builder $builder) {
-			$builder->whereRelation('user', function (Builder $builder) {
-				$builder->where('church_id', request()->user()->church_id);
-			});
-		});
+//		self::addGlobalScope('fromMyChurch', function (Builder $builder) {
+//			$builder->whereRelation('user', function (Builder $builder) {
+//				$builder->when(
+//					!request()->wantsJson(),
+//					fn(Builder $builder) => $builder->where('church_id', request()->user()->church_id)
+//				);
+//			});
+//		});
 	}
 
 	public function user(): BelongsTo

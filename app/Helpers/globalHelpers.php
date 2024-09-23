@@ -16,7 +16,7 @@ if (!function_exists('getSentence')) {
 if (!function_exists('getApiSentence')) {
 	function getApiSentence(string $key, ?LocaleEnum $locale = null): null|string|Stringable
 	{
-		($sentence = getSentence($key, $locale));
+		$sentence = getSentence($key, $locale);
 
 		if (is_null($sentence)) {
 			return null;
@@ -30,7 +30,7 @@ if (!function_exists('getApiSentence')) {
 			str($sentence .= '</p>');
 		}
 
-		return $sentence;
+		return str($sentence);
 	}
 }
 

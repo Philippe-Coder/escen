@@ -255,4 +255,16 @@ return [
 	Hello :applicant, :initiator has just <b>cancelled</b> its journey <b>:type</b> for activity :activity initially planned for :date.
 	</p>",
 
+	/**
+	 * ---------------------------------------------------------SUSPENSION D'UNE VÉHICULE SUITE À L'EXPIRATION D'UNE PIÉCE---------------------------------------------------------
+	 */
+
+	"fr-vehicle-disabled" => "
+	Bonjour :fullName, <b>:paper</b> de votre véhicule <b>:vehicle</b> vient de s'expirer. Votre véhicle est donc retiré de la flotte jusqu'au renouvellement de la pièce.
+	",
+
+	"en-vehicle-disabled" => "
+	Hello :fullName, <b>:paper</b> of your vehicle <b>:vehicle</b> has just expired. Your vehicle is therefore removed from the fleet until the part is renewed.
+	"
+
 ];
