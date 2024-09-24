@@ -26,7 +26,13 @@ class TrajetUserApiController extends Controller
 	 */
 	public function index(): AnonymousResourceCollection
 	{
-		return TrajetUserResource::collection(request()->user()->reservations()->orderByDesc('created_at')->get());
+		return TrajetUserResource::collection(
+			request()->user()
+				->reservations()
+				->with('appliquant')
+				->with('trajet.activity')
+				->orderByDesc('created_at')->get()
+		);
 	}
 
 	public function get(string $slug): Response|TrajetUserResource
