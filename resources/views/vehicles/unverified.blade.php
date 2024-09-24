@@ -1,4 +1,4 @@
-@php use Illuminate\Support\Facades\Storage; use Carbon\Carbon; use App\Enums\TypeVehicleEnum; @endphp
+@php use App\Enums\TypeVehicleEnum;use Carbon\Carbon;use Illuminate\Support\Facades\Storage;   @endphp
 @extends('base', [
     'title' => __('Demandes de confirmation'),
     'page_name' => __('Nouvelles demandes'),
@@ -22,7 +22,8 @@
 						<li class="list-inline-item">
 							<div class="form-search my-1">
 								<i class="ti ti-search"></i>
-								<input type="search" class="form-control" placeholder="Rechercher un véhicule" id="searchInput"
+								<input type="search" class="form-control"
+											 placeholder="{{__('Rechercher dans les marques et immatriculations')}}" id="searchInput"
 											 name="search" value=""/>
 							</div>
 						</li>
@@ -69,7 +70,7 @@
 				@if ($vehicles->isNotEmpty())
 					<div class="row">
 						@foreach ($vehicles as $vehicle)
-							<vehicle-card class="col-sm-6 col-xl-4" href="#" data-searcheable-parent-{{ $vehicle->slug }}">
+							<vehicle-card class="col-sm-6 col-xl-4" href="#" data-searcheable-parent-{{ $vehicle->slug }}>
 								<div class="card product-card">
 									<div class="card-img-top position-relative">
 										<a href="{{ route('vehicles.show-verification', $vehicle) }}">
@@ -130,7 +131,7 @@
 						</thead>
 						<tbody>
 						@forelse ($vehicles as $key => $vehicle)
-							<tr>
+							<tr data-searcheable-parent-{{ $vehicle->slug }}>
 								<td>{{ $key + 1 }}</td>
 								<td>
 									<b>{{ __('Type') }}</b>: {{ $vehicle->type->translated() }}<br>
@@ -194,28 +195,20 @@
 @endsection
 
 @section('script')
-	<script src="{{ asset('assets/js/plugins/popper.min.js') }}"></script>
-	<script src="{{ asset('assets/js/plugins/simplebar.min.js') }}"></script>
-	<script src="{{ asset('assets/js/plugins/bootstrap.min.js') }}"></script>
-	<script src="{{ asset('assets/js/fonts/custom-font.js') }}"></script>
-	<script src="{{ asset('assets/js/pcoded.js') }}"></script>
-	<script src="{{ asset('assets/js/plugins/feather.min.js') }}"></script>
-
 	<script>
-			document.getElementById('searchInput').addEventListener('input', event => {
-				console.log("je cherche: ",event.target.value);
+		document.getElementById('searchInput').addEventListener('input', event => {
+			let query = event.target.value;
+			if (query !== null && query !== "") {
 				let searcheables = document.querySelectorAll('[data-searcheable]')
 
 				searcheables.forEach(searcheable => {
-					if(searcheable.innerText.toLowerCase().includes(event.target.value.toLowerCase())) {
-						document.querySelector(`[data-searcheable-parent-${searcheable.getAttribute('data-vehicle')}]`).style.display = 'block'
-						document.querySelector(`[data-searcheable-parent-${searcheable.getAttribute('data-vehicle')}]`).style.display = 'block'
-					} else {}
-				})
-			})
+					if (searcheable.innerText.toLowerCase().includes(query.toLowerCase())) {
+						document.querySelectorAll(`[data-searcheable-parent-${searcheable.getAttribute('data-vehicle')}]`).forEach(element => element.style.display = 'block');
+					} else {
+						document.querySelectorAll(`[data-searcheable-parent-${searcheable.getAttribute('data-vehicle')}]`).forEach(element => element.style.display = 'none');
+					}
+				});
+			}
+		})
 	</script>
-
-@endsection
-
-@section('style')
 @endsection

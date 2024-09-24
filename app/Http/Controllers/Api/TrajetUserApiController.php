@@ -6,6 +6,7 @@ use App\Enums\DemandeStatutEnum;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\Trips\TrajetUserApiRequest;
 use App\Http\Requests\Api\Trips\TrajetUserApiUpdateRequest;
+use App\Http\Resources\HistoricalResource;
 use App\Http\Resources\TrajetUserResource;
 use App\Models\Box;
 use App\Models\TrajetUser;
@@ -22,26 +23,11 @@ class TrajetUserApiController extends Controller
 
 	/**
 	 * Retourne la liste des réservations faites par un utilisateur
-	 * @return AnonymousResourceCollection
+	 * @return HistoricalResource
 	 */
-	public function index(): AnonymousResourceCollection
+	public function index(): HistoricalResource
 	{
-		return TrajetUserResource::collection(
-			request()->user()
-				->reservations()
-				->with('appliquant')
-				->with('trajet.activity')
-				->orderByDesc('created_at')->get()
-		);
-	}
-
-	public function get(string $slug): Response|TrajetUserResource
-	{
-		if (!$reservation = TrajetUser::query()->firstWhere('slug', $slug)) {
-			return __404();
-		}
-
-		return new TrajetUserResource($reservation->load('user'));
+		return new HistoricalResource(null);
 	}
 
 	/**
@@ -124,6 +110,15 @@ class TrajetUserApiController extends Controller
 			return __500($exception->getMessage());
 		}
 		return new TrajetUserResource($reservation);
+	}
+
+	public function get(string $slug): Response|TrajetUserResource
+	{
+		if (!$reservation = TrajetUser::query()->firstWhere('slug', $slug)) {
+			return __404();
+		}
+
+		return new TrajetUserResource($reservation->load('user'));
 	}
 
 	public function cancel(string $slug): Response

@@ -171,7 +171,7 @@
 		let churchesElementsInput = document.getElementById('churches');
 
 		function loadParentables() {
-			$.get('{{route('activities.get-parentables')}}')
+			$.get('{{url('activities/parentables')}}')
 				.then(response => {
 					response.data.forEach(parent => {
 						parentables.push({

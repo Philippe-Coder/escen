@@ -4,6 +4,7 @@ use App\Http\Controllers\Api\{ActivityApiController,
 	Auth\ApiPasswordResetController,
 	BoxApiController,
 	ChurchApiController,
+	HistoricalController,
 	LocationApiController,
 	MessageApiController,
 	TrajetApiController,
@@ -88,6 +89,8 @@ Route::middleware('set-api-locale')->group(function () {
 				Route::get('{slug}', 'get');
 				Route::patch('{slug}', 'markAsRead');
 			});
+
+			Route::get('historical', HistoricalController::class);
 		});
 	});
 });

@@ -8,8 +8,7 @@ use App\Jobs\NotifyConcernedPeopleJob;
 use App\Models\{Activity, Activityable, Church, Department, Image, ImpactFamily, Location, Program, Room};
 use App\Traits\File\FileManagementTrait;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Response;
+use Illuminate\Http\{RedirectResponse, Response};
 use Illuminate\View\View;
 use stdClass;
 
@@ -150,7 +149,7 @@ class ActivityController extends Controller
 
 		$this->saveActivityables($request, $activity);
 
-		return to_route('activities.show', $activity)->with('success', __('Activité mise à jour avec succès'));
+		return to_route('activities.index')->with('success', __('Activité mise à jour avec succès'));
 	}
 
 	public function destroy(Activity $activity): RedirectResponse

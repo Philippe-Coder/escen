@@ -11,7 +11,7 @@ use Illuminate\Contracts\Auth\CanResetPassword;
 use Illuminate\Database\Eloquent\Attributes\ScopedBy;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\{BelongsTo, BelongsToMany, HasMany, MorphMany, MorphOne};
+use Illuminate\Database\Eloquent\Relations\{BelongsTo, BelongsToMany, HasMany, HasManyThrough, MorphMany, MorphOne};
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\DatabaseNotificationCollection;
 use Illuminate\Notifications\Notifiable;
@@ -193,5 +193,10 @@ class User extends Authenticatable implements CanResetPassword
 	public function deviceTokens(): MorphMany
 	{
 		return $this->morphMany(FcmDeviceToken::class, 'tokenable', null, 'tokenable_id');
+	}
+
+	public function tripParticipations(): HasManyThrough
+	{
+		return $this->hasManyThrough(Trajet::class, TrajetUser::class, 'trajet_id', 'id');
 	}
 }
