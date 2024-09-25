@@ -4,11 +4,12 @@
 	<div class="offcanvas-header">
 		<h5 class="offcanvas-title" id="announcementLabel">@lang("Notifications")</h5>
 		<button type="button" class="btn btn-primary" data-bs-placement="top"
-						onclick="deleteAll();" title="{{__("Supprimer toutes les notifications")}}"
+						onclick="document.location.href = '{{ route('notifications.read-all') }}';" title="{{__("Supprimer toutes les notifications")}}"
 		><i class="ph-duotone ph-trash"></i>
 		</button>
 		<button type="button" class="btn btn-primary" data-bs-toggle="tooltip" data-bs-placement="top"
-						onclick="readAll();" title="{{__("Marquer toutes les notifications comme lues")}}"
+			onclick="document.location.href = '{{route('notifications.read-all')}}'"
+			title="{{__("Marquer toutes les notifications comme lues")}}"
 		><i class="ph-duotone ph-list-checks"></i>
 		</button>
 		<button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
@@ -17,13 +18,13 @@
 		@forelse($userFormatedNotifications as $date => $notifications)
 			<p class="text-span">
 				@php
-					/*if(($date = Carbon::createFromFormat('Y-m-d', $date))->diffInDays() > 1){
+					if(($date = Carbon::createFromFormat('Y-m-d', $date))->diffInDays() > 1){
 						echo formatDateBasedOnLocale(Carbon::createFromFormat('Y-m-d', $date));
 					} elseif ($date->diffInDays() === 1){
 						echo __("Hier");
 					} else {
 						echo __("Aujourd'hui");
-					}*/
+					}
 				@endphp
 			</p>
 			@foreach($notifications as $notification)

@@ -22,11 +22,12 @@ class HistoricalResource extends JsonResource
 			'requests' => TrajetResource::collection(
 				$request->user()
 					->tripParticipations()
-					->orderByDesc('created_at')
+					->orderByDesc('departure_time')
 					->with('activity')
+					->with('initiator')
 					->with(['reservations' => fn(HasMany $builder) => $builder
 						->where('user_id', $request->user()->id)
-						->with('appliquant')
+//						->with('appliquant')
 						->without(['trajet'])
 					])
 					->get()

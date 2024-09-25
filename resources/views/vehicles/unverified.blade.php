@@ -203,9 +203,9 @@
 
 				searcheables.forEach(searcheable => {
 					if (searcheable.innerText.toLowerCase().includes(query.toLowerCase())) {
-						document.querySelectorAll(`[data-searcheable-parent-${searcheable.getAttribute('data-vehicle')}]`).forEach(element => element.style.display = 'block');
+						document.querySelectorAll(`[data-searcheable-parent-${searcheable.getAttribute('data-vehicle')}]`).forEach(element => element.style.opacity = '1');
 					} else {
-						document.querySelectorAll(`[data-searcheable-parent-${searcheable.getAttribute('data-vehicle')}]`).forEach(element => element.style.display = 'none');
+						document.querySelectorAll(`[data-searcheable-parent-${searcheable.getAttribute('data-vehicle')}]`).forEach(element => element.style.opacity  = '0');
 					}
 				});
 			}

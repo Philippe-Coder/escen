@@ -31,7 +31,7 @@ class TrajetUserResource extends JsonResource
 			'time' => formatTimeBasedOnLocale($this->resource->created_at),
 			'giver' => new UserMiniResource($this->whenLoaded('giver', $this->resource->getGiver())),
 			'vehicle' => new VehicleResource($this->whenLoaded('vehicle')),
-			'trajet' => new TrajetResource($this->whenLoaded('trajet'), [], []),
+			'trajet' => new TrajetResource($this->whenLoaded('trajet')),
 			'appliquant' => new UserMiniResource($this->whenLoaded('appliquant')),
 			'activity' => new ActivityResource($this->whenLoaded('trajet.activity')),
 		];

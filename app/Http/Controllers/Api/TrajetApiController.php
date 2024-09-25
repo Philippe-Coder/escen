@@ -122,7 +122,6 @@ class TrajetApiController extends Controller
 		);
 	}
 
-
 	/**
 	 * Récupération d'un trajet avec son activité
 	 * @param string $slug
@@ -147,10 +146,10 @@ class TrajetApiController extends Controller
 		}
 
 		// Contrôle irréel parce que ce n'est pas puisque je serai en retard que je ne pourrai pas prendre des gens
-		if (!$time->isSameDay($request->input('activity')->date))
-			return __422(__(
-					"La date de départ ne peut être après le début de l'activité") . " : "
-				. formatDatetimeBasedOnLocale($request->get('activity')->date));
+//		if (!$time->isSameDay($request->input('activity')->date))
+//			return __422(__(
+//					"La date de départ ne peut être après le début de l'activité") . " : "
+//				. formatDatetimeBasedOnLocale($request->get('activity')->date));
 
 		if ($time->isBefore(now()))
 			return __422(__("La date de départ ne peut être une date passée"));

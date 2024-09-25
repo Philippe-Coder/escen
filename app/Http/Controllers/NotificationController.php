@@ -2,23 +2,23 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Response;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Notifications\DatabaseNotification;
 
 class NotificationController extends Controller
 {
-	public function deleteAll(): Response
+	public function deleteAll(): RedirectResponse
 	{
 		request()->user()->notifications()->delete();
 
-		return __200(__("Notifications supprimées avec success"));
+		return back()->with('success', __("Notifications supprimées avec success"));
 	}
 
-	public function markAllAsRead(): Response
+	public function markAllAsRead(): RedirectResponse
 	{
 		request()->user()->notifications->markAsRead();
 
-		return __200(__("Notifications lues avec success"));
+		return back()->with('success', __("Notifications lues avec success"));
 	}
 
 	public function markAsRead(DatabaseNotification $notification): void
