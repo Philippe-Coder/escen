@@ -120,6 +120,7 @@ Route::middleware('set-locale')->group(function () {
 		Route::controller(MobileAppUserController::class)->prefix('utilisateurs-mobile')->name('app-users.')->group(function () {
 			Route::get('', 'index')->name('index');
 			Route::get('{user}', 'show')->name('show');
+			Route::post('', 'search')->name('search');
 		});
 
 		Route::resource('familles-d-impact', ImpactFamilyController::class)

@@ -423,5 +423,8 @@
 	"À propos du propriétaire": "About the owner",
 	"Véhicules": "Vehicles",
 	"Le trajet concerné par la réservation": "The trip affected by the booking",
-	"Le trajet concerné par la réservation est invalide": "The trip associated with the booking is invalid"
+	"Le trajet concerné par la réservation est invalide": "The trip associated with the booking is invalid",
+	"Toutes les familles d'impact": "All impact families",
+	"Tous les départements": "All departments",
+	"Tous les comptes": "All accounts"
 }

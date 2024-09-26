@@ -3,10 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Enums\{TypeImageEnum, UserValidationStatutEnum};
+use App\Models\{Department, ImpactFamily, User};
 use App\Models\Scopes\UserChurchDataOnly;
-use App\Models\User;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -19,7 +18,14 @@ class MobileAppUserController extends Controller
 			->with('church:id,name')
 			->when(request()->user()->role === "Super-admin", fn(Builder $builder) => $builder->withoutGlobalScope(UserChurchDataOnly::class))
 			->paginate()
-		);
+		)->with('departments', Department::query()->orderBy('name')->get())
+			->with('impactFamilies', ImpactFamily::query()->orderBy('name')->get())
+			->with('status', UserValidationStatutEnum::cases())
+			->with('oldValues', [
+				'department' => '*',
+				'status' => '*',
+				'impact_family' => '*',
+			]);
 	}
 
 	public function show(User $user): View
@@ -43,15 +49,22 @@ class MobileAppUserController extends Controller
 				'users', $query
 				->when(
 					$request->input('department') !== '*',
-					fn(BelongsTo $builder) => $builder->where('department_id', $request->input('department'))
+					fn($builder) => $builder->where('department_id', $request->input('department'))
 				)->when(
-					$request->input('impactFamily') !== '*',
-					fn(BelongsTo $builder) => $builder->where('impact_family_id', $request->input('impactFamily'))
+					$request->input('impact_family') !== '*',
+					fn($builder) => $builder->where('impact_family_id', $request->input('impact_family'))
 				)->when(
 					$request->input('status') !== '*',
-					fn(BelongsTo $builder) => $builder->where('status', $request->enum('status', UserValidationStatutEnum::class))
+					fn($builder) => $builder->where('status', $request->enum('status', UserValidationStatutEnum::class))
 				)
 				->paginate()
-			);
+			)->with('departments', Department::query()->orderBy('name')->get())
+			->with('impactFamilies', ImpactFamily::query()->orderBy('name')->get())
+			->with('status', UserValidationStatutEnum::cases())
+			->with('oldValues', [
+				'department' => $request->input('department'),
+				'status' => $request->input('status'),
+				'impact_family' => $request->input('impact_family'),
+			]);
 	}
 }
