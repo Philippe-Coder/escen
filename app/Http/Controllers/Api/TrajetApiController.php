@@ -168,6 +168,9 @@ class TrajetApiController extends Controller
 
 			$locationId = Location::firstOrCreate($request->input('address'), $request->input('coordinates'))->id;
 
+			/**
+			 * @var Trajet $trajet
+			 */
 			$trajet = Trajet::query()->create([
 				'location_id' => $locationId,
 				'departure_time' => $time,
@@ -180,6 +183,11 @@ class TrajetApiController extends Controller
 				'given_places' => 0,
 				'created_at' => now()
 			]);
+
+			$trajet->box()->create([
+				'activity_id' => $request->input('activity')->id
+			]);
+
 		} catch (Throwable $exception) {
 			return __500($exception->getMessage());
 		}
@@ -243,7 +251,7 @@ class TrajetApiController extends Controller
 		return __200(__("Trajet supprimé avec succès"));
 	}
 
-	public function cancel(string $slug): Response
+	public function cancel(string $slug): Response|TrajetResource
 	{
 		/**
 		 * @var Trajet $trajet
@@ -264,6 +272,6 @@ class TrajetApiController extends Controller
 
 		DeletingOrCancelingTripJob::dispatch($trajet);
 
-		return __200(__("Trajet annulé avec succès"));
+		return new TrajetResource($trajet);
 	}
 }

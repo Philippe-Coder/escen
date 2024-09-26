@@ -14,7 +14,6 @@ use Throwable;
 
 class DashboardController extends Controller
 {
-	//
 	public function index(): View
 	{
 		$vehicles = Vehicle::query()
@@ -23,8 +22,8 @@ class DashboardController extends Controller
 			->where('status', VehicleValidationStatutEnum::PENDING)
 			->orderByDesc('validated_at')
 			->limit(5)
-			->get(['brand', 'immatriculation', 'validated_at','user_id', 'created_at', 'slug', 'id']);
-
+			->get(['brand', 'immatriculation', 'validated_at', 'user_id', 'created_at', 'slug', 'id', 'type'])
+		->groupBy('type');
 
 		return view('dashboard.dashboard')
 			->with('vehicles', $vehicles);
@@ -41,13 +40,12 @@ class DashboardController extends Controller
 				->where('type', $type)
 //				->whereDate('created_at', today())
 				->limit(5)->get()
-				->map(function (Trajet $trajet) {
-//					dd($trajet->activity->images);
+				->each(function (Trajet $trajet) {
 					$data = new stdClass();
 					$data->image = Storage::url($trajet->activity->getImage()?->getAttribute('image_path') ?? '');
 					$data->initiator = $trajet->initiator->getFullName();
 					$data->activityName = $trajet->activity->getAttribute('name');
-					$data->date = formatDateBasedOnLocale($trajet->getAttribute('created_at'), 'dS M Y');
+					$data->date = formatDateBasedOnLocale($trajet->getAttribute('created_at'));
 					$data->places = $trajet->getAttribute('places');
 					$data->reservations = $trajet->reservations()->count();
 					return $data;

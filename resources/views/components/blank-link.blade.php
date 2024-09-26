@@ -1,3 +1,3 @@
-<a href="{{ $route }}" target="{{isset($blank)  ? '_self' : '_blank'}}">
+<a href="{{ $route }}" target="{{isset($blank)  ?  '_blank' : '_self'}}">
 	<i class="{{$class ?? 'ph-duotone ph-arrow-square-out'}}"></i>
 </a>

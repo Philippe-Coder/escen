@@ -23,10 +23,10 @@ class VehicleController extends Controller
 				'vehicles',
 				Vehicle::query()
 					->with('image')
-					->with('user')->paginate()
-				//				->whereNull('validated_at')
-				//				->orderByDesc('created_at')
-				//				->paginate(6)
+					->with('user')
+					->whereNull('validated_at')
+					->orderByDesc('created_at')
+					->paginate(6)
 			);
 	}
 
@@ -112,7 +112,9 @@ class VehicleController extends Controller
 
 	public function show(Vehicle $vehicle): View
 	{
-		return view('vehicles.show')->with('vehicle', $vehicle);
+		return view('vehicles.validate')
+			->with('types', VehicleValidationStatutEnum::only([2, 3]))
+			->with('vehicle', $vehicle);
 	}
 
 	public function myValidations(): View
@@ -126,8 +128,6 @@ class VehicleController extends Controller
 		);
 	}
 
-
-
 	public function search(Request $request): View
 	{
 		return view('vehicles.unverified')->with([
@@ -140,5 +140,5 @@ class VehicleController extends Controller
 		]);
 	}
 
-	
+
 }

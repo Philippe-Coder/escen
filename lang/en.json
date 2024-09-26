@@ -158,7 +158,7 @@
 	"Aujourd'hui": "Today",
 	"Hier": "Yesterday",
 	"Validation des véhicules": "Vehicle validation",
-	"Informations supplémentaires": "Additional information",
+	"Informations supplémentaires": "Additional informations",
 	"Marque": "Brand",
 	"Model": "Model",
 	"Couleur": "Color",
@@ -171,8 +171,8 @@
 	"Assurance": "Insurance",
 	"Visite technique": "Technical inspection",
 	"Propriétaire ": "Owner",
-	"Certification des pièces automobiles": "Vehicle parts certification",
-	"Rejeter la certification des pièces automobiles": "Reject vehicle parts certification",
+	"Validation des pièces du véhicule": "Vehicle parts validation",
+	"Rejeter la validation des pièces du véhicule": "Reject vehicle parts validation",
 	"Validation de pièces de véhicule": "Vehicle parts validation",
 	"Certification des pièces automobiles validée avec succès": "Vehicle parts certification successfully validated",
 	"Certification des pièces automobiles suspendue": "Vehicle parts certification suspended",
@@ -419,5 +419,7 @@
 	"Expiration de pièce et suspension de véhicule": "Part Expiration and Vehicle Suspension",
 	"immatriculé": "registered",
 	"la": "the",
-	"Rechercher dans les marques et immatriculations": "Rechercher dans les marques et immatriculations"
+	"Rechercher dans les marques et immatriculations": "Rechercher dans les marques et immatriculations",
+	"À propos du propriétaire": "About the owner",
+	"Véhicules": "Vehicles"
 }

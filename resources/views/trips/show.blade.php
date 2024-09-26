@@ -83,8 +83,8 @@
 @section('script')
 	<script>
 		try {
-			const latitude = {{ $trajet->getLatitude() }};
-			const longitude = {{ $trajet->getLongitude() }};
+			const latitude = {{ $trajet->location->getLatitude() }};
+			const longitude = {{ $trajet->location->ContrgetLongitude() }};
 
 			let map = L.map('map').setView([latitude, longitude], 13);
 

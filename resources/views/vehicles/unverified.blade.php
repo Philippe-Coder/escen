@@ -120,7 +120,7 @@
 						<thead>
 						<tr>
 							<th>#</th>
-							<th>{{__('Vehicule')}}</th>
+							<th>{{__('Véhicule')}}</th>
 							<th>{{ __('Information sur utilisateur') }}</th>
 							<th>{{ __('Taxe sur Véhicule Motorisé') }}</th>
 							<th>{{ __('Visite technique') }}</th>
@@ -198,17 +198,18 @@
 	<script>
 		document.getElementById('searchInput').addEventListener('input', event => {
 			let query = event.target.value;
-			if (query !== null && query !== "") {
-				let searcheables = document.querySelectorAll('[data-searcheable]')
-
-				searcheables.forEach(searcheable => {
+			// let searcheables = document.querySelectorAll('[data-searcheable]')
+			document.querySelectorAll('[data-searcheable]').forEach(searcheable => {
+				if (query !== null && query !== "") {
 					if (searcheable.innerText.toLowerCase().includes(query.toLowerCase())) {
-						document.querySelectorAll(`[data-searcheable-parent-${searcheable.getAttribute('data-vehicle')}]`).forEach(element => element.style.opacity = '1');
+						document.querySelectorAll(`[data-searcheable-parent-${searcheable.getAttribute('data-vehicle')}]`).forEach(element => element.classList.remove('d-none'));
 					} else {
-						document.querySelectorAll(`[data-searcheable-parent-${searcheable.getAttribute('data-vehicle')}]`).forEach(element => element.style.opacity  = '0');
+						document.querySelectorAll(`[data-searcheable-parent-${searcheable.getAttribute('data-vehicle')}]`).forEach(element => element.classList.add('d-none'));
 					}
-				});
-			}
+				} else {
+					document.querySelectorAll(`[data-searcheable-parent-${searcheable.getAttribute('data-vehicle')}]`).forEach(element => element.classList.remove('d-none'));
+				}
+			});
 		})
 	</script>
 @endsection

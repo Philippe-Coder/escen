@@ -44,7 +44,7 @@ return [
 	 */
 
 	// Langue Française
-	"fr-vehicle-validation-confirm-message" => "Cette voiture sera automatique mis ajouter à la liste des voitures pouvant effectuer leurs courses.",
+	"fr-vehicle-validation-confirm-message" => "Ce véhicule sera automatique ajouter à la flotte de véhicules pouvant effectuer leurs trajets.",
 	"fr-vehicle-verified-notification-title" => "Certification des pièces automobiles validé avec succès",
 	"fr-vehicle-verified-notification-content" => "Les informations concernant les pièces votre engin ont été validées, vous pouvez désormais effectuer des courses au sein de cette application !",
 	"fr-vehicle-suspended-notification-title" => "Validation de véhicule suspendue",
@@ -54,7 +54,7 @@ return [
 		</p>",
 
 	// Langue Anglaise
-	"en-vehicle-validation-confirm-message" => "This car will automatically be put on the list of cars that can perform their races",
+	"en-vehicle-validation-confirm-message" => "This vehicle will be automatically added to the fleet of vehicles able to perform their routes.",
 	"en-vehicle-verified-notification-title" => "Vehicle parts certification successfully validated",
 	"en-vehicle-verified-notification-content" => "Information concerning the parts of your auto has been validated, you can now carry out races",
 	"en-vehicle-suspended-notification-title" => "The validation of your vehicle has been suspended",

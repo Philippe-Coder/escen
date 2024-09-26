@@ -75,6 +75,8 @@ class TrajetResource extends JsonResource
 				[]
 			),
 			'endedAt' => !is_null($this->resource->ended_at) ? formatDatetimeBasedOnLocale($this->resource->ended_at) : "",
+			'boxSlug' => $this->resource->box?->slug,
+			'canceledAt' => formatDatetimeBasedOnLocale($this->resource->updated_at)
 		];
 	}
 }

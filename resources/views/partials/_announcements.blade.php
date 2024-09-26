@@ -1,4 +1,5 @@
 @php use Illuminate\Support\Carbon; @endphp
+
 <div class="offcanvas pc-announcement-offcanvas offcanvas-end" tabindex="-1" id="notifications"
 		 aria-labelledby="announcementLabel">
 	<div class="offcanvas-header">
@@ -19,7 +20,7 @@
 			<p class="text-span">
 				@php
 					if(($date = Carbon::createFromFormat('Y-m-d', $date))->diffInDays() > 1){
-						echo formatDateBasedOnLocale(Carbon::createFromFormat('Y-m-d', $date));
+						echo formatDateBasedOnLocale($date);
 					} elseif ($date->diffInDays() === 1){
 						echo __("Hier");
 					} else {

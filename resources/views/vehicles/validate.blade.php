@@ -29,7 +29,7 @@
 							</h5>
 
 							<hr>
-							<h5 class="mt-4 mb-3 f-w-500">{{ __('Information supplémentaire') }}</h5>
+							<h5 class="mt-4 mb-3 f-w-500">{{ __('About the owner') }}</h5>
 
 							<div class="d-inline-flex align-items-center justify-content-start w-100 mb-3">
 								<i class="ti ti-mail me-2"></i>
@@ -42,8 +42,8 @@
 							</div>
 
 							<div class="d-inline-flex align-items-center justify-content-start w-100 mb-3">
-								<i class="fas fa-venus-mars me-2"></i>
-								<p class="mb-0">{{ $vehicle->user->gender->translated() }}</p>
+								<i class="ph-duotone ph-church me-2 f-18"></i>
+								<p class="mb-0">{{ $vehicle->user->church->name }}</p>
 							</div>
 
 						</div>
@@ -110,7 +110,7 @@
 							<div class="col-md-6">
 								<h5 class="my-3">{{ $vehicle->brand . ' ' . $vehicle->immatriculation }}</h5>
 
-								<h5 class="mt-4 mb-3 f-w-500">{{ __('Information supplémentaire') }}</h5>
+								<h5 class="mt-4 mb-3 f-w-500">{{ __('Informations supplémentaires') }}</h5>
 								<ul>
 									<li class="mb-2">{{ __('Marque') }}&nbsp;: {{ $vehicle->brand }} </li>
 									<li class="mb-2">{{ __('Model') }}&nbsp;: {{ $vehicle->model }}</li>
@@ -141,10 +141,7 @@
 										&nbsp;: {{ formatDateBasedOnLocale($vehicle->assurance->issue_date) }}</li>
 									<li class="mb-2">{{ __("Date d'expiration") }}&nbsp;:
 										{{ formatDateBasedOnLocale($vehicle->assurance->expiration_date) }}</li>
-									<li class="mb-2
-										{{ now()->isBefore($vehicle->assurance->expiration_date) &&
-												now()->diffInWeeks($vehicle->assurance->expiration_date) <= 2 ? 'text-danger':''
-										}}">
+									<li class="mb-2 {{ $vehicle->getAssuranceColor()}}">
 										{{ __('Jours restants') }}&nbsp;:
 										{{ ($diff = now()->diffInDays($vehicle->assurance->expiration_date)) >= 1 ? $diff : __("Expirée") }}
 									</li>
@@ -162,10 +159,7 @@
 									<li class="mb-2">{{ __("Date d'expiration") }}&nbsp;:
 										{{ formatDateBasedOnLocale($vehicle->visiteTechnique->expiration_date) }}</li>
 {{--			@dd(today()->isBefore($vehicle->visiteTechnique->expiration_date))--}}
-									<li class="mb-2
-										{{ today()->isBefore($vehicle->visiteTechnique->expiration_date) &&
-												now()->diffInWeeks($vehicle->visiteTechnique->expiration_date) <= 2 ? 'text-danger':'text-success'
-										}}">
+									<li class="mb-2 {{$vehicle->getVisiteTechniqueColor()}}">
 										{{ __('Jours restants') }}&nbsp;:
 										{{ ($diff = now()->diffInDays($vehicle->visiteTechnique->expiration_date)) > 1 ? $diff : __("Expirée") }}
 									</li>
@@ -283,8 +277,8 @@
 	</script>
 
 	<script>
-		const validationText = "{!! getSentence("vehicle-validation-confirm-message") !!}";
-		const unValidationText = "{!! getSentence("vehicle-unValidation-confirm-message") !!}";
+		const validationText = "{!! getSentence("vehicle-validation-confirm-message", request()->user()->locale) !!}";
+		const unValidationText = "{!! getSentence("vehicle-unValidation-confirm-message", request()->user()->locale) !!}";
 
 		let decisionInput = document.getElementById('decision');
 		let decisionText = document.getElementById('decision-text');
@@ -297,7 +291,7 @@
 		function validate() {
 			decisionInput.value = "1";
 			decisionText.innerText = validationText;
-			TitleModal.innerText = '{{ __('Validation des pieces de la voiture') }}';
+			TitleModal.innerText = '{{ __('Validation des pièces du véhicule') }}';
 			decisionGroup.style.display = 'none';
 			decisionType.selectedIndex = 0;
 			decisionMotif.value = null;
@@ -306,7 +300,7 @@
 		function unValidate() {
 			decisionInput.value = "0";
 			decisionText.innerText = unValidationText;
-			TitleModal.innerText = '{{ __('Rejeter la demande de validation des pieces de la voiture') }}';
+			TitleModal.innerText = '{{ __('Rejeter la validation des pièces du véhicule') }}';
 			decisionGroup.style.display = 'block';
 		}
 	</script>

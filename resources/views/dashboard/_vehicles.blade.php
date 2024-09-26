@@ -58,11 +58,56 @@
 						{{ __("Loading") }}...
 					</button>
 				</div>
-
+{{--				@dd($vehicles)--}}
 				<!-- Data Section -->
 				<div id="vehicles-data" class="d-none">
 					<ul class="list-group list-group-flush">
-						@foreach($vehicles as $vehicle)
+						@if($vehicles->has('Voiture'))
+							@foreach($vehicles->get('Voiture') as $vehicle)
+								<li class="list-group-item">
+									<div class="d-flex align-items-center">
+										<div class="flex-shrink-0">
+											<div class="avtar avtar-s border" data-bs-toggle="tooltip" data-bs-title="Vehicle Image"
+													 style="object-fit: cover">
+												<img style="width: inherit; height: inherit" src="{{ Storage::url($vehicle->image->image_path) }}"
+														 alt="{{ $vehicle->brand }}">
+											</div>
+										</div>
+										<div class="flex-grow-1 ms-3">
+											<div class="row g-1">
+												<div class="col-6">
+													<h6 class="mb-0">{{ $vehicle->user->getFullName() }}</h6>
+													<a href="" class="text-black">{{ formatDateBasedOnLocale($vehicle->created_at) }}</a>
+												</div>
+												<div class="col-6 text-end">
+													<div class="row">
+														<div class="col">
+															<h5 class="text-muted f-12 mb-0">
+																<x-blank-link :route='route("vehicles.show-verification", $vehicle)'/>
+															</h5>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+								</li>
+							@endforeach
+						@else
+							<li style="list-style-type: none" class="my-3">
+								<x-empty-list/>
+							</li>
+						@endif
+					</ul>
+				</div>
+			</div>
+
+			{{-- Deuxième onglet	--}}
+			<div class="tab-pane fade" id="analytics-tab-2-pane" role="tabpanel" aria-labelledby="analytics-tab-2"
+					 tabindex="0">
+				<ul class="list-group list-group-flush">
+					@if($vehicles->has('Moto'))
+						@foreach($vehicles->get('Moto') as $vehicle)
 							<li class="list-group-item">
 								<div class="d-flex align-items-center">
 									<div class="flex-shrink-0">
@@ -92,23 +137,57 @@
 								</div>
 							</li>
 						@endforeach
-					</ul>
-				</div>
+					@else
+						<li style="list-style-type: none" class="my-3">
+							<x-empty-list/>
+						</li>
+					@endif
+				</ul>
 			</div>
-
-
-			{{-- Deuxième onglet	--}}
 
 			{{-- Troisième onglet	--}}
 			<div class="tab-pane fade" id="analytics-tab-3-pane" role="tabpanel" aria-labelledby="analytics-tab-3"
 					 tabindex="0">
-				<div class="col-12 text-center my-5">
-					<button class="btn btn-primary lh-1" type="button" disabled>
-						<span class="spinner-border spinner-border-sm" role="status"></span>
-						{{ __("Loading") }}...
-					</button>
-				</div>
+				<ul class="list-group list-group-flush">
+					@if($vehicles->has('Bus'))
+						@foreach($vehicles->Bus as $vehicle)
+							<li class="list-group-item">
+								<div class="d-flex align-items-center">
+									<div class="flex-shrink-0">
+										<div class="avtar avtar-s border" data-bs-toggle="tooltip" data-bs-title="Vehicle Image"
+												 style="object-fit: cover">
+											<img style="width: inherit; height: inherit" src="{{ Storage::url($vehicle->image->image_path) }}"
+													 alt="{{ $vehicle->brand }}">
+										</div>
+									</div>
+									<div class="flex-grow-1 ms-3">
+										<div class="row g-1">
+											<div class="col-6">
+												<h6 class="mb-0">{{ $vehicle->user->getFullName() }}</h6>
+												<a href="" class="text-black">{{ formatDateBasedOnLocale($vehicle->created_at) }}</a>
+											</div>
+											<div class="col-6 text-end">
+												<div class="row">
+													<div class="col">
+														<h5 class="text-muted f-12 mb-0">
+															<x-blank-link :route='route("vehicles.show-verification", $vehicle)'/>
+														</h5>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</li>
+						@endforeach
+					@else
+						<li style="list-style-type: none" class="my-3">
+							<x-empty-list/>
+						</li>
+					@endif
+				</ul>
 			</div>
+
 		</div>
 		<div class="card-footer">
 			<div class="row g-2 justify-content-center">

@@ -12,18 +12,18 @@
 	@if($users->isNotEmpty())
 		<div class="row">
 			@foreach ($users as $user)
-				<div class="col-sm-6 col-lg-6 col-xl-4">
+				<div class="col-sm-6 col-lg-6 col-xl-3">
 					<div class="card product-card">
 						<div class="card-img-top">
 							<a href="{{ route('app-users.show', $user) }}">
 								<img src="{{ Storage::url($user->getProfilePicture()) }}" alt="image"
-										 class="img-prod img-fluid" style="object-fit: cover"/>
+										 class="img-prod img-fluid" style="object-fit: cover; width:100%"/>
 							</a>
 							{{--	TODO À restaure pour la certification des comptes	--}}
 							<div class="card-body position-absolute end-0 top-0">
 								<div class="form-check prod-likes">
 									<input type="checkbox" class="form-check-input" @checked($user->validated_at) disabled readonly/>
-									<i data-feather="user-check" class="prod-likes-icon"></i>
+									<i data-feather="user-check" class="text-{{$user->validated_at ?'success' : 'danger'}}"></i>
 								</div>
 							</div>
 						</div>
