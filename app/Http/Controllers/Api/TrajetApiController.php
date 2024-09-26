@@ -7,7 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\Trips\TrajetApiRequest;
 use App\Http\Resources\TrajetResource;
 use App\Jobs\DeletingOrCancelingTripJob;
-use App\Models\{Location, Scopes\UserChurchDataOnly, Trajet, TrajetUser, User};
+use App\Models\{Box, Location, Scopes\UserChurchDataOnly, Trajet, TrajetUser, User};
 use Illuminate\Http\{Request, Resources\Json\AnonymousResourceCollection, Response};
 use Throwable;
 

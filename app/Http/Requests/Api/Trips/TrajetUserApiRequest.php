@@ -22,7 +22,7 @@ class TrajetUserApiRequest extends ApiRequestDecorator
 	public static function attributes(): array
 	{
 		return [
-			'trajetId' => __("le trajet concerné par la réservation"),
+			'trajetId' => __("Le trajet concerné par la réservation"),
 			'places' => __("Le nombres de places"),
 			'vehiclePlaces' => __("Le nombre de places disponibles")
 		];
@@ -30,9 +30,13 @@ class TrajetUserApiRequest extends ApiRequestDecorator
 
 	public static function passedValidation(Request $request): void
 	{
-		$trajet = Trajet::query()->firstWhere('slug', $request->input('trajetId'))
-			->load('initiator')
-			->load('activity');
+		$trajet = Trajet::query()->firstWhere('slug', $request->input('trajetId'));
+
+		if (!$trajet) {
+			abort(422, __("Le trajet concerné par la réservation est invalide"));
+		}
+
+		$trajet->load('initiator')->load('activity');
 
 		if ($trajet->getAttribute('places') < $request->input('places')) {
 			abort(422, __("Le nombre de place que vous demandez ne peut dépasser") . ' ' . $trajet->getAttribute('places'));

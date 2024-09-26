@@ -17,12 +17,14 @@ class BoxApiController extends Controller
 		 */
 		$user = request()->user();
 
-		return BoxResource::collection($user
+		return BoxResource::collection(
+			$user
 			->boxes()
 			->withPivot(['unread_messages_count', 'uuid'])
 			->with('trajet.initiator')
 			->with('activity')
 			->with('messages')
+			->with('users')
 			->get()
 		);
 	}

@@ -15,6 +15,7 @@ use Illuminate\Database\Eloquent\Relations\{BelongsTo, BelongsToMany, HasMany, H
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\DatabaseNotificationCollection;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Mail;
 use Laravel\Sanctum\HasApiTokens;
 
@@ -185,7 +186,7 @@ class User extends Authenticatable implements CanResetPassword
 		return $this->hasMany(BoxUser::class);
 	}
 
-	public function getDeviceTokens(): \Illuminate\Support\Collection
+	public function getDeviceTokens(): Collection
 	{
 		return $this->deviceTokens()->pluck('device_token');
 	}

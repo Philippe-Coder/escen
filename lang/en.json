@@ -421,5 +421,7 @@
 	"la": "the",
 	"Rechercher dans les marques et immatriculations": "Rechercher dans les marques et immatriculations",
 	"À propos du propriétaire": "About the owner",
-	"Véhicules": "Vehicles"
+	"Véhicules": "Vehicles",
+	"Le trajet concerné par la réservation": "The trip affected by the booking",
+	"Le trajet concerné par la réservation est invalide": "The trip associated with the booking is invalid"
 }

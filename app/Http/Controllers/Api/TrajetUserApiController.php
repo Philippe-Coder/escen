@@ -14,7 +14,6 @@ use App\Notifications\Trips\{ReservationCanceledNotification,
 	TripIntegrationRequestNotification,
 	TripIntegrationValidationNotification};
 use Illuminate\Http\Request;
-use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Http\Response;
 use Throwable;
 
