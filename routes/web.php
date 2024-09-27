@@ -1,8 +1,8 @@
 <?php
 
-use App\Http\Controllers\{
-	ActivityController,
+use App\Http\Controllers\{ActivityController,
 	AdminController,
+	CalendarController,
 	ChurchController,
 	DashboardController,
 	DepartmentController,
@@ -15,8 +15,7 @@ use App\Http\Controllers\{
 	TitleController,
 	TrajetController,
 	UserController,
-	VehicleController
-};
+	VehicleController};
 use App\Models\User;
 use App\Notifications\FcmNotification;
 use Illuminate\Support\Facades\Route;
@@ -133,6 +132,11 @@ Route::middleware('set-locale')->group(function () {
 				Route::get('tout-lire', 'markAllAsRead')->name('read-all');
 				Route::get('{notification}/lire', 'markAsRead')->name('read');
 			});
+
+		Route::controller(CalendarController::class)->prefix('calendar')->name('calendar.')->group(function () {
+			Route::get('', 'show')->name('show');
+			Route::get('load', 'load')->name('load');
+		});
 	});
 
 	require __DIR__ . '/auth.php';
