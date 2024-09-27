@@ -6,6 +6,7 @@ use App\Enums\{TypeImageEnum, UserValidationStatutEnum};
 use App\Models\{Department, ImpactFamily, User};
 use App\Models\Scopes\UserChurchDataOnly;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -15,7 +16,7 @@ class MobileAppUserController extends Controller
 	{
 		return view('app-users.index')->with('users', User::query()
 			->with('images', fn($builder) => $builder->where('type', TypeImageEnum::IMAGE))
-			->with('church:id,name')
+			->with('church', fn(BelongsTo $builder) => $builder->with('responsable')->select('id', 'name', 'admin_id'))
 			->when(request()->user()->role === "Super-admin", fn(Builder $builder) => $builder->withoutGlobalScope(UserChurchDataOnly::class))
 			->paginate()
 		)->with('departments', Department::query()->orderBy('name')->get())
