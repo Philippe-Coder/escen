@@ -14,11 +14,11 @@
 				<ul class="list-inline ms-auto mb-3">
 					<li class="list-inline-item col-12 col-md-auto">
 						<div class="form-group">
-							<x-forms.label :content="__('Statut du compte')" for="search-query" required="0"/>
+							<x-forms.label :content="__('Rechercher un Nom / Numéro')" for="search-query" required="0"/>
 							<div class="form-search my-1">
 								<i class="ti ti-search"></i>
 								<input type="search" class="form-control"
-											 placeholder="{{ __('Rechercher dans les marques et immatriculations') }}" id="search-query"
+											 placeholder="{{ __('Rechercher Rechercher un Nom / Numéro') }}" id="searchQuery"
 											 name="search" value=""/>
 							</div>
 						</div>
@@ -40,7 +40,7 @@
 					</li>
 					<li class="list-inline-item col-12 col-md-auto">
 						<div class="form-group">
-							<x-forms.label :content="__('Statut du compte')" for="impact-family" required="0"/>
+							<x-forms.label :content="__('Familles d\'Impact')" for="impact-family" required="0"/>
 							<select class="form-select my-1" name="impact_family" id="impact-family">
 								<option value="*" @selected($oldValues['impact_family'] === '*')>
 									{{ __("Toutes les familles d'impact") }}
@@ -88,7 +88,7 @@
 	@if ($users->isNotEmpty())
 		<div class="row">
 			@foreach ($users as $user)
-				<div class="col-sm-6 col-lg-6 col-xl-3">
+				<div class="col-sm-6 col-lg-6 col-xl-3" data-searcheable-user="{{ $user->slug }}" data-name="{{ $user->getFullName() }}" data-phone="{{ $user->phone }}">
 					<div class="card product-card">
 						<div class="card-img-top">
 							<a href="{{ route('app-users.show', $user) }}">
@@ -123,4 +123,24 @@
 	@else
 		<x-empty-list/>
 	@endif
+@endsection
+
+@section('script')
+	<script>
+		document.getElementById('searchQuery').addEventListener('input', event => {
+            let query = event.target.value.toLowerCase();
+          
+            document.querySelectorAll('[data-searcheable-user]').forEach(userCard => {
+              let name = userCard.getAttribute('data-name').toLowerCase();
+              let phone = userCard.getAttribute('data-phone').toLowerCase();
+          
+              if (name.includes(query) || phone.includes(query)) {
+                userCard.classList.remove('d-none');
+              } else {
+                userCard.classList.add('d-none');
+              }
+            });
+          });
+          
+	</script>
 @endsection
