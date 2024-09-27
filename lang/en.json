@@ -430,5 +430,6 @@
 	"Statut du compte": "Account status",
 	"Rechercher un nom ou numéro de téléphone": "Search for a name or phone number",
 	"Date et heure de début de l'activité": "Activity start date and time",
-	"Date et heure de fin de l'activité": "Activity end date and time"
+	"Date et heure de fin de l'activité": "Activity end date and time",
+	"Cet utilisateur a déjà adhéré à un trajet": "This user has already joined a trip"
 }

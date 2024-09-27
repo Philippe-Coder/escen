@@ -193,7 +193,19 @@ class TrajetUserApiController extends Controller
 			$decision = $request->enum('status', DemandeStatutEnum::class);
 			$reason = $request->str('reason');
 
+			$appliquant = $reservation->appliquant;
 			if ($decision === DemandeStatutEnum::ACCEPTED) {
+
+				$activity = $trajet->activity;
+
+				if ($activity->reservations()
+					->where('user_id', $appliquant->getAttribute('id'))
+					->where('status', DemandeStatutEnum::ACCEPTED)
+					->exists()) {
+					return __422("Cet utilisateur a déjà adhéré à un trajet");
+				}
+
+
 				if ($trajet->getAttribute('places') - $trajet->getAttribute('given_places') < $reservation->getAttribute('asked_places')) {
 					return __422(__("Il n'y a plus assez de places disponibles pour cette réservation."));
 				} else {
@@ -205,7 +217,7 @@ class TrajetUserApiController extends Controller
 					$box = Box::query()->firstOrCreate([
 						'trajet_id' => $trajet->getAttribute('id')
 					], [
-						'activity_id' => $trajet->activity->getAttribute('id')
+						'activity_id' => $activity->getAttribute('id')
 					]);
 
 					$box->boxUsers()->firstOrCreate([
@@ -232,18 +244,18 @@ class TrajetUserApiController extends Controller
 			]);
 
 			// Notification du demandeur de la réservation
-			($appliquant = $reservation->appliquant)
-				->notify(new TripIntegrationValidationNotification(
-						$decision,
-						$appliquant->getFullName(),
-						$trajet->type,
-						$trajet->activity->getAttribute('name'),
-						$trajet->getAttribute('departure_time'),
-						$request->user()->getFullName(),
-						$appliquant->locale,
-						$reason?->toString(),
-					)
-				);
+
+			$appliquant->notify(new TripIntegrationValidationNotification(
+					$decision,
+					$appliquant->getFullName(),
+					$trajet->type,
+					$trajet->activity->getAttribute('name'),
+					$trajet->getAttribute('departure_time'),
+					$request->user()->getFullName(),
+					$appliquant->locale,
+					$reason?->toString(),
+				)
+			);
 
 		} catch (Throwable $exception) {
 			return __500($exception->getMessage());
