@@ -428,5 +428,7 @@
 	"Tous les départements": "All departments",
 	"Tous les comptes": "All accounts",
 	"Statut du compte": "Account status",
-	"Rechercher un nom ou numéro de téléphone": "Search for a name or phone number"
+	"Rechercher un nom ou numéro de téléphone": "Search for a name or phone number",
+	"Date et heure de début de l'activité": "Activity start date and time",
+	"Date et heure de fin de l'activité": "Activity end date and time"
 }

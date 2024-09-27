@@ -47,10 +47,17 @@
 			<x-forms.error key="program"/>
 		</div>
 
-		<div class="form-group col-md-6">
-			<x-forms.label :content="__('Date et heure de tenue de l\'activité')" for="date"/>
+		<div class="form-group col-md-3">
+			<x-forms.label :content="__('Date et heure de début de l\'activité')" for="date"/>
 			<input class="form-control" type="datetime-local" name="date" id="date"
 						 value="{{ old('date', $activity->date?->format('Y-m-d H:i')) }}">
+			<x-forms.error key="date"/>
+		</div>
+
+		<div class="form-group col-md-3">
+			<x-forms.label :content="__('Date et heure de fin de l\'activité')" for="end-datetime"/>
+			<input class="form-control" type="datetime-local" name="end_datetime" id="end-datetime"
+						 value="{{ old('end_datetime', $activity->end_datetime?->format('Y-m-d H:i')) }}">
 			<x-forms.error key="date"/>
 		</div>
 
@@ -70,7 +77,7 @@
 		</div>
 
 		<div class="form-group col-md-4">
-			<label class="col-sm-3 text-start col-form-label pt-0">Type</label>
+			<x-forms.label :content="__('Type')" for="activity-scopes"/>
 			<div class="col-12 row">
 				<div class="col-6">
 					<div class="form-check form-check-inline">

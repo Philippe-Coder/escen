@@ -27,6 +27,7 @@ class Activity extends Model
 
 	protected $casts = [
 		'date' => 'datetime',
+		'end_datetime' => 'datetime',
 		'is_online'=> "boolean",
 		'is_in_person'=> "boolean",
 	];
