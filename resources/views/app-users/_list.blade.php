@@ -42,7 +42,7 @@
 						<b>{{ __('Responsable') }}</b>: {{ $user->department?->leader?->getFullName() ?? '-' }}
 					</td>
 					<td>
-						<x-blank-link :route="route('vehicles.show-verification', $user)"/>
+						<x-blank-link :route="route('app-users.show', $user)"/>
 					</td>
 				</tr>
 			@empty
