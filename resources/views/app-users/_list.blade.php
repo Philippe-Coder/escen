@@ -14,7 +14,8 @@
 			</thead>
 			<tbody>
 			@forelse ($users as $key => $user)
-				<tr data-searcheable-parent-{{ $user->slug }}>
+				<tr data-searcheable-user="{{ $user->slug }}" data-name="{{ $user->getFullName() }}"
+						data-phone="{{ $user->phone }}">
 					<td>{{ $key + 1 }}</td>
 					<td>
 						<b>{{ __('Nom & prénoms') }}</b>: {{ $user->getFullName() }} <br>

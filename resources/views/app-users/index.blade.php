@@ -1,4 +1,3 @@
-@php use Illuminate\Support\Facades\Storage; @endphp
 @extends('base', [
     'title' => __('Liste des utilisateurs'),
     'page_name' => __('Liste des utilisateurs'),
