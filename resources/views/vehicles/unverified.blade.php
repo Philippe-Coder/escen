@@ -44,8 +44,6 @@
 				</form>
 
 			</div>
-			</form>
-			@csrf
 			<div class="col-auto">
 				<ul class="nav nav-pills nav-files" id="pills-tab" role="tablist">
 					<li class="nav-item" role="presentation">

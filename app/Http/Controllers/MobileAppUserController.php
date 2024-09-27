@@ -39,7 +39,7 @@ class MobileAppUserController extends Controller
 	{
 		$query = User::query()
 			->with('images', fn($builder) => $builder->where('type', TypeImageEnum::IMAGE))
-			->with('church:id,name')
+			->with('church', fn(BelongsTo $builder) => $builder->with('responsable')->select('id', 'name', 'admin_id'))
 			->when(
 				request()->user()->role === "Super-admin",
 				fn(Builder $builder) => $builder->withoutGlobalScope(UserChurchDataOnly::class)

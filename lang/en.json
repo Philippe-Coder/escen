@@ -426,5 +426,7 @@
 	"Le trajet concerné par la réservation est invalide": "The trip associated with the booking is invalid",
 	"Toutes les familles d'impact": "All impact families",
 	"Tous les départements": "All departments",
-	"Tous les comptes": "All accounts"
+	"Tous les comptes": "All accounts",
+	"Statut du compte": "Account status",
+	"Rechercher un nom ou numéro de téléphone": "Search for a name or phone number"
 }

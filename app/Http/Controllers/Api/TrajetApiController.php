@@ -272,6 +272,6 @@ class TrajetApiController extends Controller
 
 		DeletingOrCancelingTripJob::dispatch($trajet);
 
-		return new TrajetResource($trajet);
+		return new TrajetResource($trajet->load('reservations.appliquant')->load('activity'));
 	}
 }
