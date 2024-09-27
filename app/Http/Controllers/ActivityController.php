@@ -154,7 +154,7 @@ class ActivityController extends Controller
 
 	public function destroy(Activity $activity): RedirectResponse
 	{
-		if ($activity->trajets->isNotEmpty()) {
+		if ($activity->trajets->isNotEmpty() or now()->isAfter($activity->getAttribute('date'))) {
 			return back()->with('warning', getSentence('sentences.non-deletable-resource', request()->user()->locale));
 		}
 
