@@ -42,15 +42,3 @@
 		</form>
 	</div>
 </div>
-
-<style>
-/*	.no-calendar-icon::-webkit-calendar-picker-indicator {
-		display: none;
-	}
-
-	!* Pour Firefox *!
-	.no-calendar-icon {
-		-moz-appearance: textfield;
-		appearance: none;
-	}*/
-</style>

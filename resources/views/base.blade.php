@@ -1,8 +1,7 @@
-@php use Illuminate\Support\Facades\Auth; @endphp
-	<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="{{ app()->getLocale() }}">
 
-@php($authenticatedUser = Auth::user())
+@php($authenticatedUser = auth()->user())
 @php($userFormatedNotifications = getUserFormatedNotifications())
 
 <head>
@@ -10,8 +9,7 @@
 	@include('partials._head')
 </head>
 
-<body data-pc-preset="preset-1" data-pc-sidebar-caption="true" data-pc-direction="ltr"
-			data-pc-theme="light">
+<body data-pc-preset="preset-1" data-pc-sidebar-caption="true" data-pc-direction="ltr" data-pc-theme="light">
 
 @include('partials._loader')
 

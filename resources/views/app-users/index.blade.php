@@ -101,7 +101,6 @@
 			</form>
 		</div>
 
-
 		<div class="tab-content" id="pills-tabContent">
 			@include('app-users._mosaic')
 			@include('app-users._list')

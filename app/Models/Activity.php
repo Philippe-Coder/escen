@@ -11,6 +11,7 @@ use phpDocumentor\Reflection\Types\Boolean;
 /**
  * @property Program $program
  * @property Location $location
+ * @property Room $room
  * @property Collection<array-key, Trajet> $trajets
  * @property Collection<array-key, Image> $images
  * @property Collection<array-key, TrajetUser> $reservations
