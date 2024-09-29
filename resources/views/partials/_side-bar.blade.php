@@ -79,6 +79,15 @@
 					</a>
 				</li>
 
+				<li class="pc-item">
+					<a href="{{ route('calendar.show') }}" class="pc-link">
+						<span class="pc-micon">
+							<i class="ph-duotone ph-calendar f-20"></i>
+						</span>
+						<span class="pc-mtext">{{__("Calendrier")}}</span>
+					</a>
+				</li>
+
 				<li class="pc-item pc-caption">
 					<label>Structure</label>
 				</li>

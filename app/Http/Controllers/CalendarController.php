@@ -13,30 +13,39 @@ class CalendarController extends Controller
 {
 	public function show(): View
 	{
-		$activityables = collect();
-		$activityables->add(
-			...Department::query()->orderBy('name')
-			->get()->each(function ($item) {
-				$item->type = 'department';
-			})
+		$activityablesGroups = collect();
+
+		$activityablesGroups->add(
+			Department::query()->orderBy('name')
+				->get()->each(function ($item) {
+					$item->type = 'department';
+					$item->name .= ' (Dep)';
+				})
 		)->add(
-			...ImpactFamily::query()->orderBy('name')
-			->get()
-			->each(function ($item) {
-				$item->type = 'impact-family';
-			})
+			ImpactFamily::query()->orderBy('name')
+				->get()
+				->each(function ($item) {
+					$item->type = 'impact-family';
+					$item->name .= app()->getLocale() === 'fr' ? ' (FI)' : ' (IF)';
+				})->values()
 		);
 
 		return view('calendar.calendar')
 			->with('rooms', Room::query()->orderBy('name')->get())
-			->with('activityables', $activityables);
+			->with('activityablesGroups', $activityablesGroups);
 	}
 
 	public function load(Request $request): Response
 	{
 		$activities = collect();
 
-		if ($request->input('departments') !== null or $request->input('impactFamilies') !== null or $request->input('rooms') !== null) {
+		if (
+			$request->input('departments') !== null
+			or $request->input('impactFamilies') !== null
+			or $request->input('rooms') !== null
+			or $request->input('start') !== null
+			or $request->input('end') !== null
+		) {
 			$query = Activity::query();
 
 			$query->when($request->input('departments') !== null, function (Builder $query) use ($request) {
@@ -56,6 +65,21 @@ class CalendarController extends Controller
 			$query->when($request->input('rooms') !== null, function (Builder $query) use ($request) {
 				$query->orWhereIn('room_uuid', $request->collect('rooms')->toArray());
 			});
+
+			if ($request->input('start') !== null && $request->input('end') !== null) {
+				$query->whereDate('date', '>=', $request->date('start'))
+					->whereDate('date', '<=', $request->date('end'));
+			} else {
+				$query->when(
+					$request->date('start') !== null,
+					fn(Builder $builder) => $builder->whereDate('date', '>=', $request->date('start'))
+				);
+
+				$query->when(
+					$request->date('end') !== null,
+					fn(Builder $builder) => $builder->whereDate('date', '<=', $request->date('end'))
+				);
+			}
 
 			$activities = $query->get();
 

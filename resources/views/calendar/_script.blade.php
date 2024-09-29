@@ -3,21 +3,41 @@
 	let rooms = [];
 	let departments = [];
 	let impactFamilies = [];
+	let start = document.getElementById('start').value;
+	let end = document.getElementById('start').end;
 
 	function getActivities() {
 
 		const url = '{{route('calendar.load')}}';
 
+		if (departments.length === 0 && impactFamilies.length === 0 && rooms.length === 0 && start === null && end === null)
+			return;
+
+		notify("Merci de patienter", "Requête en cours de traitement");
+
 		$.get(url, {
 			departments: departments,
 			impactFamilies: impactFamilies,
-			rooms: rooms
+			rooms: rooms,
+			start: document.getElementById('start').value,
+			end: document.getElementById('end').value,
 		}).then(response => {
-			console.log('activities: ', response.data.length);
 			calendar.getEvents().forEach(event => event.remove());
 			response.data.forEach(element => parseIntoCalendarObject(element));
+			notify(
+				'@lang("Super")',
+				response.data.length + ' ' + '@lang("Données chargées avec succès")',
+				'success',
+				'{{asset("assets/images/notification/success.png")}}'
+			);
 		}).catch(error => {
-			console.log('error: ', error)
+			console.log('error: ', error);
+			notify(
+				'{{__("Oups")}}',
+				'{{__("Une erreur est survenue")}}',
+				'danger',
+				'{{asset("assets/images/notification/danger.png")}}'
+			);
 		});
 	}
 
@@ -35,22 +55,14 @@
 		impactFamilies.length = 0;
 		[...document.getElementById('scopes-select').selectedOptions].map(option => {
 			const [value, type] = option.value.split('.')
-			if(type === 'impact-family') {
+			if (type === 'impact-family') {
 				impactFamilies.push(value);
 			}
-			if(type === 'department') {
+			if (type === 'department') {
 				departments.push(value);
 			}
 		});
 	});
-
-
-	// roomsSelect.passedElement.element.addEventListener('removeItem', function (event) {
-	// 	console.log('Élément retiré :', event.detail.value);
-	// 	console.log("Cool");
-	// 	rooms.slice(rooms.indexOf(event.detail.value), 1);
-	// });
-
 
 	const calendarModal = new bootstrap.Modal('#calendar-modal');
 	let calendarEvent = '';
@@ -70,7 +82,7 @@
 		droppable: true,
 		selectable: true,
 		selectMirror: true,
-		editable: true,
+		editable: false,
 		dayMaxEvents: true,
 		handleWindowResize: true,
 		eventClick: function (info) {

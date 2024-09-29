@@ -431,5 +431,10 @@
 	"Rechercher un nom ou numéro de téléphone": "Search for a name or phone number",
 	"Date et heure de début de l'activité": "Activity start date and time",
 	"Date et heure de fin de l'activité": "Activity end date and time",
-	"Cet utilisateur a déjà adhéré à un trajet": "This user has already joined a trip"
+	"Cet utilisateur a déjà adhéré à un trajet": "This user has already joined a trip",
+	"Portées": "Scopes",
+	"Données chargées avec succès": "Data loaded successfully",
+	"Merci de patienter": "Please wait",
+	"Requête en cours de traitement": "Request being processed",
+	"Calendrier": "Calendar"
 }

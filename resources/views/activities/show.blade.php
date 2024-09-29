@@ -34,30 +34,29 @@
 
 			<div class="form-group col-md-6">
 				<x-forms.label :content="__('Description de l\'activité')" for="content" required="0"/>
-				<textarea class="form-control" name="content" id="content" "
-									readonly>{{( $activity->content)}}</textarea>
+				<textarea class="form-control" name="content" id="content" readonly>{{( $activity->content)}}</textarea>
 			</div>
 
 			<div class="form-group col-md-6 col-lg-3">
 				<x-forms.label :content="__('Date et heure de début de l\'activité')" for="date" required="0"/>
-				<input class="form-control" name="date" id="date" "
+				<input class="form-control" name="date" id="date"
 							 value="{{ ( $activity->date->translatedFormat('dS M Y Ha:i')) }}" readonly>
 			</div>
 			<div class="form-group col-md-6 col-lg-3 ">
 				<x-forms.label :content="__('Date et heure de fin de l\'activité')" for="end_datetime" required="0"/>
-				<input class="form-control" name="end_datetime" id="end_datetime" "
-							 value="{{ ( $activity->end_datetime->translatedFormat('dS M Y Ha:i')) }}" readonly>
+				<input class="form-control" name="end_datetime" id="end_datetime"
+							 value="{{ ( $activity->end_datetime?->translatedFormat('dS M Y Ha:i')) }}" readonly>
 			</div>
 
 			<div class="form-group col-md-6 col-lg-3">
 				<x-forms.label :content="__('Lieu de tenu l\'activité')" for="location" required="0"/>
-				<input class="form-control" name="location" id="location" "
+				<input class="form-control" name="location" id="location"
 							 value="{{ ( $activity->location->name) }}" readonly>
 			</div>
 
 			<div class="form-group col-md-6 col-lg-3">
 				<x-forms.label :content="__('Salle')" for="room" required="0"/>
-				<input class="form-control" name="room" id="room" "
+				<input class="form-control" name="room" id="room"
 							 value="{{ ( $activity->room?->name ?? '-') }}" readonly>
 			</div>
 
@@ -101,7 +100,7 @@
 				</div>
 			</div>
 
-			
+
 			<div class="col-md-6">
 				<div class="form-group mb-4">
 					<label class="col-sm-3 text-start col-form-label pt-0">Type</label>

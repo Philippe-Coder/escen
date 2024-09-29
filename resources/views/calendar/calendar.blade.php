@@ -4,12 +4,11 @@
 
 @section('content')
 	<div class="card">
-		<div class="card-body p-3">
-			<form action="{{ "" }}" method="POST">
-				@csrf
+		<form>
+			<div class="card-body p-3">
 				<div class="d-sm-flex align-items-center row">
 
-					<div class=" col-12 col-md-6 mt-3">
+					<div class="form-group col-12 col-md-6 mt-3">
 						<x-forms.label for="activityables-select" :content="__('Salles')"/>
 						<select class="form-select" name="direction" multiple data-trigger id="rooms-select">
 							@foreach($rooms as $room)
@@ -20,34 +19,45 @@
 						</select>
 					</div>
 
-					<div class="col-12 col-md-6 mt-3">
+					<div class="form-group col-12 col-md-6 mt-3">
 						<x-forms.label for="activityables-select" :content="__('Portées')"/>
 						<select class="form-select" name="direction" multiple data-trigger id="scopes-select">
-							@foreach($activityables as $activityable)
-								<option value="{{ $activityable->id. '.' .$activityable->type }}">
-									{{ $activityable->name }}
-								</option>
+							@foreach($activityablesGroups as $activityablesGroup)
+								@foreach($activityablesGroup as $activityable)
+									<option value="{{ $activityable->id. '.' .$activityable->type }}">
+										{{ $activityable->name }}
+									</option>
+								@endforeach
 							@endforeach
 						</select>
 					</div>
 
-					<ul class="list-inline ms-auto my-1">
+					<div class="form-group col-12 col-md-6">
+						<x-forms.label :content="__('Du')" for="start"/>
+						<div class="input-group">
+							<div class="input-group-text">
+								<i class="ph-duotone ph-calendar-x" onclick="document.getElementById('start').value = null;"></i></div>
+							<input type="datetime-local" class="form-control" id="start" name="start"
+										 value="{{old('start', $start ??'')}}">
+						</div>
+					</div>
 
-						<li class="list-inline-item align-bottom">
-							<a href="#" class="d-inline-flex d-xxl-none btn btn-link-primary align-items-center"
-								 data-bs-toggle="offcanvas" data-bs-target="#offcanvas_mail_filter" onclick="getActivities();">
-								<i class="ti ti-filter f-16"></i> @lang('Filtrer')
-							</a>
-							<button href="#" class="d-none d-xxl-inline-flex btn btn-link-primary align-items-center"
-											onclick="getActivities();"
-							>
-								<i class="ti ti-filter f-16"></i> @lang('Filtrer')
-							</button>
-						</li>
-					</ul>
+					<div class="form-group col-12 col-md-6">
+						<x-forms.label :content="__('Au')" for="end"/>
+						<div class="input-group">
+							<div class="input-group-text">
+								<i class="ph-duotone ph-calendar-x" onclick="document.getElementById('end').value = null;"></i></div>
+							<input type="datetime-local" class="form-control" id="end" name="end"
+										 value="{{old('end', $end ??'')}}">
+						</div>
+					</div>
 				</div>
-			</form>
-		</div>
+			</div>
+			<div class="card-footer text-end">
+				<button class="btn btn-secondary" type="reset">@lang('Réinitialiser')</button>
+				<button type="button" class="btn btn-primary" onclick="getActivities();">@lang('Filtrer')</button>
+			</div>
+		</form>
 	</div>
 
 	<div class="card">
