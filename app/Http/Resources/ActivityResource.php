@@ -41,6 +41,7 @@ class   ActivityResource extends JsonResource
 			'facebookLink' => $this->whenNotNull($this->resource->facebook, ""),
 			'online' => $this->resource->is_online,
 			'inPerson' => $this->resource->is_in_person,
+			'room' => new RoomResource($this->resource->room)
 		];
 	}
 }

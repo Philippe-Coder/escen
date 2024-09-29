@@ -40,7 +40,7 @@ class ActivityApiController extends Controller
 			->without('reservations')
 			->whereDate('date', '>=', today())
 			->whereDate('date', '<=', today()->addMonth())
-			->orderByDesc('date')
+			->orderBy('date')
 			->get()
 		));
 	}

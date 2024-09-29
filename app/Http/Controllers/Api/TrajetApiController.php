@@ -248,7 +248,7 @@ class TrajetApiController extends Controller
 		}
 
 		$trajet->delete();
-		return __200(__("Trajet supprimé avec succès"));
+		return __200(__("Tr•ajet supprimé avec succès"));
 	}
 
 	public function cancel(string $slug): Response|TrajetResource
