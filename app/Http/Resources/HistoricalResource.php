@@ -16,6 +16,7 @@ class HistoricalResource extends JsonResource
 					->trajets()
 					->with('reservations.appliquant')
 					->with('activity')
+					->with('vehicle')
 					->orderByDesc('created_at')
 					->get()
 			),
@@ -24,6 +25,7 @@ class HistoricalResource extends JsonResource
 					->tripParticipations()
 					->orderByDesc('departure_time')
 					->with('activity')
+					->with('vehicle')
 					->with('initiator')
 					->with(['reservations' => fn(HasMany $builder) => $builder
 						->where('user_id', $request->user()->id)

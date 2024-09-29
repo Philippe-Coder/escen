@@ -49,4 +49,9 @@ class Message extends Model
 	{
 		return $this->belongsTo(Box::class);
 	}
+
+	public function target(): BelongsTo
+	{
+		return $this->belongsTo(static::class, 'target_uuid');
+	}
 }

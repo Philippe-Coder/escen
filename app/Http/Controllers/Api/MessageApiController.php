@@ -18,6 +18,10 @@ class MessageApiController extends Controller
 		if (($validator = MessageApiRequest::validate())->fails())
 			return __422($validator->errors()->first());
 
+		if (($targetId = $request->input('target')) && !Message::query()->find($targetId)->exists()) {
+			return __422(__('Le message que vous avez tagué n\'existe pas'));
+		}
+
 		/**
 		 * @var Box $box
 		 */
@@ -40,7 +44,8 @@ class MessageApiController extends Controller
 			'user_id' => auth()->id(),
 			'created_at' => now(),
 			'box_uuid' => $box->getAttribute('uuid'),
-			'identifier' => $request->input('identifier')
+			'identifier' => $request->input('identifier'),
+			'target_uuid' => $targetId
 		]);
 
 		SendNewMessageJob::dispatch(

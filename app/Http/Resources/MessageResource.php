@@ -19,7 +19,8 @@ class MessageResource extends JsonResource
 			'author' => new UserMiniResource($this->resource->author),
 			'isMine' => $this->resource->user_id === auth()->id(),
 			'isSent' => true,
-			'identifier' => $this->resource->identifier
+			'identifier' => $this->resource->identifier,
+			'target' => $this->resource->target_uuid ?? ''
 		];
 	}
 
