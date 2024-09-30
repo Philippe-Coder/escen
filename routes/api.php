@@ -54,6 +54,8 @@ Route::middleware('set-api-locale')->group(function () {
 				Route::get('', 'index');
 				Route::get('{slug}', 'get');
 				Route::patch('{slug}/end', 'end');
+				Route::patch('{slug}/initiator-rate', 'initiatorRate');
+				Route::patch('{slug}/appliquant-rate', 'appliquantRate');
 				Route::patch('{slug}/cancel', 'cancel');
 				Route::delete('{slug}', 'destroy');
 			});
@@ -82,7 +84,6 @@ Route::middleware('set-api-locale')->group(function () {
 				Route::get('can-update-profile', 'getCanUpdateProfile');
 			});
 
-			Route::post('messages', MessageApiController::class);
 
 			Route::controller(BoxApiController::class)->prefix('my-boxes')->group(function () {
 				Route::get('', 'index');
@@ -90,6 +91,7 @@ Route::middleware('set-api-locale')->group(function () {
 				Route::patch('{slug}', 'markAsRead');
 			});
 
+			Route::post('messages', MessageApiController::class);
 			Route::get('historical', HistoricalController::class);
 		});
 	});

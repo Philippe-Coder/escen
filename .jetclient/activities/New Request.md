@@ -1,27 +1,24 @@
 ```toml
 name = 'New Request'
-method = 'POST'
-url = 'https://716d-102-64-146-49.ngrok-free.app/api/trajets'
+method = 'GET'
+url = 'https://a423-102-64-146-49.ngrok-free.app/api/historical'
 sortWeight = 1000000
 id = 'c820f5c4-1512-40a2-b7cd-9d0e867c4913'
 
 [auth.bearer]
-token = '4|BQFyZGii2Rmg5mo29Hl40RJ1vo9lSgX6ZmN49R1rfb73452a'
+token = '18|ArCSqbzkAfzw2lUacX1cwF9LP5qI5APufm89ySQDd69b8e66'
 
 [[body.formData]]
 key = 'phone'
-value = '+228 12345678'
-disabled = true
-
-[[body.formData]]
-key = 'password'
-value = 'password'
-disabled = true
+value = '+228 99245958'
 
 [[body.formData]]
 key = 'deviceToken'
 value = 'device_token'
-disabled = true
+
+[[body.formData]]
+key = 'password'
+value = 'password'
 
 [[body.formData]]
 key = 'activityId'

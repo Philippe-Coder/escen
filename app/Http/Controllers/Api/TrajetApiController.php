@@ -7,7 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\Trips\TrajetApiRequest;
 use App\Http\Resources\TrajetResource;
 use App\Jobs\DeletingOrCancelingTripJob;
-use App\Models\{Box, Location, Scopes\UserChurchDataOnly, Trajet, TrajetUser, User};
+use App\Models\{Location, Scopes\UserChurchDataOnly, Trajet, TrajetUser, User};
 use Illuminate\Http\{Request, Resources\Json\AnonymousResourceCollection, Response};
 use Throwable;
 
@@ -195,38 +195,27 @@ class TrajetApiController extends Controller
 		return new TrajetResource($trajet->load('activity'));
 	}
 
-	public function end(Request $request, string $slug): Response|TrajetResource
+	public function end(string $slug): Response|TrajetResource
 	{
-		/**
-		 * @var Trajet $trajet
-		 */
-		if (!$trajet = Trajet::query()->firstWhere('slug', $slug)) {
-			return __404();
-		}
+		try {
+			/**
+			 * @var Trajet $trajet
+			 */
+			if (!$trajet = Trajet::query()->firstWhere('slug', $slug)) {
+				return __404();
+			}
 
-		if ($trajet->getAttribute('is_ended')) {
-			return __422("Ce trajet est déjà marqué comme terminé");
-		}
+			if ($trajet->getAttribute('is_ended')) {
+				return __422("Ce trajet est déjà marqué comme terminé");
+			}
 
-		$evaluations = $request->collect('evaluations');
-
-		$trajet->participants()->with('appliquant')->each(function (TrajetUser $reservation) use ($evaluations) {
-
-			$item = $evaluations->where(function ($item) use ($reservation) {
-				return $item['user'] === $reservation->appliquant->getAttribute('slug');
-			});
-
-			$item = $item->first();
-
-			$reservation->update([
-				'rate' => $item['rate'],
-				'comment' => $item['comment']
+			$trajet->update([
+				'ended_at' => now()
 			]);
-		});
 
-		$trajet->update([
-			'ended_at' => now()
-		]);
+		} catch (Throwable $throwable) {
+			return __500($throwable->getMessage());
+		}
 
 		return __200();
 	}
@@ -273,5 +262,59 @@ class TrajetApiController extends Controller
 		DeletingOrCancelingTripJob::dispatch($trajet);
 
 		return new TrajetResource($trajet->load('reservations.appliquant')->load('activity'));
+	}
+
+	public function initiatorRate(Request $request, string $slug): Response
+	{
+		/**
+		 * @var Trajet $trajet
+		 */
+		if (!$trajet = Trajet::query()->firstWhere('slug', $slug)) {
+			return __404();
+		}
+
+		if (!$trajet->getAttribute('is_ended')) {
+			return __422("Vous ne pouvez noter un trajet qui n'est pas encore terminé");
+		}
+
+		$evaluations = $request->collect('evaluations');
+
+		$trajet->participants()->with('appliquant')->each(function (TrajetUser $reservation) use ($evaluations) {
+			$item = $evaluations->where(function ($item) use ($reservation) {
+				return $item['user'] === $reservation->appliquant->getAttribute('slug');
+			});
+
+			$item = $item->first();
+
+			// Todo Notifier les passager pour qu'ils aillent noter le conducteur
+
+			$reservation->update([
+				'appliquant_rate' => $item['rate'],
+				'appliquant_comment' => $item['comment']
+			]);
+		});
+
+		return __200();
+	}
+
+	public function appliquantRate(Request $request, string $slug): Response
+	{
+		/**
+		 * @var Trajet $trajet
+		 */
+		if (!$trajet = Trajet::query()->firstWhere('slug', $slug)) {
+			return __404();
+		}
+
+		if (!$trajet->getAttribute('is_ended')) {
+			return __422("Vous ne pouvez noter un trajet qui n'est pas encore terminé");
+		}
+
+		$trajet->reservations()->firstWhere('user_id', auth()->id())->update([
+			'initiator_rate' => ($evaluation = $request->collect('evaluations')->first())['rate'],
+			'initiator_comment' => $evaluation['comment'],
+		]);
+
+		return __200();
 	}
 }

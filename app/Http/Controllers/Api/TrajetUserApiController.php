@@ -78,7 +78,8 @@ class TrajetUserApiController extends Controller
 		if (TrajetUser::query()
 			->where('user_id', auth()->id())
 			->where('trajet_id', $request->input('trajet')->id)
-			->where('status', DemandeStatutEnum::PENDING->value)
+			->where('status', DemandeStatutEnum::PENDING)
+			->orWhere('status', DemandeStatutEnum::ACCEPTED)
 			->exists()) {
 			return __422(__('Vous avez déjà fait une demande de réservation pour ce trajet.'));
 		}
@@ -199,7 +200,7 @@ class TrajetUserApiController extends Controller
 				$activity = $trajet->activity;
 
 				if ($activity->reservations()
-					->where('user_id', $appliquant->getAttribute('id'))
+					->where('trajet_user.user_id', $appliquant->getAttribute('id'))
 					->where('status', DemandeStatutEnum::ACCEPTED)
 					->exists()) {
 					return __422("Cet utilisateur a déjà adhéré à un trajet");

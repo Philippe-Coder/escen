@@ -2,7 +2,6 @@
 
 namespace App\Http\Resources;
 
-use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -27,12 +26,13 @@ class HistoricalResource extends JsonResource
 					->with('activity')
 					->with('vehicle')
 					->with('initiator')
-					->with(['reservations' => fn(HasMany $builder) => $builder
+					->with(['reservations' => fn($builder) => $builder
 						->where('user_id', $request->user()->id)
-//						->with('appliquant')
+						->with('appliquant')
 						->without(['trajet'])
 					])
 					->get()
+					->unique('id')
 			)
 		];
 	}

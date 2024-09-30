@@ -196,8 +196,8 @@ class User extends Authenticatable implements CanResetPassword
 		return $this->morphMany(FcmDeviceToken::class, 'tokenable', null, 'tokenable_id');
 	}
 
-	public function tripParticipations(): HasManyThrough
+	public function tripParticipations(): BelongsToMany
 	{
-		return $this->hasManyThrough(Trajet::class, TrajetUser::class, 'trajet_id', 'id');
+		return $this->belongsToMany(Trajet::class)->using(TrajetUser::class);
 	}
 }

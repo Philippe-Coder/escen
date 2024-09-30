@@ -29,7 +29,8 @@ class TrajetUser extends Pivot
 		'created_at' => 'datetime',
 		'updated_at' => 'datetime',
 		'places' => 'integer',
-		'rate' => 'float'
+		'appliquant_rate' => 'float',
+		'initiator_rate' => 'float',
 	];
 
 	protected $attributes = [

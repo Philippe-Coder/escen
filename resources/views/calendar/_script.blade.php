@@ -267,7 +267,7 @@
 			allDay: false,
 			description: backendObject.description,
 			venue: backendObject.location,
-			className: 'event-danger',
+			className: backendObject.color,
 			date: backendObject.date,
 			type: backendObject.type,
 			youtube: backendObject.youtube,

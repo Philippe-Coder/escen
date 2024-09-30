@@ -112,6 +112,8 @@ class CalendarController extends Controller
 
 				$object->location = $activity->location?->getAttribute('name');
 
+				$object->color = $this->getEventColor($activity->getAttribute('date'));
+
 				if ($activity->getAttribute('room_uuid')) {
 					if ($object->location !== null) {
 						$object->location .= ', ';
@@ -145,5 +147,21 @@ class CalendarController extends Controller
 			});
 		}
 		return __200(data: ['data' => $activities]);
+	}
+
+	private function getEventColor(Carbon $date): string
+	{
+		$color = 'event-';
+
+		if ($date->isToday())
+			$color .= 'success';
+
+		elseif ($date->isPast())
+			$color .= 'danger';
+
+		else
+			$color .= 'primary';
+
+		return $color;
 	}
 }
