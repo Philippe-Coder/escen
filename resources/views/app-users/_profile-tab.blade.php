@@ -57,16 +57,13 @@
 						<div class="col-sm-6 col-md-auto">
 							<div class="d-flex align-items-center">
 								<div class="flex-grow-1 me-3">
-									<div class="star">
-										<i class="fas fa-star text-warning"></i>
-										<i class="fas fa-star text-warning"></i>
-										<i class="fas fa-star text-warning"></i>
-										<i class="fas fa-star text-warning"></i>
-										<i class="fas fa-star-half-alt text-warning"></i>
-									</div>
+									<x-star-component
+										:count="$user->appliquant_rates_count === 0? 0:$user->appliquant_rates_sum/$user->appliquant_rates_count"
+										showCount="0"
+									/>
 								</div>
-								<div class="flex-shrink-0">
-									<p class="mb-0 text-muted">80 votes</p>
+								<div class="ml-auto flex-shrink-0 text-end">
+									<p class="mb-0 text-muted">{{$user->appliquant_rates_count}} votes</p>
 								</div>
 							</div>
 						</div>
@@ -78,16 +75,13 @@
 						<div class="col-sm-6 col-md-auto">
 							<div class="d-flex align-items-center">
 								<div class="flex-grow-1 me-3">
-									<div class="star">
-										<i class="fas fa-star text-warning"></i>
-										<i class="fas fa-star text-warning"></i>
-										<i class="fas fa-star text-warning"></i>
-										<i class="fas fa-star text-warning"></i>
-										<i class="fas fa-star-half-alt text-warning"></i>
-									</div>
+									<x-star-component
+										:count="$user->initiator_rates_count === 0? 0:$user->initiator_rates_sum/$user->initiator_rates_count"
+										showCount="0"
+									/>
 								</div>
-								<div class="flex-shrink-0">
-									<p class="mb-0 text-muted">80 votes</p>
+								<div class="ml-auto flex-shrink-0 text-end">
+									<p class="mb-0 text-muted">{{$user->initiator_rates_count}} votes</p>
 								</div>
 							</div>
 						</div>

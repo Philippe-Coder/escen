@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\DemandeStatutEnum;
 use App\Http\Controllers\{ActivityController,
 	AdminController,
 	CalendarController,
@@ -17,18 +18,42 @@ use App\Http\Controllers\{ActivityController,
 	UserController,
 	VehicleController};
 use App\Models\User;
-use App\Notifications\FcmDirectNotification;
 use Illuminate\Support\Facades\Route;
 
 
 Route::get('test', function () {
+
+	$query = fn($builder) => $builder
+		->whereDate('trajet_user.created_at', today()->subDay())
+		->whereNot('initiator_rate', 0)
+		->whereNot('appliquant_rate', 0)
+		->where('status', DemandeStatutEnum::ACCEPTED);
+
+	$result = User::query()->select('id')
+		->withSum(['reservations as appliquant_received_rates_sum' => $query], 'appliquant_rate')
+		->withSum(['receivedPropositions as initiator_received_rates_sum' => $query], 'initiator_rate')
+		->withCount(['reservations' => $query])
+		->withCount(['receivedPropositions' => $query])
+		->get()
+		->each(function (User $user) {
+
+			$user->update([
+				'initiator_rates_sum' => $user->getAttribute('initiator_received_rates_sum') ?? 0,
+				'initiator_rates_count' => $user->getAttribute('received_propositions_count'),
+				'appliquant_rates_sum' => $user->getAttribute('appliquant_received_rates_sum') ?? 0,
+				'appliquant_rates_count' => $user->getAttribute('reservations_count')
+			]);
+			return $user->refresh();
+		});
+
+	return $result;
 	/**
 	 * @var User $user
 	 */
-	$user = User::query()->firstWhere('phone', '+228 99245958');
+	/*$user = User::query()->firstWhere('phone', '+228 99245958');
 
 //	$user->notify(new FcmNotification("Hi", "Comment vas-tu", "Ceci est un test"));
-	(new FcmDirectNotification('Hi', 'Comment vas-tu?', $user->getDeviceTokens()))->send();
+	(new FcmDirectNotification('Hi', 'Comment vas-tu?', $user->getDeviceTokens()))->send();*/
 });
 
 Route::get('', fn() => to_route('login'));

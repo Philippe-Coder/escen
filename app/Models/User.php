@@ -54,6 +54,10 @@ class User extends Authenticatable implements CanResetPassword
 		return $this->hasMany(Vehicle::class);
 	}
 
+	/**
+	 * Les trajets initiés par l'utilisateur
+	 * @return HasMany
+	 */
 	public function trajets(): HasMany
 	{
 		return $this->hasMany(Trajet::class);
@@ -199,5 +203,10 @@ class User extends Authenticatable implements CanResetPassword
 	public function tripParticipations(): BelongsToMany
 	{
 		return $this->belongsToMany(Trajet::class)->using(TrajetUser::class);
+	}
+
+	public function receivedPropositions(): HasManyThrough
+	{
+		return $this->hasManyThrough(TrajetUser::class, Trajet::class);
 	}
 }

@@ -1,9 +1,11 @@
-<div class="star f-18 mb-3">
+<div class="star">
 	@if($hasClasses)
 		@foreach($classes as $class)
 			<i class="fas fa-star {{ $class }}"></i>
 		@endforeach
-		<span class="text-sm text-muted">({{$count}})</span>
+		@if($showCount)
+			<span class="text-sm text-muted">({{$count}})</span>
+		@endif
 	@else
 		-
 	@endif

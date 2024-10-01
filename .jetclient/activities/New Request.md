@@ -1,7 +1,7 @@
 ```toml
 name = 'New Request'
-method = 'GET'
-url = 'https://a423-102-64-146-49.ngrok-free.app/api/historical'
+method = 'PATCH'
+url = 'https://f975-102-64-146-49.ngrok-free.app/api/trajets/66f5aa6ee40a4/initiator-rate'
 sortWeight = 1000000
 id = 'c820f5c4-1512-40a2-b7cd-9d0e867c4913'
 
@@ -47,4 +47,8 @@ value = 'Retour'
 [[body.formData]]
 key = 'vehicleId'
 value = '66eb034db3d0a'
+
+[[body.formData]]
+key = 'evaluiations'
+value = '[{user: 66de27bbaffab, rate: 5.0, comment: hey}]'
 ```

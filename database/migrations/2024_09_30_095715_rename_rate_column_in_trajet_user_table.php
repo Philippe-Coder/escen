@@ -9,11 +9,12 @@ return new class extends Migration {
 	public function up(): void
 	{
 		Schema::table('trajet_user', function (Blueprint $table) {
+			$table->float('rate', 2, 1)->default(0.0)->nullable()->change();
 			$table->renameColumn('rate', 'initiator_rate');
 			$table->renameColumn('comment', 'initiator_comment');
 
 			$table->string('appliquant_comment')->nullable();
-			$table->float('appliquant_rate', 2, 1)->nullable();
+			$table->float('appliquant_rate', 2, 1)->default(0.0)->nullable();
 		});
 	}
 
