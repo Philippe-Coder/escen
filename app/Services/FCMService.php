@@ -25,7 +25,7 @@ class FCMService
 		]);
 
 		foreach ($tokens as $token) {
-			self::performeNotificationSending($fcmNotificationBasicData, $token, $request);
+			self::performNotificationSending($fcmNotificationBasicData, $token, $request);
 		}
 	}
 
@@ -41,7 +41,7 @@ class FCMService
 		return $client;
 	}
 
-	private static function performeNotificationSending(
+	private static function performNotificationSending(
 		FcmNotificationBasicData $basicData,
 		string                   $token,
 		PendingRequest           $request
@@ -58,7 +58,7 @@ class FCMService
 			]
 		];
 		$response = $request->post(env('FIREBASE_API_URL'), $data);
-//		dd($response->body());
+
 		$response->body();
 	}
 }

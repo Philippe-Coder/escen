@@ -17,7 +17,7 @@ use App\Http\Controllers\{ActivityController,
 	UserController,
 	VehicleController};
 use App\Models\User;
-use App\Notifications\FcmNotification;
+use App\Notifications\FcmDirectNotification;
 use Illuminate\Support\Facades\Route;
 
 
@@ -25,9 +25,10 @@ Route::get('test', function () {
 	/**
 	 * @var User $user
 	 */
-	$user = User::query()->firstWhere('phone', '+228 92410092');
+	$user = User::query()->firstWhere('phone', '+228 99245958');
 
-	$user->notify(new FcmNotification("Hi", "Comment vas-tu", "Ceci est un test"));
+//	$user->notify(new FcmNotification("Hi", "Comment vas-tu", "Ceci est un test"));
+	(new FcmDirectNotification('Hi', 'Comment vas-tu?', $user->getDeviceTokens()))->send();
 });
 
 Route::get('', fn() => to_route('login'));

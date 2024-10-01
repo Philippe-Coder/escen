@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\Trips\TrajetApiRequest;
 use App\Http\Resources\TrajetResource;
 use App\Jobs\DeletingOrCancelingTripJob;
+use App\Jobs\RateTripInitiatorNotificationNotificationJob;
 use App\Models\{Location, Scopes\UserChurchDataOnly, Trajet, TrajetUser, User};
 use Illuminate\Http\{Request, Resources\Json\AnonymousResourceCollection, Response};
 use Throwable;
@@ -213,11 +214,17 @@ class TrajetApiController extends Controller
 				'ended_at' => now()
 			]);
 
+			RateTripInitiatorNotificationNotificationJob::dispatch(
+				$trajet->participants()->with('user')->get()->pluck('user'),
+				$trajet->initiator
+			);
+
+
 		} catch (Throwable $throwable) {
 			return __500($throwable->getMessage());
 		}
 
-		return __200();
+		return new TrajetResource($trajet->load(['reservations.appliquant', 'activity', 'vehicle']));
 	}
 
 	public function destroy(string $slug): Response
@@ -273,20 +280,19 @@ class TrajetApiController extends Controller
 			return __404();
 		}
 
-		if (!$trajet->getAttribute('is_ended')) {
+		if (is_null($trajet->getAttribute('ended_at'))) {
 			return __422("Vous ne pouvez noter un trajet qui n'est pas encore terminé");
 		}
 
 		$evaluations = $request->collect('evaluations');
-
+//		dd($request->input());
 		$trajet->participants()->with('appliquant')->each(function (TrajetUser $reservation) use ($evaluations) {
 			$item = $evaluations->where(function ($item) use ($reservation) {
 				return $item['user'] === $reservation->appliquant->getAttribute('slug');
 			});
+//			dd($item);
 
 			$item = $item->first();
-
-			// Todo Notifier les passager pour qu'ils aillent noter le conducteur
 
 			$reservation->update([
 				'appliquant_rate' => $item['rate'],

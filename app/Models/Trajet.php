@@ -35,6 +35,7 @@ class Trajet extends Model
 		'type' => TypeTrajetEnum::class,
 		'created_at' => 'datetime',
 		'updated_at' => 'datetime',
+		'ended_at' => 'datetime',
 	];
 
 	protected $with = [

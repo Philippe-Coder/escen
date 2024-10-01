@@ -265,6 +265,19 @@ return [
 
 	"en-vehicle-disabled" => "
 	Hello :fullName, <b>:paper</b> of your vehicle <b>:vehicle</b> has just expired. Your vehicle is therefore removed from the fleet until the part is renewed.
+	",
+
+
+	/**
+	 * ---------------------------------------------------------Invitation à aller noter un conducteur---------------------------------------------------------
+	 */
+
+	"fr-rate-initiator" => "
+	Bonjour :fullName, veuillez évaluer le trajet que vous venez de terminer en compagnie de :initiator.
+	",
+
+	"en-rate-initiator" => "
+	Hello :fullName, please rate the trip you just completed with :initiator.
 	"
 
 ];
