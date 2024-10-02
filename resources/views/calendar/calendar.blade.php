@@ -1,5 +1,6 @@
 @extends('base', [
-	'breadcrumbs' =>  [__('Calendrier')]
+	'breadcrumbs' =>  [__('Calendrier')],
+	'page_name' => __('Calendrier')
 ])
 
 @section('content')
