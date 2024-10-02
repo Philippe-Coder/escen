@@ -8,7 +8,7 @@ use App\Models\Scopes\UserChurchDataOnly;
 use App\Traits\Routing\GenerateUniqueSlugTrait;
 use Illuminate\Database\Eloquent\Attributes\ScopedBy;
 use Illuminate\Database\Eloquent\{Collection, Model, SoftDeletes};
-use Illuminate\Database\Eloquent\Relations\{BelongsTo, BelongsToMany, HasMany, HasOne};
+use Illuminate\Database\Eloquent\Relations\{BelongsTo, BelongsToMany, HasMany, HasManyThrough, HasOne};
 
 /**
  * @property User $initiator
@@ -62,9 +62,9 @@ class Trajet extends Model
 		return $this->belongsTo(User::class, 'user_id');
 	}
 
-	public function messages(): HasMany
+	public function messages(): HasManyThrough
 	{
-		return $this->hasMany(Message::class);
+		return $this->hasManyThrough(Message::class, Box::class);
 	}
 
 	public function participants(): HasMany

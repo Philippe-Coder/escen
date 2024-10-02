@@ -146,11 +146,12 @@ class TrajetApiController extends Controller
 			return __422(__("Le format de la date ou de l'heure de départ n'est pas correcte"));
 		}
 
-		// Contrôle irréel parce que ce n'est pas puisque je serai en retard que je ne pourrai pas prendre des gens
-//		if (!$time->isSameDay($request->input('activity')->date))
-//			return __422(__(
-//					"La date de départ ne peut être après le début de l'activité") . " : "
-//				. formatDatetimeBasedOnLocale($request->get('activity')->date));
+//		 Contrôle irréel parce que ce n'est pas puisque je serai en retard que je ne pourrai pas prendre des gens
+		if (($endDatetime = $request->input('activity')->end_datetime) && !$time->isBefore($endDatetime))
+			return __422(__(
+					"La date de départ ne peut être après le début de l'activité") . " : "
+				. formatDatetimeBasedOnLocale($endDatetime)
+			);
 
 		if ($time->isBefore(now()))
 			return __422(__("La date de départ ne peut être une date passée"));
@@ -164,6 +165,10 @@ class TrajetApiController extends Controller
 		$user = auth()->user();
 		if ($user->trajets()->where('activity_id', $request->input('activity')->id)->exists())
 			return __422("Vous ne pouvez faire deux propositions de trajet pour une même activité");
+
+		if ($user->reservations()->whereRelation('trajet', fn($builder) => $builder->where('activity_id', $request->input('activity')->id))->exists()) {
+			return __422("Vous ne pouvez faire de proposition sur un trajet où avez déjà fait des demandes de réservations");
+		}
 
 		try {
 
@@ -258,6 +263,11 @@ class TrajetApiController extends Controller
 
 		if ($trajet->getAttribute('updated_at')) {
 			return __422("Vous ne pouvez annuler un trajet déjà annulé");
+		}
+
+
+		if ($trajet->getAttribute('ended_at')) {
+			return __422("Vous ne pouvez annuler un trajet déjà terminé");
 		}
 
 		$trajet->reservations()->update(['status' => DemandeStatutEnum::CANCELED]);

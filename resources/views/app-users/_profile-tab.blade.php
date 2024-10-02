@@ -25,7 +25,11 @@
 								<small class="text-muted">{{ __("Demandes de réservation") }}</small>
 							</div>
 							<div class="col-4">
-								<h5 class="mb-0">4.5/5</h5>
+								<h5 class="mb-0">
+									{{
+											$receivedAvgRate = ($user->appliquant_rates_count === 0? 0:$user->appliquant_rates_sum/$user->appliquant_rates_count)
+									}} / 5
+								</h5>
 								<small class="text-muted">{{__("Score moyen")}}</small>
 							</div>
 						</div>
@@ -58,7 +62,7 @@
 							<div class="d-flex align-items-center">
 								<div class="flex-grow-1 me-3">
 									<x-star-component
-										:count="$user->appliquant_rates_count === 0? 0:$user->appliquant_rates_sum/$user->appliquant_rates_count"
+										:count="$receivedAvgRate"
 										showCount="0"
 									/>
 								</div>

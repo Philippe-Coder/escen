@@ -207,7 +207,7 @@
 	"Nom du conducteur": "Driver's name",
 	"Cet trajet ne peut pas être supprimé car il est associé à des réservations.": "This trip cannot be deleted because it is associated with reservations.",
 	"Vous ne pouvez faire deux propositions de trajet pour une même activité": "You cannot make two route proposals for the same activity",
-	"La date de départ ne peut être après le début de l'activité": "The departure date cannot be after the start of the activity",
+	"La date de départ ne peut être après la fin de l'activité": "The departure date cannot be after the end of the activity",
 	"Le format de la date ou de l'heure de départ n'est pas correcte": "The format of the departure date or time is incorrect",
 	"Vous ne pouvez faire de réservation sur votre propre trajet": "You cannot make a reservation on your own route",
 	"retiré": "withdrawn",
@@ -438,5 +438,7 @@
 	"Requête en cours de traitement": "Request being processed",
 	"Calendrier": "Calendar",
 	"Vous ne pouvez noter un trajet qui n'est pas encore terminé": "You cannot rate a trip that has not yet ended",
-	"Passagère": "Passenger"
+	"Passagère": "Passenger",
+	"Vous ne pouvez annuler un trajet déjà terminé": "You cannot cancel a trip that has already ended",
+	"Vous ne pouvez faire de demande de réservation pour une activité sur laquelle vous avez déjà fait une proposition de trajet encore disponible.": "You cannot make a booking request for an activity on which you have already made an available trip proposal."
 }

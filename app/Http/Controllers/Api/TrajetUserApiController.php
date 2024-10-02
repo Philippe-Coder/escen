@@ -10,6 +10,7 @@ use App\Http\Resources\HistoricalResource;
 use App\Http\Resources\TrajetUserResource;
 use App\Models\Box;
 use App\Models\TrajetUser;
+use App\Models\User;
 use App\Notifications\Trips\{ReservationCanceledNotification,
 	TripIntegrationRequestNotification,
 	TripIntegrationValidationNotification};
@@ -84,6 +85,19 @@ class TrajetUserApiController extends Controller
 			return __422(__('Vous avez déjà fait une demande de réservation pour ce trajet.'));
 		}
 
+		/**
+		 * @var User $user
+		 */
+
+		$user = $request->user();
+		if ($user->trajets()
+			->whereNotNull('ended_at')
+			->whereNotNull('updated_at')
+			->exists()
+		) {
+			return __422('Vous ne pouvez faire de demande de réservation pour une activité sur laquelle vous avez déjà fait une proposition de trajet encore disponible.');
+		}
+
 		try {
 			/**
 			 * @var TrajetUser $reservation
@@ -100,7 +114,7 @@ class TrajetUserApiController extends Controller
 				->notify(new TripIntegrationRequestNotification(
 					$initiator->getFullName(),
 					$request->input('places'),
-					$request->user()->getFullName(),
+					$user->getFullName(),
 					$request->get('trajet')->activity,
 					$request->get('trajet')->type,
 					$initiator->locale

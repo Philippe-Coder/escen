@@ -219,7 +219,7 @@
 	"Nom du conducteur": "Nom du conducteur",
 	"Cet trajet ne peut pas être supprimé car il est associé à des réservations.": "Cet trajet ne peut pas être supprimé car il est associé à des réservations.",
 	"Vous ne pouvez faire deux propositions de trajet pour une même activité": "Vous ne pouvez faire deux propositions de trajet pour une même activité",
-	"La date de départ ne peut être après le début de l'activité": "La date de départ ne peut être après le début de l'activité",
+	"La date de départ ne peut être après la fin de l'activité": "La date de départ ne peut être après la fin de l'activité",
 	"Le format de la date ou de l'heure de départ n'est pas correcte": "Le format de la date ou de l'heure de départ n'est pas correcte",
 	"Vous ne pouvez faire de réservation sur votre propre trajet": "Vous ne pouvez faire de réservation sur votre propre trajet",
 	"retiré": "retiré",
@@ -434,5 +434,7 @@
 	"Merci de patienter": "Merci de patienter",
 	"Requête en cours de traitement": "Requête en cours de traitement",
 	"Calendrier": "Calendrier",
-	"Vous ne pouvez noter un trajet qui n'est pas encore terminé": "Vous ne pouvez noter un trajet qui n'est pas encore terminé"
+	"Vous ne pouvez noter un trajet qui n'est pas encore terminé": "Vous ne pouvez noter un trajet qui n'est pas encore terminé",
+	"Vous ne pouvez annuler un trajet déjà terminé": "Vous ne pouvez annuler un trajet déjà terminé",
+	"Vous ne pouvez faire de demande de réservation pour une activité sur laquelle vous avez déjà fait une proposition de trajet encore disponible.": "Vous ne pouvez faire de demande de réservation pour une activité sur laquelle vous avez déjà fait une proposition de trajet encore disponible."
 }
