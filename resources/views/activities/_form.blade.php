@@ -157,6 +157,18 @@
 				@endif
 			</div>
 		</div>
+		<div class="form-group col-md-12">
+			<x-forms.label :content="__('Image')" for="image" required="0"/>
+			<div class="input-group">
+				<input type="file" name="image" id="image" class="form-control" aria-label="instagram"
+							 aria-describedby="image" value="{{ $link = $activity->instagram }}">
+				@if($link)
+					<span class="input-group-text cursor-pointer" id="image">
+							<x-blank-link :route="$link" blank class="ph-duotone ph-instagram-logo"/>
+						</span>
+				@endif
+			</div>
+		</div>
 
 	</div>
 	<div class="card-footer text-end">
