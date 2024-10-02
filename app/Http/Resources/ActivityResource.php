@@ -25,7 +25,7 @@ class   ActivityResource extends JsonResource
 		return [
 			'slug' => $this->resource->slug,
 			'name' => $this->resource->name,
-			'content' => $this->resource->content,
+			'description' => $this->resource->content,
 			'church' => new ChurchResource($this->whenLoaded('church')),
 			'location' => new LocationResource($this->resource->location),
 			'date' => formatDateBasedOnLocale($this->resource->date),

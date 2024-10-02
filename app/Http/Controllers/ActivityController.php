@@ -2,10 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\TypeImageEnum;
 use App\Http\Requests\ActivityRequest;
 use App\Http\Requests\SearchInDateintervalRequest;
 use App\Jobs\NotifyConcernedPeopleJob;
-use App\Models\{Activity, Activityable, Church, Department, Image, ImpactFamily, Location, Program, Room};
+use App\Models\{Activity, Activityable, Church, Department, ImpactFamily, Location, Program, Room};
 use App\Traits\File\FileManagementTrait;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\{RedirectResponse, Response};
@@ -50,6 +51,13 @@ class ActivityController extends Controller
 			'is_online' => $request->collect('types')->contains('online'),
 			'is_in_person' => $request->collect('types')->contains('in_person'),
 		]);
+
+		if ($request->hasFile('image')) {
+			$activity->image()->create([
+				'image_path' => $this->storeFile($request, 'image', self::FOLDER),
+				'type' => TypeImageEnum::IMAGE
+			]);
+		}
 
 		$this->saveActivityables($request, $activity);
 
@@ -147,6 +155,17 @@ class ActivityController extends Controller
 			'is_in_person' => $request->collect('types')->contains('in_person'),
 		]);
 
+		if ($request->hasFile('image')) {
+			if ($oldImage = $activity->image) {
+				$this->deleteFile($oldImage->image_path);
+				$oldImage->delete();
+			}
+			$activity->image()->create([
+				'image_path' => $this->storeFile($request, 'image', self::FOLDER),
+				'type' => TypeImageEnum::IMAGE
+			]);
+		}
+
 		$this->saveActivityables($request, $activity);
 
 		return to_route('activities.index')->with('success', __('Activité mise à jour avec succès'));
@@ -158,9 +177,11 @@ class ActivityController extends Controller
 			return back()->with('warning', getSentence('sentences.non-deletable-resource', request()->user()->locale));
 		}
 
-		$activity->images->each(fn(Image $image) => $this->deleteFile($image->getAttribute('image_path')));
+		if ($image = $activity->image) {
+			$this->deleteFile($image->image_path);
+			$image->delete();
+		}
 
-		$activity->images()->delete();
 		$activity->delete();
 		return to_route('activities.index')->with('success', __('Activité supprimée avec succès'));
 	}

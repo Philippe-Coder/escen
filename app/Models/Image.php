@@ -7,6 +7,10 @@ use App\Traits\Routing\GenerateUniqueSlugTrait;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 
+/**
+ * @property string $image_path
+ * @property TypeImageEnum $type
+ */
 class Image extends Model
 {
 	use GenerateUniqueSlugTrait;

@@ -5,15 +5,14 @@ namespace App\Models;
 use App\Models\Scopes\UserChurchDataOnly;
 use App\Traits\Routing\GenerateUniqueSlugTrait;
 use Illuminate\Database\Eloquent\{Attributes\ScopedBy, Collection, Model};
-use Illuminate\Database\Eloquent\Relations\{BelongsTo, HasMany, HasManyThrough, MorphMany, MorphToMany};
-use phpDocumentor\Reflection\Types\Boolean;
+use Illuminate\Database\Eloquent\Relations\{BelongsTo, HasMany, HasManyThrough, MorphOne, MorphToMany};
 
 /**
  * @property Program $program
  * @property Location $location
  * @property Room $room
  * @property Collection<array-key, Trajet> $trajets
- * @property Collection<array-key, Image> $images
+ * @property Image $image
  * @property Collection<array-key, TrajetUser> $reservations
  * @property Collection<array-key, TrajetUser> $trajetUsers
  * @property Collection<array-key, Department|ImpactFamily> $activityables
@@ -29,8 +28,8 @@ class Activity extends Model
 	protected $casts = [
 		'date' => 'datetime',
 		'end_datetime' => 'datetime',
-		'is_online'=> "boolean",
-		'is_in_person'=> "boolean",
+		'is_online' => "boolean",
+		'is_in_person' => "boolean",
 	];
 
 	public function program(): BelongsTo
@@ -63,14 +62,9 @@ class Activity extends Model
 		return $this->hasManyThrough(TrajetUser::class, Trajet::class);
 	}
 
-	public function getImage(): Model|MorphMany|null
+	public function image(): MorphOne
 	{
-		return $this->images()->first();
-	}
-
-	public function images(): MorphMany
-	{
-		return $this->morphMany(Image::class, 'imageable');
+		return $this->morphOne(Image::class, 'imageable');
 	}
 
 	public function getLongitude(): float
