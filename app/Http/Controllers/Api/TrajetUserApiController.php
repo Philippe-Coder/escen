@@ -4,18 +4,15 @@ namespace App\Http\Controllers\Api;
 
 use App\Enums\DemandeStatutEnum;
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Api\Trips\TrajetUserApiRequest;
-use App\Http\Requests\Api\Trips\TrajetUserApiUpdateRequest;
-use App\Http\Resources\HistoricalResource;
-use App\Http\Resources\TrajetUserResource;
+use App\Http\Requests\Api\Trips\{TrajetUserApiRequest,TrajetUserApiUpdateRequest };
+use App\Http\Resources\{HistoricalResource, TrajetUserResource};
 use App\Models\Box;
 use App\Models\TrajetUser;
 use App\Models\User;
 use App\Notifications\Trips\{ReservationCanceledNotification,
 	TripIntegrationRequestNotification,
 	TripIntegrationValidationNotification};
-use Illuminate\Http\Request;
-use Illuminate\Http\Response;
+use Illuminate\Http\{Request, Response};
 use Throwable;
 
 class TrajetUserApiController extends Controller
