@@ -49,7 +49,7 @@
 		@include('app-users._reservations-tab')
 		@include('app-users._vehicles-tab')
 	</div>
-	@include('partials._light-box')
+	@include('partials._light-box-modal')
 @endsection
 
 @section('content')

@@ -37,6 +37,7 @@ class ActivityApiController extends Controller
 			->withoutGlobalScope(UserChurchDataOnly::class)
 			->with('church')
 			->with('activityables')
+			->with('image')
 			->without('reservations')
 			->whereDate('date', '>=', today())
 			->whereDate('date', '<=', today()->addMonth())

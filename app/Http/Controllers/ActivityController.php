@@ -50,7 +50,7 @@ class ActivityController extends Controller
 			'room_uuid' => $request->input('room') ? Room::firstOrCreate($request->input('room'))->getAttribute('uuid') : null,
 			'is_online' => $request->collect('types')->contains('online'),
 			'is_in_person' => $request->collect('types')->contains('in_person'),
-			
+
 		]);
 
 		if ($request->hasFile('image')) {

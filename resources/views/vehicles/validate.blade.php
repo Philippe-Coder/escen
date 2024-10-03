@@ -158,7 +158,7 @@
 
 									<li class="mb-2">{{ __("Date d'expiration") }}&nbsp;:
 										{{ formatDateBasedOnLocale($vehicle->visiteTechnique->expiration_date) }}</li>
-{{--			@dd(today()->isBefore($vehicle->visiteTechnique->expiration_date))--}}
+									{{--			@dd(today()->isBefore($vehicle->visiteTechnique->expiration_date))--}}
 									<li class="mb-2 {{$vehicle->getVisiteTechniqueColor()}}">
 										{{ __('Jours restants') }}&nbsp;:
 										{{ ($diff = now()->diffInDays($vehicle->visiteTechnique->expiration_date)) > 1 ? $diff : __("Expirée") }}
@@ -242,7 +242,7 @@
 			</div>
 		</div>
 	</form>
-	@include('partials._light-box')
+	@include('partials._light-box-modal')
 @endsection
 
 @section('script')

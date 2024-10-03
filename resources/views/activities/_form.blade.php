@@ -160,13 +160,14 @@
 		<div class="form-group col-md-12">
 			<x-forms.label :content="__('Image')" for="image" required="0"/>
 			<div class="input-group">
-				<input type="file" name="image" id="image" class="form-control" aria-label="instagram"
-							 aria-describedby="image" value="{{ $link = $activity->instagram }}">
-				@if($link)
-					<span class="input-group-text cursor-pointer" id="image">
-							<x-blank-link :route="$link" blank class="ph-duotone ph-instagram-logo"/>
-						</span>
-				@endif
+				<div class="input-group">
+					<input type="file" name="image" id="image" class="form-control" accept="image/*">
+					<span class="input-group-text" id="image-preview-button"
+								data-lightbox="{{ Storage::url($activity->image?->image_path ?? '') }}"
+					>
+						<i class="fa fa-eye" data-lightbox="{{ Storage::url($activity->image?->image_path ?? '') }}"></i>
+					</span>
+				</div>
 			</div>
 		</div>
 
@@ -177,8 +178,54 @@
 		</button>
 	</div>
 </form>
+@include('partials._light-box-modal')
 
 @section('script')
+	<script src="{{ asset('assets/js/plugins/ckeditor/classic/ckeditor.js') }}"></script>
+	<script>
+		document.getElementById('image').addEventListener('change', event => {
+			console.log('event: ', event);
+			const [file] = event.target.files
+			if (file) {
+				document.getElementById('image-preview-button').setAttribute('data-lightbox', URL.createObjectURL(file))
+			}
+		});
+
+		var lightboxModal = new bootstrap.Modal(document.getElementById('lightboxModal'));
+		var elem = document.querySelectorAll('[data-lightbox]');
+		for (var j = 0; j < elem.length; j++) {
+			elem[j].addEventListener('click', function () {
+				var images_path = event.target;
+				if (images_path.tagName == 'DIV') {
+					images_path = images_path.parentNode;
+				}
+				if (images_path.tagName == 'I') {
+					images_path = images_path.parentNode.parentNode;
+				}
+				var recipient = images_path.getAttribute('data-lightbox');
+
+				var image = document.querySelector('.modal-image');
+				if(recipient === null) return;
+				image.setAttribute('src', recipient);
+				lightboxModal.show();
+			});
+		}
+
+		function removeClassByPrefix(node, prefix) {
+			for (let i = 0; i < node.classList.length; i++) {
+				let value = node.classList[i];
+				if (value.startsWith(prefix)) {
+					node.classList.remove(value);
+				}
+			}
+		}
+
+		ClassicEditor.create(document.querySelector('#content')).catch((error) => {
+			console.error(error);
+		});
+
+{{--		@include('partials._light-box-script')--}}
+	</script>
 	<script>
 		let multipleCancelButton = new Choices('#activity-scopes', {
 			removeItemButton: true

@@ -6,6 +6,7 @@
 ])
 
 @section('content')
+{{--	@dd($activities->first()->program()->toRawSql())--}}
 	@include('partials._search', ['searchRoute' => route('activities.search')])
 	<div class="card">
 		<div class="card-header text-end">
@@ -39,7 +40,7 @@
 								<b>{{ __('Fin') }}</b>: {{ $activity->end_datetime ? formatDatetimeBasedOnLocale($activity->end_datetime) : '-' }}<br>
 								<b>{{ __('Salle') }}</b>: {{ ($activity->room?->name  ?? '-') }}
 							</td>
-							<td class="text-wrap">{{ Str::limit($activity->content, 75) }}</td>
+							<td class="text-wrap">{!! Str::limit($activity->content, 75) !!}</td>
 							<td class="text-center">
 								<span id="btnGroupDrop1" type="button" data-bs-toggle="dropdown"
 											aria-haspopup="true"

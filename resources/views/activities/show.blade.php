@@ -1,4 +1,4 @@
-@php use App\Enums\ActivityScopesEnum; @endphp
+@php use App\Enums\ActivityScopesEnum;use Illuminate\Support\Facades\Storage; @endphp
 @extends('base', [
 	'title' => __("Détails d'une activité"),
 	'page_name' => __("Détails d'une activité"),
@@ -28,35 +28,35 @@
 
 			<div class="form-group col-md-6">
 				<x-forms.label :content="__('Nom de l\'activité')" for="name" required="0"/>
-				<input class="form-control" name="name" id="name" placeholder="{{ __('ICC LOMÉ') }}"
+				<input class="form-control" id="name" placeholder="{{ __('ICC LOMÉ') }}"
 							 value="{{ ( $activity->name) }}" readonly>
 			</div>
 
 			<div class="form-group col-md-6">
 				<x-forms.label :content="__('Description de l\'activité')" for="content" required="0"/>
-				<textarea class="form-control" name="content" id="content" readonly>{{( $activity->content)}}</textarea>
+				<div class="form-control" id="content" readonly>{!! $activity->content !!}</div>
 			</div>
 
 			<div class="form-group col-md-6 col-lg-3">
 				<x-forms.label :content="__('Date et heure de début de l\'activité')" for="date" required="0"/>
-				<input class="form-control" name="date" id="date"
+				<input class="form-control" id="date"
 							 value="{{ ( $activity->date->translatedFormat('dS M Y Ha:i')) }}" readonly>
 			</div>
 			<div class="form-group col-md-6 col-lg-3 ">
 				<x-forms.label :content="__('Date et heure de fin de l\'activité')" for="end_datetime" required="0"/>
-				<input class="form-control" name="end_datetime" id="end_datetime"
+				<input class="form-control" id="end_datetime"
 							 value="{{ ( $activity->end_datetime?->translatedFormat('dS M Y Ha:i')) }}" readonly>
 			</div>
 
 			<div class="form-group col-md-6 col-lg-3">
 				<x-forms.label :content="__('Lieu de tenu l\'activité')" for="location" required="0"/>
-				<input class="form-control" name="location" id="location"
+				<input class="form-control" id="location"
 							 value="{{ ( $activity->location->name) }}" readonly>
 			</div>
 
 			<div class="form-group col-md-6 col-lg-3">
 				<x-forms.label :content="__('Salle')" for="room" required="0"/>
-				<input class="form-control" name="room" id="room"
+				<input class="form-control" id="room"
 							 value="{{ ( $activity->room?->name ?? '-') }}" readonly>
 			</div>
 
@@ -100,7 +100,6 @@
 				</div>
 			</div>
 
-
 			<div class="col-md-6">
 				<div class="form-group mb-4">
 					<label class="col-sm-3 text-start col-form-label pt-0">Type</label>
@@ -108,14 +107,15 @@
 						<div class="col-6">
 							<div class="form-check form-check-inline">
 								<input class="form-check-input" name="types[]" type="checkbox"
-											 @checked(old('is_in_person', $activity->is_in_person))  value="in_person" id="in-person" readonly>
+											 @checked(old('is_in_person', $activity->is_in_person))  value="in_person" id="in-person"
+											 disabled>
 								<label class="form-check-label" for="in-person"> @lang("En présentiel") </label>
 							</div>
 						</div>
 						<div class="col-6">
 							<div class="form-check form-check-inline">
 								<input class="form-check-input" name="types[]" type="checkbox"
-											 @checked(old('is_online', $activity->is_online)) value="online" id="online" readonly>
+											 @checked(old('is_online', $activity->is_online)) value="online" id="online" disabled>
 								<label class="form-check-label" for="online"> @lang("En ligne") </label>
 							</div>
 						</div>
@@ -174,6 +174,10 @@
 						</div>
 					@endforeach
 				</div>
+
+				@if($path = $activity->image?->image_path)
+					<button class="btn btn-primary" data-lightbox="{{ Storage::url($path) }}">@lang("Voir l'image")</button>
+				@endif
 			</div>
 
 			<div class="col-md-6">
@@ -191,6 +195,8 @@
 			</button>
 		</div>
 	</div>
+
+	@include('partials._light-box-modal')
 @endsection
 
 @section('script')
@@ -220,6 +226,35 @@
 		} catch (e) {
 			let errorMessage = '@lang("Une erreur est survenue lors du chargement de la carte")';
 			notify('Oups', errorMessage, 'danger', '{{asset("assets/images/notification/danger.png")}}', 0);
+		}
+
+		var lightboxModal = new bootstrap.Modal(document.getElementById('lightboxModal'));
+		var elem = document.querySelectorAll('[data-lightbox]');
+		for (var j = 0; j < elem.length; j++) {
+			elem[j].addEventListener('click', function () {
+				var images_path = event.target;
+				if (images_path.tagName == 'DIV') {
+					images_path = images_path.parentNode;
+				}
+				if (images_path.tagName == 'I') {
+					images_path = images_path.parentNode.parentNode;
+				}
+				var recipient = images_path.getAttribute('data-lightbox');
+
+				var image = document.querySelector('.modal-image');
+				if (recipient === null) return;
+				image.setAttribute('src', recipient);
+				lightboxModal.show();
+			});
+		}
+
+		function removeClassByPrefix(node, prefix) {
+			for (let i = 0; i < node.classList.length; i++) {
+				let value = node.classList[i];
+				if (value.startsWith(prefix)) {
+					node.classList.remove(value);
+				}
+			}
 		}
 	</script>
 
