@@ -4,11 +4,10 @@ namespace App\Http\Controllers\Api;
 
 use App\Enums\DemandeStatutEnum;
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Api\Trips\{TrajetUserApiRequest,TrajetUserApiUpdateRequest };
+use App\Http\Requests\Api\Trips\{TrajetUserApiRequest, TrajetUserApiUpdateRequest};
 use App\Http\Resources\{HistoricalResource, TrajetUserResource};
-use App\Models\Box;
-use App\Models\TrajetUser;
-use App\Models\User;
+use App\Models\{Activity, Box, TrajetUser, User};
+use App\Notifications\NotifyOtherInitiatorThatAnAppliquantHasBeenAccepted;
 use App\Notifications\Trips\{ReservationCanceledNotification,
 	TripIntegrationRequestNotification,
 	TripIntegrationValidationNotification};
@@ -84,12 +83,15 @@ class TrajetUserApiController extends Controller
 
 		/**
 		 * @var User $user
+		 * @var Activity $activity
 		 */
 
+		$activity = $request->get('trajet')->activity;
+
 		$user = $request->user();
-		if ($user->trajets()
+		if ($activity->trajets()
+			->where('user_id', auth()->id())
 			->whereNotNull('ended_at')
-			->whereNotNull('updated_at')
 			->exists()
 		) {
 			return __422('Vous ne pouvez faire de demande de réservation pour une activité sur laquelle vous avez déjà fait une proposition de trajet encore disponible.');
@@ -202,72 +204,93 @@ class TrajetUserApiController extends Controller
 		$trajet = $reservation->trajet;
 
 		try {
-			$decision = $request->enum('status', DemandeStatutEnum::class);
-			$reason = $request->str('reason');
+		$decision = $request->enum('status', DemandeStatutEnum::class);
+		$reason = $request->str('reason');
 
-			$appliquant = $reservation->appliquant;
-			if ($decision === DemandeStatutEnum::ACCEPTED) {
+		$appliquant = $reservation->appliquant;
+		if ($decision === DemandeStatutEnum::ACCEPTED) {
 
-				$activity = $trajet->activity;
+			$activity = $trajet->activity;
 
-				if ($activity->reservations()
-					->where('trajet_user.user_id', $appliquant->getAttribute('id'))
-					->where('status', DemandeStatutEnum::ACCEPTED)
-					->exists()) {
-					return __422("Cet utilisateur a déjà adhéré à un trajet");
-				}
-
-
-				if ($trajet->getAttribute('places') - $trajet->getAttribute('given_places') < $reservation->getAttribute('asked_places')) {
-					return __422(__("Il n'y a plus assez de places disponibles pour cette réservation."));
-				} else {
-					$reason = null;
-
-					/**
-					 * @var Box $box
-					 */
-					$box = Box::query()->firstOrCreate([
-						'trajet_id' => $trajet->getAttribute('id')
-					], [
-						'activity_id' => $activity->getAttribute('id')
-					]);
-
-					$box->boxUsers()->firstOrCreate([
-						'user_id' => auth()->id()
-					], [
-							'trajet_user_id' => $reservation->getAttribute('id'),
-						]
-					);
-
-					$box->boxUsers()->create([
-						'user_id' => $reservation->getAttribute('user_id'),
-						'trajet_user_id' => $reservation->getAttribute('id'),
-					]);
-
-					$trajet->update(['given_places' => $trajet->getAttribute('given_places') + $reservation->getAttribute('asked_places')]);
-				}
+			if ($activity->reservations()
+				->where('trajet_user.user_id', $appliquant->getAttribute('id'))
+				->where('status', DemandeStatutEnum::ACCEPTED)
+				->exists()) {
+				return __422("Cet utilisateur a déjà adhéré à un trajet");
 			}
 
-			// Application du statut à la demande
-			$reservation->update([
-				'status' => $decision,
-				'reason' => $reason,
-				'updated_at' => now()
-			]);
+			if ($trajet->getAttribute('places') - $trajet->getAttribute('given_places') < $reservation->getAttribute('asked_places')) {
+				return __422(__("Il n'y a plus assez de places disponibles pour cette réservation."));
+			} else {
+				$reason = null;
 
-			// Notification du demandeur de la réservation
+				/**
+				 * @var Box $box
+				 */
+				$box = Box::query()->firstOrCreate([
+					'trajet_id' => $trajet->getAttribute('id')
+				], [
+					'activity_id' => $activity->getAttribute('id')
+				]);
 
-			$appliquant->notify(new TripIntegrationValidationNotification(
-					$decision,
-					$appliquant->getFullName(),
-					$trajet->type,
-					$trajet->activity->getAttribute('name'),
-					$trajet->getAttribute('departure_time'),
-					$request->user()->getFullName(),
-					$appliquant->locale,
-					$reason?->toString(),
-				)
-			);
+				$box->boxUsers()->firstOrCreate([
+					'user_id' => auth()->id()
+				], [
+						'trajet_user_id' => $reservation->getAttribute('id'),
+					]
+				);
+
+				$box->boxUsers()->create([
+					'user_id' => $reservation->getAttribute('user_id'),
+					'trajet_user_id' => $reservation->getAttribute('id'),
+				]);
+
+				$trajet->update(['given_places' => $trajet->getAttribute('given_places') + $reservation->getAttribute('asked_places')]);
+
+				$activity->reservations()
+					->where('trajet_user.user_id', $appliquant->getAttribute('id'))
+					->where('trajet_user.status', DemandeStatutEnum::PENDING)
+					->whereRelation('trajet', fn($builder) => $builder->whereNot('user_id', $trajet->getAttribute('user_id')))
+					->with('trajet.initiator')
+					->get()
+					->each(function (TrajetUser $reservation) use ($appliquant, $activity) {
+						$initiator = $reservation->getGiver();
+						$initiator->notify(
+							new NotifyOtherInitiatorThatAnAppliquantHasBeenAccepted(
+								$initiator->getFullName(),
+								$appliquant->getFullName(),
+								$activity->getAttribute('name'),
+								$initiator->locale
+							)
+						);
+
+						$reservation->update([
+							'updated_at' => now(),
+							'status' => DemandeStatutEnum::CANCELED,
+						]);
+					});
+			}
+		}
+
+		// Application du statut à la demande
+		$reservation->update([
+			'status' => $decision,
+			'reason' => $reason,
+			'updated_at' => now()
+		]);
+
+		// Notification du demandeur de la réservation
+
+		$appliquant->notify(new TripIntegrationValidationNotification(
+			$decision,
+			$appliquant->getFullName(),
+			$trajet->type,
+			$trajet->activity->getAttribute('name'),
+			$trajet->getAttribute('departure_time'),
+			$request->user()->getFullName(),
+			$appliquant->locale,
+			$reason?->toString(),
+		));
 
 		} catch (Throwable $exception) {
 			return __500($exception->getMessage());

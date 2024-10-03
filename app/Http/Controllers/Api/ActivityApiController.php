@@ -100,6 +100,7 @@ class ActivityApiController extends Controller
 			->with('vehicle')
 			->with('activity')
 			->whereNull('ended_at')
+			->whereNull('updated_at')
 			->whereColumn('places', '>', 'given_places') // Ne pas afficher les trajets déjà pleins
 			->get()
 		);

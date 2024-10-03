@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\DemandeStatutEnum;
 use App\Traits\Routing\GenerateUniqueSlugTrait;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\Pivot;
@@ -60,5 +61,12 @@ class TrajetUser extends Pivot
 	public function boxUser(): HasOne
 	{
 		return $this->hasOne(BoxUser::class);
+	}
+
+	public function infos(): Attribute
+	{
+		return Attribute::make(
+			get: fn ($value, $attributes) => $value
+		);
 	}
 }

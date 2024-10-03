@@ -278,6 +278,17 @@ return [
 
 	"en-rate-initiator" => "
 	Hello :fullName, please rate the trip you just completed with :initiator.
-	"
+	",
+
+
+	/**
+	 * ---------------------------------------------------------Invitation à aller noter un conducteur---------------------------------------------------------
+	 */
+
+	"fr-appliquant-has-been-accepted" => "
+	Bonjour :initiator, :appliquant vient d'être accepté(e) sur un autre trajet pour l'activité :activity. Merci pour votre disponibilité.
+	",
+
+	"en-appliquant-has-been-accepted" => "Hello :initiator, :appliquant has just been accepted on another trip for the activity :activity. Thank you for your availability."
 
 ];

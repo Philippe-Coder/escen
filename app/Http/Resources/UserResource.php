@@ -36,6 +36,7 @@ class UserResource extends JsonResource
 	public function toArray(Request $request): array
 	{
 		return [
+			'slug' => $this->resource->slug,
 			'lastName' => $this->resource->lastname,
 			'firstName' => $this->resource->firstname,
 			'email' => $this->resource->email,

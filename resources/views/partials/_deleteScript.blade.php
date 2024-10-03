@@ -1,4 +1,5 @@
 @include('partials._deleteForm')
+<script src="{{ asset('assets/js/plugins/sweetalert2.all.min.js') }}"></script>
 <script>
 	const swalWithBootstrapButtons = Swal.mixin({
 		customClass: {
