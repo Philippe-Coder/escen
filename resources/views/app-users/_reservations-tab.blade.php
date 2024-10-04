@@ -23,7 +23,7 @@
 										<td>
 											<div class="row">
 												<div class="col-auto pe-0">
-													<span class="badge bg-primary">{{ $reservation->trajet->type->translated() }}</span>
+													<span class="badge bg-primary">{{ $reservation->trajet?->type->translated() }}</span>
 												</div>
 												<div class="col">
 													<h5 class="mb-0">

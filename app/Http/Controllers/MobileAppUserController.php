@@ -31,7 +31,14 @@ class MobileAppUserController extends Controller
 
 	public function show(User $user): View
 	{
-		$user->load('images', 'trajets.activity.images');
+		$scopeCallback = fn(BelongsTo $builder) => $builder->withoutGlobalScope(UserChurchDataOnly::class);
+		$user->load('images')
+			->load('trajets.activity.images')
+			->load(['reservations.trajet' => fn(BelongsTo $builder) => $builder->withoutGlobalScope(UserChurchDataOnly::class)
+				->with(['activity' => $scopeCallback])
+			]);
+
+//		dd($user);
 		return view('app-users.show', compact('user'));
 	}
 

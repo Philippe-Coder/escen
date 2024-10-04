@@ -273,11 +273,11 @@ return [
 	 */
 
 	"fr-rate-initiator" => "
-	Bonjour :fullName, veuillez évaluer le trajet que vous venez de terminer en compagnie de :initiator.
+	Bonjour :appliquant, veuillez évaluer le trajet que vous venez de terminer en compagnie de :initiator.
 	",
 
 	"en-rate-initiator" => "
-	Hello :fullName, please rate the trip you just completed with :initiator.
+	Hello :appliquant, please rate the trip you just completed with :initiator.
 	",
 
 

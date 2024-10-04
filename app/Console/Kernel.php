@@ -12,7 +12,7 @@ class Kernel extends ConsoleKernel
 	protected function schedule(Schedule $schedule): void
 	{
 		$schedule->call(RemoveUnusedLocation::class)->weekly();
-		$schedule->call(DisablingExpiredPapersVehicle::class)->everyMinute();
+//		$schedule->call(DisablingExpiredPapersVehicle::class)->everyMinute();
 		$schedule->call(ComputeUserRateTask::class)->daily();
 		// $schedule->command('inspire')->hourly();
 	}

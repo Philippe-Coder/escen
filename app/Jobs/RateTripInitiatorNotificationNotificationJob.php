@@ -37,8 +37,8 @@ class RateTripInitiatorNotificationNotificationJob implements ShouldQueue
 
 	private function getContent(LocaleEnum $appliquantLocale, string $appliquantFullName): string
 	{
-		return getApiSentence('rate-initiator', $appliquantLocale)
+		return getSentence('rate-initiator', $appliquantLocale)
 			->replace(':appliquant', $appliquantFullName)
-			->replace(':initiator', $this->initiator);
+			->replace(':initiator', $this->initiator->getFullName());
 	}
 }

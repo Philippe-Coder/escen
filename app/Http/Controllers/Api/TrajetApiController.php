@@ -146,10 +146,10 @@ class TrajetApiController extends Controller
 			return __422(__("Le format de la date ou de l'heure de départ n'est pas correcte"));
 		}
 
-//		 Contrôle irréel parce que ce n'est pas puisque je serai en retard que je ne pourrai pas prendre des gens
-		if (($endDatetime = $request->input('activity')->end_datetime) && !$time->isBefore($endDatetime))
+		$endDatetime = $request->input('activity')->end_datetime ?? $request->input('activity')->date->setTime(0, 0);
+		if ($time->isAfter($endDatetime))
 			return __422(__(
-					"La date de départ ne peut être après le début de l'activité") . " : "
+					"La date de départ ne peut être après la fin de l'activité") . " : "
 				. formatDatetimeBasedOnLocale($endDatetime)
 			);
 
@@ -294,13 +294,12 @@ class TrajetApiController extends Controller
 			return __422("Vous ne pouvez noter un trajet qui n'est pas encore terminé");
 		}
 
-		$evaluations = $request->collect('evaluations');
-//		dd($request->input());
+		$evaluations = collect($request->input('evaluations'));
+
 		$trajet->participants()->with('appliquant')->each(function (TrajetUser $reservation) use ($evaluations) {
 			$item = $evaluations->where(function ($item) use ($reservation) {
 				return $item['user'] === $reservation->appliquant->getAttribute('slug');
 			});
-//			dd($item);
 
 			$item = $item->first();
 
@@ -310,7 +309,7 @@ class TrajetApiController extends Controller
 			]);
 		});
 
-		return __200();
+		return __200("Note attribuée avec succès");
 	}
 
 	public function appliquantRate(Request $request, string $slug): Response
