@@ -440,5 +440,8 @@
 	"Vous ne pouvez noter un trajet qui n'est pas encore terminé": "You cannot rate a trip that has not yet ended",
 	"Passagère": "Passenger",
 	"Vous ne pouvez annuler un trajet déjà terminé": "You cannot cancel a trip that has already ended",
-	"Vous ne pouvez faire de demande de réservation pour une activité sur laquelle vous avez déjà fait une proposition de trajet encore disponible.": "You cannot make a booking request for an activity on which you have already made an available trip proposal."
+	"Vous ne pouvez faire de demande de réservation pour une activité sur laquelle vous avez déjà fait une proposition de trajet encore disponible.": "You cannot make a booking request for an activity on which you have already made an available trip proposal.",
+	"Reprogrammation": "Rescheduling",
+	"du": "from",
+	"au": "to"
 }

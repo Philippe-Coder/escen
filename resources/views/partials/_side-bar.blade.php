@@ -131,17 +131,16 @@
 				{{-- Activités	--}}
 				<li class="pc-item pc-hasmenu">
 					<a href="#!" class="pc-link">
-                        <span class="pc-micon">
-                            <i class="ph-duotone ph-tree-structure"></i>
-                        </span>
+						<span class="pc-micon">
+								<i class="ph-duotone ph-tree-structure"></i>
+						</span>
 						<span class="pc-mtext">{{ __('Activités') }}</span>
 						<span class="pc-arrow"><i data-feather="chevron-right"></i></span>
 					</a>
 					<ul class="pc-submenu">
-						<li class="pc-item"><a class="pc-link"
-																	 href="{{ route('activities.index') }}">{{ __('Lister') }}</a></li>
-						<li class="pc-item"><a class="pc-link"
-																	 href="{{ route('activities.create') }}">{{ __('Ajouter') }}</a></li>
+						<li class="pc-item"> <a class="pc-link" href="{{ route('activities.index') }}">{{ __('Lister') }}</a></li>
+						<li class="pc-item"><a class="pc-link" href="{{ route('activities.create') }}">{{ __('Ajouter') }}</a></li>
+						<li class="pc-item"><a class="pc-link" href="{{ route('activities.reprogrammation') }}">{{ __('Reprogrammation') }}</a></li>
 					</ul>
 				</li>
 

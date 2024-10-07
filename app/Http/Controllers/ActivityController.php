@@ -2,14 +2,15 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\ProgramTypeEnum;
 use App\Enums\TypeImageEnum;
 use App\Http\Requests\ActivityRequest;
-use App\Http\Requests\SearchInDateintervalRequest;
+use App\Http\Requests\SearchInDateIntervalRequest;
 use App\Jobs\NotifyConcernedPeopleJob;
 use App\Models\{Activity, Activityable, Church, Department, ImpactFamily, Location, Program, Room};
 use App\Traits\File\FileManagementTrait;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Http\{RedirectResponse, Response};
+use Illuminate\Http\{RedirectResponse, Request, Response};
 use Illuminate\View\View;
 use stdClass;
 
@@ -30,6 +31,7 @@ class ActivityController extends Controller
 			->get())
 			->with('start', now())
 			->with('end', now())
+			->with('type', '*')
 			->with('direction', 'asc');
 	}
 
@@ -210,7 +212,7 @@ class ActivityController extends Controller
 		return __200(data: ['data' => $parentables]);
 	}
 
-	public function search(SearchInDateintervalRequest $request): View
+	public function search(SearchInDateIntervalRequest $request): View
 	{
 		$query = Activity::query()->with('program')->with('location');
 
@@ -219,10 +221,39 @@ class ActivityController extends Controller
 
 		$query->when($request->input('direction') === 'asc', fn(Builder $builder) => $builder->orderBy('date'));
 		$query->when($request->input('direction') === 'desc', fn(Builder $builder) => $builder->orderByDesc('date'));
+		$query->when($request->input('type') !== '*', fn(Builder $builder) => $builder->whereRelation('program', 'type', $request->enum('type', ProgramTypeEnum::class)));
 
 		return view('activities.index')->with('activities', $query->get())
 			->with('start', $request->date('start'))
 			->with('end', $request->date('end'))
+			->with('type', $request->input('type'))
 			->with('direction', $request->input('direction'));
+	}
+
+	public function reprogrammation(): View
+	{
+		return view('activities.reprogrammation')->with(
+			'activities',
+			Activity::query()
+				->with('program')
+				->orderBy('date')
+				->whereRelation('program', 'type', ProgramTypeEnum::ORDINARY)
+				->whereBetween('date', [$start = today()->startOfWeek(), $end = today()->endOfWeek()])
+				->get()
+		);
+	}
+
+	public function storeReprogrammation(Request $request): RedirectResponse
+	{
+		$activities = Activity::query()->whereIn('slug', $request->collect('activities'))->get();
+
+		$activities->each(function (Activity $activity) {
+			$activity->replicate(['date', 'youtube', 'facebook', 'instagram'])
+				->setAttribute('date', $activity->getAttribute('date')->addWeek())
+				->setAttribute('end_datetime', $activity->getAttribute('end_datetime')?->addWeek())
+				->save();
+		});
+
+		return to_route('activities.index')->with('success', $activities->count() . ' ' . __("Activités reprogrammées avec succès"));
 	}
 }

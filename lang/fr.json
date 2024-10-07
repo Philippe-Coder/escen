@@ -436,5 +436,8 @@
 	"Calendrier": "Calendrier",
 	"Vous ne pouvez noter un trajet qui n'est pas encore terminé": "Vous ne pouvez noter un trajet qui n'est pas encore terminé",
 	"Vous ne pouvez annuler un trajet déjà terminé": "Vous ne pouvez annuler un trajet déjà terminé",
-	"Vous ne pouvez faire de demande de réservation pour une activité sur laquelle vous avez déjà fait une proposition de trajet encore disponible.": "Vous ne pouvez faire de demande de réservation pour une activité sur laquelle vous avez déjà fait une proposition de trajet encore disponible."
+	"Vous ne pouvez faire de demande de réservation pour une activité sur laquelle vous avez déjà fait une proposition de trajet encore disponible.": "Vous ne pouvez faire de demande de réservation pour une activité sur laquelle vous avez déjà fait une proposition de trajet encore disponible.",
+	"Reprogrammation": "Reprogrammation",
+	"du": "du",
+	"au": "au"
 }

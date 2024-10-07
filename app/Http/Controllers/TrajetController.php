@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Enums\DemandeStatutEnum;
-use App\Http\Requests\SearchInDateintervalRequest;
+use App\Http\Requests\SearchInDateIntervalRequest;
 use App\Models\Trajet;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\View\View;
@@ -48,7 +48,7 @@ class TrajetController extends Controller
 		]);
 	}
 
-	public function search(SearchInDateintervalRequest $request): View
+	public function search(SearchInDateIntervalRequest $request): View
 	{
 		$dateColumn = "departure_time";
 

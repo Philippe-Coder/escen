@@ -9,6 +9,7 @@
 <script src="{{ asset('assets/js/plugins/ckeditor/classic/ckeditor.js') }}"></script>
 <script src="{{ asset('assets/js/plugins/choices.min.js') }}"></script>
 <script src="{{ asset('assets/js/plugins/type-ahead.min.js') }}"></script>
+{{--<script src="{{ asset('assets/js/plugins/sweetalert2.all.min.js') }}"></script>--}}
 
 
 <script>layout_change('light');</script>

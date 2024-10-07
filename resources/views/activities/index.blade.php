@@ -1,4 +1,4 @@
-@php use Illuminate\Support\Str; @endphp
+@php use App\Enums\ProgramTypeEnum;use Illuminate\Support\Str; @endphp
 @extends('base', [
     'title' => __('Liste des activités'),
     'page_name' => __('Liste des activités'),
@@ -6,8 +6,63 @@
 ])
 
 @section('content')
-{{--	@dd($activities->first()->program()->toRawSql())--}}
-	@include('partials._search', ['searchRoute' => route('activities.search')])
+
+	<div class="card">
+		<div class="card-body p-3">
+			<form action="{{ route('activities.search') }}" method="POST">
+				@csrf
+				<div class="d-sm-flex align-items-center">
+					<ul class="list-inline me-auto my-1">
+						<li class="list-inline-item col-12 col-md-auto">
+							<x-forms.label :content="__('Du')" for="start" required="0"/>
+							<div class="form-search">
+								<i class="ph-duotone ph-calendar"></i>
+								<input type="datetime-local" class="form-control no-calendar-icon" id="start" name="start"
+											 value="{{old('start', $start ??'')}}"/>
+							</div>
+						</li>
+						<li class="list-inline-item col-12 col-md-auto mt-3">
+							<x-forms.label :content="__('Au')" for="end" required="0"/>
+							<div class="form-search">
+								<i class="ph-duotone ph-calendar"></i>
+								<input type="datetime-local" class="form-control no-calendar-icon" id="end" name="end"
+											 value="{{old('end',$end ??'')}}"/>
+							</div>
+						</li>
+						<li class="list-inline-item col-12 col-md-auto mt-3">
+							<x-forms.label :content="__('Direction')" for="direction" required="0"/>
+							<select class="form-select" name="direction" id="direction">
+								<option value="asc" @selected($direction ==="asc")>@lang('Ordre croissant')</option>
+								<option value="desc" @selected($direction ==="desc")>@lang('Ordre décroissant')</option>
+							</select>
+						</li>
+						<li class="list-inline-item col-12 col-md-auto mt-3">
+							<x-forms.label :content="__('Type')" for="type" required="0"/>
+							<select class="form-select" name="type" id="type">
+								<option value="*" @selected($type ==="*")>@lang('Tous')</option>
+								<option value="{{ ProgramTypeEnum::ORDINARY->value }}" @selected($type === ProgramTypeEnum::ORDINARY->value)>{{ ProgramTypeEnum::ORDINARY->translated() }}</option>
+								<option value="{{ ProgramTypeEnum::EXTRAORDINARY->value }}" @selected($type === ProgramTypeEnum::EXTRAORDINARY->value)>{{ ProgramTypeEnum::EXTRAORDINARY->translated() }}</option>
+							</select>
+						</li>
+					</ul>
+					<ul class="list-inline ms-auto my-1">
+
+						<li class="list-inline-item align-bottom">
+							<button type="submit" class="d-inline-flex d-xxl-none btn btn-link-primary align-items-center"
+								 data-bs-toggle="offcanvas" data-bs-target="#offcanvas_mail_filter">
+								<i class="ti ti-filter f-16"></i> @lang('Filtrer')
+							</button>
+							<button class="d-none d-xxl-inline-flex btn btn-link-primary align-items-center">
+								<i class="ti ti-filter f-16"></i> @lang('Filtrer')
+							</button>
+						</li>
+					</ul>
+				</div>
+			</form>
+		</div>
+	</div>
+
+
 	<div class="card">
 		<div class="card-header text-end">
 			<a href="{{ route('activities.create') }}" class="btn btn-primary">
@@ -37,7 +92,8 @@
 							<td class="text-wrap col-auto">
 								<b>{{ __('Lieu') }}</b>: {{ $activity->location->name }} <br>
 								<b>{{ __('Début') }}</b>: {{ formatDatetimeBasedOnLocale($activity->date) }}<br>
-								<b>{{ __('Fin') }}</b>: {{ $activity->end_datetime ? formatDatetimeBasedOnLocale($activity->end_datetime) : '-' }}<br>
+								<b>{{ __('Fin') }}</b>: {{ $activity->end_datetime ? formatDatetimeBasedOnLocale($activity->end_datetime) : '-' }}
+								<br>
 								<b>{{ __('Salle') }}</b>: {{ ($activity->room?->name  ?? '-') }}
 							</td>
 							<td class="text-wrap">{!! Str::limit($activity->content, 75) !!}</td>

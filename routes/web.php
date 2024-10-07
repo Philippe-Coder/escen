@@ -75,6 +75,8 @@ Route::middleware('set-locale')->group(function () {
 		Route::controller(ActivityController::class)->prefix('activities')->name('activities.')->group(function () {
 			Route::get('parentables', 'getParentables')->name('get-parentables');
 			Route::post('search', 'search')->name('search');
+			Route::get('reprogrammation', 'reprogrammation')->name('reprogrammation');
+			Route::post('reprogrammation', 'storeReprogrammation')->name('store-reprogrammation');
 		});
 
 		Route::resource('activites', ActivityController::class)
