@@ -206,7 +206,7 @@
 	"Véhicules en attente de validation": "Vehicles awaiting validation",
 	"Nom du conducteur": "Driver's name",
 	"Cet trajet ne peut pas être supprimé car il est associé à des réservations.": "This trip cannot be deleted because it is associated with reservations.",
-	"Vous ne pouvez faire deux propositions de trajet pour une même activité": "You cannot make two route proposals for the same activity",
+	"Vous ne pouvez faire deux propositions de trajet de même type pour une même activité": "You cannot make two trip proposals of the same type for the same activity",
 	"La date de départ ne peut être après la fin de l'activité": "The departure date cannot be after the end of the activity",
 	"Le format de la date ou de l'heure de départ n'est pas correcte": "The format of the departure date or time is incorrect",
 	"Vous ne pouvez faire de réservation sur votre propre trajet": "You cannot make a reservation on your own route",

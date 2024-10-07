@@ -218,7 +218,7 @@
 	"Véhicules en attente de validation": "Véhicules en attente de validation",
 	"Nom du conducteur": "Nom du conducteur",
 	"Cet trajet ne peut pas être supprimé car il est associé à des réservations.": "Cet trajet ne peut pas être supprimé car il est associé à des réservations.",
-	"Vous ne pouvez faire deux propositions de trajet pour une même activité": "Vous ne pouvez faire deux propositions de trajet pour une même activité",
+	"Vous ne pouvez faire deux propositions de trajet de même type pour une même activité": "Vous ne pouvez faire deux propositions de trajet de même type pour une même activité",
 	"La date de départ ne peut être après la fin de l'activité": "La date de départ ne peut être après la fin de l'activité",
 	"Le format de la date ou de l'heure de départ n'est pas correcte": "Le format de la date ou de l'heure de départ n'est pas correcte",
 	"Vous ne pouvez faire de réservation sur votre propre trajet": "Vous ne pouvez faire de réservation sur votre propre trajet",

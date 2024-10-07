@@ -163,11 +163,16 @@ class TrajetApiController extends Controller
 		 * @var User $user
 		 */
 		$user = auth()->user();
-		if ($user->trajets()->where('activity_id', $request->input('activity')->id)->exists())
+		if ($user->trajets()
+			->where('activity_id', $request->input('activity')->id)
+			->where('type', $request->input('type'))
+			->exists()
+		) {
 			return __422("Vous ne pouvez faire deux propositions de trajet pour une même activité");
+		}
 
 		if ($user->reservations()->whereRelation('trajet', fn($builder) => $builder->where('activity_id', $request->input('activity')->id))->exists()) {
-			return __422("Vous ne pouvez faire de proposition sur un trajet où avez déjà fait des demandes de réservations");
+			return __422(__('Vous ne pouvez faire de proposition sur un trajet où avez déjà fait des demandes de réservations'));
 		}
 
 		try {
