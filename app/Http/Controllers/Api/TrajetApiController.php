@@ -8,7 +8,7 @@ use App\Http\Requests\Api\Trips\TrajetApiRequest;
 use App\Http\Resources\TrajetResource;
 use App\Jobs\DeletingOrCancelingTripJob;
 use App\Jobs\RateTripInitiatorNotificationNotificationJob;
-use App\Models\{Location, Scopes\UserChurchDataOnly, Trajet, TrajetUser, User};
+use App\Models\{Box, Location, Scopes\UserChurchDataOnly, Trajet, TrajetUser, User};
 use Illuminate\Http\{Request, Resources\Json\AnonymousResourceCollection, Response};
 use Throwable;
 
@@ -181,6 +181,7 @@ class TrajetApiController extends Controller
 
 			/**
 			 * @var Trajet $trajet
+			 * @var Box $box
 			 */
 			$trajet = Trajet::query()->create([
 				'location_id' => $locationId,
@@ -195,8 +196,13 @@ class TrajetApiController extends Controller
 				'created_at' => now()
 			]);
 
-			$trajet->box()->create([
+			$box = $trajet->box()->create([
 				'activity_id' => $request->input('activity')->id
+			]);
+
+			$box->boxUsers()->create([
+				'user_id' => auth()->id(),
+				'trajet_user_id' => uniqid()
 			]);
 
 		} catch (Throwable $exception) {
