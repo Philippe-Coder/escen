@@ -443,5 +443,8 @@
 	"Vous ne pouvez faire de demande de réservation pour une activité sur laquelle vous avez déjà fait une proposition de trajet encore disponible.": "You cannot make a booking request for an activity on which you have already made an available trip proposal.",
 	"Reprogrammation": "Rescheduling",
 	"du": "from",
-	"au": "to"
+	"au": "to",
+	"Annulation de trajet": "Trip cancellation",
+	"Annulation d'un trajet avec :initiator": "Cancellation of a trip with :initiator",
+	"Aucune image n'a été trouvée": "No image was found"
 }

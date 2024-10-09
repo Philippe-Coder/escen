@@ -439,5 +439,8 @@
 	"Vous ne pouvez faire de demande de réservation pour une activité sur laquelle vous avez déjà fait une proposition de trajet encore disponible.": "Vous ne pouvez faire de demande de réservation pour une activité sur laquelle vous avez déjà fait une proposition de trajet encore disponible.",
 	"Reprogrammation": "Reprogrammation",
 	"du": "du",
-	"au": "au"
+	"au": "au",
+	"Annulation de trajet": "Annulation de trajet",
+	"Annulation d'un trajet avec :initiator": "Annulation d'un trajet avec :initiator",
+	"Aucune image n'a été trouvée": "Aucune image n'a été trouvée"
 }

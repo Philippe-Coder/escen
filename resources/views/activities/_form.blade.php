@@ -61,7 +61,7 @@
 			<x-forms.error key="date"/>
 		</div>
 
-		<div class="form-group col-md-8">
+		<div class="form-group col-lg-8">
 			<x-forms.label :content="__('Sélectionnez les portés de l\'activité')" for="activity-scopes"/>
 			<select class="form-control" name="activity_scopes" id="activity-scopes" multiple>
 				@if($activity->church)
@@ -76,7 +76,7 @@
 			</select>
 		</div>
 
-		<div class="form-group col-md-4">
+		<div class="form-group col-lg-4">
 			<x-forms.label :content="__('Type')" for="activity-scopes"/>
 			<div class="col-12 row">
 				<div class="col-6">
@@ -97,7 +97,7 @@
 		</div>
 
 		<div class="form-group col-md-4">
-			<x-forms.label :content="__('Room')" for="room"/>
+			<x-forms.label :content="__('Salle')" for="room"/>
 			<input class="form-control" name="room" id="room" value="{{ old('room') }}">
 			<x-forms.error key="room"/>
 		</div>
@@ -182,6 +182,7 @@
 
 @section('script')
 	<script src="{{ asset('assets/js/plugins/ckeditor/classic/ckeditor.js') }}"></script>
+	<script src="{{ asset('assets/js/plugins/ckeditor/classic/lang/fr.js') }}"></script>
 	<script>
 		document.getElementById('image').addEventListener('change', event => {
 			console.log('event: ', event);
@@ -205,7 +206,10 @@
 				var recipient = images_path.getAttribute('data-lightbox');
 
 				var image = document.querySelector('.modal-image');
-				if(recipient === null) return;
+				if (recipient === null) {
+					notify('Oups', '{{__("Aucune image n'a été trouvée")}}', 'warning', '{{asset("assets/images/notification/warning.png")}}');
+					return;
+				}
 				image.setAttribute('src', recipient);
 				lightboxModal.show();
 			});
@@ -220,11 +224,25 @@
 			}
 		}
 
-		ClassicEditor.create(document.querySelector('#content')).catch((error) => {
-			console.error(error);
-		});
+		ClassicEditor.create(document.querySelector('#content'), {
+			language: '{{ app()->getLocale() }}',
+			removePlugins: ['MediaEmbed', 'EasyImage', 'ImageUpload', 'CKFinder', 'Table', 'TableToolbar'],
+			toolbar: {
+				items: [
+					'heading', '|',
+					'undo', 'redo',
+					'bold', 'italic', 'link', '|',
+					'bulletedList', 'numberedList', '|',
+					'blockQuote', '|',
+				]
+			}
+		}).catch((error) => {
+		console.error(error);
+	});
 
-{{--		@include('partials._light-box-script')--}}
+
+
+		{{--		@include('partials._light-box-script')--}}
 	</script>
 	<script>
 		let multipleCancelButton = new Choices('#activity-scopes', {
