@@ -446,5 +446,10 @@
 	"au": "to",
 	"Annulation de trajet": "Trip cancellation",
 	"Annulation d'un trajet avec :initiator": "Cancellation of a trip with :initiator",
-	"Aucune image n'a été trouvée": "No image was found"
+	"Aucune image n'a été trouvée": "No image was found",
+	"Sélectionner un programme": "Select a program",
+	"Mois": "Month",
+	"Semaine": "Week",
+	"Jour": "Day",
+	"Aucun événement à afficher": "No events to display"
 }

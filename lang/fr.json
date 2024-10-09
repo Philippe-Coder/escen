@@ -442,5 +442,10 @@
 	"au": "au",
 	"Annulation de trajet": "Annulation de trajet",
 	"Annulation d'un trajet avec :initiator": "Annulation d'un trajet avec :initiator",
-	"Aucune image n'a été trouvée": "Aucune image n'a été trouvée"
+	"Aucune image n'a été trouvée": "Aucune image n'a été trouvée",
+	"Sélectionner un programme": "Sélectionner un programme",
+	"Mois": "Mois",
+	"Semaine": "Semaine",
+	"Jour": "Jour",
+	"Aucun événement à afficher": "Aucun événement à afficher"
 }
