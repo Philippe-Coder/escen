@@ -74,6 +74,14 @@
 			right: 'dayGridMonth,timeGridWeek,timeGridDay,listMonth'
 		},
 		locale: '{{ app()->getLocale() }}',
+		buttonText: {
+			today:    "@lang("Aujourd'hui")",
+			month:    '@lang("Mois")',
+			week:     '@lang("Semaine")',
+			day:      '@lang('Jour')',
+			list:     '@lang('Liste')'
+		},
+		noEventsText: '@lang('Aucun événement à afficher')',
 		themeSystem: 'bootstrap',
 		initialDate: new Date(),
 		slotDuration: '00:10:00',
@@ -108,11 +116,11 @@
 			let instagram = document.getElementById('instagram');
 			instagram.href = extendedProps.instagram ?? 'javascript:void(0)';
 			!extendedProps.instagram && (instagram.innerText = '-');
-
+			console.log('extendedProps: ', extendedProps)
 			document.querySelector('.calendar-modal-title').innerHTML = e_title;
 			document.querySelector('.pc-event-title').innerHTML = e_title;
 			document.querySelector('.pc-event-description').innerHTML = e_desc;
-			document.querySelector('.pc-event-date').innerHTML = e_date_start + e_date_end;
+			document.querySelector('.pc-event-date').innerText = extendedProps.date;
 			document.querySelector('.pc-event-venue').innerHTML = e_venue;
 
 			calendarModal.show();
@@ -256,8 +264,6 @@
 		return [day + ' ' + month, year].join(',');
 	}
 
-	let activities = [];
-
 	function parseIntoCalendarObject(backendObject) {
 		const parsedObject = {
 			id: backendObject.id,
@@ -276,8 +282,6 @@
 		};
 
 		calendar.addEvent(parsedObject);
-
-		activities.push(parsedObject);
 	}
 
 	function parseStartDateIntoJsDate(backendObject) {

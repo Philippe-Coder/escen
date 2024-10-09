@@ -38,7 +38,7 @@
 						<div class="input-group">
 							<div class="input-group-text">
 								<i class="ph-duotone ph-calendar-x" onclick="document.getElementById('start').value = null;"></i></div>
-							<input type="datetime-local" class="form-control" id="start" name="start"
+							<input type="date" class="form-control" id="start" name="start"
 										 value="{{old('start', $start ??'')}}">
 						</div>
 					</div>
@@ -48,7 +48,7 @@
 						<div class="input-group">
 							<div class="input-group-text">
 								<i class="ph-duotone ph-calendar-x" onclick="document.getElementById('end').value = null;"></i></div>
-							<input type="datetime-local" class="form-control" id="end" name="end"
+							<input type="date" class="form-control" id="end" name="end"
 										 value="{{old('end', $end ??'')}}">
 						</div>
 					</div>
