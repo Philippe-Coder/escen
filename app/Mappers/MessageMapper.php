@@ -22,6 +22,8 @@ class MessageMapper
 
 	public readonly string $identifier;
 
+	public readonly string $target;
+
 	public function __construct(Message $message)
 	{
 		$this->slug = $message->getAttribute('uuid');
@@ -32,6 +34,7 @@ class MessageMapper
 		$this->isSent = true;
 		$this->identifier = $message->getAttribute('identifier');
 		$this->date = formatDateForApi($message->getAttribute('created_at'));
+		$this->target = $message->getAttribute('target_uuid') ?? '';
 	}
 
 	public function toJson(): string
