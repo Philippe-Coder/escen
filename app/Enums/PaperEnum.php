@@ -22,14 +22,15 @@ enum PaperEnum: string
 
 	/**
 	 * @param iterable<array-key, self> $cases
+	 * @param string $isRequired
 	 * @return array
 	 */
-	public static function getRules(iterable $cases): array
+	public static function getRules(iterable $cases, string $isRequired = 'required'): array
 	{
 		$rules = [];
 
 		foreach ($cases as $case) {
-			$rules[$case->camelLowerName()] = ['required', 'image', 'mimes:jpeg,png,jpg', 'max:5120'];
+			$rules[$case->camelLowerName()] = [$isRequired, 'image', 'mimes:jpeg,png,jpg', 'max:5120'];
 		}
 
 		return $rules;

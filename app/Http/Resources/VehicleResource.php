@@ -4,7 +4,6 @@ namespace App\Http\Resources;
 
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
-use OpenApi\Annotations as OA;
 
 /**
  * @OA\Schema(
@@ -39,7 +38,8 @@ class VehicleResource extends JsonResource
 			'status' => $this->resource->status->translated(),
 			'image' => new ImageResource($this->whenLoaded('image')),
 			'createdAt' => formatDateForApi($this->resource->created_at),
-			'papers' => PaperResource::collection($this->whenLoaded('papers'))
+			'papers' => PaperResource::collection($this->whenLoaded('papers')),
+			'company' => new InsuranceCompanyResource($this->resource->company)
 		];
 	}
 }

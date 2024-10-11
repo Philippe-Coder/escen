@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\{ActivityApiController,
 	BoxApiController,
 	ChurchApiController,
 	HistoricalApiController,
+	InsuranceCompanyApiController,
 	LocationApiController,
 	MessageApiController,
 	TrajetApiController,
@@ -18,6 +19,7 @@ use Illuminate\Support\Facades\Route;
 Route::middleware('set-api-locale')->group(function () {
 	Route::get('churches', ChurchApiController::class);
 	Route::get('locations', LocationApiController::class);
+	Route::get('insurance-companies', InsuranceCompanyApiController::class);
 
 	Route::middleware('guest')->prefix('users')->group(function () {
 		Route::controller(UserApiController::class)->group(function () {

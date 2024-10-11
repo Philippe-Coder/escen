@@ -92,32 +92,51 @@ class VehicleApiController extends Controller
 	public function store(Request $request): Response|VehicleResource
 	{
 		// Valide les données de la requête en utilisant VehicleApiRequest
-		$validator = VehicleApiRequest::validate();
-		// Si la validation échoue, retourne une réponse d'erreur 422
-		if ($validator->fails()) {
+		// Si la validation échoue, retourne une réponse d'erreur 422.
+		if (($validator = VehicleApiRequest::validate())->fails()) {
 			return __422($validator->errors()->first());
 		}
 
+		/**
+		 * @var Vehicle $vehicle
+		 */
+		// Crée un nouveau véhicule dans la base de données avec les données fournies
+		$vehicle = Vehicle::query()->create([
+			'brand' => $request->input('brand'),
+			'model' => $request->input('model'),
+			'immatriculation' => $request->input('immatriculation'),
+			'color' => $request->input('color'),
+			'user_id' => ($user = $request->user())->id,
+			'type' => $request->enum('type', TypeVehicleEnum::class),
+			'places' => $request->input('places'),
+			'status' => VehicleValidationStatutEnum::PENDING,
+			'company' => $request->input('assuranceCompany'),
+		]);
+
+		if (($processResult = $this->handleDataStorage($vehicle, $request)) !== false) {
+			return $processResult;
+		}
+
+		NewVehicleToValidateNotificationJob::dispatch(
+			$user->getFullName(),
+			$vehicle->getAttribute('slug'),
+			$user->church_id
+		);
+
+		// Retourne une ressource VehicleResource contenant le véhicule avec ses images chargées
+		return new VehicleResource($vehicle->load('image', 'papers.images'));
+	}
+
+	private function handleDataStorage(Vehicle $vehicle, Request $request): Response|bool
+	{
+		/**
+		 * @var Vehicle $vehicle
+		 * @var Paper $tvm
+		 */
+		$user = $request->user();
+		$fullName = Str::slug($user->getFullName(), '_');
+
 		try {
-			/**
-			 * @var Vehicle $vehicle
-			 * @var Paper $tvm
-			 */
-			// Crée un nouveau véhicule dans la base de données avec les données fournies
-			$vehicle = Vehicle::query()->create([
-				'brand' => $request->input('brand'),
-				'model' => $request->input('model'),
-				'immatriculation' => $request->input('immatriculation'),
-				'color' => $request->input('color'),
-				'user_id' => ($user = $request->user())->id,
-				'type' => $request->enum('type', TypeVehicleEnum::class),
-				'places' => $request->input('places'),
-				'status' => VehicleValidationStatutEnum::PENDING,
-				'company' => $request->input('assuranceCompany'),
-			]);
-
-			$fullName = Str::slug($user->getFullName(), '_');
-
 			$vehicle->image()->create([
 				'image_path' => $this->storeFile(
 					$request,
@@ -126,7 +145,6 @@ class VehicleApiController extends Controller
 					$fullName . '_image'
 				)
 			]);
-
 
 			// À refaire manuellement
 			$tvm = $vehicle->tvm()->create([
@@ -151,18 +169,10 @@ class VehicleApiController extends Controller
 			});
 
 		} catch (Throwable $exception) {
-			// En cas d'exception, retourne une réponse d'erreur 500
+			// En cas d'exception, retourne une réponse d'erreur 500.
 			return __500($exception->getMessage());
 		}
-
-		NewVehicleToValidateNotificationJob::dispatch(
-			$user->getFullName(),
-			$vehicle->getAttribute('slug'),
-			$user->church_id
-		);
-
-		// Retourne une ressource VehicleResource contenant le véhicule avec ses images chargées
-		return new VehicleResource($vehicle->load('image', 'papers.images'));
+		return false;
 	}
 
 	/**
@@ -277,6 +287,26 @@ class VehicleApiController extends Controller
 
 		$this->deleteFile($vehicle->getImage()->getAttribute('image_path'));
 		$vehicle->delete();
+		return __200();
+	}
+
+	public function update(Request $request, Vehicle $vehicle): Response
+	{
+		if (($validator = VehicleApiRequest::validate())->fails()) {
+			return __422($validator->errors()->first());
+		}
+
+		if (($processResult = $this->handleDataStorage($vehicle, $request)) !== false) {
+			return $processResult;
+		}
+
+		$vehicle->update([
+			'validated_at' => null,
+			'admin_id' => null,
+			'status' => VehicleValidationStatutEnum::PENDING
+		]);
+
+
 		return __200();
 	}
 }
