@@ -5,7 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\HistoricalResource;
 
-class HistoricalController extends Controller
+class HistoricalApiController extends Controller
 {
 	public function __invoke(): HistoricalResource
 	{

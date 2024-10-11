@@ -18,7 +18,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
  *     @OA\Property( property="trajets", type="array", @OA\Items(ref="#/components/schemas/TrajetResource"))
  * )
  */
-class   ActivityResource extends JsonResource
+class ActivityResource extends JsonResource
 {
 	public function toArray(Request $request): array
 	{
@@ -42,7 +42,8 @@ class   ActivityResource extends JsonResource
 			'online' => $this->resource->is_online,
 			'inPerson' => $this->resource->is_in_person,
 			'room' => new RoomResource($this->resource->room),
-			'image' => new ImageResource($this->whenLoaded('image'))
+			'image' => new ImageResource($this->whenLoaded('image')),
+			'trajetCount' => $this->resource->activeTrajets_count ?? $this->resource->activeTrajets()->count(),
 		];
 	}
 }

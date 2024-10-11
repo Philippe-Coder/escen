@@ -38,6 +38,7 @@ class ActivityApiController extends Controller
 			->with('church')
 			->with('activityables')
 			->with('image')
+			->withCount('activeTrajets')
 			->without('reservations')
 			->whereDate('date', '>=', today())
 			->whereDate('date', '<=', today()->addMonth())
@@ -127,16 +128,17 @@ class ActivityApiController extends Controller
 		$callback = fn($builder) => $builder->whereRelation('trajet.initiator', 'id', auth()->id())->where('status', DemandeStatutEnum::PENDING);
 
 		$activities = (Activity::query()
+			->with(['reservations' => ['appliquant']])
+			->with('reservations', $callback)
+			->with('church')
+			->withCount(['reservations' => $callback])
+			->withCount('activeTrajets')
 			->whereHas('trajets', function ($builder) {
 				return $builder->where('user_id', auth()->id());
 			})
 			->whereHas('trajets.reservations', function ($builder) {
 				return $builder->where('status', DemandeStatutEnum::PENDING);
 			})
-			->with(['reservations' => ['appliquant']])
-			->with('reservations', $callback)
-			->with('church')
-			->withCount(['reservations' => $callback])
 			->get()
 		);
 

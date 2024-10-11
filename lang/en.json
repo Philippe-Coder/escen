@@ -451,5 +451,6 @@
 	"Mois": "Month",
 	"Semaine": "Week",
 	"Jour": "Day",
-	"Aucun événement à afficher": "No events to display"
+	"Aucun événement à afficher": "No events to display",
+	"Annulée": "Canceled"
 }

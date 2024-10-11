@@ -77,8 +77,7 @@ class TrajetUserApiController extends Controller
 		if (TrajetUser::query()
 			->where('user_id', auth()->id())
 			->where('trajet_id', $request->input('trajet')->id)
-			->where('status', DemandeStatutEnum::PENDING)
-			->orWhere('status', DemandeStatutEnum::ACCEPTED)
+			->whereIn('status', DemandeStatutEnum::only([0, 1]))
 			->exists()) {
 			return __422(__('Vous avez déjà fait une demande de réservation pour ce trajet.'));
 		}

@@ -2,6 +2,8 @@
 
 namespace App\Http\Resources;
 
+use App\Models\User;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -9,6 +11,9 @@ class HistoricalResource extends JsonResource
 {
 	public function toArray(Request $request): array
 	{
+		/**
+		 * @var User $user
+		 */
 		return [
 			'offers' => TrajetResource::collection(
 				$request->user()
@@ -18,6 +23,7 @@ class HistoricalResource extends JsonResource
 					->with('vehicle')
 					->orderByDesc('created_at')
 					->get()
+				->sortByDesc('reservations.created_at')
 			),
 			'requests' => TrajetResource::collection(
 				$request->user()
@@ -26,10 +32,11 @@ class HistoricalResource extends JsonResource
 					->with('activity')
 					->with('vehicle')
 					->with('initiator')
-					->with(['reservations' => fn($builder) => $builder
-						->where('user_id', $request->user()->id)
+					->with(['reservations' => fn(HasMany $builder) => $builder
 						->with('appliquant')
 						->without(['trajet'])
+						->where('user_id', $request->user()->id)
+						->orderByDesc('created_at')
 					])
 					->get()
 					->unique('id')

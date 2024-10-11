@@ -16,6 +16,8 @@ use Illuminate\Database\Eloquent\Relations\{BelongsTo, HasMany, HasManyThrough, 
  * @property Collection<array-key, TrajetUser> $reservations
  * @property Collection<array-key, TrajetUser> $trajetUsers
  * @property Collection<array-key, Department|ImpactFamily> $activityables
+ * @property Collection<array-key, Department> $departments
+ * @property Collection<array-key, ImpactFamily> $impactFamilies
  */
 #[ScopedBy(UserChurchDataOnly::class)]
 class Activity extends Model
@@ -31,6 +33,8 @@ class Activity extends Model
 		'is_online' => "boolean",
 		'is_in_person' => "boolean",
 	];
+
+	public $withCount = ['activeTrajets'];
 
 	public function program(): BelongsTo
 	{
@@ -100,5 +104,12 @@ class Activity extends Model
 	public function room(): BelongsTo
 	{
 		return $this->belongsTo(Room::class);
+	}
+
+	public function activeTrajets(): HasMany
+	{
+		return $this->trajets()
+			->whereNull('ended_at')
+			->whereColumn('places', '>', 'given_places');
 	}
 }

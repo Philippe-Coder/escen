@@ -63,7 +63,7 @@ class TrajetResource extends JsonResource
 		return [
 			'slug' => $this->resource->slug,
 			'departureTime' => formatDateForApi($this->resource->departure_time),
-			'places' => $this->resource->places,
+			'places' => $this->resource->places - $this->resource->given_places,
 			'type' => $this->resource->type->translated(),
 			'vehicle' => new VehicleResource($this->whenLoaded('vehicle')),
 			'activity' => new ActivityResource($this->whenLoaded('activity')),

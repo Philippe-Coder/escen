@@ -2,15 +2,14 @@
 
 namespace App\Http\Controllers;
 
-use App\Enums\ProgramTypeEnum;
-use App\Enums\TypeImageEnum;
-use App\Http\Requests\ActivityRequest;
-use App\Http\Requests\SearchInDateIntervalRequest;
+use App\Enums\{ProgramTypeEnum, TypeImageEnum};
+use App\Http\Requests\{ActivityRequest, SearchInDateIntervalRequest};
 use App\Jobs\NotifyConcernedPeopleJob;
-use App\Models\{Activity, Activityable, Church, Department, ImpactFamily, Location, Program, Room};
+use App\Models\{Activity, Activityable, Department, ImpactFamily, Location, Program, Room};
 use App\Traits\File\FileManagementTrait;
-use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\{Builder, Collection as EloquentCollection};
 use Illuminate\Http\{RedirectResponse, Request, Response};
+use Illuminate\Support\Collection;
 use Illuminate\View\View;
 use stdClass;
 
@@ -62,10 +61,13 @@ class ActivityController extends Controller
 			]);
 		}
 
-		$this->saveActivityables($request, $activity);
+		$departments = $request->collect('departments');
+		$impactFamilies = $request->collect('impactFamilies');
+
+		$this->saveActivityables($departments, $impactFamilies, $activity);
 
 		NotifyConcernedPeopleJob::dispatch(
-			$request->collect(['departments', 'churches', 'impactFamilies']), // Les publics cibles,
+			$request->collect(['departments', 'impactFamilies']), // Les publics cibles,
 			$activity
 		);
 
@@ -84,38 +86,44 @@ class ActivityController extends Controller
 	}
 
 	/**
-	 * @param ActivityRequest $request
+	 * @param Collection|EloquentCollection $departments
+	 * @param Collection|EloquentCollection $impactFamilies
 	 * @param Activity $activity
 	 * @return void
 	 */
-	public function saveActivityables(ActivityRequest $request, Activity $activity): void
+	public function saveActivityables(EloquentCollection|Collection $departments, EloquentCollection|Collection $impactFamilies, Activity $activity): void
 	{
 		$churchId = $activity->getAttribute('church_id');
 
 		$activityables = collect();
-		$activityables->add(...$request->collect('departments')->map(function ($item) use ($churchId) {
-			if (!is_null($item)) {
-				return new Activityable([
-					'church_id' => $churchId,
-					'activityable_type' => Department::class,
-					'activityable_id' => $item,
-				]);
-			}
-			return null;
-		}));
 
-		$activityables->add(...$request->collect('impactFamilies')->map(function ($item) use ($churchId) {
-			if (!is_null($item)) {
-				return new Activityable([
-					'church_id' => $churchId,
-					'activityable_type' => ImpactFamily::class,
-					'activityable_id' => $item,
-				]);
-			}
-			return null;
-		}));
+		if ($departments->isNotEmpty()) {
+			$activityables->add($departments->map(function ($item) use ($churchId) {
+				if (!is_null($item)) {
+					return new Activityable([
+						'church_id' => $churchId,
+						'activityable_type' => Department::class,
+						'activityable_id' => $item,
+					]);
+				}
+				return null;
+			}));
+		}
 
-		$activityables->add(...$request->collect('churches')->map(function ($item) use ($churchId) {
+		if ($impactFamilies->isNotEmpty()) {
+			$activityables->add($impactFamilies->map(function ($item) use ($churchId) {
+				if (!is_null($item)) {
+					return new Activityable([
+						'church_id' => $churchId,
+						'activityable_type' => ImpactFamily::class,
+						'activityable_id' => $item,
+					]);
+				}
+				return null;
+			}));
+		}
+
+		/*$activityables->add(...$request->collect('churches')->map(function ($item) use ($churchId) {
 			if (!is_null($item)) {
 				return new Activityable([
 					'church_id' => $churchId,
@@ -124,11 +132,11 @@ class ActivityController extends Controller
 				]);
 			}
 			return null;
-		}));
+		}));*/
 
 		$activity->activityables()->delete();
 
-		$activity->activityables()->saveMany($activityables->whereNotNull());
+		$activity->activityables()->saveMany($activityables->where(fn($collection) => $collection->whereNotNull()->isNotEmpty()));
 	}
 
 	public function show(Activity $activity): View
@@ -168,8 +176,10 @@ class ActivityController extends Controller
 				'type' => TypeImageEnum::IMAGE
 			]);
 		}
+		$departments = $request->collect('departments');
+		$impactFamilies = $request->collect('impactFamilies');
 
-		$this->saveActivityables($request, $activity);
+		$this->saveActivityables($departments, $impactFamilies, $activity);
 
 		return to_route('activities.index')->with('success', __('Activité mise à jour avec succès'));
 	}
@@ -236,6 +246,7 @@ class ActivityController extends Controller
 			'activities',
 			Activity::query()
 				->with('program')
+				->with('activityables')
 				->orderBy('date')
 				->whereRelation('program', 'type', ProgramTypeEnum::ORDINARY)
 				->whereBetween('date', [$start = today()->startOfWeek(), $end = today()->endOfWeek()])
@@ -245,13 +256,15 @@ class ActivityController extends Controller
 
 	public function storeReprogrammation(Request $request): RedirectResponse
 	{
-		$activities = Activity::query()->whereIn('slug', $request->collect('activities'))->get();
+		$activities = Activity::query()->with(['departments', 'impactFamilies'])->whereIn('slug', $request->collect('activities'))->get();
 
 		$activities->each(function (Activity $activity) {
 			$activity->replicate(['date', 'youtube', 'facebook', 'instagram'])
 				->setAttribute('date', $activity->getAttribute('date')->addWeek())
 				->setAttribute('end_datetime', $activity->getAttribute('end_datetime')?->addWeek())
 				->save();
+
+			$this->saveActivityables($activity->departments, $activity->impactFamilies, $activity);
 		});
 
 		return to_route('activities.index')->with('success', $activities->count() . ' ' . __("Activités reprogrammées avec succès"));

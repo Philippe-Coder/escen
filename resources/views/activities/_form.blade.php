@@ -39,10 +39,11 @@
 			<select class="form-control" data-trigger id="program" name="program">
 				@forelse($programs as $program)
 					<option
-						value="{{ $program->id }}" @selected(old('program', $activity->user_id) === $program->id)>{{ $program->name }}</option>
+						value="{{ $program->id }}" @selected(old('program', $activity->program_id) === $program->id)>{{ $program->name }}</option>
 				@empty
 					<option value>{{ __("Aucun programme n'a encore été enregistré") }}</option>
 				@endforelse
+				<option selected>@lang('Sélectionner un programme')</option>
 			</select>
 			<x-forms.error key="program"/>
 		</div>
@@ -237,8 +238,8 @@
 				]
 			}
 		}).catch((error) => {
-		console.error(error);
-	});
+			console.error(error);
+		});
 
 
 

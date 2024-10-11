@@ -4,7 +4,7 @@ use App\Http\Controllers\Api\{ActivityApiController,
 	Auth\ApiPasswordResetController,
 	BoxApiController,
 	ChurchApiController,
-	HistoricalController,
+	HistoricalApiController,
 	LocationApiController,
 	MessageApiController,
 	TrajetApiController,
@@ -92,7 +92,7 @@ Route::middleware('set-api-locale')->group(function () {
 			});
 
 			Route::post('messages', MessageApiController::class);
-			Route::get('historical', HistoricalController::class);
+			Route::get('historical', HistoricalApiController::class);
 		});
 	});
 });

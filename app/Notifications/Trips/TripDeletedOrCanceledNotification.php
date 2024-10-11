@@ -22,8 +22,8 @@ class TripDeletedOrCanceledNotification extends FcmNotification
 		$this->locale = $locale->camelLowerName();
 
 		parent::__construct(
-			__("Annulation de réservation", locale: $this->locale),
-			getSentence("canceling-reservation-message-body", locale: $locale)->replace(':appliquant', $this->appliquant),
+			__("Annulation de trajet", locale: $this->locale),
+			__("Annulation d'un trajet avec :initiator", ['initiator' => $this->trajet->initiator->getFullName()]),
 			$this->getContent($locale)
 		);
 	}
@@ -37,6 +37,6 @@ class TripDeletedOrCanceledNotification extends FcmNotification
 			->replace(':initiator', $this->trajet->initiator->getFullName())
 			->replace(':type', $this->trajet->type->translated($locale))
 			->replace(':activity', $this->trajet->activity->getAttribute("name"))
-			->replace(':date', formatDatetimeBasedOnLocale($this->trajet->getAttribute('departure_time')));
+			->replace(':date', formatDatetimeBasedOnLocale($this->trajet->getAttribute('departure_time'), join: true));
 	}
 }

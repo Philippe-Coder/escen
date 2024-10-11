@@ -247,13 +247,9 @@ return [
 	 * ---------------------------------------------------------SUPPRESSION OU ANNULATION D'UN TRAJET---------------------------------------------------------
 	 */
 
-	"fr-trip-deleting-or-canceling" => "<p>
-	Bonjour :appliquant, :initiator vient <b>d'annuler</b> son trajet <b>:type</b> pour l'activité :activity initialement prévu pour le :date.
-	</p>",
+	"fr-trip-deleting-or-canceling" => "Bonjour :appliquant, :initiator vient <b>d'annuler</b> son trajet <b>:type</b> pour l'activité :activity initialement prévu pour le <b>:date.</b>",
 
-	"en-trip-deleting-or-canceling" => "<p>
-	Hello :applicant, :initiator has just <b>cancelled</b> its journey <b>:type</b> for activity :activity initially planned for :date.
-	</p>",
+	"en-trip-deleting-or-canceling" => "Hello :applicant, :initiator has just <b>cancelled</b> its journey <b>:type</b> for activity :activity initially planned for <b>:date</b>.",
 
 	/**
 	 * ---------------------------------------------------------SUSPENSION D'UNE VÉHICULE SUITE À L'EXPIRATION D'UNE PIÉCE---------------------------------------------------------

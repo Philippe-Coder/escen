@@ -146,7 +146,7 @@ class TrajetApiController extends Controller
 			return __422(__("Le format de la date ou de l'heure de départ n'est pas correcte"));
 		}
 
-		$endDatetime = $request->input('activity')->end_datetime ?? $request->input('activity')->date->setTime(0, 0);
+		$endDatetime = $request->input('activity')->end_datetime ?? $request->input('activity')->date->addDay()->setTime(0, 0);
 		if ($time->isAfter($endDatetime))
 			return __422(__(
 					"La date de départ ne peut être après la fin de l'activité") . " : "
