@@ -4,8 +4,7 @@ namespace App\Jobs;
 
 use App\Mappers\MessageMapper;
 use App\Models\Message;
-use App\Notifications\FcmNotificationBasicData;
-use App\Services\FCMService;
+use App\Notifications\FcmDirectNotification;
 use Google\Exception;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -32,16 +31,14 @@ class SendNewMessageJob implements ShouldQueue
 	 */
 	public function handle(): void
 	{
-		FCMService::sendNotification(
-			new FcmNotificationBasicData(
-				title: $this->activity,
-				body: $this->author . ': ' . $this->message->content,
-				data: [
-					"boxId" => $this->boxUuid,
-					"message" => (new MessageMapper($this->message))->toJson()
-				]
-			),
-			$this->targets
-		);
+		(new FcmDirectNotification(
+			title: $this->activity,
+			body: $this->author . ': ' . $this->message->content,
+			deviceTokens: $this->targets,
+			data: [
+				'boxId' => $this->boxUuid,
+				'message' => (new MessageMapper($this->message))->toJson()
+			]
+		))->send();
 	}
 }

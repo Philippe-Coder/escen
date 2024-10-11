@@ -4,12 +4,9 @@ namespace App\Notifications;
 
 use App\Services\FCMService;
 use Google\Exception;
-use Illuminate\Bus\Queueable;
 
 class FcmDirectNotification
 {
-	use Queueable;
-
 	public function __construct(
 		private readonly string   $title,
 		private readonly string   $body,

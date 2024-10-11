@@ -1,6 +1,5 @@
 <?php
 
-use App\Enums\DemandeStatutEnum;
 use App\Http\Controllers\{ActivityController,
 	AdminController,
 	CalendarController,
@@ -17,19 +16,16 @@ use App\Http\Controllers\{ActivityController,
 	TrajetController,
 	UserController,
 	VehicleController};
-use App\Models\TrajetUser;
+use App\Jobs\PasswordResetNotificationJob;
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
 
 
 Route::get('test', function () {
 
-	$reservation = TrajetUser::query()->first();
-
-	return $reservation->infos;
-	/**
-	 * @var User $user
-	 */
+	PasswordResetNotificationJob::dispatch(
+		User::query()->first()
+	);
 	/*$user = User::query()->firstWhere('phone', '+228 99245958');
 
 //	$user->notify(new FcmNotification("Hi", "Comment vas-tu", "Ceci est un test"));

@@ -17,7 +17,7 @@ class PasswordUpdateApiRequest extends ApiRequestDecorator
 	{
 		return [
 			'oldPassword' => ['required'],
-			'newPassword' => ['required', 'confirmed']
+			'newPassword' => ['required']
 		];
 	}
 

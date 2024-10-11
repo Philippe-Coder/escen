@@ -303,9 +303,22 @@ class UserApiController extends Controller
 			return __422($validator->errors()->first());
 		}
 
-		request()->user()->update(['password' => Hash::make(request()->input('newPassword'))]);
-		$this->logout();
+		/**
+		 * @var User $user
+		 */
+		($user = request()->user())->update(['password' => Hash::make(request()->input('newPassword'))]);
+
+		$authTokenId = $this->getAuthTokenId();
+
+		$user->tokens()->whereNot('id', $authTokenId)->delete();
+		$user->deviceTokens()->whereNot('auth_token', $authTokenId)->delete();
+
 		return __200(__("Mot de passe mis à jour avec succès"));
+	}
+
+	private function getAuthTokenId(): string
+	{
+		return $tokenId = Str::between(request()->header('Authorization'), ' ', '|');
 	}
 
 	#[OA\Post(
@@ -340,9 +353,11 @@ class UserApiController extends Controller
 		 * @var User $user
 		 */
 		$user = request()->user();
-		$tokenId = Str::between(request()->header('Authorization'), ' ', '|');
+
+		$tokenId = $this->getAuthTokenId();
 
 		$user->tokens()->find($tokenId)->delete();
+
 		$user->deviceTokens()->firstWhere('auth_token', $tokenId)?->delete();
 		return __200();
 	}
