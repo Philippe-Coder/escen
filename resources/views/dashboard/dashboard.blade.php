@@ -1,13 +1,7 @@
 @extends('base', [
-	'title' => __("Détails d'un utilisateur"),
-	'page_name' => __("Détails d'un utilisateur"),
-	'breadcrumbs' => [
-        __("Utilisateurs") => [
-			'text' => __('Utilisateurs'),
-			'url' => route('users.verified')
-    ],
-		__('Détails')
-	]
+	'title' => __("Tableau de bord"),
+	'page_name' => __("Tableau de bord"),
+	'breadcrumbs' => [__('Tableau de bord')]
 ])
 
 @section('content')

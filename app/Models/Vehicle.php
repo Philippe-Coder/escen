@@ -4,7 +4,7 @@ namespace App\Models;
 
 use App\Enums\{PaperEnum, TypeVehicleEnum, VehicleValidationStatutEnum};
 use App\Traits\Routing\GenerateUniqueSlugTrait;
-use Illuminate\Database\Eloquent\{Builder, Collection, Model};
+use Illuminate\Database\Eloquent\{Collection, Model};
 use Illuminate\Database\Eloquent\Relations\{BelongsTo, HasMany, MorphMany, MorphOne};
 
 /**
@@ -90,6 +90,16 @@ class Vehicle extends Model
 	{
 		return $this->morphOne(...self::PAPERS_POLYMORPHIC_RELATION_DATA)
 			->where('type', PaperEnum::VISITE_TECHNIQUE);
+	}
+
+	public function company(): BelongsTo
+	{
+		return $this->insuranceCompany();
+	}
+
+	public function insuranceCompany(): BelongsTo
+	{
+		return $this->belongsTo(InsuranceCompany::class);
 	}
 
 	public function papers(): MorphMany

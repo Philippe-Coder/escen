@@ -7,7 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\VehicleApiRequest;
 use App\Http\Resources\VehicleResource;
 use App\Jobs\NewVehicleToValidateNotificationJob;
-use App\Models\{Image, Paper, Vehicle};
+use App\Models\{Image, InsuranceCompany, Paper, Vehicle};
 use App\Traits\File\FileManagementTrait;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
@@ -110,7 +110,7 @@ class VehicleApiController extends Controller
 			'type' => $request->enum('type', TypeVehicleEnum::class),
 			'places' => $request->input('places'),
 			'status' => VehicleValidationStatutEnum::PENDING,
-			'company' => $request->input('assuranceCompany'),
+			'company' => InsuranceCompany::firstOrCreate($request->input('assuranceCompany'))->id,
 		]);
 
 		if (($processResult = $this->handleDataStorage($vehicle, $request)) !== false) {
@@ -303,9 +303,9 @@ class VehicleApiController extends Controller
 		$vehicle->update([
 			'validated_at' => null,
 			'admin_id' => null,
-			'status' => VehicleValidationStatutEnum::PENDING
+			'status' => VehicleValidationStatutEnum::PENDING,
+			'company' => InsuranceCompany::firstOrCreate($request->input('assuranceCompany'))->id
 		]);
-
 
 		return __200();
 	}

@@ -39,7 +39,7 @@ Route::middleware('set-api-locale')->group(function () {
 
 			Route::controller(ActivityApiController::class)->prefix('activities')->group(function () {
 				Route::get('', 'index');
-				Route::get('{slug}', 'get');
+				Route::get('{slug}', 'get')->name('activities.trajets');
 				Route::get('with-reservations', 'withReservations');
 			});
 

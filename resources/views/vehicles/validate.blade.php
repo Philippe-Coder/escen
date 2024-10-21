@@ -145,6 +145,7 @@
 										{{ __('Jours restants') }}&nbsp;:
 										{{ ($diff = now()->diffInDays($vehicle->assurance->expiration_date)) >= 1 ? $diff : __("Expirée") }}
 									</li>
+									<li class="mb-2">{{ __("Compagnie d'assurance") }}&nbsp;: {{ $vehicle->company?->name ?? '-' }}</li>
 								</ul>
 								<hr>
 

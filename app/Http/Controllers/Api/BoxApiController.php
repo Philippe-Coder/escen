@@ -22,7 +22,7 @@ class BoxApiController extends Controller
 				->boxes()
 				->withPivot(['unread_messages_count', 'uuid'])
 				->with('trajet.initiator')
-				->with('activity')
+				->with('activity.image')
 				->with('messages')
 				->with('users')
 				->get()

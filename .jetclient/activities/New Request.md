@@ -1,7 +1,7 @@
 ```toml
 name = 'New Request'
-method = 'PATCH'
-url = 'https://09cf-2c0f-f0f8-701-8a00-303e-b38b-1ca6-a662.ngrok-free.app/api/trajets/670015b41469c/initiator-rate'
+method = 'GET'
+url = 'https://8bb1-102-64-146-49.ngrok-free.app/api/vehicles'
 sortWeight = 1000000
 id = 'c820f5c4-1512-40a2-b7cd-9d0e867c4913'
 

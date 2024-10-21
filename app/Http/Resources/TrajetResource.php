@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources;
 
+use App\Models\Activity;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -77,6 +78,18 @@ class TrajetResource extends JsonResource
 			'endedAt' => !is_null($this->resource->ended_at) ? formatDatetimeBasedOnLocale($this->resource->ended_at) : "",
 			'boxSlug' => $this->resource->box?->uuid,
 			'canceledAt' => !is_null($this->resource->updated_at) ? formatDatetimeBasedOnLocale($this->resource->updated_at, join: true) : "",
+			'hasReserved' => $this->hasUserAlreadyReservedOnThisTrajet()
 		];
+	}
+
+	private function hasUserAlreadyReservedOnThisTrajet(): bool
+	{
+		/**
+		 * @var Activity $activity
+		 */
+
+		$activity = $this->resource->activity;
+
+		return $activity->reservations()->where('trajet_user.user_id', auth()->id())->exists();
 	}
 }

@@ -73,9 +73,8 @@ class VehicleController extends Controller
 
 	public function showValidation(Vehicle $vehicle): View
 	{
-
 		return view('vehicles.validate')
-			->with('vehicle', $vehicle)
+			->with('vehicle', $vehicle->load('papers.images')->load('image'))
 			->with('images:type,imageable_id,imageable_type,image_path', 'user')
 			->with('types', VehicleValidationStatutEnum::only([2, 3]));
 	}

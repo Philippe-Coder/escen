@@ -147,9 +147,9 @@ class TrajetUserApiController extends Controller
 		try {
 			$trajet = $reservation->trajet;
 
-			if (now()->isAfter($trajet->activity->getAttribute('date'))) {
-				return __422(__("Cette action n'est plus disponible"));
-			}
+			// if (now()->isAfter($trajet->activity->getAttribute('date'))) {
+			// 	return __422(__("Cette action n'est plus disponible"));
+			// }
 
 			$newData = [
 				'status' => DemandeStatutEnum::CANCELED,
@@ -158,7 +158,7 @@ class TrajetUserApiController extends Controller
 
 			// Augmenter le nombre de places disponibles avec le nombre de places demandées
 			if ($reservation->getAttribute("status") === DemandeStatutEnum::ACCEPTED) {
-				$newData['given_places'] = $trajet->getAttribute('given_places') - $reservation->getAttribute('asked_places');
+				$trajet->update(['given_places' => $trajet->getAttribute('given_places') + $reservation->getAttribute('asked_places')]);
 			}
 
 			// Notification de l'initiateur du trajet
