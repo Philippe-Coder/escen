@@ -9,9 +9,11 @@ use App\Http\Requests\Api\Trips\{TrajetUserApiRequest, TrajetUserApiUpdateReques
 use App\Http\Resources\{HistoricalResource, TrajetUserResource};
 use App\Models\{Activity, Box, TrajetUser, User};
 use App\Notifications\NotifyOtherInitiatorThatAnAppliquantHasBeenAccepted;
-use App\Notifications\Trips\{ReservationCanceledNotification,
+use App\Notifications\Trips\{
+	ReservationCanceledNotification,
 	TripIntegrationRequestNotification,
-	TripIntegrationValidationNotification};
+	TripIntegrationValidationNotification
+};
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\{Request, Response};
 use Throwable;
@@ -78,7 +80,8 @@ class TrajetUserApiController extends Controller
 			->where('user_id', auth()->id())
 			->where('trajet_id', $request->input('trajet')->id)
 			->whereIn('status', DemandeStatutEnum::only([0, 1]))
-			->exists()) {
+			->exists()
+		) {
 			return __422(__('Vous avez déjà fait une demande de réservation pour ce trajet.'));
 		}
 
@@ -119,7 +122,6 @@ class TrajetUserApiController extends Controller
 					$request->get('trajet')->type,
 					$initiator->locale
 				));
-
 		} catch (Throwable $exception) {
 			return __500($exception->getMessage());
 		}
@@ -176,7 +178,10 @@ class TrajetUserApiController extends Controller
 		} catch (Throwable $exception) {
 			return __500($exception->getMessage());
 		}
-		return __200(__("Réservation annulée avec succès"));
+		return __200(data: [
+			'endedAt' => $trajet->getAttrbute('ended_at') ? formatDatetimeBasedOnLocale($trajet->getAttrbute('ended_at'), join: true) : '',
+			'canceledAt' => now()
+		], spread: false);
 	}
 
 	/**
@@ -216,7 +221,8 @@ class TrajetUserApiController extends Controller
 				if ($activity->reservations()
 					->where('trajet_user.user_id', $appliquant->getAttribute('id'))
 					->where('status', DemandeStatutEnum::ACCEPTED)
-					->exists()) {
+					->exists()
+				) {
 					return __422("Cet utilisateur a déjà adhéré à un trajet");
 				}
 
@@ -234,9 +240,11 @@ class TrajetUserApiController extends Controller
 						'activity_id' => $activity->getAttribute('id')
 					]);
 
-					$box->boxUsers()->firstOrCreate([
-						'user_id' => auth()->id()
-					], [
+					$box->boxUsers()->firstOrCreate(
+						[
+							'user_id' => auth()->id()
+						],
+						[
 							'trajet_user_id' => $reservation->getAttribute('id'),
 						]
 					);
@@ -251,9 +259,11 @@ class TrajetUserApiController extends Controller
 					$activity->reservations()
 						->where('trajet_user.user_id', $appliquant->getAttribute('id'))
 						->where('trajet_user.status', DemandeStatutEnum::PENDING)
-						->whereRelation('trajet', fn(Builder $builder) => $builder
-							->whereNot('user_id', $trajet->getAttribute('user_id'))
-							->when($trajet->type !== TypeTrajetEnum::ROUND_TRIP, fn($builder) => $builder->whereNot('type', $reservation->trajet->type))
+						->whereRelation(
+							'trajet',
+							fn(Builder $builder) => $builder
+								->whereNot('user_id', $trajet->getAttribute('user_id'))
+								->when($trajet->type !== TypeTrajetEnum::ROUND_TRIP, fn($builder) => $builder->whereNot('type', $reservation->trajet->type))
 						)
 						->with('trajet.initiator')
 						->get()
@@ -295,7 +305,6 @@ class TrajetUserApiController extends Controller
 				$appliquant->locale,
 				$reason?->toString(),
 			));
-
 		} catch (Throwable $exception) {
 			return __500($exception->getMessage());
 		}

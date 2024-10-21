@@ -28,12 +28,13 @@ if (!function_exists('__200')) {
 	 * @param string $message
 	 * @param array|null $data
 	 * @param bool $spread
+	 * @param string $dataKey
 	 * @return Response|ResponseFactory
 	 * @package IAI-SITE
 	 * @author SOSSOU-GAH Ézéchiel
 	 * @created 2024-07-10
 	 */
-	function __200(string $message = 'No special message for this response', array $data = null, bool $spread = true): Response|ResponseFactory
+	function __200(string $message = 'No special message for this response', array $data = null, bool $spread = true, string $dataKey = 'data'): Response|ResponseFactory
 	{
 		$content = [
 			'status' => 'ok',
@@ -45,7 +46,7 @@ if (!function_exists('__200')) {
 			if ($spread) {
 				$content = [...$content, ...$data];
 			} else {
-				$content = [...$content, $data];
+				$content = [...$content, $dataKey => $data];
 			}
 		}
 

@@ -116,10 +116,11 @@ class TrajetApiController extends Controller
 			return __404();
 		}
 
-		return new TrajetResource($trajet
-			->load('activity', 'vehicle', 'initiator')
-			->load(['reservations' => fn($builder) => $builder->without('trajet')])
-			->load('reservations.appliquant')
+		return new TrajetResource(
+			$trajet
+				->load('activity', 'vehicle', 'initiator')
+				->load(['reservations' => fn($builder) => $builder->without('trajet')])
+				->load('reservations.appliquant')
 		);
 	}
 
@@ -148,9 +149,11 @@ class TrajetApiController extends Controller
 
 		$endDatetime = $request->input('activity')->end_datetime ?? $request->input('activity')->date->addDay()->setTime(0, 0);
 		if ($time->isAfter($endDatetime))
-			return __422(__(
-					"La date de départ ne peut être après la fin de l'activité") . " : "
-				. formatDatetimeBasedOnLocale($endDatetime)
+			return __422(
+				__(
+					"La date de départ ne peut être après la fin de l'activité"
+				) . " : "
+					. formatDatetimeBasedOnLocale($endDatetime)
 			);
 
 		if ($time->isBefore(now()))
@@ -204,7 +207,6 @@ class TrajetApiController extends Controller
 				'user_id' => auth()->id(),
 				'trajet_user_id' => uniqid()
 			]);
-
 		} catch (Throwable $exception) {
 			return __500($exception->getMessage());
 		}
@@ -234,13 +236,11 @@ class TrajetApiController extends Controller
 				$trajet->participants()->with('user')->get()->pluck('user'),
 				$trajet->initiator
 			);
-
-
 		} catch (Throwable $throwable) {
 			return __500($throwable->getMessage());
 		}
 
-		return new TrajetResource($trajet->load(['reservations.appliquant', 'activity', 'vehicle']));
+				return new TrajetResource($trajet->load(['reservations.appliquant', 'activity', 'vehicle']));
 	}
 
 	public function destroy(string $slug): Response
@@ -289,7 +289,16 @@ class TrajetApiController extends Controller
 
 		DeletingOrCancelingTripJob::dispatch($trajet);
 
-		return new TrajetResource($trajet->load('reservations.appliquant')->load('activity'));
+		return __200(data: [
+			'slug' => $trajet->getAttribute('slug'),
+			'status' => DemandeStatutEnum::CANCELED->translated()
+		], spread: false);
+
+		// return new TrajetResource($trajet->load('reservations.appliquant')->load('activity'));
+		return __200(data: [
+			'endedAt' => $trajet->getAttrbute('ended_at') ? formatDatetimeBasedOnLocale($trajet->getAttrbute('ended_at'), join: true) : '',
+			'canceledAt' => now()
+		], spread: true);
 	}
 
 	public function initiatorRate(Request $request, string $slug): Response
