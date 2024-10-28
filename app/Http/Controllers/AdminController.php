@@ -13,7 +13,11 @@ use Illuminate\View\View;
 
 class AdminController extends Controller
 {
-
+	/**
+	 * Affiche la liste des administrateurs.
+	 *
+	 * @return View
+	 */
 	public function index(): View
 	{
 		return view('stars.index')->with('stars', Admin::query()
@@ -25,12 +29,18 @@ class AdminController extends Controller
 		);
 	}
 
+	/**
+	 * Crée un nouvel administrateur et envoie un e-mail de notification.
+	 *
+	 * @param AdminRequest $request
+	 * @return RedirectResponse
+	 */
 	public function store(AdminRequest $request): RedirectResponse
 	{
+		// Debugging des titres (à supprimer en production)
 		$request->collect('titles')->dd();
-		/**
-		 * @var Admin $admin
-		 */
+
+		/** @var Admin $admin */
 		$admin = Admin::query()->create([
 			...$request->only([
 				'lastname',
@@ -55,6 +65,11 @@ class AdminController extends Controller
 		return to_route('stars.index')->with('success', __('STAR ajouté avec succès'));
 	}
 
+	/**
+	 * Affiche le formulaire de création d'un administrateur.
+	 *
+	 * @return View
+	 */
 	public function create(): View
 	{
 		return view('stars.create')
@@ -64,6 +79,12 @@ class AdminController extends Controller
 			->with('impactFamilies', ImpactFamily::all());
 	}
 
+	/**
+	 * Affiche les détails d'un administrateur.
+	 *
+	 * @param Admin $star
+	 * @return View
+	 */
 	public function show(Admin $star): View
 	{
 		return view('stars.show')
@@ -71,6 +92,12 @@ class AdminController extends Controller
 			->with('departments', Department::all());
 	}
 
+	/**
+	 * Affiche le formulaire d'édition d'un administrateur.
+	 *
+	 * @param Admin $star
+	 * @return View
+	 */
 	public function edit(Admin $star): View
 	{
 		return view('stars.edit')
@@ -80,15 +107,27 @@ class AdminController extends Controller
 			->with('star', $star);
 	}
 
+	/**
+	 * Met à jour les informations d'un administrateur.
+	 *
+	 * @param AdminRequest $request
+	 * @param Admin $star
+	 * @return RedirectResponse
+	 */
 	public function update(AdminRequest $request, Admin $star): RedirectResponse
 	{
 		$star->titles()->sync($request->collect('titles'));
-
 		$star->update($request->except('_token', 'titles'));
 
 		return to_route('stars.index')->with('success', 'STAR modifiée avec succès');
 	}
 
+	/**
+	 * Supprime un administrateur.
+	 *
+	 * @param Admin $star
+	 * @return RedirectResponse
+	 */
 	public function destroy(Admin $star): RedirectResponse
 	{
 		if ($star->validated->isNotEmpty() or $star->administeredDepartment) {
@@ -96,8 +135,8 @@ class AdminController extends Controller
 		}
 
 		$star->titles()->detach();
-
 		$star->delete();
+
 		return to_route('stars.index')->with('success', __('Compte supprimé avec succès'));
 	}
 }

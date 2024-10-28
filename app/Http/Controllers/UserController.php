@@ -4,8 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Enums\UserValidationStatutEnum;
 use App\Models\User;
-use App\Notifications\Validations\{Users\AccountVerifiedNotification};
 use App\Notifications\Validations\Users\AccountVerificationSuspendedNotification;
+use App\Notifications\Validations\Users\AccountVerifiedNotification;
 use Illuminate\Http\{RedirectResponse, Request};
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
@@ -13,63 +13,97 @@ use Illuminate\View\View;
 
 class UserController extends Controller
 {
+	/**
+	 * Affiche la liste des utilisateurs dont l'identité n'a pas encore été validée.
+	 *
+	 * @return View
+	 */
 	public function unverified(): View
 	{
 		return view('users.unverified')->with('users', User::query()
-			->whereNull('validated_at')
-			->with('images')
+			->whereNull('validated_at') // Sélectionne uniquement les utilisateurs non validés.
+			->with('images') // Charge les images associées à ces utilisateurs.
 			->get());
 	}
 
+	/**
+	 * Affiche la liste des utilisateurs dont l'identité a été validée.
+	 *
+	 * @return View
+	 */
 	public function verified(): View
 	{
 		return view('users.verified')
 			->with('users', User::query()
-				->whereNotNull('validated_at')
-				->with('images')
+				->whereNotNull('validated_at') // Sélectionne les utilisateurs qui ont été validés.
+				->with('images') // Charge les images associées.
 				->get()
 			);
 	}
 
+	/**
+	 * Affiche la liste des utilisateurs dont l'identité a été temporairement refusée.
+	 *
+	 * @return View
+	 */
 	public function temporallyRejected(): View
 	{
 		return view('users.rejected')
-			->with('users', User::query()->with('validator:id,lastname,firstname')
-				->with('images')
-				->with('department:id,name')
-				->where('status', UserValidationStatutEnum::TEMPORALLY_REFUSED)
-				->orderBy('validated_at')
-				->get()
+			->with('users', User::query()->with('validator:id,lastname,firstname') // Charge les informations du validateur.
+			->with('images') // Charge les images des utilisateurs.
+			->with('department:id,name') // Charge les informations du département.
+			->where('status', UserValidationStatutEnum::TEMPORALLY_REFUSED) // Filtre par statut "refusé temporairement".
+			->orderBy('validated_at') // Trie par date de validation.
+			->get()
 			);
 	}
 
+	/**
+	 * Affiche la liste des utilisateurs dont l'identité a été catégoriquement refusée.
+	 *
+	 * @return View
+	 */
 	public function categoricallyRejected(): View
 	{
 		return view('users.rejected')
-			->with('users', User::query()->with('validator:id,lastname,firstname')
-				->with('images')
-				->with('department:id,name')
-				->where('status', UserValidationStatutEnum::REFUSED)
-				->orderBy('validated_at')
-				->get()
+			->with('users', User::query()->with('validator:id,lastname,firstname') // Charge les informations du validateur.
+			->with('images') // Charge les images des utilisateurs.
+			->with('department:id,name') // Charge les informations du département.
+			->where('status', UserValidationStatutEnum::REFUSED) // Filtre par statut "refusé catégoriquement".
+			->orderBy('validated_at') // Trie par date de validation.
+			->get()
 			);
 	}
 
+	/**
+	 * Affiche les détails d'un utilisateur spécifique pour la validation.
+	 *
+	 * @param User $user
+	 * @return View
+	 */
 	public function showValidation(User $user): View
 	{
 		if ($user->getAttribute('church_id') !== auth()->user()->church_id)
-			abort(403);
+			abort(403); // Vérifie que l'utilisateur appartient à la même église que l'utilisateur connecté.
 
 		return view('users.validate')
 			->with('user', $user)
-			->with('types', UserValidationStatutEnum::only([2, 3]));
+			->with('types', UserValidationStatutEnum::only([2, 3])); // Charge les types de validation disponibles.
 	}
 
+	/**
+	 * Enregistre la décision de validation ou d'invalidation d'un utilisateur.
+	 *
+	 * @param Request $request
+	 * @param User $user
+	 * @return RedirectResponse
+	 */
 	public function storeValidation(Request $request, User $user): RedirectResponse
 	{
 		if ($user->getAttribute('church_id') !== $request->user()->church_id)
-			abort(403);
+			abort(403); // Vérifie que l'utilisateur appartient à la même église que l'utilisateur connecté.
 
+		// Valide les données de la requête.
 		$request->validate([
 			'decision' => ['required', 'in:1,0'],
 			'type' => ['nullable', 'required_if:decision,0', Rule::enum(UserValidationStatutEnum::class)],
@@ -79,8 +113,10 @@ class UserController extends Controller
 			'required_if' => __("Le motif et le type de décision sont obligatoires dans le cas d'une invalidation")
 		]);
 
+		// Détermine la décision prise (acceptée ou refusée temporairement).
 		$decision = $request->boolean('decision') === true ? UserValidationStatutEnum::ACCEPTED : $request->enum('type', UserValidationStatutEnum::class);
 
+		// Met à jour les informations de l'utilisateur en fonction de la décision prise.
 		$user->update([
 			'validated_at' => now(),
 			'admin_id' => $request->user()->id,
@@ -89,22 +125,35 @@ class UserController extends Controller
 			'can_update_profile' => $request->enum('type', UserValidationStatutEnum::class) === UserValidationStatutEnum::TEMPORALLY_REFUSED
 		]);
 
+		// Notifie l'utilisateur en fonction de la décision.
 		if ($decision === UserValidationStatutEnum::ACCEPTED) {
 			$user->notify(new AccountVerifiedNotification(Str::lower($user->locale->name)));
 		} elseif ($decision === UserValidationStatutEnum::TEMPORALLY_REFUSED) {
 			$user->notify(new AccountVerificationSuspendedNotification(Str::lower($user->locale->name)));
 		}
 
+		// Redirige vers la page des utilisateurs non validés avec un message de succès.
 		return to_route('users.unverified')->with('success', __("L'identité de l'utilisateur a été " . $decision->value));
 	}
 
+	/**
+	 * Affiche les détails d'un utilisateur spécifique.
+	 *
+	 * @param User $user
+	 * @return View
+	 */
 	public function show(User $user): View
 	{
-		return view('users.show')->with('user', $user);
+		return view('users.show')->with('user', $user); // Charge la vue avec les détails de l'utilisateur.
 	}
 
+	/**
+	 * Affiche la liste des validations effectuées par l'utilisateur connecté.
+	 *
+	 * @return View
+	 */
 	public function myValidations(): View
 	{
-		return view('users.my-verifications')->with('users', request()->user()->validated()->with('images')->get());
+		return view('users.my-verifications')->with('users', request()->user()->validated()->with('images')->get()); // Charge les validations de l'utilisateur.
 	}
 }

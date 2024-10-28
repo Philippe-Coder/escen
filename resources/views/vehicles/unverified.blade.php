@@ -1,16 +1,5 @@
-@php use App\Enums\TypeVehicleEnum;use Carbon\Carbon;use Illuminate\Support\Facades\Storage;   @endphp
-@extends('base', [
-    'title' => __('Demandes de confirmation'),
-    'page_name' => __('Nouvelles demandes'),
-    'breadcrumbs' => [
-        [
-            'url' => route('vehicles.unverified'),
-            'text' => __('Véhicules'),
-        ],
-        __('Nouvelles demandes'),
-        __('Liste'),
-    ],
-])
+@php use App\Enums\PaperEnum;use App\Enums\TypeVehicleEnum;use Carbon\Carbon;use Illuminate\Support\Facades\Storage;   @endphp
+@extends('base', [...$meta])
 
 @section('content')
 	<div class="col-12 file-manger-wrapper">
@@ -68,6 +57,12 @@
 				@if ($vehicles->isNotEmpty())
 					<div class="row">
 						@foreach ($vehicles as $vehicle)
+							@php
+								$vehicle->setAttribute('visiteTechnique', $vehicle->papers->where('type', PaperEnum::VISITE_TECHNIQUE)->first());
+								$vehicle->setAttribute('assurance', $vehicle->papers->where('type', PaperEnum::ASSURANCE)->first());
+								$vehicle->setAttribute('carteGrise', $vehicle->papers->where('type', PaperEnum::CARTE_GRISE)->first());
+								$vehicle->setAttribute('tvm', $vehicle->papers->where('type', PaperEnum::TVM)->first());
+							@endphp
 							<vehicle-card class="col-sm-6 col-xl-4" href="#" data-searcheable-parent-{{ $vehicle->slug }}>
 								<div class="card product-card">
 									<div class="card-img-top position-relative">
@@ -114,78 +109,82 @@
 			</div>
 			<div class="tab-pane fade" id="pills-profile" role="tabpanel" tabindex="0">
 				<div class="table-responsive card bg-transparent border-0 shadow-none">
-					<table class="table table-borderless file-card">
-						<thead>
-						<tr>
-							<th>#</th>
-							<th>{{__('Véhicule')}}</th>
-							<th>{{ __('Information sur utilisateur') }}</th>
-							<th>{{ __('Taxe sur Véhicule Motorisé') }}</th>
-							<th>{{ __('Visite technique') }}</th>
-							<th>{{ __('Assurance') }}</th>
-							<th>{{ __('Carte grise') }}</th>
-							<th></th>
-						</tr>
-						</thead>
-						<tbody>
-						@forelse ($vehicles as $key => $vehicle)
-							<tr data-searcheable-parent-{{ $vehicle->slug }}>
-								<td>{{ $key + 1 }}</td>
-								<td>
-									<b>{{ __('Type') }}</b>: {{ $vehicle->type->translated() }}<br>
-									<b>{{ __('Marque & Model') }}</b>: {{ $vehicle->brand }}, {{ $vehicle->model }} <br>
-									<b>{{ __('Immatriculation') }}</b>: {{ $vehicle->immatriculation }}<br>
-									<b>{{ __('Couleur') }}</b>: {{ $vehicle->color }}
-								</td>
-								<td>
-									<b>{{ __('Nom & prénoms') }}</b>: {{ $vehicle->user->getFullName() }} <br>
-									<b>{{ __('Téléphone') }}</b>: {{ $vehicle->user->phone }} <br>
-									<b>{{ __('Email') }}</b>: {{ $vehicle->user->email }} <br>
-								</td>
-								<td>
-									<b>{{ __('Reference') }}</b>: {{ $vehicle->tvm->reference }} <br>
-									<b>{{ __('Année de validité') }}</b>: {{ $vehicle->tvm->expiration_date->year }}
-									<br>
-									<b class="">{{ __('Jours restants') }} &nbsp;:
-										{{ ($diff = now()->diffInDays(Carbon::create(today()->year, 12,31))) > 0 ? $diff : '-' }}
-									</b>
-								</td>
-								<td>
-									<b>{{ __('Reference') }}</b>: {{ $vehicle->visiteTechnique->reference }} <br>
-									<b>{{ __('Date délivrance') }}</b>:
-									{{ formatDateBasedOnLocale($vehicle->visiteTechnique->issue_date) }}<br>
-									<b>{{ __('Date d\'expiration') }}</b>:
-									{{ formatDateBasedOnLocale($vehicle->visiteTechnique->expiration_date) }} <br>
-
-									<b class="mb-2 {{ $vehicle->getVisiteTechniqueColor()}}">
-										{{ __('Jours restants') }}&nbsp;:
-										{{ ($diff = now()->diffInDays($vehicle->visiteTechnique->expiration_date)) > 1 ? $diff : __("Expirée") }}
-									</b>
-								</td>
-								<td>
-									<b>{{ __('Reference') }}</b>: {{ $vehicle->assurance->reference }} <br>
-									<b>{{ __('Date délivrance') }}</b>:
-									{{ formatDateBasedOnLocale($vehicle->assurance->issue_date) }} <br>
-									<b>{{ __('Date d\'expiration') }}</b>:
-									{{ formatDateBasedOnLocale($vehicle->assurance->expiration_date) }} <br>
-									<b class="mb-2 {{$vehicle->getAssuranceColor()}}">{{ __('Jours restants') }}&nbsp;:
-										{{ ($diff = now()->diffInDays($vehicle->assurance->expiration_date)) >= 1 ? $diff : __('Expirée') }}
-									</b>
-								</td>
-								<td>
-									<b>{{ __('Reference') }}</b>&nbsp;:
-									{{ $vehicle->carteGrise->reference }}<br>
-								</td>
-								<td>
-									<x-blank-link :route="route('vehicles.show-verification', $vehicle)"
-																class="ph-duotone ph-arrow-square-out f-18"/>
-								</td>
+					@if($vehicles->isNotEmpty())
+						<table class="table table-borderless file-card">
+							<thead>
+							<tr>
+								<th>#</th>
+								<th>{{__('Véhicule')}}</th>
+								<th>{{ __('Information sur utilisateur') }}</th>
+								<th>{{ __('Taxe sur Véhicule Motorisé') }}</th>
+								<th>{{ __('Visite technique') }}</th>
+								<th>{{ __('Assurance') }}</th>
+								<th>{{ __('Carte grise') }}</th>
+								<th></th>
 							</tr>
-						@empty
-							<x-empty-list/>
-						@endforelse
-						</tbody>
-					</table>
+							</thead>
+							<tbody>
+							@forelse ($vehicles as $key => $vehicle)
+								<tr data-searcheable-parent-{{ $vehicle->slug }}>
+									<td>{{ $key + 1 }}</td>
+									<td>
+										<b>{{ __('Type') }}</b>: {{ $vehicle->type->translated() }}<br>
+										<b>{{ __('Marque & Model') }}</b>: {{ $vehicle->brand }}, {{ $vehicle->model }} <br>
+										<b>{{ __('Immatriculation') }}</b>: {{ $vehicle->immatriculation }}<br>
+										<b>{{ __('Couleur') }}</b>: {{ $vehicle->color }}
+									</td>
+									<td>
+										<b>{{ __('Nom & prénoms') }}</b>: {{ $vehicle->user->getFullName() }} <br>
+										<b>{{ __('Téléphone') }}</b>: {{ $vehicle->user->phone }} <br>
+										<b>{{ __('Email') }}</b>: {{ $vehicle->user->email }} <br>
+									</td>
+									<td>
+										<b>{{ __('Reference') }}</b>: {{ $vehicle->tvm->reference }} <br>
+										<b>{{ __('Année de validité') }}</b>: {{ $vehicle->tvm->expiration_date->year }}
+										<br>
+										<b class="">{{ __('Jours restants') }} &nbsp;:
+											{{ ($diff = now()->diffInDays(Carbon::create(today()->year, 12,31))) > 0 ? $diff : '-' }}
+										</b>
+									</td>
+									<td>
+										<b>{{ __('Reference') }}</b>: {{ $vehicle->visiteTechnique->reference }} <br>
+										<b>{{ __('Date délivrance') }}</b>:
+										{{ formatDateBasedOnLocale($vehicle->visiteTechnique->issue_date) }}<br>
+										<b>{{ __('Date d\'expiration') }}</b>:
+										{{ formatDateBasedOnLocale($vehicle->visiteTechnique->expiration_date) }} <br>
+
+										<b class="mb-2 {{ $vehicle->getVisiteTechniqueColor()}}">
+											{{ __('Jours restants') }}&nbsp;:
+											{{ ($diff = now()->diffInDays($vehicle->visiteTechnique->expiration_date)) > 1 ? $diff : __("Expirée") }}
+										</b>
+									</td>
+									<td>
+										<b>{{ __('Reference') }}</b>: {{ $vehicle->assurance->reference }} <br>
+										<b>{{ __('Date délivrance') }}</b>:
+										{{ formatDateBasedOnLocale($vehicle->assurance->issue_date) }} <br>
+										<b>{{ __('Date d\'expiration') }}</b>:
+										{{ formatDateBasedOnLocale($vehicle->assurance->expiration_date) }} <br>
+										<b class="mb-2 {{$vehicle->getAssuranceColor()}}">{{ __('Jours restants') }}&nbsp;:
+											{{ ($diff = now()->diffInDays($vehicle->assurance->expiration_date)) >= 1 ? $diff : __('Expirée') }}
+										</b>
+									</td>
+									<td>
+										<b>{{ __('Reference') }}</b>&nbsp;:
+										{{ $vehicle->carteGrise->reference }}<br>
+									</td>
+									<td>
+										<x-blank-link :route="route('vehicles.show-verification', $vehicle)"
+																	class="ph-duotone ph-arrow-square-out f-18"/>
+									</td>
+								</tr>
+							@empty
+								<x-empty-list/>
+							@endforelse
+							</tbody>
+						</table>
+					@else
+						<x-empty-list/>
+					@endif
 				</div>
 			</div>
 		</div>

@@ -8,65 +8,113 @@ use App\Models\Department;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
+/**
+ * Contrôleur responsable de la gestion des départements.
+ */
 class DepartmentController extends Controller
 {
-
+	/**
+	 * Affiche la liste des départements.
+	 *
+	 * @return View La vue avec la liste des départements.
+	 */
 	public function index(): View
 	{
 		return view('departments.index')->with('departments', Department::query()
-			->with('leader')
-			->withCount('stars')
+			->with('leader') // Charge le leader de chaque département
+			->withCount('stars') // Compte le nombre d'étoiles associées à chaque département
 			->get()
 		);
 	}
 
+	/**
+	 * Affiche le formulaire de création d'un nouveau département.
+	 *
+	 * @return View La vue avec le formulaire de création.
+	 */
 	public function create(): View
 	{
 		return view('departments.create')
-			->with('department', new Department())
-			->with('responsables', request()->user()->fromMyChurch());
+			->with('department', new Department()) // Crée une nouvelle instance de Département
+			->with('responsables', request()->user()->fromMyChurch()); // Récupère les responsables de l'église de l'utilisateur
 	}
 
+	/**
+	 * Stocke un nouveau département dans la base de données.
+	 *
+	 * @param DepartmentRequest $request Les données de la demande validées.
+	 * @return RedirectResponse La redirection vers la liste des départements.
+	 */
 	public function store(DepartmentRequest $request): RedirectResponse
 	{
 		/**
 		 * @var Department $department
 		 */
+		// Crée un nouveau département avec les données validées
 		$department = Department::query()->create([
-			...$request->only('name', 'admin_id'),
-			'church_id' => $request->user()->church_id
+			...$request->only('name', 'admin_id'), // Récupère uniquement les champs 'name' et 'admin_id'
+			'church_id' => $request->user()->church_id // Associe le département à l'église de l'utilisateur
 		]);
 
+		// Met à jour le leader du département pour l'associer à celui-ci
 		$department->leader()->update(['department_id' => $department->getAttribute('id')]);
 
 		return to_route('departments.index')->with('success', __('Département ajouté avec succès'));
 	}
 
+	/**
+	 * Affiche les détails d'un département spécifique.
+	 *
+	 * @param Department $department Le département à afficher.
+	 * @return View La vue avec les détails du département.
+	 */
 	public function show(Department $department): View
 	{
 		return view('departments.show')->with('department', $department);
 	}
 
+	/**
+	 * Affiche le formulaire d'édition d'un département.
+	 *
+	 * @param Department $department Le département à éditer.
+	 * @return View La vue avec le formulaire d'édition.
+	 */
 	public function edit(Department $department): View
 	{
 		return view('departments.edit')
-			->with('department', $department)
-			->with('responsables', Admin::all());
+			->with('department', $department) // Passe le département à éditer
+			->with('responsables', Admin::all()); // Récupère tous les administrateurs
 	}
 
+	/**
+	 * Met à jour un département existant dans la base de données.
+	 *
+	 * @param DepartmentRequest $request Les données de la demande validées.
+	 * @param Department $department Le département à mettre à jour.
+	 * @return RedirectResponse La redirection vers la liste des départements.
+	 */
 	public function update(DepartmentRequest $request, Department $department): RedirectResponse
 	{
+		// Met à jour le département avec les nouvelles données
 		$department->update($request->all());
 
 		return to_route('departments.index')->with('success', __('Département modifié avec succès'));
 	}
 
+	/**
+	 * Supprime un département de la base de données.
+	 *
+	 * @param Department $department Le département à supprimer.
+	 * @return RedirectResponse La redirection vers la liste des départements.
+	 */
 	public function destroy(Department $department): RedirectResponse
 	{
+		// Vérifie si le département a des étoiles associées
 		if ($department->stars->isNotEmpty()) {
 			return back()->with('warning', __(config('sentences.non-deletable-resource')));
 		}
 
+		// Supprime le département
 		$department->delete();
 		return to_route('departments.index')->with('success', __('Département supprimé avec succès'));
 	}

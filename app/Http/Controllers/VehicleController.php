@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\PaperEnum;
 use App\Enums\TypeVehicleEnum;
 use App\Enums\VehicleValidationStatutEnum;
 use App\Models\Vehicle;
@@ -15,72 +16,116 @@ use Illuminate\View\View;
 
 class VehicleController extends Controller
 {
+	/**
+	 * Affiche la liste des véhicules non vérifiés.
+	 *
+	 * @return View
+	 */
 	public function unverified(): View
 	{
-		session()->put('ShowButton', true);
+		session()->put('ShowButton', true); // Active l'affichage du bouton dans la vue.
 		return view('vehicles.unverified')
 			->with(
 				'vehicles',
 				Vehicle::query()
-					->with('image')
-					->with('user')
-					->whereNull('validated_at')
-					->orderByDesc('created_at')
-					->paginate(6)
+					->with('image') // Charge l'image associée à chaque véhicule.
+					->with('user') // Charge l'utilisateur associé au véhicule.
+					->whereNull('validated_at') // Filtre les véhicules non validés.
+					->orderByDesc('created_at') // Trie par date de création.
+					->paginate(6) // Paginate les résultats.
+			)->with('meta',
+				[
+					'title' => __('Demandes de confirmation'),
+					'page_name' => __('Nouvelles demandes'),
+					'breadcrumbs' => [
+						[
+							'url' => route('vehicles.unverified'),
+							'text' => __('Véhicules'),
+						],
+						__('Nouvelles demandes'),
+						__('Liste'),
+					]
+				]
 			);
 	}
 
+	/**
+	 * Affiche la liste des véhicules vérifiés.
+	 *
+	 * @return View
+	 */
 	public function verified(): View
 	{
 		return view('vehicles.verified')
 			->with(
 				'vehicle',
 				Vehicle::query()
-					->whereNotNull('validated_at')
-					->with('image', 'user')
+					->whereNotNull('validated_at') // Filtre les véhicules validés.
+					->with('image', 'user') // Charge les images et l'utilisateur associé.
 					->get()
 			);
 	}
 
-
+	/**
+	 * Affiche la liste des véhicules temporairement refusés.
+	 *
+	 * @return View
+	 */
 	public function temporallyRejected(): View
 	{
-
 		return view('vehicles.rejected')
 			->with(
 				'vehicles',
 				Vehicle::query()
-					->with('images')
-					->where('status', VehicleValidationStatutEnum::TEMPORALLY_REFUSED)
-					->orderBy('validated_at')
+					->with('images') // Charge les images des véhicules.
+					->where('status', VehicleValidationStatutEnum::TEMPORALLY_REFUSED) // Filtre les véhicules temporairement refusés.
+					->orderBy('validated_at') // Trie par date de validation.
 					->get()
 			);
 	}
 
+	/**
+	 * Affiche la liste des véhicules catégoriquement refusés.
+	 *
+	 * @return View
+	 */
 	public function categoricallyRejected(): View
 	{
 		return view('vehicles.show')
 			->with(
 				'vehicles',
 				Vehicle::query()
-					->with('images')
-					->where('status', VehicleValidationStatutEnum::REFUSED)
-					->orderBy('validated_at')
+					->with('images') // Charge les images des véhicules.
+					->where('status', VehicleValidationStatutEnum::REFUSED) // Filtre les véhicules catégoriquement refusés.
+					->orderBy('validated_at') // Trie par date de validation.
 					->get()
 			);
 	}
 
-
+	/**
+	 * Affiche la page de validation d'un véhicule.
+	 *
+	 * @param Vehicle $vehicle
+	 * @return View
+	 */
 	public function showValidation(Vehicle $vehicle): View
 	{
 		return view('vehicles.validate')
-			->with('vehicle', $vehicle->load('papers.images')->load('image'))
-			->with('images:type,imageable_id,imageable_type,image_path', 'user')
-			->with('types', VehicleValidationStatutEnum::only([2, 3]));
+			->with('vehicle', $vehicle->load('papers.images')->load('image')) // Charge les papiers et les images associés au véhicule.
+			->with('images:type,imageable_id,imageable_type,image_path', 'user') // Charge les informations supplémentaires.
+			->with('types', VehicleValidationStatutEnum::only([2, 3])); // Charge les types de validation disponibles.
 	}
 
+	/**
+	 * Enregistre la validation ou l'invalidation d'un véhicule.
+	 *
+	 * @param Request $request
+	 * @param Vehicle $vehicle
+	 * @return RedirectResponse
+	 */
 	public function storeValidation(Request $request, Vehicle $vehicle): RedirectResponse
 	{
+		// Valide les données de la requête.
 		$request->validate([
 			'decision' => ['required', 'in:1,0'],
 			'type' => ['nullable', 'required_if:decision,0', Rule::enum(VehicleValidationStatutEnum::class)],
@@ -90,8 +135,10 @@ class VehicleController extends Controller
 			'required_if' => __("Le motif et le type de décision sont obligatoires dans le cas d'une invalidation")
 		]);
 
+		// Détermine la décision prise (accepté ou temporairement refusé).
 		$decision = $request->boolean('decision') === true ? VehicleValidationStatutEnum::ACCEPTED : $request->enum('type', VehicleValidationStatutEnum::class);
 
+		// Met à jour les informations du véhicule en fonction de la décision.
 		$vehicle->update([
 			'validated_at' => now(),
 			'admin_id' => $request->user()->id,
@@ -99,45 +146,86 @@ class VehicleController extends Controller
 			'motif' => $request->input('motif')
 		]);
 
+		// Notifie l'utilisateur en fonction de la décision.
 		if ($decision === VehicleValidationStatutEnum::ACCEPTED) {
 			($user = $vehicle->user)->notify(new VehicleVerifiedNotification(Str::lower($user->locale->name)));
 		} elseif ($decision === VehicleValidationStatutEnum::TEMPORALLY_REFUSED) {
 			($user = $vehicle->user)->notify(new VehicleVerificationSuspendedNotification(Str::lower($user->locale->name)));
 		}
 
-		return to_route('vehicles.unverified')->with('success', __("Les informations du véhicules ont été " . $decision->value));
+		// Redirige vers la page des véhicules non vérifiés avec un message de succès.
+		return to_route('vehicles.unverified')->with('success', __('Les informations du véhicule ont été ' . $decision->value));
 	}
 
-
+	/**
+	 * Affiche les détails d'un véhicule.
+	 *
+	 * @param Vehicle $vehicle
+	 * @return View
+	 */
 	public function show(Vehicle $vehicle): View
 	{
 		return view('vehicles.validate')
-			->with('types', VehicleValidationStatutEnum::only([2, 3]))
-			->with('vehicle', $vehicle);
+			->with('types', VehicleValidationStatutEnum::only([2, 3])) // Charge les types de validation.
+			->with('vehicle', $vehicle); // Charge le véhicule sélectionné.
 	}
 
+	/**
+	 * Affiche la liste des validations effectuées par l'utilisateur connecté.
+	 *
+	 * @return View
+	 */
 	public function myValidations(): View
 	{
-		session()->put('ShowButton', false);
-		return view('vehicles.verified')->with(
+		session()->put('ShowButton', false); // Désactive l'affichage du bouton dans la vue.
+		return view('vehicles.unverified')->with(
 			'vehicles',
-			Vehicle::query()->whereNotNull('validated_at')
-				->where('admin_id', auth()->id())
-				->paginate()
+			Vehicle::query()->whereNotNull('validated_at') // Filtre les véhicules validés.
+			->where('admin_id', auth()->id()) // Filtre par l'admin connecté.
+			->paginate() // Paginate les résultats.
 		);
 	}
 
+	/**
+	 * Recherche les véhicules non vérifiés en fonction du type.
+	 *
+	 * @param Request $request
+	 * @return View
+	 */
 	public function search(Request $request): View
 	{
 		return view('vehicles.unverified')->with([
 			'vehicles' => Vehicle::query()
 				->when(
 					$request->input('type') !== 'all',
-					fn(Builder $builder) => $builder->where('type', $request->enum('type', TypeVehicleEnum::class)),
+					fn(Builder $builder) => $builder->where('type', $request->enum('type', TypeVehicleEnum::class)), // Filtre par type de véhicule.
 				)
-				->paginate(),
+				->paginate(), // Paginate les résultats.
 		]);
 	}
 
-
+	public function expiredInsurance(): View
+	{
+		$vehicles = Vehicle::query()
+			->with('papers')
+			->whereRelation('papers', function ($builder) {
+				$builder->where('type', PaperEnum::ASSURANCE)
+					->whereDate('expiration_date', '<', today());
+			})
+			->paginate();
+		return view('vehicles.unverified')->with('vehicles', $vehicles)->with('meta',
+			[
+				'title' => __('Assurances expirées'),
+				'page_name' => __('Assurances expirées'),
+				'breadcrumbs' => [
+					[
+						'url' => route('vehicles.unverified'),
+						'text' => __('Véhicules'),
+					],
+					__('Assurances expirées'),
+					__('Liste'),
+				]
+			]
+		);
+	}
 }

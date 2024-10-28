@@ -10,10 +10,18 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
+/**
+ * Contrôleur responsable de la gestion des programmes.
+ */
 class ProgramController extends Controller
 {
 	use FileManagementTrait;
 
+	/**
+	 * Affiche la liste des programmes.
+	 *
+	 * @return View La vue affichant la liste des programmes.
+	 */
 	public function index(): View
 	{
 		return view('programs.index')->with('programs', Program::query()
@@ -23,12 +31,23 @@ class ProgramController extends Controller
 		);
 	}
 
+	/**
+	 * Enregistre un nouveau programme.
+	 *
+	 * @param ProgramRequest $request La requête contenant les données de validation.
+	 * @return RedirectResponse Redirection vers la liste des programmes après enregistrement.
+	 */
 	public function store(ProgramRequest $request): RedirectResponse
 	{
 		Program::query()->create($request->all());
 		return to_route('programs.index')->with('success', __('Programme enregistré avec succès'));
 	}
 
+	/**
+	 * Affiche le formulaire pour créer un nouveau programme.
+	 *
+	 * @return View La vue du formulaire de création.
+	 */
 	public function create(): View
 	{
 		return view('programs.create')
@@ -38,6 +57,12 @@ class ProgramController extends Controller
 			->with('types', ProgramTypeEnum::cases());
 	}
 
+	/**
+	 * Affiche les détails d'un programme spécifique.
+	 *
+	 * @param Program $program Le programme à afficher.
+	 * @return View La vue détaillant le programme.
+	 */
 	public function show(Program $program): View
 	{
 		$program->load(['activities' => fn(HasMany $builder) => $builder
@@ -57,6 +82,12 @@ class ProgramController extends Controller
 		return view('programs.show', compact('program'));
 	}
 
+	/**
+	 * Affiche le formulaire de modification d'un programme.
+	 *
+	 * @param Program $program Le programme à modifier.
+	 * @return View La vue du formulaire de modification.
+	 */
 	public function edit(Program $program): View
 	{
 		return view('programs.edit')->with('program', $program)
@@ -65,23 +96,38 @@ class ProgramController extends Controller
 			->with('types', ProgramTypeEnum::cases());
 	}
 
+	/**
+	 * Met à jour un programme existant avec les données fournies.
+	 *
+	 * @param ProgramRequest $request La requête contenant les nouvelles données.
+	 * @param Program $program Le programme à mettre à jour.
+	 * @return RedirectResponse Redirection vers la liste des programmes après mise à jour.
+	 */
 	public function update(ProgramRequest $request, Program $program): RedirectResponse
 	{
 		$program->update($request->all());
 		return to_route('programs.index')->with('success', __('Programme mis à jour avec succès'));
 	}
 
+	/**
+	 * Supprime un programme, ainsi que ses images associées.
+	 *
+	 * @param Program $program Le programme à supprimer.
+	 * @return RedirectResponse Redirection vers la liste des programmes après suppression.
+	 */
 	public function destroy(Program $program): RedirectResponse
 	{
-
+		// Vérifier si le programme a des activités associées
 		if ($program->activities->isNotEmpty()) {
 			return back()->with('warning', __(config('sentences.non-deletable-resource')));
 		}
 
+		// Supprimer toutes les images associées au programme
 		foreach ($program->images as $image) {
 			$this->deleteFile($image->getAttribute('image_path'));
 		}
 
+		// Supprimer les relations d'images et ensuite le programme
 		$program->images()->delete();
 		$program->delete();
 		return to_route('programs.index')->with('success', __('Programme supprimé avec succès'));

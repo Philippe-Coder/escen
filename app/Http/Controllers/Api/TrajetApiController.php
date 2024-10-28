@@ -153,7 +153,7 @@ class TrajetApiController extends Controller
 				__(
 					"La date de départ ne peut être après la fin de l'activité"
 				) . " : "
-					. formatDatetimeBasedOnLocale($endDatetime)
+				. formatDatetimeBasedOnLocale($endDatetime)
 			);
 
 		if ($time->isBefore(now()))
@@ -240,7 +240,7 @@ class TrajetApiController extends Controller
 			return __500($throwable->getMessage());
 		}
 
-				return new TrajetResource($trajet->load(['reservations.appliquant', 'activity', 'vehicle']));
+		return new TrajetResource($trajet->load(['reservations.appliquant', 'activity', 'vehicle']));
 	}
 
 	public function destroy(string $slug): Response
@@ -290,15 +290,9 @@ class TrajetApiController extends Controller
 		DeletingOrCancelingTripJob::dispatch($trajet);
 
 		return __200(data: [
-			'slug' => $trajet->getAttribute('slug'),
-			'status' => DemandeStatutEnum::CANCELED->translated()
+			'endedAt' => $trajet->getAttribute('ended_at') ? formatDatetimeBasedOnLocale($trajet->getAttribute('ended_at'), join: true) : '',
+			'canceledAt' => formatDatetimeBasedOnLocale(now())
 		], spread: false);
-
-		// return new TrajetResource($trajet->load('reservations.appliquant')->load('activity'));
-		return __200(data: [
-			'endedAt' => $trajet->getAttrbute('ended_at') ? formatDatetimeBasedOnLocale($trajet->getAttrbute('ended_at'), join: true) : '',
-			'canceledAt' => now()
-		], spread: true);
 	}
 
 	public function initiatorRate(Request $request, string $slug): Response

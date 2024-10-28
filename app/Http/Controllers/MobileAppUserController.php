@@ -10,14 +10,23 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
+/**
+ * Contrôleur responsable de la gestion des utilisateurs de l'application mobile.
+ */
 class MobileAppUserController extends Controller
 {
+	/**
+	 * Affiche la liste des utilisateurs de l'application mobile avec leurs informations associées.
+	 *
+	 * @return View La vue avec la liste des utilisateurs.
+	 */
 	public function index(): View
 	{
 		return view('app-users.index')->with('users', User::query()
 			->with('images', fn($builder) => $builder->where('type', TypeImageEnum::IMAGE))
 			->with('church', fn(BelongsTo $builder) => $builder->with('responsable')->select('id', 'name', 'admin_id'))
-			->when(request()->user()->role === "Super-admin", fn(Builder $builder) => $builder->withoutGlobalScope(UserChurchDataOnly::class))
+			// Applique le scope si l'utilisateur est un super-admin
+			->when(request()->user()->role === 'Super-admin', fn(Builder $builder) => $builder->withoutGlobalScope(UserChurchDataOnly::class))
 			->paginate()
 		)->with('departments', Department::query()->orderBy('name')->get())
 			->with('impactFamilies', ImpactFamily::query()->orderBy('name')->get())
@@ -29,8 +38,15 @@ class MobileAppUserController extends Controller
 			]);
 	}
 
+	/**
+	 * Affiche les détails d'un utilisateur spécifique.
+	 *
+	 * @param User $user L'utilisateur à afficher.
+	 * @return View La vue avec les détails de l'utilisateur.
+	 */
 	public function show(User $user): View
 	{
+		// Chargement des relations tout en ignorant le scope global pour l'église
 		$scopeCallback = fn(BelongsTo $builder) => $builder->withoutGlobalScope(UserChurchDataOnly::class);
 		$user->load('images')
 			->load('trajets.activity.images')
@@ -38,17 +54,24 @@ class MobileAppUserController extends Controller
 				->with(['activity' => $scopeCallback])
 			]);
 
-//		dd($user);
 		return view('app-users.show', compact('user'));
 	}
 
+	/**
+	 * Effectue une recherche d'utilisateurs en fonction des critères spécifiés.
+	 *
+	 * @param Request $request La requête contenant les critères de recherche.
+	 * @return View La vue avec les utilisateurs filtrés.
+	 */
 	public function search(Request $request): View
 	{
+		// Construction de la requête pour récupérer les utilisateurs
 		$query = User::query()
 			->with('images', fn($builder) => $builder->where('type', TypeImageEnum::IMAGE))
 			->with('church', fn(BelongsTo $builder) => $builder->with('responsable')->select('id', 'name', 'admin_id'))
+			// Applique le scope si l'utilisateur est un super-admin
 			->when(
-				request()->user()->role === "Super-admin",
+				request()->user()->role === 'Super-admin',
 				fn(Builder $builder) => $builder->withoutGlobalScope(UserChurchDataOnly::class)
 			)->whereNotNull('validated_at');
 

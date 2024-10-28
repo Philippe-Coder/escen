@@ -111,6 +111,7 @@ Route::middleware('set-locale')->group(function () {
 			Route::get('categoriquement-rejette', 'categoricallyRejected')->name('categorically-rejected');
 			Route::get('vehicles-unverified', 'unverifiedfiter')->name('vehicles.unverified');
 			Route::post('search', 'search')->name('search');
+			Route::get('assurance-expire', 'expiredInsurance')->name('expired-insurance');
 		});
 
 		Route::controller(TrajetController::class)->prefix('trajets')->name('trips.')->group(function () {

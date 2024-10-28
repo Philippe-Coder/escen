@@ -9,11 +9,9 @@ use App\Http\Requests\Api\Trips\{TrajetUserApiRequest, TrajetUserApiUpdateReques
 use App\Http\Resources\{HistoricalResource, TrajetUserResource};
 use App\Models\{Activity, Box, TrajetUser, User};
 use App\Notifications\NotifyOtherInitiatorThatAnAppliquantHasBeenAccepted;
-use App\Notifications\Trips\{
-	ReservationCanceledNotification,
+use App\Notifications\Trips\{ReservationCanceledNotification,
 	TripIntegrationRequestNotification,
-	TripIntegrationValidationNotification
-};
+	TripIntegrationValidationNotification};
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\{Request, Response};
 use Throwable;
@@ -178,9 +176,10 @@ class TrajetUserApiController extends Controller
 		} catch (Throwable $exception) {
 			return __500($exception->getMessage());
 		}
+
 		return __200(data: [
-			'endedAt' => $trajet->getAttrbute('ended_at') ? formatDatetimeBasedOnLocale($trajet->getAttrbute('ended_at'), join: true) : '',
-			'canceledAt' => now()
+			'endedAt' => $trajet->getAttribute('ended_at') ? formatDatetimeBasedOnLocale($trajet->getAttribute('ended_at'), join: true) : '',
+			'canceledAt' => formatDatetimeBasedOnLocale(now())
 		], spread: false);
 	}
 

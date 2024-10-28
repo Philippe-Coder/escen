@@ -7,68 +7,116 @@ use App\Models\{Admin, Church};
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
+/**
+ * Contrôleur responsable de la gestion des églises.
+ */
 class ChurchController extends Controller
 {
-
+	/**
+	 * Affiche la liste des églises.
+	 *
+	 * @return View La vue avec la liste des églises.
+	 */
 	public function index(): View
 	{
+		// Récupère toutes les églises avec leurs responsables associés
 		return view('churches.index')->with('churches', Church::query()->with('responsable')->get());
 	}
 
+	/**
+	 * Affiche le formulaire de création d'une nouvelle église.
+	 *
+	 * @return View La vue du formulaire de création.
+	 */
 	public function create(): View
 	{
 		return view('churches.create')
-			->with('responsables', request()->user()->fromMyChurch())
-			->with('church', new Church);
+			->with('responsables', request()->user()->fromMyChurch()) // Récupère les responsables de l'église actuelle
+			->with('church', new Church); // Crée une nouvelle instance de l'église
 	}
 
+	/**
+	 * Stocke une nouvelle église dans la base de données.
+	 *
+	 * @param ChurchRequest $request Les données de la requête pour créer l'église.
+	 * @return RedirectResponse La redirection vers la liste des églises avec un message de succès.
+	 */
 	public function store(ChurchRequest $request): RedirectResponse
 	{
+		// Crée une nouvelle église avec les données du formulaire
 		Church::query()->create([
-			...$request->only('name'),
-			'admin_id' => $request->input('responsable')
+			...$request->only('name'), // Récupère le nom de l'église
+			'admin_id' => $request->input('responsable') // Récupère l'ID du responsable
 		]);
 
 		return to_route('churches.index')->with('success', __('Église ajoutée avec succès'));
 	}
 
+	/**
+	 * Affiche les détails d'une église spécifique.
+	 *
+	 * @param Church $church L'église à afficher.
+	 * @return View La vue avec les détails de l'église.
+	 */
 	public function show(Church $church): View
 	{
 		return view('churches.show')->with('church', $church);
 	}
 
+	/**
+	 * Affiche le formulaire d'édition d'une église existante.
+	 *
+	 * @param Church $church L'église à modifier.
+	 * @return View La vue du formulaire d'édition.
+	 */
 	public function edit(Church $church): View
 	{
 		return view('churches.edit')
-			->with('responsables', $church->stars->add( ...request()->user()->fromMyChurch()))
-			->with('church', $church);
+			->with('responsables', $church->stars->add(...request()->user()->fromMyChurch())) // Récupère les responsables, y compris ceux de l'église actuelle
+			->with('church', $church); // Passe l'église actuelle à la vue
 	}
 
+	/**
+	 * Met à jour les informations d'une église existante.
+	 *
+	 * @param ChurchRequest $request Les données mises à jour.
+	 * @param Church $church L'église à mettre à jour.
+	 * @return RedirectResponse La redirection vers les détails de l'église avec un message de succès.
+	 */
 	public function update(ChurchRequest $request, Church $church): RedirectResponse
 	{
-		$oldAdminId = $church->getAttribute('admin_id');
+		$oldAdminId = $church->getAttribute('admin_id'); // Récupère l'ID de l'ancien administrateur
 
-		$church->update($request->all());
+		$church->update($request->all()); // Met à jour l'église avec les nouvelles données
 
-		// Si on a changé l'administrateur de l'église
+		// Si l'administrateur a changé
 		if ($oldAdminId !== ($newAdminId = $church->getAttribute('admin_id'))) {
+			// Met à jour l'ID de l'église du nouvel administrateur
 			Admin::query()
 				->firstWhere('id', $newAdminId)
 				->update(['church_id' => $church->getAttribute('id')]);
 		}
+
 		return to_route('churches.show', $church)->with('success', __('Église modifiée avec succès'));
 	}
 
+	/**
+	 * Supprime une église existante de la base de données.
+	 *
+	 * @param Church $church L'église à supprimer.
+	 * @return RedirectResponse La redirection vers la liste des églises avec un message de succès.
+	 */
 	public function destroy(Church $church): RedirectResponse
 	{
-		if ($church->programs->isNotEmpty() or $church->getAttribute('id') == 1) {
+		// Vérifie si l'église a des programmes ou si c'est l'église par défaut
+		if ($church->programs->isNotEmpty() || $church->getAttribute('id') == 1) {
 			return back()->with('warning', __(config('sentences.non-deletable-resource')));
 		}
 
-		// Ré-affection du responsable dans l'église de base qui ne peut être supprimée
+		// Réaffecte le responsable de l'église à l'église de base
 		$church->responsable->update(['church_id' => 1]);
 
-		$church->delete();
+		$church->delete(); // Supprime l'église
 		return back()->with('success', __('Église supprimée avec succès'));
 	}
 }

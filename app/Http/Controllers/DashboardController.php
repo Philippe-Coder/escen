@@ -12,48 +12,65 @@ use Illuminate\View\View;
 use stdClass;
 use Throwable;
 
+/**
+ * Contrôleur responsable de la gestion du tableau de bord.
+ */
 class DashboardController extends Controller
 {
+	/**
+	 * Affiche le tableau de bord avec une liste de véhicules en attente de validation.
+	 *
+	 * @return View La vue du tableau de bord avec les véhicules.
+	 */
 	public function index(): View
 	{
+		// Récupère les véhicules avec leur image et utilisateur, en filtrant ceux dont le statut est 'PENDING'
 		$vehicles = Vehicle::query()
-			->with('image')
-			->with('user')
-			->where('status', VehicleValidationStatutEnum::PENDING)
-			->orderByDesc('validated_at')
-			->limit(5)
-			->get(['brand', 'immatriculation', 'validated_at', 'user_id', 'created_at', 'slug', 'id', 'type'])
-		->groupBy('type');
+			->with('image') // Charge l'image associée à chaque véhicule
+			->with('user') // Charge l'utilisateur associé à chaque véhicule
+			->where('status', VehicleValidationStatutEnum::PENDING) // Filtre les véhicules en attente de validation
+			->orderByDesc('validated_at') // Trie par date de validation, de la plus récente à la plus ancienne
+			->limit(5) // Limite les résultats aux 5 premiers
+			->get(['brand', 'immatriculation', 'validated_at', 'user_id', 'created_at', 'slug', 'id', 'type']) // Sélectionne les champs nécessaires
+			->groupBy('type'); // Groupe les véhicules par type
 
-		return view('dashboard.dashboard')
-			->with('vehicles', $vehicles);
+		return view('dashboard.dashboard')->with('vehicles', $vehicles); // Retourne la vue du tableau de bord avec les véhicules
 	}
 
+	/**
+	 * Récupère les trajets en fonction de leur type.
+	 *
+	 * @param TypeTrajetEnum $type Le type de trajet (par défaut : ONEWAY).
+	 * @return Response La réponse avec les trajets récupérés ou une erreur.
+	 */
 	public function trajets(TypeTrajetEnum $type = TypeTrajetEnum::ONEWAY): Response
 	{
 		try {
+			// Récupère les trajets avec des réservations comptées et les données associées
 			$data = Trajet::query()
-				->withCount('reservations')
-				->with('initiator:id,lastname,firstname')
-				->with('activity:id,name', 'activity.images:image_path')
-				->orderByDesc('created_at')
-				->where('type', $type)
-//				->whereDate('created_at', today())
-				->limit(5)->get()
-				->each(function (Trajet $trajet) {
+				->withCount('reservations') // Compte le nombre de réservations pour chaque trajet
+				->with('initiator:id,lastname,firstname') // Charge l'initiateur du trajet
+				->with('activity:id,name', 'activity.images:image_path') // Charge l'activité et son image
+				->orderByDesc('created_at') // Trie par date de création, de la plus récente à la plus ancienne
+				->where('type', $type) // Filtre par type de trajet
+				->limit(5) // Limite les résultats aux 5 premiers
+				->get()
+				->each(function (Trajet $trajet) { // Pour chaque trajet récupéré
 					$data = new stdClass();
-					$data->image = Storage::url($trajet->activity->getImage()?->getAttribute('image_path') ?? '');
-					$data->initiator = $trajet->initiator->getFullName();
-					$data->activityName = $trajet->activity->getAttribute('name');
-					$data->date = formatDateBasedOnLocale($trajet->getAttribute('created_at'));
-					$data->places = $trajet->getAttribute('places');
-					$data->reservations = $trajet->reservations()->count();
-					return $data;
+					// Récupère l'URL de l'image associée à l'activité
+					$data->image = Storage::url($trajet->activity->image?->getAttribute('image_path') ?? '');
+					$data->initiator = $trajet->initiator->getFullName(); // Récupère le nom complet de l'initiateur
+					$data->activityName = $trajet->activity->getAttribute('name'); // Récupère le nom de l'activité
+					$data->date = formatDateBasedOnLocale($trajet->getAttribute('created_at')); // Formate la date selon la locale
+					$data->places = $trajet->getAttribute('places'); // Récupère le nombre de places disponibles
+					$data->reservations = $trajet->reservations()->count(); // Compte le nombre de réservations
+					return $data; // Retourne les données formatées
 				})
-				->toArray();
+				->toArray(); // Convertit la collection en tableau
 		} catch (Throwable $e) {
-			return __500($e->getMessage());
+			return __500($e->getMessage()); // Retourne une réponse d'erreur 500 en cas d'exception
 		}
-		return __200(data: [$data]);
+
+		return __200(data: [$data]); // Retourne une réponse 200 avec les données des trajets
 	}
 }
