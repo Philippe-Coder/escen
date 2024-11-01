@@ -2,8 +2,9 @@
 
 namespace App\Models;
 
+use App\Decorators\FilledDeletedModelDecorator;
 use App\Enums\{PaperEnum, TypeVehicleEnum, VehicleValidationStatutEnum};
-use App\Traits\Routing\GenerateUniqueSlugTrait;
+use App\Traits\Routing\{FillDeletedModelColumnsTrait, GenerateUniqueSlugTrait};
 use Illuminate\Database\Eloquent\{Collection, Model};
 use Illuminate\Database\Eloquent\Relations\{BelongsTo, HasMany, MorphMany, MorphOne};
 
@@ -19,9 +20,15 @@ use Illuminate\Database\Eloquent\Relations\{BelongsTo, HasMany, MorphMany, Morph
 class Vehicle extends Model
 {
 
-	use GenerateUniqueSlugTrait;
+	use GenerateUniqueSlugTrait, FillDeletedModelColumnsTrait;
 
 	private const PAPERS_POLYMORPHIC_RELATION_DATA = [Paper::class, 'identifiable'];
+
+	public static array $deletableColumns = [
+		'brand',
+		'model',
+		'immatriculation',
+	];
 
 	protected $guarded = ['id', 'slug', 'created_at', 'updated_at'];
 

@@ -26,6 +26,13 @@ class Image extends Model
 		'type' => TypeImageEnum::class
 	];
 
+	protected static function booted(): void
+	{
+		parent::booted();
+
+		static::deleting(fn($image) => delete_file($image->image_path));
+	}
+
 	public function imageable(): MorphTo
 	{
 		return $this->morphTo();

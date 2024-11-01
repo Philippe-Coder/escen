@@ -75,6 +75,27 @@ if (!function_exists('__404')) {
 	}
 }
 
+if (!function_exists('__401')) {
+
+	/**
+	 * Return a standard 404 error message response
+	 *
+	 * @param string $message
+	 * @return Response|ResponseFactory
+	 * @package IAI-SITE
+	 * @author SOSSOU-GAH Ézéchiel
+	 * @created 2024-07-10
+	 */
+	function __401(string $message = "Vous n'êtes pas autorisé à effectuer cette action"): Response|ResponseFactory
+	{
+		return response([
+			'message' => $message,
+			'status' => 'failed',
+			'code' => ResponseAlias::HTTP_UNAUTHORIZED
+		], ResponseAlias::HTTP_UNAUTHORIZED);
+	}
+}
+
 if (!function_exists('__422')) {
 
 	/**

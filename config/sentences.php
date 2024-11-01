@@ -285,6 +285,24 @@ return [
 	Bonjour :initiator, :appliquant vient d'être accepté(e) sur un autre trajet pour l'activité :activity. Merci pour votre disponibilité.
 	",
 
-	"en-appliquant-has-been-accepted" => "Hello :initiator, :appliquant has just been accepted on another trip for the activity :activity. Thank you for your availability."
+	"en-appliquant-has-been-accepted" => "Hello :initiator, :appliquant has just been accepted on another trip for the activity :activity. Thank you for your availability.",
+
+
+	/**
+	 * ---------------------------------------------------------Initiation de la procédure de suppression de compte---------------------------------------------------------
+	 */
+
+	"fr-init-account-deleting" => "Bonjour :initiator, votre demande de suppression de compte a été lancée. Toutes vos données seront effacées dans 30 jours. Vous pouvez encore annuler cette action en vous reconnectant d'ici là.",
+
+	"en-init-account-deleting" => "Hello: initiator, your account deletion request has been initiated. All your data will be deleted in 30 days. You can still undo this action by reconnecting between now and then.",
+
+
+	/**
+	 * ---------------------------------------------------------Annulation de la procédure de suppression de compte---------------------------------------------------------
+	 */
+
+	'fr-cancel-account-deleting' => "Bonjour :initiator, votre demande de suppression de compte a bien été annulée. Votre compte et vos données resteront inchangés. N’hésitez pas à nous contacter pour toute autre assistance.",
+
+	'en-cancel-account-deleting' => 'Hello :initiator, your account deletion request has been successfully canceled. Your account and data will remain unchanged. Feel free to contact us if you need any further assistance.',
 
 ];

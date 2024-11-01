@@ -84,6 +84,8 @@ Route::middleware('set-api-locale')->group(function () {
 				Route::post('update-password', 'updatePassWord');
 				Route::patch('update-locale', 'updateLocale');
 				Route::get('can-update-profile', 'getCanUpdateProfile');
+				Route::patch('init-account-deleting', 'initAccountDeleting');
+				Route::patch('cancel-account-deleting', 'cancelAccountDeleting');
 			});
 
 

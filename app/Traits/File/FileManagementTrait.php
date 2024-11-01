@@ -3,14 +3,14 @@
 namespace App\Traits\File;
 
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Str;
 
 trait FileManagementTrait
 {
 	private static string $disk = 'public';
 
 	/**
+	 * Met à jour un fichier sur le serveur
+	 *
 	 * @param Request $request
 	 * @param string $fileKey
 	 * @param string $folderName
@@ -20,24 +20,25 @@ trait FileManagementTrait
 	 */
 	private function updateFile(Request $request, string $fileKey, string $folderName, string $fileOldName, string $fileName = null): string
 	{
-		$this->deleteFile($fileOldName);
-		return $this->storeFile($request, $fileKey, $folderName, $fileName);
+		// Appelle le helper 'update_file' avec le disque défini
+		return update_file($request, $fileKey, $folderName, $fileOldName, $fileName, self::$disk);
 	}
 
 	/**
-	 * Supprime un fichier sur le disque 'public' sur le serveur
+	 * Supprime un fichier sur le disque spécifié
 	 *
 	 * @param string $fileName
 	 * @return void
 	 */
 	private function deleteFile(string $fileName): void
 	{
-		if (Storage::disk(static::$disk)->exists($fileName)) {
-			Storage::disk(static::$disk)->delete($fileName);
-		}
+		// Appelle le helper 'delete_file' avec le disque défini
+		delete_file($fileName, self::$disk);
 	}
 
 	/**
+	 * Stocke un fichier sur le serveur
+	 *
 	 * @param Request $request
 	 * @param string $fileKey
 	 * @param string $folderName
@@ -46,31 +47,25 @@ trait FileManagementTrait
 	 */
 	private function storeFile(Request $request, string $fileKey, string $folderName, string $fileName = null): string
 	{
-		$file = $request->file($fileKey);
-		$fileFullName = uniqid($fileName ? Str::slug($fileName, '_') . '_' : '') . '.' . $file->getClientOriginalExtension();
-		return Storage::disk(static::$disk)->putFileAs($folderName, $file, $fileFullName);
+		// Appelle le helper 'store_file' avec le disque défini
+		return store_file($request, $fileKey, $folderName, $fileName, self::$disk);
 	}
 
 	/**
-	 * Retourne l'Url d'accès à un fichier sur le disque 'public' depuis le serveur
+	 * Retourne l'URL d'accès à un fichier sur le disque spécifié
 	 *
 	 * @param string|null $file_name
 	 * @return string
 	 */
 	private function getFileUrl(?string $file_name): string
 	{
-		if ($file_name) {
-			$path = str(Storage::disk(static::$disk)->url($file_name));
-			if (app()->isLocal()) {
-				$path = $path->replace('http://localhost', env('APP_LOCALE_URL'));
-			}
-			return $path;
-		}
-		return '';
+		// Appelle le helper 'get_file_url' avec le disque défini
+		return get_file_url($file_name, self::$disk);
 	}
 
 	/**
 	 * Déplace un fichier en le renommant puis retourne le chemin du nouvel emplacement
+	 *
 	 * @param string $oldLocation
 	 * @param string $folderName
 	 * @param string $fileNamePrefix
@@ -78,14 +73,7 @@ trait FileManagementTrait
 	 */
 	private function moveFile(string $oldLocation, string $folderName, string $fileNamePrefix = ''): string
 	{
-		$extension = '.' . Str::after($oldLocation, '.'); // .pdf
-		$tempName = Str::before($oldLocation, '.') . '-temp'; // folder/file-name-temp
-		$newLocation = $tempLocation = $tempName . $extension; // folder/file-name-temp.pdf
-
-		if (Storage::disk(static::$disk)->copy($oldLocation, $tempLocation)) {
-			if (Storage::disk(static::$disk)->move($tempLocation, $newLocation = $folderName . '/' . uniqid($fileNamePrefix) . $extension))
-				return $newLocation;
-		}
-		return $newLocation;
+		// Appelle le helper 'move_file' avec le disque défini
+		return move_file($oldLocation, $folderName, $fileNamePrefix, self::$disk);
 	}
 }

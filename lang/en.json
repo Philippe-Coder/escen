@@ -455,5 +455,9 @@
 	"Annulée": "Canceled",
 	"Votre mot de passe vient d'être réinitialisé. Merci de bien vouloir vous reconnecter": "Your password has just been reset. Please log in again.",
 	"Compagnie d'assurance": "Insurance company",
-	"Assurances expirées": "Expired insurance"
+	"Assurances expirées": "Expired insurance",
+	"Procédure de suppression de compte lancée avec succès": "Account deletion procedure started successfully",
+	"Suppression de compte": "Account deletion",
+	"Procédure de suppression de compte annulée avec succès": "Account deletion procedure successfully canceled",
+	"Suppression de compte annulée": "Account deletion canceled"
 }

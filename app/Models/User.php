@@ -6,7 +6,7 @@ namespace App\Models;
 use App\Enums\{GenderEnum, LocaleEnum, PaperEnum, TypeImageEnum, UserValidationStatutEnum};
 use App\Mail\UserPasswordResetLinkMail;
 use App\Models\Scopes\UserChurchDataOnly;
-use App\Traits\Routing\GenerateUniqueSlugTrait;
+use App\Traits\Routing\{FillDeletedModelColumnsTrait, GenerateUniqueSlugTrait};
 use Illuminate\Contracts\Auth\CanResetPassword;
 use Illuminate\Database\Eloquent\Attributes\ScopedBy;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -25,13 +25,15 @@ use Laravel\Sanctum\HasApiTokens;
  * @property Paper $idCard
  * @property Paper $driverLicence
  * @property DatabaseNotificationCollection $notifications
+ * @property Image $profilePictureInstance
+ * @property Collection<array-key, Vehicle> $vehicles
  */
 #[ScopedBy(UserChurchDataOnly::class)]
 class User extends Authenticatable implements CanResetPassword
 {
 	use HasApiTokens, HasFactory, Notifiable;
 
-	use GenerateUniqueSlugTrait;
+	use GenerateUniqueSlugTrait, FillDeletedModelColumnsTrait;
 
 	protected $guarded = ['id', 'slug', 'created_at', 'updated_at'];
 

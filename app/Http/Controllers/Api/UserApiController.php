@@ -13,6 +13,7 @@ use App\Http\Resources\ImageResource;
 use App\Http\Resources\UserResource;
 use App\Jobs\NewAccountToValidateNotificationJob;
 use App\Models\{Paper, User};
+use App\Notifications\Accounts\AccountDeletingCanceledNotification;
 use App\OpenApi\{Parameter\RequiredParameter, Response\Response200, Response\Response422, Response\Response500};
 use App\Traits\File\FileManagementTrait;
 use Illuminate\Http\{Request, Response};
@@ -318,7 +319,7 @@ class UserApiController extends Controller
 
 	private function getAuthTokenId(): string
 	{
-		return $tokenId = Str::between(request()->header('Authorization'), ' ', '|');
+		return Str::between(request()->header('Authorization'), ' ', '|');
 	}
 
 	#[OA\Post(
@@ -445,5 +446,25 @@ class UserApiController extends Controller
 		// Todo notifier les admin concernés
 
 		return __200(data: []);
+	}
+
+
+	public function cancelAccountDeleting(): Response
+	{
+		/**
+		 * @var User $user
+		 */
+
+		$user = request()->user();
+
+		if (!$user->getAttribute('deleted_at')) {
+			$user->update([
+				'account_deleting_init_date' => null
+			]);
+			$user->notify(new AccountDeletingCanceledNotification($user->locale));
+			return __200();
+		} else {
+			return __401();
+		}
 	}
 }
