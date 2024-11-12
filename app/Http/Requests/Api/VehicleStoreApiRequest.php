@@ -7,7 +7,7 @@ use App\Enums\PaperEnum;
 use App\Enums\TypeVehicleEnum;
 use Illuminate\Validation\Rule;
 
-class VehicleApiRequest extends ApiRequestDecorator
+class VehicleStoreApiRequest extends ApiRequestDecorator
 {
 	public static function rules(): array
 	{

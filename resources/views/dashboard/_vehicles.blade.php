@@ -69,7 +69,7 @@
 										<div class="flex-shrink-0">
 											<div class="avtar avtar-s border" data-bs-toggle="tooltip" data-bs-title="Vehicle Image"
 													 style="object-fit: cover">
-												<img style="width: inherit; height: inherit" src="{{ Storage::url($vehicle->image->image_path) }}"
+												<img style="width: inherit; height: inherit" src="{{ Storage::url($vehicle->image?->image_path) }}"
 														 alt="{{ $vehicle->brand }}">
 											</div>
 										</div>
@@ -113,7 +113,7 @@
 									<div class="flex-shrink-0">
 										<div class="avtar avtar-s border" data-bs-toggle="tooltip" data-bs-title="Vehicle Image"
 												 style="object-fit: cover">
-											<img style="width: inherit; height: inherit" src="{{ Storage::url($vehicle->image->image_path) }}"
+											<img style="width: inherit; height: inherit" src="{{ Storage::url($vehicle->image?->image_path) }}"
 													 alt="{{ $vehicle->brand }}">
 										</div>
 									</div>

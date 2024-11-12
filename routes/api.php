@@ -49,6 +49,7 @@ Route::middleware('set-api-locale')->group(function () {
 				Route::get('{slug}', 'get');
 				Route::get('{slug}/trajets', 'getTrajets');
 				Route::delete('{slug}', 'destroy');
+				Route::patch('{slug}', 'update');
 			});
 
 			Route::controller(TrajetApiController::class)->prefix('trajets')->group(function () {
@@ -84,8 +85,8 @@ Route::middleware('set-api-locale')->group(function () {
 				Route::post('update-password', 'updatePassWord');
 				Route::patch('update-locale', 'updateLocale');
 				Route::get('can-update-profile', 'getCanUpdateProfile');
-				Route::patch('init-account-deleting', 'initAccountDeleting');
-				Route::patch('cancel-account-deleting', 'cancelAccountDeleting');
+				Route::post('init-account-deleting', 'initAccountDeleting');
+				Route::post('cancel-account-deleting', 'cancelAccountDeleting');
 			});
 
 

@@ -38,6 +38,8 @@ Route::post('set-locale', SetLocaleController::class)->name('set-locale');
 
 Route::middleware('set-locale')->group(function () {
 
+	Route::view('politique-de-suppression-de-compte', 'others.account-deleting-policies');
+
 	Route::controller(DashboardController::class)->prefix('dashboard')->name('dashboard')->group(function () {
 		Route::get('', 'index');
 		Route::name(".")->group(function () {

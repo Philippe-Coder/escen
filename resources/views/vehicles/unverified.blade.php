@@ -1,6 +1,7 @@
 @php use App\Enums\PaperEnum;use App\Enums\TypeVehicleEnum;use Carbon\Carbon;use Illuminate\Support\Facades\Storage;   @endphp
+{{--@extends('base', ['breadcrumbs' => []])--}}
 @extends('base', [...$meta])
-
+{{--@dd($meta)--}}
 @section('content')
 	<div class="col-12 file-manger-wrapper">
 		<div class="row my-2">
@@ -67,11 +68,12 @@
 								<div class="card product-card">
 									<div class="card-img-top position-relative">
 										<a href="{{ route('vehicles.show-verification', $vehicle) }}">
-											<img src="{{ Storage::url($vehicle->getImage()->image_path) }}"
+											<img src="{{ Storage::url($vehicle->getImage()?->image_path) }}"
 													 alt="{{ $vehicle->brand . ' ' . $vehicle->immatriculation }}"
 													 class="img-prod img-fluid lazyload"
 													 style="width: 100%; height: 280px; object-fit: cover"/>
 										</a>
+{{--										@dd($vehicle->getImage()?->image_path)--}}
 									</div>
 									<div class="card-body">
 										<a href="javascript:void(0);">

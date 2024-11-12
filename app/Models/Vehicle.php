@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-use App\Decorators\FilledDeletedModelDecorator;
 use App\Enums\{PaperEnum, TypeVehicleEnum, VehicleValidationStatutEnum};
 use App\Traits\Routing\{FillDeletedModelColumnsTrait, GenerateUniqueSlugTrait};
 use Illuminate\Database\Eloquent\{Collection, Model};
@@ -16,6 +15,8 @@ use Illuminate\Database\Eloquent\Relations\{BelongsTo, HasMany, MorphMany, Morph
  * @property Paper $assurance
  * @property Paper $visiteTechnique
  * @property Paper $carteGrise
+ * @property TypeVehicleEnum $type
+ * @property InsuranceCompany $insuranceCompany
  */
 class Vehicle extends Model
 {
@@ -60,7 +61,7 @@ class Vehicle extends Model
 		return $this->belongsTo(User::class);
 	}
 
-	public function getImage(): Model|Image
+	public function getImage(): Model|Image|null
 	{
 		return $this->image()->first();
 	}

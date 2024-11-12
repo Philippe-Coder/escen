@@ -4,16 +4,19 @@ namespace App\Http\Controllers\Api;
 
 use App\Enums\{GenderEnum, PaperEnum, TypeImageEnum, UserValidationStatutEnum};
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Api\User\{PasswordUpdateApiRequest,
+use App\Http\Requests\Api\User\{
+	PasswordUpdateApiRequest,
 	UserAccountUpdateApiRequest,
 	UserDeviceTokenUpdateApiRequest,
 	UserPhoneCheckApiRequest,
-	UserRegisterApiRequest};
+	UserRegisterApiRequest
+};
 use App\Http\Resources\ImageResource;
 use App\Http\Resources\UserResource;
 use App\Jobs\NewAccountToValidateNotificationJob;
 use App\Models\{Paper, User};
 use App\Notifications\Accounts\AccountDeletingCanceledNotification;
+use App\Notifications\Accounts\AccountDeletingInitNotification;
 use App\OpenApi\{Parameter\RequiredParameter, Response\Response200, Response\Response422, Response\Response500};
 use App\Traits\File\FileManagementTrait;
 use Illuminate\Http\{Request, Response};
@@ -188,7 +191,6 @@ class UserApiController extends Controller
 				'device_token' => $request->input('deviceToken'),
 				'auth_token' => str($authToken)->before('|')
 			]);
-
 		} catch (Throwable $exception) {
 			return __500($exception->getMessage());
 		}
@@ -244,7 +246,6 @@ class UserApiController extends Controller
 				'device_token' => $request->input('deviceToken'),
 				'auth_token' => str($authToken)->before('|')
 			]);
-
 		} catch (Throwable $exception) {
 			return __500($exception->getMessage());
 		}
@@ -392,7 +393,6 @@ class UserApiController extends Controller
 					'image_path' => $this->storeFile($request, 'image', "user_profiles", $user->getFullName())
 				]);
 			}
-
 		} catch (Throwable $e) {
 			return __500($e->getMessage());
 		}
@@ -466,5 +466,20 @@ class UserApiController extends Controller
 		} else {
 			return __401();
 		}
+	}
+
+	public function initAccountDeleting(): Response
+	{
+		/**
+		 * @var User $user
+		 */
+		($user = request()->user())->update([
+			'account_deleting_init_date' => now()
+		]);
+
+
+		$user->notify(new AccountDeletingInitNotification($user->locale->camelLowerName()));
+
+		return $this->logout();
 	}
 }

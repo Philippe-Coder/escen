@@ -183,7 +183,18 @@ class VehicleController extends Controller
 			Vehicle::query()->whereNotNull('validated_at') // Filtre les véhicules validés.
 			->where('admin_id', auth()->id()) // Filtre par l'admin connecté.
 			->paginate() // Paginate les résultats.
-		);
+		)->with('meta', [
+			'title' => __('Mes validations'),
+			'page_name' => __('Mes validations'),
+			'breadcrumbs' => [
+				[
+					'url' => route('vehicles.unverified'),
+					'text' => __('Véhicules'),
+				],
+				__('Mes validations'),
+				__('Liste'),
+			]
+		]);
 	}
 
 	/**

@@ -15,7 +15,10 @@ class UserRegisterApiRequest extends ApiRequestDecorator
 		return [
 			'lastName' => ['required'],
 			'firstName' => ['required'],
-			'phone' => ['required', 'unique:users'],
+			'phone' => [
+				'required',
+//				Rule::unique('users')->ignore('')
+			],
 			'email' => ['nullable', 'email', 'unique:users'],
 			'password' => ['required'],
 			'gender' => ['required', Rule::enum(GenderEnum::class)],

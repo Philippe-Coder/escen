@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Enums\{PaperEnum, TypeVehicleEnum, VehicleValidationStatutEnum};
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Api\VehicleApiRequest;
+use App\Http\Requests\Api\VehicleStoreApiRequest;
 use App\Http\Resources\VehicleResource;
 use App\Jobs\NewVehicleToValidateNotificationJob;
 use App\Models\{Image, InsuranceCompany, Paper, Vehicle};
@@ -49,7 +49,6 @@ class VehicleApiController extends Controller
 
 	use FileManagementTrait;
 
-	// Constante définissant le dossier dans lequel les papiers des véhicules seront stockés
 	private const FOLDER = 'vehicle_papers';
 
 	/**
@@ -91,9 +90,10 @@ class VehicleApiController extends Controller
 
 	public function store(Request $request): Response|VehicleResource
 	{
+//		dd($request->input('assuranceCompany') ? InsuranceCompany::firstOrCreate($request->input('assuranceCompany'))->id : null);
 		// Valide les données de la requête en utilisant VehicleApiRequest
 		// Si la validation échoue, retourne une réponse d'erreur 422.
-		if (($validator = VehicleApiRequest::validate())->fails()) {
+		if (($validator = VehicleStoreApiRequest::validate())->fails()) {
 			return __422($validator->errors()->first());
 		}
 
@@ -137,35 +137,44 @@ class VehicleApiController extends Controller
 		$fullName = Str::slug($user->getFullName(), '_');
 
 		try {
-			$vehicle->image()->create([
-				'image_path' => $this->storeFile(
-					$request,
-					'image',
-					'vehicles_images',
-					$fullName . '_image'
-				)
-			]);
+			if ($request->hasFile('image')) {
+				$vehicle->image()->create([
+					'image_path' => $this->storeFile(
+						$request,
+						'image',
+						'vehicles_images',
+						$fullName . '_image'
+					)
+				]);
+			}
 
-			// À refaire manuellement
-			$tvm = $vehicle->tvm()->create([
-				'type' => PaperEnum::TVM,
-				'expiration_date' => Carbon::create(
-					year: $request->input('tvmYear'),
-					month: 12,
-					day: 31,
-					hour: 23,
-					minute: 59,
-					second: 59
-				),
-				'reference' => $request->input('tvmReference'),
-			]);
+			if ($request->has('tvmYear')) {
+				$data = [
+					'type' => PaperEnum::TVM,
+					'expiration_date' => Carbon::create(
+						year: $request->input('tvmYear'),
+						month: 12,
+						day: 31,
+						hour: 23,
+						minute: 59,
+						second: 59
+					),
+					'reference' => $request->input('tvmReference'),
+				];
+				// À refaire manuellement
+				if (($relation = $vehicle->tvm())->exists()) {
+					$relation->update($data);
+					$tvm = $vehicle->tvm;
+				} else {
+					$tvm = $relation->create($data);
+				}
 
-			$this->storePaperImage($tvm, $request, $fullName);
+				$this->storePaperImage($tvm, $request, $fullName);
+			}
 
 			PaperEnum::except([2, 3, 4])->each(function (PaperEnum $paperType) use ($vehicle, $request, $fullName) {
-				$paper = $this->storePaper($vehicle, $paperType, $request);
-
-				$this->storePaperImage($paper, $request, $fullName);
+				if (($paper = $this->storePaper($vehicle, $paperType, $request)) !== false)
+					$this->storePaperImage($paper, $request, $fullName);
 			});
 
 		} catch (Throwable $exception) {
@@ -173,6 +182,40 @@ class VehicleApiController extends Controller
 			return __500($exception->getMessage());
 		}
 		return false;
+	}
+
+	public function update(Request $request, $slug): Response
+	{
+		if (($validator = VehicleStoreApiRequest::validate())->fails()) {
+			return __422($validator->errors()->first());
+		}
+
+		/**
+		 * @var Vehicle $vehicle
+		 */
+		if (!$vehicle = Vehicle::query()->firstWhere('slug', $slug)) {
+			return __404();
+		}
+
+		if (($processResult = $this->handleDataStorage($vehicle, $request)) !== false) {
+			return $processResult;
+		}
+
+		$vehicle->update([
+			'brand' => $request->input('brand', $vehicle->getAttribute('brand')),
+			'model' => $request->input('brand', $vehicle->getAttribute('brand')),
+			'immatriculation' => $request->input('immatriculation', $vehicle->getAttribute('immatriculation')),
+			'color' => $request->input('color', $vehicle->getAttribute('color')),
+			'user_id' => ($user = $request->user())->id,
+			'type' => $request->enum('type', TypeVehicleEnum::class) ?? $vehicle->type,
+			'places' => $request->input('places', $vehicle->getAttribute('places')),
+			'status' => VehicleValidationStatutEnum::PENDING,
+			'company' => InsuranceCompany::firstOrCreate($request->input('assuranceCompany', $vehicle->insuranceCompany->name))->id,
+			'validated_at' => null,
+			'admin_id' => null,
+		]);
+
+		return __200();
 	}
 
 	/**
@@ -183,31 +226,47 @@ class VehicleApiController extends Controller
 	 */
 	private function storePaperImage(Paper $paper, Request $request, string $fullName): void
 	{
-		$paper->images()->create([
-			'image_path' => $this->storeFile(
-				request: $request,
-				fileKey: $paper->type->camelLowerName(),
-				folderName: self::FOLDER,
-				fileName: $fullName . '_' . $paper->type->slugged()
-			),
-			'image_type' => $paper->type,
-		]);
+		if ($request->hasFile($fileName = $paper->type->camelLowerName())) {
+			$paper->images()->create([
+				'image_path' => $this->storeFile(
+					request: $request,
+					fileKey: $fileName,
+					folderName: self::FOLDER,
+					fileName: $fullName . '_' . $paper->type->slugged()
+				),
+				'image_type' => $paper->type,
+			]);
+		}
 	}
 
 	/**
 	 * @param Vehicle $vehicle
 	 * @param PaperEnum $enum
 	 * @param Request $request
-	 * @return Model|Paper
+	 * @return Model|Paper|bool
 	 */
-	private function storePaper(Vehicle $vehicle, PaperEnum $enum, Request $request): Model|Paper
+	private function storePaper(Vehicle $vehicle, PaperEnum $enum, Request $request): Model|Paper|bool
 	{
-		return $vehicle->{($relation = $enum->camelLowerName())}()->create([
-			'type' => $enum,
-			'issue_date' => $request->date($relation . 'IssueDate'),
-			'expiration_date' => $request->date($relation . 'ExpirationDate'),
-			'reference' => $request->input($relation . 'Reference'),
-		]);
+		if ($request->boolean('has' . str($relationName = $enum->camelLowerName())->ucfirst() . 'Changed')) {
+			if (($relation = $vehicle->{$relationName}())->exists()) {
+				$relation->update([
+					'type' => $enum,
+					'issue_date' => $request->date($relationName . 'IssueDate'),
+					'expiration_date' => $request->date($relationName . 'ExpirationDate'),
+					'reference' => $request->input($relationName . 'Reference'),
+					'is_valide' => false
+				]);
+				return $relation->first();
+			} else {
+				return $relation->create([
+					'type' => $enum,
+					'issue_date' => $request->date($relationName . 'IssueDate'),
+					'expiration_date' => $request->date($relationName . 'ExpirationDate'),
+					'reference' => $request->input($relationName . 'Reference'),
+				]);
+			}
+		}
+		return false;
 	}
 
 	/**
@@ -230,7 +289,11 @@ class VehicleApiController extends Controller
 
 	public function index(): AnonymousResourceCollection|Response
 	{
-		return VehicleResource::collection(request()->user()->vehicles()->with('image', 'papers.images')->get());
+		return VehicleResource::collection(
+			request()->user()->vehicles()
+				->whereNull('deleted_at')
+				->with('image', 'papers.images')->get()
+		);
 	}
 
 	/**
@@ -274,8 +337,8 @@ class VehicleApiController extends Controller
 			return __404();
 		}
 
-		if ($vehicle->trajets->isNotEmpty())
-			return __422(getSentence('non-deletable-resource'));
+//		if ($vehicle->trajets->isNotEmpty())
+//			return __422(getSentence('non-deletable-resource'));
 
 		$vehicle->papers->each(function (Paper $paper) {
 			$paper->images->each(function (Image $image) {
@@ -287,26 +350,6 @@ class VehicleApiController extends Controller
 
 		$this->deleteFile($vehicle->getImage()->getAttribute('image_path'));
 		$vehicle->delete();
-		return __200();
-	}
-
-	public function update(Request $request, Vehicle $vehicle): Response
-	{
-		if (($validator = VehicleApiRequest::validate())->fails()) {
-			return __422($validator->errors()->first());
-		}
-
-		if (($processResult = $this->handleDataStorage($vehicle, $request)) !== false) {
-			return $processResult;
-		}
-
-		$vehicle->update([
-			'validated_at' => null,
-			'admin_id' => null,
-			'status' => VehicleValidationStatutEnum::PENDING,
-			'company' => InsuranceCompany::firstOrCreate($request->input('assuranceCompany'))->id
-		]);
-
 		return __200();
 	}
 }

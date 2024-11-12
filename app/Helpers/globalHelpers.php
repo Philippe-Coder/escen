@@ -9,6 +9,7 @@ if (!function_exists('getSentence')) {
 	function getSentence(string $key, ?LocaleEnum $locale = null): null|string|Stringable
 	{
 		if (!$locale) $locale = getApiUserLocale();
+//		dd('sentences.' . $locale->camelLowerName() . '-' . $key);
 		return str(config('sentences.' . $locale->camelLowerName() . '-' . $key));
 	}
 }

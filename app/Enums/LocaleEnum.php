@@ -22,7 +22,7 @@ enum LocaleEnum: string
 
 	public static function tryFromAppLocale(string $locale): null|self
 	{
-		return str($locale)->lower() === 'en' ? self::EN : self::FR;
+		return str($locale)->lower() == 'en' ? self::EN : self::FR;
 	}
 
 	public function flag(): string

@@ -42,6 +42,10 @@ class User extends Authenticatable implements CanResetPassword
 		'remember_token',
 	];
 
+	public static array $deletableColumns = [
+		'lastname', 'firstname', 'email', 'phone', 'password'
+	];
+
 	protected $casts = [
 		'email_verified_at' => 'datetime',
 		'can_update_profile' => 'boolean',

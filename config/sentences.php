@@ -305,4 +305,28 @@ return [
 
 	'en-cancel-account-deleting' => 'Hello :initiator, your account deletion request has been successfully canceled. Your account and data will remain unchanged. Feel free to contact us if you need any further assistance.',
 
+	/**
+	 * ---------------------------------------------------------Politique de gestion des demandes de suppression des comptes---------------------------------------------------------
+	 */
+
+	'fr-paragraph-1' => "Chez ICC-Covoiturage, nous nous engageons à protéger la confidentialité et la sécurité de vos données. Si vous
+			souhaitez supprimer votre compte, veuillez suivre les instructions ci-dessous. Notez que cette action est soumise
+			à un délai d'attente de 30 jours pendant lequel vous pouvez annuler la demande. Passé ce délai, la suppression de
+			votre compte sera définitive et irréversible.",
+
+	'en-paragraph-1' => "At ICC-Covoiturage, we are committed to protecting the confidentiality and security of your data. If you
+			would like to delete your account, please follow the instructions below. Note that this action is subject
+			has a waiting period of 30 days during which you can cancel the request. After this period, the deletion of
+			your account will be final and irreversible.",
+
+	'fr-paragraph-2' => "Si aucune action n'est prise pour annuler la demande de suppression, les données suivantes seront définitivement
+			effacées :",
+
+	'en-paragraph-2' => "If no action is taken to cancel the deletion request, the following data will be permanently deleted:",
+
+	'fr-paragraph-3' => "Pour toute question concernant la suppression de votre compte ou si vous rencontrez des difficultés, veuillez nous contacter à",
+	'en-paragraph-3' => "If you have any questions regarding deleting your account or if you are experiencing any difficulties, please contact us contact at",
+
+	'fr-paragraph-4' => "Nous vous remercions d'avoir utilisé ICC-Covoiturage et espérons pouvoir répondre à vos besoins à l'avenir.",
+	'en-paragraph-4' => "We thank you for using ICC-Carpooling and hope to meet your needs in the future."
 ];
