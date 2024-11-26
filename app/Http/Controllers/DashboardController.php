@@ -34,6 +34,8 @@ class DashboardController extends Controller
 			->get(['brand', 'immatriculation', 'validated_at', 'user_id', 'created_at', 'slug', 'id', 'type']) // Sélectionne les champs nécessaires
 			->groupBy('type'); // Groupe les véhicules par type
 
+//		dd($vehicles->get('Bus'));
+
 		return view('dashboard.dashboard')->with('vehicles', $vehicles); // Retourne la vue du tableau de bord avec les véhicules
 	}
 

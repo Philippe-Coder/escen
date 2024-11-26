@@ -150,7 +150,7 @@
 					 tabindex="0">
 				<ul class="list-group list-group-flush">
 					@if($vehicles->has('Bus'))
-						@foreach($vehicles->Bus as $vehicle)
+						@foreach($vehicles->get('Bus') as $vehicle)
 							<li class="list-group-item">
 								<div class="d-flex align-items-center">
 									<div class="flex-shrink-0">
