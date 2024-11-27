@@ -19,7 +19,7 @@
 			</div>
 
 			<div class="form-group">
-				<x-forms.label :content="__('Responsable du département')" for="responsable"/>
+				<x-forms.label :content="__('Responsable du département')" for="responsable" required="0"/>
 				<select class="form-control" id="responsable" name="responsable" data-trigger>
 					@forelse($responsables as $responsable)
 						<option

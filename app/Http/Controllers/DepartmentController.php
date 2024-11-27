@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\DepartmentRequest;
-use App\Models\Admin;
 use App\Models\Department;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
@@ -28,18 +27,6 @@ class DepartmentController extends Controller
 	}
 
 	/**
-	 * Affiche le formulaire de création d'un nouveau département.
-	 *
-	 * @return View La vue avec le formulaire de création.
-	 */
-	public function create(): View
-	{
-		return view('departments.create')
-			->with('department', new Department()) // Crée une nouvelle instance de Département
-			->with('responsables', request()->user()->fromMyChurch()); // Récupère les responsables de l'église de l'utilisateur
-	}
-
-	/**
 	 * Stocke un nouveau département dans la base de données.
 	 *
 	 * @param DepartmentRequest $request Les données de la demande validées.
@@ -57,9 +44,42 @@ class DepartmentController extends Controller
 		]);
 
 		// Met à jour le leader du département pour l'associer à celui-ci
-		$department->leader()->update(['department_id' => $department->getAttribute('id')]);
+		$department->leader()?->update(['department_id' => $department->getAttribute('id')]);
 
 		return to_route('departments.index')->with('success', __('Département ajouté avec succès'));
+	}
+
+	/**
+	 * Affiche le formulaire de création d'un nouveau département.
+	 *
+	 * @return View La vue avec le formulaire de création.
+	 */
+	public function create(): View
+	{
+		return view('departments.create')
+			->with('department', new Department()) // Crée une nouvelle instance de Département
+			->with('responsables', request()->user()->fromMyChurch()); // Récupère les responsables de l'église de l'utilisateur
+	}
+
+	/**
+	 * Met à jour un département existant dans la base de données.
+	 *
+	 * @param DepartmentRequest $request Les données de la demande validées.
+	 * @param Department $department Le département à mettre à jour.
+	 * @return RedirectResponse La redirection vers la liste des départements.
+	 */
+	public function update(DepartmentRequest $request, Department $department): RedirectResponse
+	{
+		// Met à jour le département avec les nouvelles données
+		$department->update($request->all());
+
+		if ($adminId = $request->input('admin_id')) {
+			if ($adminId !== $department->getAttribute('admin_id')) {
+				$department->leader()?->update(['department_id' => $department->getAttribute('id')]);
+			}
+		}
+
+		return to_route('departments.index')->with('success', __('Département modifié avec succès'));
 	}
 
 	/**
@@ -83,22 +103,7 @@ class DepartmentController extends Controller
 	{
 		return view('departments.edit')
 			->with('department', $department) // Passe le département à éditer
-			->with('responsables', Admin::all()); // Récupère tous les administrateurs
-	}
-
-	/**
-	 * Met à jour un département existant dans la base de données.
-	 *
-	 * @param DepartmentRequest $request Les données de la demande validées.
-	 * @param Department $department Le département à mettre à jour.
-	 * @return RedirectResponse La redirection vers la liste des départements.
-	 */
-	public function update(DepartmentRequest $request, Department $department): RedirectResponse
-	{
-		// Met à jour le département avec les nouvelles données
-		$department->update($request->all());
-
-		return to_route('departments.index')->with('success', __('Département modifié avec succès'));
+			->with('responsables', request()->user()->fromMyChurch()); // Récupère tous les administrateurs
 	}
 
 	/**

@@ -16,7 +16,7 @@ class DepartmentRequest extends FormRequest
 	{
 		return [
 			'name' => ['required'],
-			'responsable' => ['required', 'exists:admins,id']
+			'responsable' => ['nullable', 'exists:admins,id']
 		];
 	}
 
