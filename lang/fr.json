@@ -472,5 +472,11 @@
 	"Immatriculation du véhicule": "Immatriculation du véhicule",
 	"Images des véhicules": "Images des véhicules",
 	"Fichiers des pièces liées à chaque véhicule, y compris :": "Fichiers des pièces liées à chaque véhicule, y compris :",
-	"Politique de gestion des demandes de suppression de compte": "Politique de gestion des demandes de suppression de compte"
+	"Politique de gestion des demandes de suppression de compte": "Politique de gestion des demandes de suppression de compte",
+	"Création": "Création",
+	"Modification": "Modification",
+	"Suppression": "Suppression",
+	"Journaux": "Journaux",
+	"Toutes les actions": "Toutes les actions",
+	"Réinitialiser": "Réinitialiser"
 }

@@ -477,5 +477,11 @@
 	"Immatriculation du véhicule": "Vehicle Registration",
 	"Images des véhicules": "Vehicle Images",
 	"Fichiers des pièces liées à chaque véhicule, y compris :": "Files related to each vehicle, including:",
-	"Politique de gestion des demandes de suppression de compte": "Account deletion request management policy"
+	"Politique de gestion des demandes de suppression de compte": "Account deletion request management policy",
+	"Création": "Creation",
+	"Modification": "Modification",
+	"Suppression": "Deleting",
+	"Journaux": "Logs",
+	"Toutes les actions": "All actions",
+	"Réinitialiser": "Reset"
 }

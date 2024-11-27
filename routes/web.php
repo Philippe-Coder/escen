@@ -7,6 +7,7 @@ use App\Http\Controllers\{ActivityController,
 	DashboardController,
 	DepartmentController,
 	ImpactFamilyController,
+	LogController,
 	MobileAppUserController,
 	NotificationController,
 	ProfileController,
@@ -143,6 +144,11 @@ Route::middleware('set-locale')->group(function () {
 		Route::controller(CalendarController::class)->prefix('calendar')->name('calendar.')->group(function () {
 			Route::get('', 'show')->name('show');
 			Route::get('load', 'load')->name('load');
+		});
+
+		Route::controller(LogController::class)->prefix('logs')->name('logs.')->group(function () {
+			Route::get('', 'index')->name('index');
+			Route::post('filtrer', 'filter')->name('filter');
 		});
 	});
 

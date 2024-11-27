@@ -219,6 +219,15 @@
 					</ul>
 				</li>
 
+				<li class="pc-item">
+					<a href="{{ route('logs.index') }}" class="pc-link">
+						<span class="pc-micon">
+							<i class="ti ti-history"></i>
+						</span>
+						<span class="pc-mtext">{{__("Journaux")}}</span>
+					</a>
+				</li>
+
 				<ul class="pc-navbar">
 					<li class="pc-item pc-caption">
 						<label>Validation</label>
