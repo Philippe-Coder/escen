@@ -33,7 +33,7 @@
 						<div class="pt-3">
 							<a href="{{ route('stars.profile.show') }}">
 								<i class="ti ti-user"></i>
-								<span>My Account</span>
+								<span>@lang('Mon compte')</span>
 							</a>
 							<a href="javascript:void(0)" onclick="logout()">
 								<i class="ti ti-power"></i>

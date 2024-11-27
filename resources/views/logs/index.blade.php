@@ -73,11 +73,11 @@
 					</thead>
 					<tbody>
 					@foreach($logs as $key => $log)
-						<tr>
+						<tr class="bg-{{ $log->action->color() }}">
+							<td class="text-wrap">{{ formatDatetimeBasedOnLocale($log->date)  }}</td>
 							<td class="text-wrap">{{ $log->admin->getFullName() }}</td>
-							<td class="text-wrap">{{ $log->date->translatedFormat('d F Y')}}</td>
 							<td>{{ $log->action->translated() }} </td>
-							<td class="">{{ $log->description }}</td>
+							<td class="">{{ __($log->description) }}</td>
 						</tr>
 					@endforeach
 					</tbody>

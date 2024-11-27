@@ -483,5 +483,7 @@
 	"Suppression": "Deleting",
 	"Journaux": "Logs",
 	"Toutes les actions": "All actions",
-	"Réinitialiser": "Reset"
+	"Réinitialiser": "Reset",
+	"Connexion à l'application": "Login to the application",
+	"Déconnexion de l'application": "Disconnecting from the application"
 }

@@ -69,7 +69,7 @@ if (!function_exists('formatDatetimeBasedOnLocale')) {
 		if ($join) {
 			$formattedDate .= getJoin();
 		} else {
-			$formattedDate .= ' ';
+			$formattedDate .= ', ';
 		}
 
 		$formattedDate .= formatTimeBasedOnLocale($date, $timeFormat);
