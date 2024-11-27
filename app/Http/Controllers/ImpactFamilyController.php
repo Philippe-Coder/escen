@@ -36,7 +36,7 @@ class ImpactFamilyController extends Controller
 		ImpactFamily::query()->create([
 			...$request->only('name'), // Récupère uniquement le champ 'name'
 			// Crée ou récupère une localisation
-			'location' => Location::firstOrCreate($request->input('location'), $request->input('coordinates'))->getAttribute('id'),
+			'location_id' => Location::firstOrCreate($request->input('location'), $request->input('coordinates'))->getAttribute('id'),
 			'admin_id' => $request->input('leader'), // Récupère l'ID du leader
 			'church_id' => $request->user()->church_id // Récupère l'ID de l'église de l'utilisateur
 		]);

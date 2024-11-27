@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\DepartmentRequest;
 use App\Models\Department;
+use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
@@ -72,11 +73,9 @@ class DepartmentController extends Controller
 	{
 		// Met à jour le département avec les nouvelles données
 		$department->update($request->all());
-
-		if ($adminId = $request->input('admin_id')) {
-			if ($adminId !== $department->getAttribute('admin_id')) {
-				$department->leader()?->update(['department_id' => $department->getAttribute('id')]);
-			}
+		$department->fresh();
+		if (($adminId = $request->input('admin_id')) && $adminId !== $department->getAttribute('admin_id')) {
+			User::query()->find($adminId)->update(['department_id' => $department->getAttribute('id')]);
 		}
 
 		return to_route('departments.index')->with('success', __('Département modifié avec succès'));

@@ -30,7 +30,7 @@
 			</div>
 
 			<div class="form-group">
-				<x-forms.label :content="__('Responsable')" for="leader"/>
+				<x-forms.label :content="__('Responsable')" for="leader" required="0"/>
 				<select class="form-control" data-trigger name="leader" id="leader">
 					<option value>{{__("Choisissez un responsable pour la famille d'impact")}}</option>
 					@forelse($leaders as $leader)
