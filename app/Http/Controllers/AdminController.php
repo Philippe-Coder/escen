@@ -37,8 +37,6 @@ class AdminController extends Controller
 	 */
 	public function store(AdminRequest $request): RedirectResponse
 	{
-		// Debugging des titres (à supprimer en production)
-		$request->collect('titles')->dd();
 
 		/** @var Admin $admin */
 		$admin = Admin::query()->create([
@@ -54,6 +52,8 @@ class AdminController extends Controller
 			'locale' => ($user = $request->user())->locale,
 			'church_id' => $user->church_id
 		]);
+
+		$admin->titles()->sync($request->collect('titles'));
 
 		Mail::to($admin)->send(new AdminCreateMail(
 			$admin->getAttribute('locale'),
