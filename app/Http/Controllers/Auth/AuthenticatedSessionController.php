@@ -31,7 +31,7 @@ class AuthenticatedSessionController extends Controller
 		 */
 		$user = $request->user();
 
-		Log::create($user, LogActionTypeEnum::OTHERS, "Connexion à l'application");
+		Log::create( LogActionTypeEnum::OTHERS, "Connexion à l'application");
 
 		return redirect()->intended(route('dashboard'))->with('success', __('Ravi de vous revoir') . ' ' . $user->getFullName());
 	}
@@ -51,7 +51,7 @@ class AuthenticatedSessionController extends Controller
 
 		$request->session()->regenerateToken();
 
-		Log::create($user, LogActionTypeEnum::OTHERS, "Déconnexion de l'application");
+		Log::create(LogActionTypeEnum::OTHERS, "Déconnexion de l'application");
 
 		return to_route('login');
 	}

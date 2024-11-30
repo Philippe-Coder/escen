@@ -13,9 +13,7 @@ class LogController extends Controller
 	public function index(): View
 	{
 		return view('logs.index')->with([
-			'logs' => Log::query()
-				->orderByDesc('date')
-				->paginate(20)
+			'logs' => Log::query()->paginate(20)
 		])->with('data', [
 			'action' => 'all',
 			'start_date' => null,
@@ -28,7 +26,7 @@ class LogController extends Controller
 
 	public function filter(Request $request): View
 	{
-		$query = Log::query()->orderByDesc('date');
+		$query = Log::query();
 
 		$query->when(
 			$action = $request->enum('action', LogActionTypeEnum::class),

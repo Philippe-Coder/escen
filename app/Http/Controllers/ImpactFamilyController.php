@@ -3,9 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\ImpactFamilyRequest;
-use App\Models\Admin;
-use App\Models\ImpactFamily;
-use App\Models\Location;
+use App\Models\{Admin, ImpactFamily, Location, Log};
+use App\Enums\LogActionTypeEnum;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
@@ -33,13 +32,19 @@ class ImpactFamilyController extends Controller
 	 */
 	public function store(ImpactFamilyRequest $request): RedirectResponse
 	{
-		ImpactFamily::query()->create([
-			...$request->only('name'), // Récupère uniquement le champ 'name'
+		$locationId = $request->input('location') ?
+			Location::firstOrCreate($request->input('location'), $request->input('coordinates', '0,0'))->getAttribute('id')
+			: Location::emptyLocation()->getAttribute('id');
+
+		$impactFamily = ImpactFamily::query()->create([
+			...$request->only(['name', 'host_name', 'host_email', 'host_phone']),
 			// Crée ou récupère une localisation
-			'location_id' => Location::firstOrCreate($request->input('location'), $request->input('coordinates'))->getAttribute('id'),
+			'location_id' => $locationId,
 			'admin_id' => $request->input('leader'), // Récupère l'ID du leader
-			'church_id' => $request->user()->church_id // Récupère l'ID de l'église de l'utilisateur
+			'church_id' => $request->user()->church_id, // Récupère l'ID de l'église de l'utilisateur,
 		]);
+
+		Log::create(LogActionTypeEnum::CREATE, "Création de la famille d'impact", $impactFamily->getAttribute('name'));
 
 		return to_route('impact-families.index')->with('success', __('Impact Family created successfully'));
 	}
@@ -53,11 +58,13 @@ class ImpactFamilyController extends Controller
 	{
 		return view('impact-families.create')
 			->with('impactFamily', new ImpactFamily())
-			->with('leaders', Admin::query()
-				->where('church_id', request()->user()->church_id)
-				->orderBy('lastname')
-				->orderBy('firstname')
-				->get(['id', 'lastname', 'firstname'])
+			->with(
+				'leaders',
+				Admin::query()
+					->where('church_id', request()->user()->church_id)
+					->orderBy('lastname')
+					->orderBy('firstname')
+					->get(['id', 'lastname', 'firstname'])
 			)
 			->with('locations', Location::query()->orderBy('name')->pluck('name'));
 	}
@@ -82,11 +89,13 @@ class ImpactFamilyController extends Controller
 	public function edit(ImpactFamily $impactFamily): View
 	{
 		return view('impact-families.edit')
-			->with('leaders', Admin::query()
-				->where('church_id', request()->user()->church_id)
-				->orderBy('lastname')
-				->orderBy('firstname')
-				->get(['id', 'lastname', 'firstname'])
+			->with(
+				'leaders',
+				Admin::query()
+					->where('church_id', request()->user()->church_id)
+					->orderBy('lastname')
+					->orderBy('firstname')
+					->get(['id', 'lastname', 'firstname'])
 			)
 			->with('locations', Location::query()->orderBy('name')->pluck('name'))
 			->with('impactFamily', $impactFamily);
@@ -101,13 +110,19 @@ class ImpactFamilyController extends Controller
 	 */
 	public function update(ImpactFamilyRequest $request, ImpactFamily $impactFamily): RedirectResponse
 	{
+		$locationId = $request->input('location') ?
+			Location::firstOrCreate($request->input('location'), $request->input('coordinates', '0,0'))->getAttribute('id')
+			: Location::emptyLocation()->getAttribute('id');
+
 		$impactFamily->update([
-			'name' => $request->only('name'),
-			'admin_id' => $request->only('leader'),
+			...$request->only(['name', 'host_name', 'host_phone', 'host_email']),
+			'admin_id' => $request->input('leader'),
 			// Crée ou récupère une localisation
-			'location' => Location::firstOrCreate($request->input('location'), $request->input('coordinates'))->getAttribute('id'),
+			'location' => $locationId,
 			'church_id' => $request->user()->church_id,
 		]);
+
+		Log::create(LogActionTypeEnum::UPDATE, "Modification de la famille d'impact", $impactFamily->getAttribute('name'));
 		return to_route('impact-families.index')->with('success', __('Impact Family updated successfully'));
 	}
 
@@ -123,6 +138,9 @@ class ImpactFamilyController extends Controller
 		if ($impactFamily->userMembers->isNotEmpty() || $impactFamily->adminMembers->isNotEmpty()) {
 			return back()->with('error', __('non-deletable-resource'));
 		}
+
+		Log::create(LogActionTypeEnum::DELETE, "Supression de la famille d'impact", $impactFamily->getAttribute('name'));
+
 		$impactFamily->delete(); // Supprime la famille d'impact
 		return to_route('impact-families.index')->with('success', __('Impact Family deleted successfully'));
 	}

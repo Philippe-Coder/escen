@@ -1,10 +1,10 @@
 @extends('base', [
-	'title' => __('Modifier un département'),
-	'page_name' => __('Modifier un département'),
+	'title' => __("Modifier une famille d'impact"),
+	'page_name' => __("Modifier une famille d'impact"),
 	'breadcrumbs' => [
 		[
-			'text' => __('Départements'),
-			'url' => route('departments.index')
+			'text' => __("Familles d'Impact"),
+			'url' => route('impact-families.index')
 		],
 		$impactFamily->name,
 		__('Modifier')

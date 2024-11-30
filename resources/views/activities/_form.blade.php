@@ -78,7 +78,7 @@
 		</div>
 
 		<div class="form-group col-lg-4">
-			<x-forms.label :content="__('Type')" for="activity-scopes"/>
+			<x-forms.label :content="__('Type')" for="activity-type"/>
 			<div class="col-12 row">
 				<div class="col-6">
 					<div class="form-check form-check-inline">

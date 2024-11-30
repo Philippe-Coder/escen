@@ -3,9 +3,8 @@
 namespace App\Models;
 
 use App\Enums\LogActionTypeEnum;
-use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\{Builder, Model};
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 
@@ -22,12 +21,18 @@ class Log extends Model
 		'action' => LogActionTypeEnum::class,
 	];
 
-	public static function create(int|Admin $admin, LogActionTypeEnum $action, string $description): Model|Builder
+	protected static function booted(): void
+	{
+		static::addGlobalScope('order-by-name', fn(Builder $builder) => $builder->orderByDesc('date'));
+	}
+
+	public static function create(LogActionTypeEnum $action, string $description, ?string $details = null): Model|Builder
 	{
 		return static::query()->create([
-			'admin_id' => $admin instanceof Admin ? $admin->getAttribute('id') : $admin,
+			'admin_id' => request()->user()->id,
 			'action' => $action,
 			'description' => $description,
+			'details' => $details,
 			'date' => now(),
 		]);
 	}

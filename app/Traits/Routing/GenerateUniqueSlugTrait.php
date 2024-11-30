@@ -14,7 +14,7 @@ trait GenerateUniqueSlugTrait
 			if (!$model->hasSlugBaseKeyProvider() && !$model->slug) {
 				$model->slug = uniqid();
 			} else {
-				if($model->isDirty($model->getSlugBaseKeyName())) {
+				if ($model->isDirty($model->getSlugBaseKeyName())) {
 					$slug = $model->generateUniqueSlug(Str::slug($model->{$model->getSlugBaseKeyName()}));
 					if ($model->hasComplexSlug()) {
 						$slug = uniqid($slug . '-');

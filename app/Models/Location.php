@@ -2,8 +2,7 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\{Builder, Model};
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
@@ -39,5 +38,13 @@ class Location extends Model
 	public function getLongitude(): float
 	{
 		return str($this->getAttribute('coordinates'))->after(', ')->toFloat();
+	}
+
+	public static function emptyLocation()
+	{
+		return static::query()->firstOrCreate(
+			['coordinates' => '0,0'],
+			['name' => 'Vide']
+		);
 	}
 }

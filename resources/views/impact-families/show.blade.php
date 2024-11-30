@@ -14,11 +14,11 @@
 @section('content')
   <div class="card">
     <div class="card-header text-end">
-      <a href="{{ route('departments.edit', $impactFamily) }}" class="btn btn-primary">
+      <a href="{{ route('impact-families.edit', $impactFamily) }}" class="btn btn-primary">
         @lang("Modifier")
       </a>
 
-      <button class="btn btn-danger" onclick="showDeleteModal('{{ route('departments.destroy', $impactFamily) }}')">
+      <button class="btn btn-danger" onclick="showDeleteModal('{{ route('impact-families.destroy', $impactFamily) }}')">
         @lang("Supprimer")
       </button>
     </div>
