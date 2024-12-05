@@ -4,9 +4,7 @@
 		<div class="m-header mt-3">
 			<a href="{{ asset('dashboard/index.html') }}" class="b-brand text-primary">
 				<img src="{{ asset('assets/images/logo-icc.png') }}" class="img-fluid logo-lg" alt="logo" style="
-				max-width: 29% !important;
-    height: auto !important;;
-    margin-left: 70px !important;">
+				max-width: 29% !important; height: auto !important; margin-left: 83px !important;">
 			</a>
 		</div>
 		<div class="navbar-content">
