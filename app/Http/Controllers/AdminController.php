@@ -20,12 +20,14 @@ class AdminController extends Controller
 	 */
 	public function index(): View
 	{
-		return view('stars.index')->with('stars', Admin::query()
-			->withCount('validated')
-			->with('department')
-			->with('church')
-			->when(($user = request()->user())->role !== TypeRoleEnum::SUPERADMIN, fn($builder) => $builder->where('church_id', $user->church_id))
-			->get()
+		return view('stars.index')->with(
+			'stars',
+			Admin::query()
+				->withCount('validated')
+				->with('department')
+				->with('church')
+				->when(($user = request()->user())->role !== TypeRoleEnum::SUPERADMIN, fn($builder) => $builder->where('church_id', $user->church_id))
+				->get()
 		);
 	}
 
@@ -62,7 +64,7 @@ class AdminController extends Controller
 			$password
 		));
 
-		return to_route('stars.index')->with('success', __('STAR(e) ajouté avec succès'));
+		return to_route('stars.index')->with('success', __('STAR ajouté avec succès'));
 	}
 
 	/**
@@ -76,7 +78,8 @@ class AdminController extends Controller
 			->with('star', new Admin())
 			->with('departments', Department::all())
 			->with('titles', Title::all())
-			->with('impactFamilies', ImpactFamily::all());
+			->with('impactFamilies', ImpactFamily::all())
+			->with('roles', request()->user()->role->getBellow());
 	}
 
 	/**
@@ -119,7 +122,7 @@ class AdminController extends Controller
 		$star->titles()->sync($request->collect('titles'));
 		$star->update($request->except('_token', 'titles'));
 
-		return to_route('stars.index')->with('success', 'STAR(e) modifiée avec succès');
+		return to_route('stars.index')->with('success', 'STAR modifiée avec succès');
 	}
 
 	/**
