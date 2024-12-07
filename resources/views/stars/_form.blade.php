@@ -32,8 +32,8 @@
 			</div>
 
 			<div class="form-group col-md-6">
-				<x-forms.label :content="__('Numéro de téléphone')" for="phone" required="0"/>
-				<input class="form-control" type="tel" name="phone" id="phone" placeholder="{{ __("Numéro de téléphone") }}"
+				<x-forms.label :content="__('Numéro de téléphone (avec indicatif)')" for="phone" required="0"/>
+				<input class="form-control" type="tel" name="phone" id="phone" placeholder="{{ __("Numéro de téléphone (avec indicatif)") }}"
 							 value="{{ old('phone', $star->phone) }}">
 				<x-forms.error key="phone"/>
 			</div>
