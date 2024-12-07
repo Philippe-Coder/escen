@@ -78,7 +78,7 @@
                   </tr>
                 @empty
                   <div class="mt-3">
-										<x-empty-list :content="__('Aucun Star ne se revendique de cette famille d\'impact')"/>
+										<x-empty-list :content="__('Aucun STAR(e) ne se revendique de cette famille d\'impact')"/>
 									</div>
                 @endforelse
                 </tbody>
