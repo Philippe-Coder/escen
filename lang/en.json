@@ -496,5 +496,8 @@
 	"pilote": "driver",
 	"Modification de la famille d'impact": "Edit Impact Family: :data",
 	"Suppression de la famille d'impact": "Delete Impact Family: :data",
-	"Création de la famille d'impact": "Create Impact Family: :data"
+	"Création de la famille d'impact": "Create Impact Family: :data",
+	"L'acronyme du département": "Department acronym",
+	"Acronyme du département": "Department acronym",
+	"Acronyme": "Acronym"
 }

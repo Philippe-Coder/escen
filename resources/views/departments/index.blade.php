@@ -22,6 +22,7 @@
 						<th>#</th>
 						<th>{{ __('Nom') }}</th>
 						<th>{{ __('Responsable') }}</th>
+						<th>{{ __('Acronyme') }}</th>
 						<th>{{ __('Nombre des membres du département') }}</th>
 						<th></th>
 					</tr>
@@ -32,6 +33,7 @@
 							<td class="text-wrap">{{ ++$key }}</td>
 							<td class="text-wrap">{{ $department->name }}</td>
 							<td class="text-wrap">{{ $department->leader?->getFullName() ?? __('Non assigné')}}</td>
+							<td class="text-wrap">{{ $department->acronym ?? __('Non assigné') }}</td>
 							<td>{{ $department->stars_count }} </td>
 							<td class="text-center">
 								<span id="btnGroupDrop1" type="button" class=""
@@ -53,6 +55,7 @@
 						<th>#</th>
 						<th>{{ __('Nom') }}</th>
 						<th>{{ __('Responsable') }}</th>
+						<th>{{ __('Acronyme') }}</th>
 						<th>{{ __('Nombre des membres du département') }}</th>
 						<th></th>
 					</tr>

@@ -40,7 +40,7 @@ class DepartmentController extends Controller
 		 */
 		// Crée un nouveau département avec les données validées
 		$department = Department::query()->create([
-			...$request->only('name', 'admin_id'), // Récupère uniquement les champs 'name' et 'admin_id'
+			...$request->only('name', 'admin_id', 'acronym'), // Récupère uniquement les champs 'name' et 'admin_id'
 			'church_id' => $request->user()->church_id // Associe le département à l'église de l'utilisateur
 		]);
 

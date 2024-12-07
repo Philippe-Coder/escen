@@ -492,5 +492,8 @@
 	"pilote":"pilote",
 	"Modification de la famille d'impact": "Modification de la famille d'impact: :data",
 	"Suppression de la famille d'impact": "Suppression de la famille d'impact: :data",
-	"Création de la famille d'impact": "Création de la famille d'impact: :data"
+	"Création de la famille d'impact": "Création de la famille d'impact: :data",
+	"L'acronyme du département": "L'acronyme du département",
+	"Acronyme du département": "Acronyme du département",
+	"Acronyme": "Acronyme"
 }

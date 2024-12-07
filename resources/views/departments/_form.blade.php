@@ -11,11 +11,20 @@
 		</div>
 		<div class="card-body">
 			<input type="hidden" name="name" value="{{ $department->name }}">
-			<div class="form-group">
-				<x-forms.label :content="__('Nom du département')" for="name"/>
-				<input class="form-control" name="name" id="name" placeholder=""
-							 value="{{ old('name', $department->name) }}">
-				<x-forms.error key="name"/>
+			<div class="row">
+				<div class="form-group col-md-6">
+					<x-forms.label :content="__('Nom du département')" for="name"/>
+					<input class="form-control" name="name" id="name" placeholder=""
+								 value="{{ old('name', $department->name) }}">
+					<x-forms.error key="name"/>
+				</div>
+
+				<div class="form-group col-md-6">
+					<x-forms.label :content="__('Acronyme du département')" for="acronym"/>
+					<input class="form-control" name="acronym" id="acronym" placeholder=""
+								 value="{{ old('acronym', $department->acronym) }}">
+					<x-forms.error key="acronym"/>
+				</div>
 			</div>
 
 			<div class="form-group">

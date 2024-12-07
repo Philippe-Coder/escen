@@ -8,10 +8,6 @@
 	<div class="card">
 		<div class="card-header text-end">
 			<button data-pc-animate="blur" type="button" class="btn btn-primary" data-bs-toggle="modal"
-							data-bs-target="#title-show-modal">
-				@lang('Ajouter')
-			</button>
-			<button data-pc-animate="blur" type="button" class="btn btn-primary" data-bs-toggle="modal"
 							data-bs-target="#animateModal">
 				@lang('Ajouter un titre')
 			</button>

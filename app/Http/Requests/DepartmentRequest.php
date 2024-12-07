@@ -16,6 +16,7 @@ class DepartmentRequest extends FormRequest
 	{
 		return [
 			'name' => ['required'],
+			'acronym' => ['required'],
 			'responsable' => ['nullable', 'exists:admins,id']
 		];
 	}
@@ -24,7 +25,8 @@ class DepartmentRequest extends FormRequest
 	{
 		return [
 			'name' => __('Le nom du département'),
-			'responsable' => __('Le responsable du département')
+			'responsable' => __('Le responsable du département'),
+			'acronym' => __("L'acronyme du département"),
 		];
 	}
 

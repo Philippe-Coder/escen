@@ -21,7 +21,7 @@ class Department extends Model
 {
 	use GenerateUniqueSlugTrait;
 
-	protected $fillable = ['name', 'admin_id', 'church_id'];
+	protected $fillable = ['name', 'admin_id', 'church_id', 'acronym'];
 
 	public $timestamps = false;
 
