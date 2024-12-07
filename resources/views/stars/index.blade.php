@@ -12,7 +12,7 @@
 	<div class="card">
 		<div class="card-header text-end">
 			<a href="{{ route('stars.create') }}" class="btn btn-primary">
-				{{ __('Ajouter une STAR(e)(e)') }}
+				{{ __('Ajouter une STAR(e)') }}
 			</a>
 		</div>
 		<div class="card-body">
