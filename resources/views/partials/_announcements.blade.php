@@ -17,7 +17,7 @@
 	</div>
 	<div class="offcanvas-body">
 		@forelse($userFormatedNotifications as $date => $notifications)
-			<p class="text-span">
+		{{--	<p class="text-span">
 				@php
 					if(($date = Carbon::createFromFormat('Y-m-d', $date))->diffInDays() > 1){
 						echo formatDateBasedOnLocale($date);
@@ -27,7 +27,8 @@
 						echo __("Aujourd'hui");
 					}
 				@endphp
-			</p>
+			</p>--}}
+		@php($notificationTitle = "Validation de véhicule")
 			@foreach($notifications as $notification)
 				<div class="card mb-3">
 					<div class="card-body">
@@ -45,21 +46,19 @@
 								@endphp
 							</p>
 						</div>
-						<h5 class="mb-3">{{ $notification->data['title'] }}</h5>
+						<h5 class="mb-3">{{ $notification->data['title'] ?? "Titre"}}</h5>
 						<p class="text-muted">
-							{{ $notification->data['content'] }}
+							{{ $notification->data['content'] ?? "lorem20" }}
 						</p>
-						@isset($notification->data['url'])
 							<div class="row">
 								<div class="col-12">
 									<div class="d-grid">
-										<a class="btn btn-outline-primary" href="{{ $notification->data['url'] }}">
+										<a class="btn btn-outline-primary" href="{{ route('vehicles.show', $notification) }}">
 											{{__("Procéder à la vérification")}}
 										</a>
 									</div>
 								</div>
 							</div>
-						@endisset
 					</div>
 				</div>
 			@endforeach
