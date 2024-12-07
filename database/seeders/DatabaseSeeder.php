@@ -29,5 +29,7 @@ class DatabaseSeeder extends Seeder
 		]);
 
 		$this->call(InboundSamlSsoProfilesIdpCredentials::class);
+		$this->call(InsuranceCompanySeeder::class);
+		$this->call(UserImageSeeder::class);
 	}
 }
