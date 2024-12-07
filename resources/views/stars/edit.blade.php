@@ -1,6 +1,6 @@
 @extends('base', [
-	'title' => __('Modifier un STAR'),
-	'page_name' => __('Modifier un STAR'),
+	'title' => __('Modifier un STAR(e)'),
+	'page_name' => __('Modifier un STAR(e)'),
 	'breadcrumbs' => [
 		[
 			'text' => 'STARS',

@@ -62,7 +62,7 @@ class AdminController extends Controller
 			$password
 		));
 
-		return to_route('stars.index')->with('success', __('STAR ajouté avec succès'));
+		return to_route('stars.index')->with('success', __('STAR(e) ajouté avec succès'));
 	}
 
 	/**
@@ -119,7 +119,7 @@ class AdminController extends Controller
 		$star->titles()->sync($request->collect('titles'));
 		$star->update($request->except('_token', 'titles'));
 
-		return to_route('stars.index')->with('success', 'STAR modifiée avec succès');
+		return to_route('stars.index')->with('success', 'STAR(e) modifiée avec succès');
 	}
 
 	/**

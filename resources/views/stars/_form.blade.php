@@ -11,21 +11,21 @@
 		</div>
 		<div class="card-body row">
 			<div class="form-group col-md-6">
-				<x-forms.label :content="__('Nom du STAR')" for="lastname"/>
+				<x-forms.label :content="__('Nom du STAR(e)')" for="lastname"/>
 				<input class="form-control" type="text" name="lastname" id="lastname" placeholder="{{ __('Nom') }}"
 							 value="{{ old('lastname', $star->lastname) }}">
 				<x-forms.error key="lastname"/>
 			</div>
 
 			<div class="form-group col-md-6">
-				<x-forms.label :content="__('Prénoms du STAR')" for="firstname"/>
+				<x-forms.label :content="__('Prénoms du STAR(e)')" for="firstname"/>
 				<input class="form-control" type="text" name="firstname" id="firstname" placeholder="{{ __("Prénom") }}"
 							 value="{{ old('firstname', $star->firstname) }}">
 				<x-forms.error key="firstname"/>
 			</div>
 
 			<div class="form-group col-md-6">
-				<x-forms.label :content="__('Adresse email du STAR')" for="email"/>
+				<x-forms.label :content="__('Adresse email du STAR(e)')" for="email"/>
 				<input class="form-control" type="email" name="email" id="email" placeholder="{{ __("Email") }}"
 							 value="{{ old('email', $star->email) }}">
 				<x-forms.error key="email"/>
@@ -39,7 +39,7 @@
 			</div>
 
 			<div class="form-group col-md-3">
-				<x-forms.label :content="__('Département du STAR')" for="department_id" required="0"/>
+				<x-forms.label :content="__('Département du STAR(e)')" for="department_id" required="0"/>
 				<select class="form-control" id="department_id" name="department_id" data-trigger>
 					@forelse($departments as $department)
 						<option value="{{ $department->id }}"
@@ -52,7 +52,7 @@
 			</div>
 
 			<div class="form-group col-md-3">
-				<x-forms.label :content="__('Famille d\'Impact du STAR')" for="impact_family_id" required="0"/>
+				<x-forms.label :content="__('Famille d\'Impact du STAR(e)')" for="impact_family_id" required="0"/>
 				<select class="form-control" id="impact_family_id" name="impact_family_id" data-trigger>
 					@forelse($impactFamilies as $impactFamily)
 						<option value="{{ $impactFamily->id }}"
@@ -67,7 +67,7 @@
 			@php($pivots = $star->adminTitles->pluck('title_uuid'))
 
 			<div class="form-group col-md-6">
-				<x-forms.label :content="__('Titres du STAR')" for="titles" required="0"/>
+				<x-forms.label :content="__('Titres du STAR(e)')" for="titles" required="0"/>
 				<select class="form-control" id="titles" multiple name="titles[]" data-trigger>
 					@forelse($titles as $title)
 						<option value="{{ $title->uuid }}" @selected($pivots->contains($title->uuid))>{{ $title->name }}</option>
