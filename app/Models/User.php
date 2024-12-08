@@ -69,11 +69,19 @@ class User extends Authenticatable implements CanResetPassword
 		return $this->hasMany(Trajet::class);
 	}
 
+	/**
+	 * Le département auquel appartient l'utilisateur
+	 * @return BelongsTo
+	 */
 	public function department(): BelongsTo
 	{
 		return $this->belongsTo(Department::class);
 	}
 
+	/**
+	 * L'église à laquelle appartient l'utilisateur
+	 * @return BelongsTo
+	 */
 	public function church(): BelongsTo
 	{
 		return $this->belongsTo(Church::class, 'church_id');

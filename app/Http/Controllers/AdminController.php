@@ -26,7 +26,7 @@ class AdminController extends Controller
 				->withCount('validated')
 				->with('department')
 				->with('church')
-				->when(($user = request()->user())->role !== TypeRoleEnum::SUPERADMIN, fn($builder) => $builder->where('church_id', $user->church_id))
+				->when(($user = request()->user())->role !== TypeRoleEnum::SUPER_ADMIN, fn($builder) => $builder->where('church_id', $user->church_id))
 				->get()
 		);
 	}

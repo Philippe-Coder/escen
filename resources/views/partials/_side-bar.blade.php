@@ -91,7 +91,7 @@
 				</li>
 
 				{{-- Églises	--}}
-				@if($authenticatedUser->role === TypeRoleEnum::SUPERADMIN)
+				@if($authenticatedUser->role === TypeRoleEnum::SUPER_ADMIN)
 					<li class="pc-item pc-hasmenu">
 						<a href="#!" class="pc-link">
 							<span class="pc-micon">
@@ -136,9 +136,10 @@
 						<span class="pc-arrow"><i data-feather="chevron-right"></i></span>
 					</a>
 					<ul class="pc-submenu">
-						<li class="pc-item"> <a class="pc-link" href="{{ route('activities.index') }}">{{ __('Lister') }}</a></li>
+						<li class="pc-item"><a class="pc-link" href="{{ route('activities.index') }}">{{ __('Lister') }}</a></li>
 						<li class="pc-item"><a class="pc-link" href="{{ route('activities.create') }}">{{ __('Ajouter') }}</a></li>
-						<li class="pc-item"><a class="pc-link" href="{{ route('activities.reprogrammation') }}">{{ __('Reprogrammation') }}</a></li>
+						<li class="pc-item"><a class="pc-link"
+																	 href="{{ route('activities.reprogrammation') }}">{{ __('Reprogrammation') }}</a></li>
 					</ul>
 				</li>
 
@@ -213,7 +214,7 @@
 					</a>
 					<ul class="pc-submenu">
 						<li class="pc-item"><a class="pc-link" href="{{ route('titles.index') }}">{{ __('Lister') }}</a></li>
-{{--						<li class="pc-item"><a class="pc-link" href="{{ route('titles.create') }}">{{ __('Ajouter') }}</a></li>--}}
+						{{--						<li class="pc-item"><a class="pc-link" href="{{ route('titles.create') }}">{{ __('Ajouter') }}</a></li>--}}
 					</ul>
 				</li>
 
@@ -239,7 +240,7 @@
                                 </svg>
                             </span>
 							<span class="pc-mtext">{{ __('Comptes') }}</span><span class="pc-arrow"><i
-									data-feather="chevron-right"></i></span></a>
+										data-feather="chevron-right"></i></span></a>
 						<ul class="pc-submenu">
 							<li class="pc-item">
 								<a class="pc-link" href="{{ route('users.unverified') }}">
@@ -273,7 +274,7 @@
                                 </svg>
                             </span>
 							<span class="pc-mtext">{{ __('Véhicules') }}</span><span class="pc-arrow"><i
-									data-feather="chevron-right"></i></span></a>
+										data-feather="chevron-right"></i></span></a>
 						<ul class="pc-submenu">
 							<li class="pc-item">
 								<a class="pc-link" href="{{ route('vehicles.unverified') }}">
@@ -308,7 +309,7 @@
                                 </svg>
                             </span>
 							<span class="pc-mtext">{{ __('Utilisateurs') }}</span><span class="pc-arrow"><i
-									data-feather="chevron-right"></i></span></a>
+										data-feather="chevron-right"></i></span></a>
 						<ul class="pc-submenu">
 							<li class="pc-item">
 								<a class="pc-link" href="{{ route('users.unverified') }}">

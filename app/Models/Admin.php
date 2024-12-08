@@ -44,6 +44,10 @@ class Admin extends Authenticatable implements CanResetPassword
 		return $this->hasMany(User::class);
 	}
 
+	/**
+	 * Le département auquel appartient l'admin
+	 * @return BelongsTo
+	 */
 	public function department(): BelongsTo
 	{
 		return $this->belongsTo(Department::class);

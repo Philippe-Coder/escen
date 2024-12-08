@@ -32,7 +32,7 @@
 			<div class="form-group col-md-6">
 				<x-forms.label :content="__('Date de validation')" for="date" required="0"/>
 				<input class="form-control" name="date" id="date"
-							 value="{{ ( $user->validated_at->format(' j F Y ')) }}" readonly>
+							 value="{{ ( $user->validated_at?->format(' j F Y ')) }}" readonly>
 				<x-forms.error key="date"/>
 			</div>
 

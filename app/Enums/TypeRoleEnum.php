@@ -3,45 +3,44 @@
 namespace App\Enums;
 
 use App\Traits\EnumToolsTrait;
-use Illuminate\Support\Collection;
 
 enum TypeRoleEnum: string
 {
 
-    use EnumToolsTrait;
+	use EnumToolsTrait;
 
-    case ADMIN = 'Admin';
+	case ADMIN = 'Admin';
 
-    case SUPERADMIN = 'Super-admin';
+	case SUPER_ADMIN = 'Super-admin';
 
-    case PILOTE = 'Pilote';
+	case PILOTE = 'Pilote';
 
-    case COPILOTES = 'Copilotes';
+	case COPILOTES = 'Copilotes';
 
-    case RESPO_DEP = 'Responable-dépatement';
+	case RESPO_DEP = 'Responsable de département';
 
 
-    public function getOrder(): int
-    {
-        return match ($this) {
-            TypeRoleEnum::SUPERADMIN => 1,
-            TypeRoleEnum::ADMIN => 2,
-            TypeRoleEnum::RESPO_DEP => 3,
-            TypeRoleEnum::PILOTE => 4,
-            TypeRoleEnum::COPILOTES => 5,
-        };
-    }
+	public function getBellow(): array
+	{
 
-    public function getBellow(): array
-    {
+		$roles = [];
 
-        $roles = [];
+		self::all()->each(function (self $role) use (&$roles) {
+			if ($role->getOrder() <= $this->getOrder()) {
+				$roles[] = $role;
+			}
+		});
+		return $roles;
+	}
 
-        static::all()->each(function (self $role) use (&$roles) {
-            if ($role->getOrder() <= $this->getOrder()) {
-                $roles[] = $role;
-            }
-        });
-        return $roles;
-    }
+	public function getOrder(): int
+	{
+		return match ($this) {
+			TypeRoleEnum::SUPER_ADMIN => 1,
+			TypeRoleEnum::ADMIN => 2,
+			TypeRoleEnum::RESPO_DEP => 3,
+			TypeRoleEnum::PILOTE => 4,
+			TypeRoleEnum::COPILOTES => 5,
+		};
+	}
 }

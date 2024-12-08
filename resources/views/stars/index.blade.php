@@ -33,12 +33,12 @@
 							<td class="text-wrap">{{ ++$key }}</td>
 							<td class="text-wrap">{{ $star->getFullName() }}</td>
 							<td class="text-wrap">
-								@if(auth()->user()->role === TypeRoleEnum::SUPERADMIN)
+								@if(auth()->user()->role === TypeRoleEnum::SUPER_ADMIN)
 									<b>{{__("Nom")}}</b>:  {{ $star->department?->name ?? __('Non assigné') }} <br>
 									<b>{{__("Église")}}</b>:  {{ $star->church?->name ?? __('Non assigné') }}
 								@else
-								 <b>{{__("Département")}}</b>:	{{ $star->department?->name ?? __('Non assigné') }} <br>
-								 <b>{{__("Famille d'Impact")}}</b>:	{{ $star->impactFamily?->name ?? __('Non assigné') }}
+									<b>{{__("Département")}}</b>:  {{ $star->department?->name ?? __('Non assigné') }} <br>
+									<b>{{__("Famille d'Impact")}}</b>:  {{ $star->impactFamily?->name ?? __('Non assigné') }}
 								@endif
 							</td>
 							<td>{{$star->validated_count. ' ' . __(($star->validated_count <= 1 ? __('Confirmation') : __('Confirmations')))}}</td>
@@ -51,7 +51,7 @@
 									<x-show-dropdown-item route="{{ route('stars.show', $star) }}"/>
 									<x-edit-dropdown-item route="{{ route('stars.edit', $star) }}"/>
 									<x-delete-dropdown-item
-										onclick="showDeleteModal('{{ route('stars.destroy', $star) }}')"/>
+											onclick="showDeleteModal('{{ route('stars.destroy', $star) }}')"/>
 								</div>
 							</td>
 						</tr>
