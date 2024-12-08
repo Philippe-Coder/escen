@@ -1,3 +1,4 @@
+@php use App\Models\Department; @endphp
 @extends('base', [
 	'title' => __('Liste des départements'),
 	'page_name' => __('Liste des départements'),
@@ -9,11 +10,13 @@
 
 @section('content')
 	<div class="card">
+		@can('create', Department::class)
 		<div class="card-header text-end">
 			<a href="{{ route('departments.create') }}" class="btn btn-primary">
 				{{ __('Ajouter un département') }}
 			</a>
 		</div>
+		@endcan
 		<div class="card-body">
 			<div class="dt-responsive">
 				<table id="data-table" class="table table-striped table-bordered nowrap">

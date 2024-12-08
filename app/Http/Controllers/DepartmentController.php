@@ -2,9 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\LogActionTypeEnum;
 use App\Http\Requests\DepartmentRequest;
-use App\Models\Department;
-use App\Models\User;
+use App\Models\{Department, Log, User};
+use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
@@ -35,6 +36,12 @@ class DepartmentController extends Controller
 	 */
 	public function store(DepartmentRequest $request): RedirectResponse
 	{
+		try {
+			$this->authorize('create', Department::class);
+		} catch (AuthorizationException) {
+			Log::create(LogActionTypeEnum::UNAUTHORIZED_ACTION, "Tentative non-autorisée de création d'un département");
+			abort(403);
+		}
 		/**
 		 * @var Department $department
 		 */
@@ -57,6 +64,12 @@ class DepartmentController extends Controller
 	 */
 	public function create(): View
 	{
+		try {
+			$this->authorize('create', Department::class);
+		} catch (AuthorizationException) {
+			Log::create(LogActionTypeEnum::UNAUTHORIZED_ACTION, "Tentative non-autorisée de création d'un département");
+			abort(403);
+		}
 		return view('departments.create')
 			->with('department', new Department()) // Crée une nouvelle instance de Département
 			->with('responsables', request()->user()->fromMyChurch()); // Récupère les responsables de l'église de l'utilisateur
@@ -71,6 +84,12 @@ class DepartmentController extends Controller
 	 */
 	public function update(DepartmentRequest $request, Department $department): RedirectResponse
 	{
+		try {
+			$this->authorize('edit', Department::class);
+		} catch (AuthorizationException) {
+			Log::create(LogActionTypeEnum::UNAUTHORIZED_ACTION, "Tentative non-autorisée de modification d'un département");
+			abort(403);
+		}
 		// Met à jour le département avec les nouvelles données
 		$department->update($request->all());
 		$department->fresh();
@@ -100,6 +119,12 @@ class DepartmentController extends Controller
 	 */
 	public function edit(Department $department): View
 	{
+		try {
+			$this->authorize('create', Department::class);
+		} catch (AuthorizationException) {
+			Log::create(LogActionTypeEnum::UNAUTHORIZED_ACTION, "Tentative non-autorisée de mise à jour d'un département");
+			abort(403);
+		}
 		return view('departments.edit')
 			->with('department', $department) // Passe le département à éditer
 			->with('responsables', request()->user()->fromMyChurch()); // Récupère tous les administrateurs
@@ -113,6 +138,12 @@ class DepartmentController extends Controller
 	 */
 	public function destroy(Department $department): RedirectResponse
 	{
+		try {
+			$this->authorize('destroy', Department::class);
+		} catch (AuthorizationException) {
+			Log::create(LogActionTypeEnum::UNAUTHORIZED_ACTION, "Tentative non-autorisée de suppression d'un département");
+			abort(403);
+		}
 		// Vérifie si le département a des étoiles associées
 		if ($department->stars->isNotEmpty()) {
 			return back()->with('warning', __(config('sentences.non-deletable-resource')));

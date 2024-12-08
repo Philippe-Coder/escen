@@ -19,10 +19,8 @@ enum TypeRoleEnum: string
 
 	case RESPO_DEP = 'Responsable de département';
 
-
 	public function getBellow(): array
 	{
-
 		$roles = [];
 
 		self::all()->each(function (self $role) use (&$roles) {

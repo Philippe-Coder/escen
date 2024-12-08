@@ -25,7 +25,7 @@ class ProgramPolicy
 
 	public function update(Admin $admin, Program $program): bool
 	{
-		return $admin->role->isAbove(TypeRoleEnum::ADMIN);
+		return $admin->role->isAbove(TypeRoleEnum::ADMIN) ;
 	}
 
 	public function delete(Admin $admin, Program $program): bool

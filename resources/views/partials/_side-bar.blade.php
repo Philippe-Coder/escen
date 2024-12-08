@@ -1,4 +1,4 @@
-@php use App\Enums\TypeRoleEnum; @endphp
+@php use App\Enums\TypeRoleEnum;use App\Models\{Church,Department,Program}; @endphp
 <nav class="pc-sidebar">
 	<div class="navbar-wrapper">
 		<div class="m-header mt-3">
@@ -48,7 +48,6 @@
 					<label>{{__("Tableau de bord")}}</label>
 				</li>
 
-
 				{{--	Dashboard	--}}
 				<li class="pc-item">
 					<a href="{{ route('dashboard') }}" class="pc-link">
@@ -91,7 +90,7 @@
 				</li>
 
 				{{-- Églises	--}}
-				@if($authenticatedUser->role === TypeRoleEnum::SUPER_ADMIN)
+				@can('create', Church::class)
 					<li class="pc-item pc-hasmenu">
 						<a href="#!" class="pc-link">
 							<span class="pc-micon">
@@ -120,7 +119,7 @@
 					</a>
 					<ul class="pc-submenu">
 						<li class="pc-item"><a class="pc-link" href="{{ route('programs.index') }}">{{ __('Lister') }}</a></li>
-						@can('create', App\Models\Program::class)
+						@can('create', Program::class)
 							<li class="pc-item"><a class="pc-link" href="{{ route('programs.create') }}">{{ __('Ajouter') }}</a></li>
 						@endcan
 					</ul>
@@ -155,10 +154,11 @@
 						<span class="pc-arrow"><i data-feather="chevron-right"></i></span>
 					</a>
 					<ul class="pc-submenu">
-						<li class="pc-item"><a class="pc-link"
-																	 href="{{ route('departments.index') }}">{{ __('Lister') }}</a></li>
-						<li class="pc-item"><a class="pc-link"
-																	 href="{{ route('departments.create') }}">{{ __('Ajouter') }}</a></li>
+						<li class="pc-item"><a class="pc-link" href="{{ route('departments.index') }}">{{ __('Lister') }}</a></li>
+						@can('create', Department::class)
+							<li class="pc-item"><a class="pc-link" href="{{ route('departments.create') }}">{{ __('Ajouter') }}</a>
+							</li>
+						@endcan
 					</ul>
 				</li>
 
@@ -240,7 +240,7 @@
                                 </svg>
                             </span>
 							<span class="pc-mtext">{{ __('Comptes') }}</span><span class="pc-arrow"><i
-										data-feather="chevron-right"></i></span></a>
+									data-feather="chevron-right"></i></span></a>
 						<ul class="pc-submenu">
 							<li class="pc-item">
 								<a class="pc-link" href="{{ route('users.unverified') }}">
@@ -274,7 +274,7 @@
                                 </svg>
                             </span>
 							<span class="pc-mtext">{{ __('Véhicules') }}</span><span class="pc-arrow"><i
-										data-feather="chevron-right"></i></span></a>
+									data-feather="chevron-right"></i></span></a>
 						<ul class="pc-submenu">
 							<li class="pc-item">
 								<a class="pc-link" href="{{ route('vehicles.unverified') }}">
@@ -309,7 +309,7 @@
                                 </svg>
                             </span>
 							<span class="pc-mtext">{{ __('Utilisateurs') }}</span><span class="pc-arrow"><i
-										data-feather="chevron-right"></i></span></a>
+									data-feather="chevron-right"></i></span></a>
 						<ul class="pc-submenu">
 							<li class="pc-item">
 								<a class="pc-link" href="{{ route('users.unverified') }}">
