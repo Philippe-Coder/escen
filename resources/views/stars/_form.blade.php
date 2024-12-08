@@ -54,11 +54,10 @@
 
 			<div class="form-group col-md-6">
 				<x-forms.label :content="__('Role de la STAR')" for="role" required="0" />
-					<!-- @dd($roles) -->
 				<select class="form-control" id="role" name="role" data-trigger>
 					@forelse($roles as $role)
 					<option value="{{ $role->value }}"
-						@selected(old('role', $star->role->value) === $role->value)>{{ $role->value }}</option>
+						@selected(old('role', $star->role?->value) === $role->value)>{{ $role->value }}</option>
 					@empty
 					<option value>{{ __("Aucun rôle n'a encore été sélectioné") }}</option>
 					@endforelse

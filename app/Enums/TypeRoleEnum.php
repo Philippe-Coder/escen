@@ -24,9 +24,8 @@ enum TypeRoleEnum: string
 		$roles = [];
 
 		self::all()->each(function (self $role) use (&$roles) {
-			if ($role->getOrder() <= $this->getOrder()) {
+			if ($this->getOrder() <= $role->getOrder())
 				$roles[] = $role;
-			}
 		});
 		return $roles;
 	}

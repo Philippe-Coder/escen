@@ -1,4 +1,4 @@
-@php use App\Enums\TypeRoleEnum; @endphp
+@php use App\Enums\TypeRoleEnum;use App\Models\Admin; @endphp
 @extends('base', [
 	'title' => __('Liste des Stars'),
 	'page_name' => __('Liste des Stars'),
@@ -10,11 +10,13 @@
 
 @section('content')
 	<div class="card">
-		<div class="card-header text-end">
-			<a href="{{ route('stars.create') }}" class="btn btn-primary">
-				{{ __('Ajouter une STAR(e)') }}
-			</a>
-		</div>
+		@can('create', Admin::class)
+			<div class="card-header text-end">
+				<a href="{{ route('stars.create') }}" class="btn btn-primary">
+					{{ __('Ajouter une STAR(e)') }}
+				</a>
+			</div>
+		@endcan
 		<div class="card-body">
 			<div class="dt-responsive">
 				<table id="data-table" class="table table-striped table-bordered nowrap">
@@ -49,9 +51,11 @@
 								</span>
 								<div class="dropdown-menu" aria-labelledby="btnGroupDrop1">
 									<x-show-dropdown-item route="{{ route('stars.show', $star) }}"/>
-									<x-edit-dropdown-item route="{{ route('stars.edit', $star) }}"/>
-									<x-delete-dropdown-item
+									@can('create', Admin::class)
+										<x-edit-dropdown-item route="{{ route('stars.edit', $star) }}"/>
+										<x-delete-dropdown-item
 											onclick="showDeleteModal('{{ route('stars.destroy', $star) }}')"/>
+									@endcan
 								</div>
 							</td>
 						</tr>

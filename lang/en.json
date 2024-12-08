@@ -399,7 +399,7 @@
 	"Détenteurs": "Holders",
 	"Ajouter un titre": "Add a title",
 	"Votre décision": "Your decision",
-	"Les titres de l'utilisateur": "Les titres de l'utilisateur",
+	"Les titres de l'utilisateur": "User titles",
 	"Aucune Famille d'Impact n'a encore été enregistrée": "No Impact Families have been registered yet",
 	"Aucun titre n'a encore été enregistré": "No titles have been recorded yet",
 	"Aucun titre de particulier n'est attribué à cet utilisateur": "No individual title is assigned to this user",
@@ -506,5 +506,7 @@
 	"Tentative de création d'un programme": "Attempt to create a program",
 	"Vous n'avez pas l'autorisation d'accéder à cette page.": "You do not have permission to access this page.",
 	"Tentative de suppression d'un programme": "Attempting to remove a program",
-	"Tentative de modification d'un programme": "Attempting to modify a program"
+	"Tentative de modification d'un programme": "Attempting to modify a program",
+	"Début": "From",
+	"Fin": "To"
 }

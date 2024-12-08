@@ -502,5 +502,7 @@
 	"Tentative de création d'un programme": "Tentative de création d'un programme",
 	"Vous n'avez pas l'autorisation d'accéder à cette page.": "Vous n'avez pas l'autorisation d'accéder à cette page.",
 	"Tentative de suppression d'un programme": "Tentative de suppression d'un programme",
-	"Tentative de modification d'un programme": "Tentative de modification d'un programme"
+	"Tentative de modification d'un programme": "Tentative de modification d'un programme",
+	"Début": "Début",
+	"Fin": "Au"
 }

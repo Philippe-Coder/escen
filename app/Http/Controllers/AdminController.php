@@ -2,10 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\LogActionTypeEnum;
 use App\Enums\TypeRoleEnum;
 use App\Http\Requests\AdminRequest;
 use App\Mail\AdminCreateMail;
-use App\Models\{Admin, Department, ImpactFamily, Title};
+use App\Models\{Admin, Department, ImpactFamily, Log, Title};
+use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\{Hash, Mail};
 use Illuminate\Support\Str;
@@ -103,11 +105,22 @@ class AdminController extends Controller
 	 */
 	public function edit(Admin $star): View
 	{
+		try {
+			$this->authorize('edit', $star);
+		} catch (AuthorizationException) {
+			Log::create(
+				LogActionTypeEnum::UNAUTHORIZED_ACTION,
+				'Tentative non-autorisée de modification du STAR(e)',
+				$star->getFullName()
+			);
+			abort(403);
+		}
 		return view('stars.edit')
 			->with('departments', Department::all())
 			->with('impactFamilies', ImpactFamily::all())
 			->with('titles', Title::all())
-			->with('star', $star);
+			->with('star', $star)
+			->with('roles', request()->user()->role->getBellow());
 	}
 
 	/**
@@ -133,6 +146,16 @@ class AdminController extends Controller
 	 */
 	public function destroy(Admin $star): RedirectResponse
 	{
+		try {
+			$this->authorize('destroy', $star);
+		} catch (AuthorizationException) {
+			Log::create(
+				LogActionTypeEnum::UNAUTHORIZED_ACTION,
+				'Tentative non-autorisée de suppression du STAR(e)',
+				$star->getFullName()
+			);
+		}
+
 		if ($star->validated->isNotEmpty() or $star->administeredDepartment) {
 			return back()->with('warning', __(config('sentences.non-deletable-resource')));
 		}

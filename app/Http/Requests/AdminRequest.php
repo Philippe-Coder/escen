@@ -2,7 +2,8 @@
 
 namespace App\Http\Requests;
 
-use App\Models\ImpactFamily;
+use App\Enums\{LogActionTypeEnum, TypeRoleEnum};
+use App\Models\{ImpactFamily, Log};
 use Illuminate\Foundation\Http\FormRequest;
 
 class AdminRequest extends FormRequest
@@ -10,7 +11,22 @@ class AdminRequest extends FormRequest
 
 	public function authorize(): bool
 	{
-		return true;
+		if (!$can = $this->user()->role->isAbove(TypeRoleEnum::SUPER_ADMIN)) {
+			if ($star = $this->route('star')) {
+				Log::create(
+					LogActionTypeEnum::UNAUTHORIZED_ACTION,
+					'Tentative non-autorisée de modification du STAR(e)',
+					$star->getFullName()
+				);
+			} else {
+				Log::create(
+					LogActionTypeEnum::UNAUTHORIZED_ACTION,
+					"Tentative non-autorisée d'enregistrement d'un STAR(e)"
+				);
+			}
+		}
+
+		return $can;
 	}
 
 	public function rules(): array

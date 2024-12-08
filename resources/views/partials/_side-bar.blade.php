@@ -1,4 +1,4 @@
-@php use App\Enums\TypeRoleEnum;use App\Models\{Church,Department,ImpactFamily,Program,Title}; @endphp
+@php use App\Models\{Admin,Church,Department,ImpactFamily,Program,Title}; @endphp
 <nav class="pc-sidebar">
 	<div class="navbar-wrapper">
 		<div class="m-header mt-3">
@@ -92,7 +92,7 @@
 				{{-- Églises	--}}
 				@can('create', Church::class)
 					<li class="pc-item pc-hasmenu">
-						<a href="#!" class="pc-link">
+						<a href="javascript:void(0)" class="pc-link">
 							<span class="pc-micon">
 								<i class="material-icons-two-tone"> home</i>
 							</span>
@@ -100,17 +100,15 @@
 							<span class="pc-arrow"><i data-feather="chevron-right"></i></span>
 						</a>
 						<ul class="pc-submenu">
-							<li class="pc-item"><a class="pc-link"
-																		 href="{{ route('churches.index') }}">{{ __('Lister') }}</a></li>
-							<li class="pc-item"><a class="pc-link"
-																		 href="{{ route('churches.create') }}">{{ __('Ajouter') }}</a></li>
+							<li class="pc-item"><a class="pc-link" href="{{ route('churches.index') }}">{{ __('Lister') }}</a></li>
+							<li class="pc-item"><a class="pc-link" href="{{ route('churches.create') }}">{{ __('Ajouter') }}</a></li>
 						</ul>
 					</li>
 				@endif
 
 				{{-- Programmes	--}}
 				<li class="pc-item pc-hasmenu">
-					<a href="#!" class="pc-link">
+					<a href="javascript:void(0)" class="pc-link">
                         <span class="pc-micon">
                             <i class="material-icons-two-tone"> calendar_today</i>
                         </span>
@@ -127,7 +125,7 @@
 
 				{{-- Activités	--}}
 				<li class="pc-item pc-hasmenu">
-					<a href="#!" class="pc-link">
+					<a href="javascript:void(0)" class="pc-link">
 						<span class="pc-micon">
 								<i class="ph-duotone ph-tree-structure"></i>
 						</span>
@@ -144,7 +142,7 @@
 
 				{{-- Départements --}}
 				<li class="pc-item pc-hasmenu">
-					<a href="#!" class="pc-link">
+					<a href="javascript:void(0)" class="pc-link">
 						<span class="pc-micon">
 							<svg class="pc-icon">
 								<use xlink:href="#custom-document"></use>
@@ -164,7 +162,7 @@
 
 				{{-- Familles d'impact --}}
 				<li class="pc-item pc-hasmenu">
-					<a href="#!" class="pc-link">
+					<a href="javascript:void(0)" class="pc-link">
 						<span class="pc-micon">
 							<svg class="pc-icon">
 								<use xlink:href="#custom-document"></use>
@@ -187,7 +185,7 @@
 
 				{{--	Stars	--}}
 				<li class="pc-item pc-hasmenu">
-					<a href="#!" class="pc-link">
+					<a href="javascript:void(0)" class="pc-link">
 						<span class="pc-micon">
 							<svg class="pc-icon">
 								<use xlink:href="#custom-document"></use>
@@ -198,7 +196,9 @@
 					</a>
 					<ul class="pc-submenu">
 						<li class="pc-item"><a class="pc-link" href="{{ route('stars.index') }}">{{ __('Lister') }}</a></li>
-						<li class="pc-item"><a class="pc-link" href="{{ route('stars.create') }}">{{ __('Ajouter') }}</a></li>
+						@can('create', Admin::class)
+							<li class="pc-item"><a class="pc-link" href="{{ route('stars.create') }}">{{ __('Ajouter') }}</a></li>
+						@endcan
 					</ul>
 				</li>
 
@@ -236,12 +236,12 @@
 					</li>
 
 					<li class="pc-item pc-hasmenu">
-						<a href="#!" class="pc-link">
-                            <span class="pc-micon">
-                                <svg class="pc-icon">
-                                    <use xlink:href="#custom-add-item"></use>
-                                </svg>
-                            </span>
+						<a href="javascript:void(0)" class="pc-link">
+							<span class="pc-micon">
+								<svg class="pc-icon">
+									<use xlink:href="#custom-add-item"></use>
+								</svg>
+							</span>
 							<span class="pc-mtext">{{ __('Comptes') }}</span><span class="pc-arrow"><i
 									data-feather="chevron-right"></i></span></a>
 						<ul class="pc-submenu">
@@ -270,12 +270,12 @@
 					</li>
 
 					<li class="pc-item pc-hasmenu">
-						<a href="#!" class="pc-link">
-                            <span class="pc-micon">
-                                <svg class="pc-icon">
-                                    <use xlink:href="#custom-add-item"></use>
-                                </svg>
-                            </span>
+						<a href="javascript:void(0)" class="pc-link">
+							<span class="pc-micon">
+								<svg class="pc-icon">
+									<use xlink:href="#custom-add-item"></use>
+								</svg>
+							</span>
 							<span class="pc-mtext">{{ __('Véhicules') }}</span><span class="pc-arrow"><i
 									data-feather="chevron-right"></i></span></a>
 						<ul class="pc-submenu">
@@ -305,7 +305,7 @@
 
 
 					<li class="pc-item pc-hasmenu">
-						<a href="#!" class="pc-link">
+						<a href="javascript:void(0)" class="pc-link">
                             <span class="pc-micon">
                                 <svg class="pc-icon">
                                     <use xlink:href="#custom-add-item"></use>
@@ -374,7 +374,7 @@
 	>
 </li>
 <li class="pc-item pc-hasmenu">
-	<a href="#!" class="pc-link"
+	<a href="javascript:void(0)" class="pc-link"
 	><span class="pc-micon">
 			<svg class="pc-icon">
 				<use xlink:href="#custom-mouse-circle"></use>
@@ -398,7 +398,7 @@
 	</svg>
 </li>
 <li class="pc-item pc-hasmenu">
-	<a href="#!" class="pc-link">
+	<a href="javascript:void(0)" class="pc-link">
 		<span class="pc-micon">
 			<svg class="pc-icon">
 				<use xlink:href="#custom-element-plus"></use>
@@ -419,7 +419,7 @@
 	</ul>
 </li>
 <li class="pc-item pc-hasmenu">
-	<a href="#!" class="pc-link">
+	<a href="javascript:void(0)" class="pc-link">
 		<span class="pc-micon">
 			<svg class="pc-icon">
 				<use xlink:href="#custom-cpu-charge"></use>
@@ -456,7 +456,7 @@
 	</ul>
 </li>
 <li class="pc-item pc-hasmenu">
-	<a href="#!" class="pc-link">
+	<a href="javascript:void(0)" class="pc-link">
 		<span class="pc-micon">
 			<svg class="pc-icon">
 				<use xlink:href="#custom-text-block"></use>
@@ -482,7 +482,7 @@
 	</ul>
 </li>
 <li class="pc-item pc-hasmenu">
-	<a href="#!" class="pc-link">
+	<a href="javascript:void(0)" class="pc-link">
 		<span class="pc-micon">
 			<svg class="pc-icon">
 				<use xlink:href="#custom-row-vertical"></use>
@@ -499,7 +499,7 @@
 	</ul>
 </li>
 <li class="pc-item pc-hasmenu">
-	<a href="#!" class="pc-link">
+	<a href="javascript:void(0)" class="pc-link">
 		<span class="pc-micon">
 			<svg class="pc-icon">
 				<use xlink:href="#custom-document-upload"></use>
@@ -540,7 +540,7 @@
 	</svg>
 </li>
 <li class="pc-item pc-hasmenu">
-	<a href="#!" class="pc-link">
+	<a href="javascript:void(0)" class="pc-link">
 		<span class="pc-micon">
 			<svg class="pc-icon">
 				<use xlink:href="#custom-text-align-justify-center"></use>
@@ -557,7 +557,7 @@
 	</ul>
 </li>
 <li class="pc-item pc-hasmenu">
-	<a href="#!" class="pc-link">
+	<a href="javascript:void(0)" class="pc-link">
 		<span class="pc-micon">
 			<svg class="pc-icon">
 				<use xlink:href="#custom-keyboard"></use>
@@ -582,7 +582,7 @@
 	</ul>
 </li>
 <li class="pc-item pc-hasmenu">
-	<a href="#!" class="pc-link">
+	<a href="javascript:void(0)" class="pc-link">
 		<span class="pc-micon">
 			<svg class="pc-icon">
 				<use xlink:href="#custom-graph"></use>
@@ -599,7 +599,7 @@
 	</ul>
 </li>
 <li class="pc-item pc-hasmenu">
-	<a href="#!" class="pc-link">
+	<a href="javascript:void(0)" class="pc-link">
 		<span class="pc-micon">
 			<svg class="pc-icon">
 				<use xlink:href="#custom-add-item"></use>
@@ -610,7 +610,7 @@
 	<ul class="pc-submenu">
 		<li class="pc-item"><a class="pc-link" href="../table/dt_ext_autofill.html">Autofill</a></li>
 		<li class="pc-item pc-hasmenu">
-			<a href="#!" class="pc-link"
+			<a href="javascript:void(0)" class="pc-link"
 			>Button<span class="pc-arrow"><i data-feather="chevron-right"></i></span
 				></a>
 			<ul class="pc-submenu">
@@ -636,7 +636,7 @@
 	</svg>
 </li>
 <li class="pc-item pc-hasmenu">
-	<a href="#!" class="pc-link">
+	<a href="javascript:void(0)" class="pc-link">
 		<span class="pc-micon">
 			<svg class="pc-icon">
 				<use xlink:href="#custom-graph"></use>
@@ -649,7 +649,7 @@
 	</ul>
 </li>
 <li class="pc-item pc-hasmenu">
-	<a href="#!" class="pc-link">
+	<a href="javascript:void(0)" class="pc-link">
 		<span class="pc-micon">
 			<svg class="pc-icon">
 				<use xlink:href="#custom-shapes"></use>
@@ -699,7 +699,7 @@
 	>
 </li>
 <li class="pc-item pc-hasmenu">
-	<a href="#!" class="pc-link">
+	<a href="javascript:void(0)" class="pc-link">
 		<span class="pc-micon">
 			<svg class="pc-icon">
 				<use xlink:href="#custom-shopping-bag"></use>
@@ -737,7 +737,7 @@
 	>
 </li>
 <li class="pc-item pc-hasmenu">
-	<a href="#!" class="pc-link">
+	<a href="javascript:void(0)" class="pc-link">
 		<span class="pc-micon">
 			<svg class="pc-icon">
 				<use xlink:href="#custom-user-square"></use>
@@ -758,7 +758,7 @@
 	</svg>
 </li>
 <li class="pc-item pc-hasmenu">
-	<a href="#!" class="pc-link">
+	<a href="javascript:void(0)" class="pc-link">
 		<span class="pc-micon">
 			<svg class="pc-icon">
 				<use xlink:href="#custom-shield"></use>
@@ -769,7 +769,7 @@
 		></a>
 	<ul class="pc-submenu">
 		<li class="pc-item pc-hasmenu">
-			<a href="#!" class="pc-link"
+			<a href="javascript:void(0)" class="pc-link"
 			>Authentication 1<span class="pc-arrow"><i data-feather="chevron-right"></i></span
 				></a>
 			<ul class="pc-submenu">
@@ -787,7 +787,7 @@
 			</ul>
 		</li>
 		<li class="pc-item pc-hasmenu">
-			<a href="#!" class="pc-link"
+			<a href="javascript:void(0)" class="pc-link"
 			>Authentication 2<span class="pc-arrow"><i data-feather="chevron-right"></i></span
 				></a>
 			<ul class="pc-submenu">
@@ -810,7 +810,7 @@
 	</ul>
 </li>
 <li class="pc-item pc-hasmenu">
-	<a href="#!" class="pc-link">
+	<a href="javascript:void(0)" class="pc-link">
 		<span class="pc-micon">
 			<svg class="pc-icon">
 				<use xlink:href="#custom-flag"></use>
@@ -822,7 +822,7 @@
 		<li class="pc-item"><a class="pc-link" target="_blank" href="../pages/error-404.html">Error 404</a></li>
 		<li class="pc-item"><a class="pc-link" target="_blank" href="../pages/error-500.html">Error 500</a></li>
 		<li class="pc-item pc-hasmenu">
-			<a href="#!" class="pc-link"
+			<a href="javascript:void(0)" class="pc-link"
 			>Under construction<span class="pc-arrow"><i data-feather="chevron-right"></i></span
 				></a>
 			<ul class="pc-submenu">
@@ -833,7 +833,7 @@
 			</ul>
 		</li>
 		<li class="pc-item pc-hasmenu">
-			<a href="#!" class="pc-link"
+			<a href="javascript:void(0)" class="pc-link"
 			>Coming soon<span class="pc-arrow"><i data-feather="chevron-right"></i></span
 				></a>
 			<ul class="pc-submenu">
@@ -856,7 +856,7 @@
 	</a>
 </li>
 <li class="pc-item pc-hasmenu">
-	<a href="#!" class="pc-link">
+	<a href="javascript:void(0)" class="pc-link">
 		<span class="pc-micon">
 			<svg class="pc-icon">
 				<use xlink:href="#custom-dollar-square"></use>
@@ -886,7 +886,7 @@
 	</svg>
 </li>
 <li class="pc-item pc-hasmenu">
-	<a href="#!" class="pc-link"
+	<a href="javascript:void(0)" class="pc-link"
 	><span class="pc-micon">
 			<svg class="pc-icon">
 				<use xlink:href="#custom-level"></use>
@@ -894,39 +894,39 @@
 		><span class="pc-mtext">Menu levels</span><span class="pc-arrow"><i data-feather="chevron-right"></i></span
 		></a>
 	<ul class="pc-submenu">
-		<li class="pc-item"><a class="pc-link" href="#!">Level 2.1</a></li>
+		<li class="pc-item"><a class="pc-link" href="javascript:void(0)">Level 2.1</a></li>
 		<li class="pc-item pc-hasmenu">
-			<a href="#!" class="pc-link"
+			<a href="javascript:void(0)" class="pc-link"
 			>Level 2.2<span class="pc-arrow"><i data-feather="chevron-right"></i></span
 				></a>
 			<ul class="pc-submenu">
-				<li class="pc-item"><a class="pc-link" href="#!">Level 3.1</a></li>
-				<li class="pc-item"><a class="pc-link" href="#!">Level 3.2</a></li>
+				<li class="pc-item"><a class="pc-link" href="javascript:void(0)">Level 3.1</a></li>
+				<li class="pc-item"><a class="pc-link" href="javascript:void(0)">Level 3.2</a></li>
 				<li class="pc-item pc-hasmenu">
-					<a href="#!" class="pc-link"
+					<a href="javascript:void(0)" class="pc-link"
 					>Level 3.3<span class="pc-arrow"><i data-feather="chevron-right"></i></span
 						></a>
 					<ul class="pc-submenu">
-						<li class="pc-item"><a class="pc-link" href="#!">Level 4.1</a></li>
-						<li class="pc-item"><a class="pc-link" href="#!">Level 4.2</a></li>
+						<li class="pc-item"><a class="pc-link" href="javascript:void(0)">Level 4.1</a></li>
+						<li class="pc-item"><a class="pc-link" href="javascript:void(0)">Level 4.2</a></li>
 					</ul>
 				</li>
 			</ul>
 		</li>
 		<li class="pc-item pc-hasmenu">
-			<a href="#!" class="pc-link"
+			<a href="javascript:void(0)" class="pc-link"
 			>Level 2.3<span class="pc-arrow"><i data-feather="chevron-right"></i></span
 				></a>
 			<ul class="pc-submenu">
-				<li class="pc-item"><a class="pc-link" href="#!">Level 3.1</a></li>
-				<li class="pc-item"><a class="pc-link" href="#!">Level 3.2</a></li>
+				<li class="pc-item"><a class="pc-link" href="javascript:void(0)">Level 3.1</a></li>
+				<li class="pc-item"><a class="pc-link" href="javascript:void(0)">Level 3.2</a></li>
 				<li class="pc-item pc-hasmenu">
-					<a href="#!" class="pc-link"
+					<a href="javascript:void(0)" class="pc-link"
 					>Level 3.3<span class="pc-arrow"><i data-feather="chevron-right"></i></span
 						></a>
 					<ul class="pc-submenu">
-						<li class="pc-item"><a class="pc-link" href="#!">Level 4.1</a></li>
-						<li class="pc-item"><a class="pc-link" href="#!">Level 4.2</a></li>
+						<li class="pc-item"><a class="pc-link" href="javascript:void(0)">Level 4.1</a></li>
+						<li class="pc-item"><a class="pc-link" href="javascript:void(0)">Level 4.2</a></li>
 					</ul>
 				</li>
 			</ul>
