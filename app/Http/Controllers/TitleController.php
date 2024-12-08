@@ -2,8 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\LogActionTypeEnum;
 use App\Http\Requests\TitleRequest;
+use App\Models\Department;
+use App\Models\Log;
 use App\Models\Title;
+use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Http\{RedirectResponse};
 use Illuminate\View\View;
 
@@ -19,6 +23,12 @@ class TitleController extends Controller
 	 */
 	public function index(): View
 	{
+		try {
+			$this->authorize('viewAny', Title::class);
+		} catch (AuthorizationException) {
+			Log::create(LogActionTypeEnum::UNAUTHORIZED_ACTION, "Tentative non-autorisée de consultation de la liste des titres");
+			abort(403);
+		}
 		return view('titles.index')->with(
 			'titles',
 			Title::query()
@@ -53,6 +63,16 @@ class TitleController extends Controller
 	 */
 	public function show(Title $title): View
 	{
+		try {
+			$this->authorize('view', $title);
+		} catch (AuthorizationException) {
+			Log::create(
+				LogActionTypeEnum::UNAUTHORIZED_ACTION,
+				"Tentative non-autorisée de consultation d'un titre",
+				$title->getAttribute('name')
+			);
+			abort(403);
+		}
 		// Charger les détenteurs du titre ainsi que leur église associée
 		return view('titles.show')->with('title', $title->load('holders.church'));
 	}
@@ -79,6 +99,16 @@ class TitleController extends Controller
 	 */
 	public function destroy(Title $title): RedirectResponse
 	{
+		try {
+			$this->authorize('view', $title);
+		} catch (AuthorizationException) {
+			Log::create(
+				LogActionTypeEnum::UNAUTHORIZED_ACTION,
+				"Tentative non-autorisée de suppression du titre",
+				$title->getAttribute('name')
+			);
+			abort(403);
+		}
 		// Vérifier si le titre a des détenteurs et empêcher la suppression s'il en a
 		if ($title->holders()->exists()) {
 			return back()->with('warning', getSentence('non-deletable-resource', request()->user()->locale));

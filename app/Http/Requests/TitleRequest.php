@@ -2,6 +2,9 @@
 
 namespace App\Http\Requests;
 
+use App\Enums\LogActionTypeEnum;
+use App\Enums\TypeRoleEnum;
+use App\Models\Log;
 use Illuminate\Foundation\Http\FormRequest;
 
 class TitleRequest extends FormRequest
@@ -9,7 +12,10 @@ class TitleRequest extends FormRequest
 
 	public function authorize(): bool
 	{
-		return true;
+		if (!$can = $this->user()->role->isAbove(TypeRoleEnum::SUPER_ADMIN)) {
+			Log::create(LogActionTypeEnum::UNAUTHORIZED_ACTION, "Tentative non-autorisée de création d'un titre");
+		}
+		return $can;
 	}
 
 	public function rules(): array

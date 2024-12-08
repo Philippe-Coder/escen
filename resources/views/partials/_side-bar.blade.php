@@ -1,4 +1,4 @@
-@php use App\Enums\TypeRoleEnum;use App\Models\{Church,Department,ImpactFamily,Program}; @endphp
+@php use App\Enums\TypeRoleEnum;use App\Models\{Church,Department,ImpactFamily,Program,Title}; @endphp
 <nav class="pc-sidebar">
 	<div class="navbar-wrapper">
 		<div class="m-header mt-3">
@@ -179,7 +179,7 @@
 						</li>
 						@can('create', ImpactFamily::class)
 							<li class="pc-item">
-								<a class="pc-link href="{{ route('impact-families.create') }}">{{ __('Ajouter') }}</a>
+								<a class="pc-link" href="{{ route('impact-families.create') }}">{{ __('Ajouter') }}</a>
 							</li>
 						@endcan
 					</ul>
@@ -204,21 +204,22 @@
 
 
 				{{--	Titres	--}}
-				<li class="pc-item pc-hasmenu">
-					<a href="#!" class="pc-link">
+				@can('create', Title::class)
+					<li class="pc-item pc-hasmenu">
+						<a href="javascript:void(0)" class="pc-link">
 						<span class="pc-micon">
 							<svg class="pc-icon">
 									<use xlink:href="#custom-document"></use>
 							</svg>
 						</span>
-						<span class="pc-mtext">{{ __('Titres') }}</span>
-						<span class="pc-arrow"><i data-feather="chevron-right"></i></span>
-					</a>
-					<ul class="pc-submenu">
-						<li class="pc-item"><a class="pc-link" href="{{ route('titles.index') }}">{{ __('Lister') }}</a></li>
-						{{--						<li class="pc-item"><a class="pc-link" href="{{ route('titles.create') }}">{{ __('Ajouter') }}</a></li>--}}
-					</ul>
-				</li>
+							<span class="pc-mtext">{{ __('Titres') }}</span>
+							<span class="pc-arrow"><i data-feather="chevron-right"></i></span>
+						</a>
+						<ul class="pc-submenu">
+							<li class="pc-item"><a class="pc-link" href="{{ route('titles.index') }}">{{ __('Lister') }}</a></li>
+						</ul>
+					</li>
+				@endcan
 
 				<li class="pc-item">
 					<a href="{{ route('logs.index') }}" class="pc-link">
