@@ -62,9 +62,10 @@
   <div class="card">
     <div class="card-body">
       <div class="dt-responsive">
-        <table id="data-table" class="table table-striped table-bordered nowrap">
+        <table id="data-table" class="table table-striped table-bordered table-hover dt-responsive nowrap">
           <thead>
             <tr>
+							<th hidden=""></th>
               <th>{{ __('Date') }}</th>
               <th>{{ __('Utilisateur') }}</th>
               <th>{{ __('Action') }}</th>
@@ -74,6 +75,7 @@
           <tbody>
             @foreach ($logs as $key => $log)
               <tr class="bg-{{ $log->action->color() }}">
+							<td hidden="">{{ ++$key }}</td>
                 <td class="text-wrap">{{ formatDatetimeBasedOnLocale($log->date) }}</td>
                 <td class="text-wrap">{{ $log->admin->getFullName() }}</td>
                 <td>{{ $log->action->translated() }} </td>
@@ -84,6 +86,7 @@
           </tbody>
           <tfoot>
             <tr>
+							<th hidden=""></th>
               <th>{{ __('Date') }}</th>
               <th>{{ __('Utilisateur') }}</th>
               <th>{{ __('Action') }}</th>
@@ -102,4 +105,5 @@
 
 @section('style')
   <link rel="stylesheet" href="{{ asset('assets/css/plugins/dataTables.bootstrap5.min.css') }}">
+  <link rel="stylesheet" href="{{ asset('assets/css/plugins/responsive.bootstrap5.min.css') }}">
 @endsection

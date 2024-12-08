@@ -91,8 +91,6 @@
 				</select>
 				<x-forms.error key="impact_family_id" />
 			</div>
-
-
 		</div>
 		<div class="card-footer text-end">
 			<button class="btn btn-primary">
