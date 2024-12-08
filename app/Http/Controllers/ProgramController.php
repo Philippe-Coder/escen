@@ -2,10 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\LogActionTypeEnum;
 use App\Enums\ProgramTypeEnum;
 use App\Http\Requests\ProgramRequest;
-use App\Models\{Church, Program};
+use App\Models\{Church, Log, Program};
 use App\Traits\File\FileManagementTrait;
+use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
@@ -50,6 +52,12 @@ class ProgramController extends Controller
 	 */
 	public function create(): View
 	{
+		try {
+			$this->authorize('create', Program::class);
+		} catch (AuthorizationException) {
+			Log::create(LogActionTypeEnum::OTHERS, "Tentative de création d'un programme");
+			abort(403);
+		}
 		return view('programs.create')
 			->with('program', new Program())
 			->with('defaultChurch', Church::query()->firstWhere('slug', request()->query('church'))?->getAttribute('id'))
@@ -90,6 +98,12 @@ class ProgramController extends Controller
 	 */
 	public function edit(Program $program): View
 	{
+		try {
+			$this->authorize('update', $program);
+		} catch (AuthorizationException) {
+			Log::create(LogActionTypeEnum::OTHERS, "Tentative de modification d'un programme");
+			abort(403);
+		}
 		return view('programs.edit')->with('program', $program)
 			->with('oldData', Program::query()->select('name', 'theme')->get())
 			->with('churches', Church::all())
@@ -105,6 +119,12 @@ class ProgramController extends Controller
 	 */
 	public function update(ProgramRequest $request, Program $program): RedirectResponse
 	{
+		try {
+			$this->authorize('update', $program);
+		} catch (AuthorizationException) {
+			Log::create(LogActionTypeEnum::OTHERS, "Tentative de modification d'un programme");
+			abort(403);
+		}
 		$program->update($request->all());
 		return to_route('programs.index')->with('success', __('Programme mis à jour avec succès'));
 	}
@@ -117,6 +137,12 @@ class ProgramController extends Controller
 	 */
 	public function destroy(Program $program): RedirectResponse
 	{
+		try {
+			$this->authorize('delete', $program);
+		} catch (AuthorizationException) {
+			Log::create(LogActionTypeEnum::OTHERS, "Tentative de suppression d'un programme");
+			abort(403);
+		}
 		// Vérifier si le programme a des activités associées
 		if ($program->activities->isNotEmpty()) {
 			return back()->with('warning', __(config('sentences.non-deletable-resource')));

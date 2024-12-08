@@ -43,4 +43,9 @@ enum TypeRoleEnum: string
 			TypeRoleEnum::COPILOTES => 5,
 		};
 	}
+
+	public function isAbove(self $role, bool $orEqual = true): bool
+	{
+		return $orEqual ? $this->getOrder() <= $role->getOrder() : $this->getOrder() < $role->getOrder();
+	}
 }

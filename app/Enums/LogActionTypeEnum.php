@@ -14,14 +14,16 @@ enum LogActionTypeEnum: string
 
 	case DELETE = 'Suppression';
 
+	case UNAUTHORIZED_ACTION = 'Action non autorisée';
+
 	case OTHERS = 'Autre';
 
 	public function color(): string
 	{
-		return match($this) {
+		return match ($this) {
 			LogActionTypeEnum::CREATE => 'success',
 			LogActionTypeEnum::UPDATE => 'warning',
-			LogActionTypeEnum::DELETE => 'danger',
+			LogActionTypeEnum::DELETE, LogActionTypeEnum::UNAUTHORIZED_ACTION => 'danger',
 			LogActionTypeEnum::OTHERS => 'info',
 		};
 	}

@@ -20,6 +20,7 @@ use Illuminate\Support\Facades\Mail;
  * @property Church $church
  * @property Church $administratorOf
  * @property LocaleEnum $locale
+ * @property TypeRoleEnum $role
  */
 class Admin extends Authenticatable implements CanResetPassword
 {

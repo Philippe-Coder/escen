@@ -119,10 +119,10 @@
 						<span class="pc-arrow"><i data-feather="chevron-right"></i></span>
 					</a>
 					<ul class="pc-submenu">
-						<li class="pc-item"><a class="pc-link"
-																	 href="{{ route('programs.index') }}">{{ __('Lister') }}</a></li>
-						<li class="pc-item"><a class="pc-link"
-																	 href="{{ route('programs.create') }}">{{ __('Ajouter') }}</a></li>
+						<li class="pc-item"><a class="pc-link" href="{{ route('programs.index') }}">{{ __('Lister') }}</a></li>
+						@can('create', App\Models\Program::class)
+							<li class="pc-item"><a class="pc-link" href="{{ route('programs.create') }}">{{ __('Ajouter') }}</a></li>
+						@endcan
 					</ul>
 				</li>
 

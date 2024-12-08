@@ -120,7 +120,7 @@
 									<div class="flex-grow-1 ms-3">
 										<div class="row g-1">
 											<div class="col-6">
-												<h6 class="mb-0">{{ $vehicle->user->getFullName() }}</h6>
+												<h6 class="mb-0">{{ $vehicle->user?->getFullName() }}</h6>
 												<a href="" class="text-black">{{ formatDateBasedOnLocale($vehicle->created_at) }}</a>
 											</div>
 											<div class="col-6 text-end">
@@ -163,7 +163,7 @@
 									<div class="flex-grow-1 ms-3">
 										<div class="row g-1">
 											<div class="col-6">
-												<h6 class="mb-0">{{ $vehicle->user->getFullName() }}</h6>
+												<h6 class="mb-0">{{ $vehicle->user?->getFullName() }}</h6>
 												<a href="" class="text-black">{{ formatDateBasedOnLocale($vehicle->created_at) }}</a>
 											</div>
 											<div class="col-6 text-end">

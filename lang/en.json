@@ -502,5 +502,9 @@
 	"Acronyme": "Acronym",
 	"Rôle de la STAR(e)": "Role of the STAR(e)",
 	"Nouveau compte d'utilisateur à valider": "New user account to validate",
-	"Nouveau véhicule à valider": "New vehicle to validate"
+	"Nouveau véhicule à valider": "New vehicle to validate",
+	"Tentative de création d'un programme": "Attempt to create a program",
+	"Vous n'avez pas l'autorisation d'accéder à cette page.": "You do not have permission to access this page.",
+	"Tentative de suppression d'un programme": "Attempting to remove a program",
+	"Tentative de modification d'un programme": "Attempting to modify a program"
 }

@@ -9,11 +9,13 @@
 
 @section('content')
   <div class="card">
+		@can('create', App\Models\Program::class)
     <div class="card-header text-end">
       <a href="{{ route('programs.create') }}" class="btn btn-primary">
         {{ __('Ajouter un programme') }}
       </a>
     </div>
+		@endcan
     <div class="card-body">
       <div class="dt-responsive">
         <table id="data-table" class="table table-striped table-bordered nowrap">
