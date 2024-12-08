@@ -195,11 +195,13 @@ class UserApiController extends Controller
 			return __500($exception->getMessage());
 		}
 
-		NewAccountToValidateNotificationJob::dispatch(
+		/*
+		  Retrait à cause du nouveau mode de chargement des notifications
+		  NewAccountToValidateNotificationJob::dispatch(
 			$user->getFullName(),
 			$user->getAttribute('slug'),
 			$request->integer('churchId')
-		);
+		);*/
 		return new UserResource($user->load('department', 'church', 'impactFamily', 'papers.images', 'images'));
 	}
 

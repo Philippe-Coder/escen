@@ -6,7 +6,6 @@ use App\Enums\{PaperEnum, TypeVehicleEnum, VehicleValidationStatutEnum};
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\VehicleStoreApiRequest;
 use App\Http\Resources\VehicleResource;
-use App\Jobs\NewVehicleToValidateNotificationJob;
 use App\Models\{Image, InsuranceCompany, Paper, Vehicle};
 use App\Traits\File\FileManagementTrait;
 use Carbon\Carbon;
@@ -117,11 +116,13 @@ class VehicleApiController extends Controller
 			return $processResult;
 		}
 
-		NewVehicleToValidateNotificationJob::dispatch(
-			$user->getFullName(),
-			$vehicle->getAttribute('slug'),
-			$user->church_id
-		);
+		/*
+		 Retrait à cause du nouveau mode de chargement des notifications
+	   NewVehicleToValidateNotificationJob::dispatch(
+		 $user->getFullName(),
+		 $vehicle->getAttribute('slug'),
+		 $user->church_id
+	 );*/
 
 		// Retourne une ressource VehicleResource contenant le véhicule avec ses images chargées
 		return new VehicleResource($vehicle->load('image', 'papers.images'));
