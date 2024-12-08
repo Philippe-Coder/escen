@@ -3,8 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\ImpactFamilyRequest;
-use App\Models\{Admin, ImpactFamily, Location, Log};
+use App\Models\{Admin, Department, ImpactFamily, Location, Log};
 use App\Enums\LogActionTypeEnum;
+use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
@@ -32,6 +33,12 @@ class ImpactFamilyController extends Controller
 	 */
 	public function store(ImpactFamilyRequest $request): RedirectResponse
 	{
+//		try {
+//			$this->authorize('create', Department::class);
+//		} catch (AuthorizationException) {
+//			Log::create(LogActionTypeEnum::UNAUTHORIZED_ACTION, "Tentative non-autorisée de mise à jour d'un département");
+//			abort(403);
+//		}
 		$locationId = $request->input('location') ?
 			Location::firstOrCreate($request->input('location'), $request->input('coordinates', '0,0'))->getAttribute('id')
 			: Location::emptyLocation()->getAttribute('id');
@@ -56,6 +63,12 @@ class ImpactFamilyController extends Controller
 	 */
 	public function create(): View
 	{
+		try {
+			$this->authorize('create', ImpactFamily::class);
+		} catch (AuthorizationException) {
+			Log::create(LogActionTypeEnum::UNAUTHORIZED_ACTION, "Tentative non-autorisée de création d'une famille d'impact");
+			abort(403);
+		}
 		return view('impact-families.create')
 			->with('impactFamily', new ImpactFamily())
 			->with(
@@ -88,6 +101,13 @@ class ImpactFamilyController extends Controller
 	 */
 	public function edit(ImpactFamily $impactFamily): View
 	{
+
+		try {
+			$this->authorize('create', ImpactFamily::class);
+		} catch (AuthorizationException) {
+			Log::create(LogActionTypeEnum::UNAUTHORIZED_ACTION, "Tentative non-autorisée de mise à jour d'une famille d'impact");
+			abort(403);
+		}
 		return view('impact-families.edit')
 			->with(
 				'leaders',
@@ -134,12 +154,18 @@ class ImpactFamilyController extends Controller
 	 */
 	public function destroy(ImpactFamily $impactFamily): RedirectResponse
 	{
+		try {
+			$this->authorize('create', ImpactFamily::class);
+		} catch (AuthorizationException) {
+			Log::create(LogActionTypeEnum::UNAUTHORIZED_ACTION, "Tentative non-autorisée de suppression d'une famille d'impact");
+			abort(403);
+		}
 		// Vérifie si des utilisateurs ou administrateurs sont associés à la famille d'impact
 		if ($impactFamily->userMembers->isNotEmpty() || $impactFamily->adminMembers->isNotEmpty()) {
 			return back()->with('error', __('non-deletable-resource'));
 		}
 
-		Log::create(LogActionTypeEnum::DELETE, "Supression de la famille d'impact", $impactFamily->getAttribute('name'));
+		Log::create(LogActionTypeEnum::DELETE, "Suppression de la famille d'impact", $impactFamily->getAttribute('name'));
 
 		$impactFamily->delete(); // Supprime la famille d'impact
 		return to_route('impact-families.index')->with('success', __('Impact Family deleted successfully'));

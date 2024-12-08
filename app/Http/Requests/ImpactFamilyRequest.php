@@ -2,6 +2,9 @@
 
 namespace App\Http\Requests;
 
+use App\Enums\LogActionTypeEnum;
+use App\Enums\TypeRoleEnum;
+use App\Models\Log;
 use Illuminate\Foundation\Http\FormRequest;
 
 class ImpactFamilyRequest extends FormRequest
@@ -9,7 +12,10 @@ class ImpactFamilyRequest extends FormRequest
 
 	public function authorize(): bool
 	{
-		return true;
+		if (!$can = $this->user()->role->isAbove(TypeRoleEnum::ADMIN)) {
+			Log::create(LogActionTypeEnum::UNAUTHORIZED_ACTION, "Tentative non-autorisée de mise à jour d'une famille d'impact");
+		}
+		return $can;
 	}
 
 	public function rules(): array
@@ -21,7 +27,7 @@ class ImpactFamilyRequest extends FormRequest
 			'host_name' => ['nullable', 'string', 'max:255'],
 			'host_phone' => ['nullable', 'string', 'max:255'],
 			'host_email' => ['nullable', 'email', 'max:255'],
-			'coordonates' => ['required_with:location']
+			'coordinates' => ['required_with:location']
 		];
 	}
 
@@ -34,7 +40,7 @@ class ImpactFamilyRequest extends FormRequest
 			'host_name' => __("Le nom de l'hôte de la famille d'impact"),
 			'host_phone' => __("Le numéro de téléphone de l'hôte de la famille d'impact"),
 			'host_email' => __("L'adresse mail de l'hôte de la famille d'impact"),
-			'coordonates' => __("Les coordonnées du lieu de rencontre de la famille d'impact")
+			'coordinates' => __("Les coordonnées du lieu de rencontre de la famille d'impact")
 		];
 	}
 }

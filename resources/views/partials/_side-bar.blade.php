@@ -1,4 +1,4 @@
-@php use App\Enums\TypeRoleEnum;use App\Models\{Church,Department,Program}; @endphp
+@php use App\Enums\TypeRoleEnum;use App\Models\{Church,Department,ImpactFamily,Program}; @endphp
 <nav class="pc-sidebar">
 	<div class="navbar-wrapper">
 		<div class="m-header mt-3">
@@ -174,29 +174,31 @@
 						<span class="pc-arrow"><i data-feather="chevron-right"></i></span>
 					</a>
 					<ul class="pc-submenu">
-						<li class="pc-item"><a class="pc-link"
-																	 href="{{ route('impact-families.index') }}">{{ __('Lister') }}</a></li>
-						<li class="pc-item"><a class="pc-link"
-																	 href="{{ route('impact-families.create') }}">{{ __('Ajouter') }}</a></li>
+						<li class="pc-item">
+							<a class="pc-link" href="{{ route('impact-families.index') }}">{{ __('Lister') }}</a>
+						</li>
+						@can('create', ImpactFamily::class)
+							<li class="pc-item">
+								<a class="pc-link href="{{ route('impact-families.create') }}">{{ __('Ajouter') }}</a>
+							</li>
+						@endcan
 					</ul>
 				</li>
 
 				{{--	Stars	--}}
 				<li class="pc-item pc-hasmenu">
 					<a href="#!" class="pc-link">
-                        <span class="pc-micon">
-                            <svg class="pc-icon">
-                                <use xlink:href="#custom-document"></use>
-                            </svg>
-                        </span>
+						<span class="pc-micon">
+							<svg class="pc-icon">
+								<use xlink:href="#custom-document"></use>
+							</svg>
+						</span>
 						<span class="pc-mtext">{{ __('Stars') }}</span>
 						<span class="pc-arrow"><i data-feather="chevron-right"></i></span>
 					</a>
 					<ul class="pc-submenu">
-						<li class="pc-item"><a class="pc-link"
-																	 href="{{ route('stars.index') }}">{{ __('Lister') }}</a></li>
-						<li class="pc-item"><a class="pc-link"
-																	 href="{{ route('stars.create') }}">{{ __('Ajouter') }}</a></li>
+						<li class="pc-item"><a class="pc-link" href="{{ route('stars.index') }}">{{ __('Lister') }}</a></li>
+						<li class="pc-item"><a class="pc-link" href="{{ route('stars.create') }}">{{ __('Ajouter') }}</a></li>
 					</ul>
 				</li>
 

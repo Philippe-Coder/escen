@@ -9,11 +9,13 @@
 
 @section('content')
 	<div class="card">
-		<div class="card-header text-end">
-			<a href="{{ route('impact-families.create') }}" class="btn btn-primary">
-				{{ __("Ajouter une Famille d'Impact") }}
-			</a>
-		</div>
+		@can('create', Department::class)
+			<div class="card-header text-end">
+				<a href="{{ route('impact-families.create') }}" class="btn btn-primary">
+					{{ __("Ajouter une Famille d'Impact") }}
+				</a>
+			</div>
+		@endcan
 		<div class="card-body">
 			<div class="dt-responsive">
 				<table id="data-table" class="table table-striped table-bordered nowrap">
