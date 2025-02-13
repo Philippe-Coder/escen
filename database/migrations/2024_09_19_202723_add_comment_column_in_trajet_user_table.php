@@ -8,7 +8,7 @@ return new class extends Migration {
 	public function up(): void
 	{
 		Schema::table('trajet_user', function (Blueprint $table) {
-			$table->float('avis', unsigned: true)->nullable()->change();
+			$table->float('avis', true)->nullable()->change();
 			$table->renameColumn('avis', 'rate');
 			$table->string('comment')->nullable();
 		});

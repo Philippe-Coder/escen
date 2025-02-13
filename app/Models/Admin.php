@@ -2,15 +2,17 @@
 
 namespace App\Models;
 
+use App\Traits\AuthenticatableMethodsTrait;
+use Illuminate\Contracts\Auth\Authenticatable;
 use App\Enums\{LocaleEnum, TypeRoleEnum};
 use App\Mail\UserPasswordResetLinkMail;
 use App\Traits\Routing\GenerateUniqueSlugTrait;
 use Illuminate\Contracts\Auth\CanResetPassword;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Relations\{BelongsTo, BelongsToMany, HasMany, HasOne};
-use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\Mail;
+use MongoDB\Laravel\Eloquent\Model;
 
 /**
  * @property Collection<array-key, User> $validated
@@ -22,10 +24,10 @@ use Illuminate\Support\Facades\Mail;
  * @property LocaleEnum $locale
  * @property TypeRoleEnum $role
  */
-class Admin extends Authenticatable implements CanResetPassword
+class Admin extends Model implements CanResetPassword, Authenticatable
 {
 	use Notifiable;
-	use GenerateUniqueSlugTrait;
+	use GenerateUniqueSlugTrait, AuthenticatableMethodsTrait;
 
 	protected $guarded = ['id', 'created_at', 'updated_at', 'slug'];
 

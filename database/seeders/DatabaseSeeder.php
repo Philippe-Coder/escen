@@ -28,7 +28,7 @@ class DatabaseSeeder extends Seeder
 			'admin_id' => '1',
 		]);
 
-		$this->call(InboundSamlSsoProfilesIdpCredentials::class);
+//		$this->call(InboundSamlSsoProfilesIdpCredentials::class);
 		$this->call(InsuranceCompanySeeder::class);
 		$this->call(UserImageSeeder::class);
 	}
