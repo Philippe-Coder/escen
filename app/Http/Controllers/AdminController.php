@@ -25,7 +25,7 @@ class AdminController extends Controller
 		return view('stars.index')->with(
 			'stars',
 			Admin::query()
-				->withCount('validated')
+//				->withCount(['validated'])
 				->with('department')
 				->with('church')
 				->when(($user = request()->user())->role !== TypeRoleEnum::SUPER_ADMIN, fn($builder) => $builder->where('church_id', $user->church_id))
