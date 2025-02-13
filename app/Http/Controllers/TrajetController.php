@@ -20,18 +20,35 @@ class TrajetController extends Controller
 	 */
 	public function index(): View
 	{
+		$trajets = Trajet::query()
+			->with('initiator:id,lastname,firstname')  // Charger les informations de l'initiateur du trajet
+			->with('activity:id,name,date')  // Charger les informations de l'activité associée
+			->with('vehicle:id,type,brand,model')  // Charger les informations du véhicule associé
+			->orderByDesc('created_at');
+
+		$trajets = addWithClause($trajets, "reservations", ["status", DemandeStatutEnum::ACCEPTED]);
+
 		// Todo Rétablir les relations
 		return view('trips.index')
 			->with(
 				'trajets',
-				Trajet::query()
-					->with('initiator:id,lastname,firstname')  // Charger les informations de l'initiateur du trajet
-					->with('activity:id,name,date')  // Charger les informations de l'activité associée
-					->with('vehicle:id,type,brand,model')  // Charger les informations du véhicule associé
+				$trajets->get()
+			/*Trajet::query()
+				->with('initiator:id,lastname,firstname')  // Charger les informations de l'initiateur du trajet
+				->with('activity:id,name,date')  // Charger les informations de l'activité associée
+				->with('vehicle:id,type,brand,model')  // Charger les informations du véhicule associé
+				->with(["reservation" => function ($query) {
+					$query->raw(function ($collection) {
+						return $collection->aggregate([
+							['$match' => ['status' => DemandeStatutEnum::ACCEPTED]],
+							['$count' => 'accepted_reservations_count']
+						]);
+					});
+				}])
 //					->withCount('reservations')  // Compter le nombre total de réservations
 //					->withCount(['reservations as accepted_reservations_count' => fn ($query) => $query->where('status', DemandeStatutEnum::ACCEPTED)])
-					->orderByDesc('created_at')  // Trier les trajets par date de création décroissante
-					->get()
+				->orderByDesc('created_at')  // Trier les trajets par date de création décroissante
+				->get()*/
 			)
 			->with('start', now())  // Date de début par défaut pour la recherche
 			->with('end', now())  // Date de fin par défaut pour la recherche

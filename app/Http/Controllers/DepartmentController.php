@@ -23,7 +23,7 @@ class DepartmentController extends Controller
 	{
 		return view('departments.index')->with('departments', Department::query()
 			->with('leader') // Charge le leader de chaque département
-			->withCount('stars') // Compte le nombre d'étoiles associées à chaque département
+//			->withCount('stars') // Compte le nombre d'étoiles associées à chaque département
 			->get()
 		);
 	}
@@ -54,6 +54,7 @@ class DepartmentController extends Controller
 		// Met à jour le leader du département pour l'associer à celui-ci
 		$department->leader()?->update(['department_id' => $department->getAttribute('id')]);
 
+		Log::create(LogActionTypeEnum::CREATE, "Enregistrement du département $department->name");
 		return to_route('departments.index')->with('success', __('Département ajouté avec succès'));
 	}
 

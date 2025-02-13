@@ -12,6 +12,7 @@ use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use MongoDB\Laravel\Eloquent\Model;
 
 /**
+ * @property string $name
  * @property Collection<array-key, User> $stars
  * @property User $leader
  */
