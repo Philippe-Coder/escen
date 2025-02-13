@@ -7,8 +7,9 @@ use App\Enums\TypeTrajetEnum;
 use App\Models\Scopes\UserChurchDataOnly;
 use App\Traits\Routing\GenerateUniqueSlugTrait;
 use Illuminate\Database\Eloquent\Attributes\ScopedBy;
-use Illuminate\Database\Eloquent\{Collection, Model, SoftDeletes};
+use Illuminate\Database\Eloquent\{Collection, SoftDeletes};
 use Illuminate\Database\Eloquent\Relations\{BelongsTo, BelongsToMany, HasMany, HasManyThrough, HasOne};
+use MongoDB\Laravel\Eloquent\Model;
 
 /**
  * @property User $initiator

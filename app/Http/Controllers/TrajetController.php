@@ -20,6 +20,7 @@ class TrajetController extends Controller
 	 */
 	public function index(): View
 	{
+		// Todo Rétablir les relations
 		return view('trips.index')
 			->with(
 				'trajets',
@@ -27,11 +28,8 @@ class TrajetController extends Controller
 					->with('initiator:id,lastname,firstname')  // Charger les informations de l'initiateur du trajet
 					->with('activity:id,name,date')  // Charger les informations de l'activité associée
 					->with('vehicle:id,type,brand,model')  // Charger les informations du véhicule associé
-					->withCount('reservations')  // Compter le nombre total de réservations
-					->withCount(['reservations as accepted_reservations_count' => function ($query) {
-						// Compter uniquement les réservations acceptées
-						$query->where('status', DemandeStatutEnum::ACCEPTED);
-					}])
+//					->withCount('reservations')  // Compter le nombre total de réservations
+//					->withCount(['reservations as accepted_reservations_count' => fn ($query) => $query->where('status', DemandeStatutEnum::ACCEPTED)])
 					->orderByDesc('created_at')  // Trier les trajets par date de création décroissante
 					->get()
 			)

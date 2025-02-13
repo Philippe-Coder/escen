@@ -6,11 +6,10 @@ use App\Models\Scopes\UserChurchDataOnly;
 use App\Traits\Routing\GenerateUniqueSlugTrait;
 use Illuminate\Database\Eloquent\Attributes\ScopedBy;
 use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
+use MongoDB\Laravel\Eloquent\Model;
 
 /**
  * @property Collection<array-key, User> $stars
@@ -21,9 +20,8 @@ class Department extends Model
 {
 	use GenerateUniqueSlugTrait;
 
-	protected $fillable = ['name', 'admin_id', 'church_id', 'acronym'];
-
 	public $timestamps = false;
+	protected $fillable = ['name', 'admin_id', 'church_id', 'acronym'];
 
 	public function leader(): BelongsTo
 	{

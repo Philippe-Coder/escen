@@ -144,7 +144,7 @@ class ProgramController extends Controller
 			abort(403);
 		}
 		// Vérifier si le programme a des activités associées
-		if ($program->activities->isNotEmpty()) {
+		if ($program->activities()->exists()) {
 			return back()->with('warning', __(config('sentences.non-deletable-resource')));
 		}
 
