@@ -88,7 +88,7 @@ class Admin extends Authenticatable implements CanResetPassword
 
 	public function titles(): BelongsToMany
 	{
-		return $this->belongsToMany(Title::class)->using(AdminTitle::class);
+		return $this->belongsToMany(Title::class);
 	}
 
 	public function adminTitles(): HasMany

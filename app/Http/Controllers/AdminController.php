@@ -57,7 +57,7 @@ class AdminController extends Controller
 			'church_id' => $user->church_id
 		]);
 
-		$admin->titles()->sync($request->collect('titles'));
+		$admin->titles()->sync($request->collect('titles')->toArray());
 
 		Mail::to($admin)->send(new AdminCreateMail(
 			$admin->getAttribute('locale'),
@@ -132,7 +132,7 @@ class AdminController extends Controller
 	 */
 	public function update(AdminRequest $request, Admin $star): RedirectResponse
 	{
-		$star->titles()->sync($request->collect('titles'));
+		$star->titles()->sync($request->collect('titles')->toArray());
 		$star->update($request->except('_token', 'titles'));
 
 		return to_route('stars.index')->with('success', 'STAR modifiée avec succès');

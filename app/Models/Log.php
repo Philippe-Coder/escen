@@ -13,7 +13,7 @@ class Log extends Model
 {
 	use HasUuids;
 
-	protected $guarded = ['id'];
+	protected $guarded = false;
 
 	public $timestamps = false;
 
