@@ -6,7 +6,7 @@ use App\Enums\LogActionTypeEnum;
 use App\Enums\TypeRoleEnum;
 use App\Http\Requests\AdminRequest;
 use App\Mail\AdminCreateMail;
-use App\Models\{Admin, Department, ImpactFamily, Log, Title};
+use App\Models\{Admin, Church, Department, ImpactFamily, Log, Title};
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\{Hash, Mail};
@@ -54,7 +54,7 @@ class AdminController extends Controller
 			'password' => Hash::make($password = Str::random(8)),
 			'role' => TypeRoleEnum::ADMIN,
 			'locale' => ($user = $request->user())->locale,
-			'church_id' => $user->church_id
+			'church_id' => $request->input("church_id", $user->church_id)
 		]);
 
 		$admin->titles()->sync($request->collect('titles')->toArray());
@@ -81,6 +81,7 @@ class AdminController extends Controller
 			->with('departments', Department::all())
 			->with('titles', Title::all())
 			->with('impactFamilies', ImpactFamily::all())
+			->with('churches', Church::all())
 			->with('roles', request()->user()->role->getBellow());
 	}
 
@@ -119,6 +120,7 @@ class AdminController extends Controller
 			->with('departments', Department::all())
 			->with('impactFamilies', ImpactFamily::all())
 			->with('titles', Title::all())
+			->with('churches', Church::all())
 			->with('star', $star)
 			->with('roles', request()->user()->role->getBellow());
 	}

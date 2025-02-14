@@ -3,7 +3,7 @@
 namespace App\Http\Requests;
 
 use App\Enums\{LogActionTypeEnum, TypeRoleEnum};
-use App\Models\{ImpactFamily, Log};
+use App\Models\{Church, ImpactFamily, Log};
 use Illuminate\Foundation\Http\FormRequest;
 
 class AdminRequest extends FormRequest
@@ -37,6 +37,7 @@ class AdminRequest extends FormRequest
 			'email' => ['required', 'email', 'unique:users'],
 			'phone' => ['nullable'],
 			'department_id' => ['nullable', 'exists:departments,id'],
+			'church_id' => ['nullable', 'exists:' . Church::class . ',id'],
 			'impact_family_id' => ['nullable', 'exists:' . ImpactFamily::class . ',id'],
 			'titles' => ['required']
 		];
