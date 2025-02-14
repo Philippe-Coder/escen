@@ -13,8 +13,6 @@ use MongoDB\Laravel\Eloquent\Model;
  */
 class InsuranceCompany extends Model
 {
-	use HasUuids;
-
 	protected $guarded = ['id'];
 
 	public $timestamps = false;

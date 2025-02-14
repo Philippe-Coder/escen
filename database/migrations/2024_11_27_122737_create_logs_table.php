@@ -11,7 +11,6 @@ return new class extends Migration {
 	public function up(): void
 	{
 		Schema::create('logs', function (Blueprint $table) {
-			$table->uuid('id')->primary();
 			$table->foreignIdFor(Admin::class);
 			$table->enum('action', LogActionTypeEnum::values());
 			$table->text('description');
