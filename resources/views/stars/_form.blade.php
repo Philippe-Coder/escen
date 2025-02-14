@@ -42,8 +42,9 @@
 			@php($pivots = $star->titles->pluck('id'))
 
 			<div class="form-group col-md-6">
-				<x-forms.label :content="__('Titres du STAR')" for="titles" required="0"/>
+				<x-forms.label :content="__('Titres du STAR')" for="titles" required/>
 				<select class="form-control" id="titles" multiple name="titles[]" data-trigger>
+					<option value>{{ __("Sélectionnez les titres du STAR") }}</option>
 					@forelse($titles as $title)
 						<option value="{{ $title->id }}" @selected($pivots->contains($title->id))>{{ $title->name }}</option>
 					@empty
@@ -60,7 +61,7 @@
 						<option value="{{ $role->value }}"
 							@selected(old('role', $star->role?->value) === $role->value)>{{ $role->value }}</option>
 					@empty
-						<option value>{{ __("Aucun rôle n'a encore été sélectioné") }}</option>
+						<option value>{{ __("Aucun rôle n'a encore été sélectionné") }}</option>
 					@endforelse
 				</select>
 
@@ -68,8 +69,23 @@
 			</div>
 
 			<div class="form-group col-md-6">
+				<x-forms.label :content="__('Église du STAR')" for="church_id" required="0"/>
+				<select class="form-control" id="church_id" name="church_id" data-trigger>
+					<option value>{{ __("Sélectionnez l'église du STAR") }}</option>
+					@forelse($churches as $church)
+						<option value="{{ $church->id }}"
+							@selected(old('church_id', $star->church_id ?? auth()->user()->church_id) === $church->id)>{{ $church->name }}</option>
+					@empty
+						<option value>{{ __("Aucune église n'a encore été enregistré") }}</option>
+					@endforelse
+				</select>
+				<x-forms.error key="church_id"/>
+			</div>
+
+			<div class="form-group col-md-6">
 				<x-forms.label :content="__('Département du STAR')" for="department_id" required="0"/>
 				<select class="form-control" id="department_id" name="department_id" data-trigger>
+					<option value>{{ __("Sélectionnez le département du STAR") }}</option>
 					@forelse($departments as $department)
 						<option value="{{ $department->id }}"
 							@selected(old('department_id', $star->department_id) === $department->id)>{{ $department->name }}</option>
@@ -83,9 +99,11 @@
 			<div class="form-group col-md-6">
 				<x-forms.label :content="__('Famille d\'Impact du STAR')" for="impact_family_id" required="0"/>
 				<select class="form-control" id="impact_family_id" name="impact_family_id" data-trigger>
+					<option value>{{ __("Sélectionnez la famille d'impact du STAR") }}</option>
 					@forelse($impactFamilies as $impactFamily)
 						<option value="{{ $impactFamily->id }}"
-							@selected(old('department_id', $star->department_id) === $impactFamily->id)>{{ $impactFamily->name }}</option>
+							@selected(old('department_id', $star->department_id) === $impactFamily->id)>{{ $impactFamily->name }}
+						</option>
 					@empty
 						<option value>{{ __("Aucun Famille d'Impact n'a encore été enregistrée") }}</option>
 					@endforelse

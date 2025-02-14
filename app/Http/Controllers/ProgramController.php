@@ -27,7 +27,7 @@ class ProgramController extends Controller
 	public function index(): View
 	{
 		return view('programs.index')->with('programs', Program::query()
-			->withCount('activities')
+//			->withCount('activities')
 			->orderByDesc('name')
 			->get()
 		);

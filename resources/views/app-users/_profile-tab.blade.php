@@ -24,10 +24,11 @@
 								<h5 class="mb-0">{{ $user->reservations()->count() }}</h5>
 								<small class="text-muted">{{ __("Demandes de réservation") }}</small>
 							</div>
+{{--							@dd($user->appliquant_rates_count)--}}
 							<div class="col-4">
 								<h5 class="mb-0">
 									{{
-											$receivedAvgRate = ($user->appliquant_rates_count === 0? 0:$user->appliquant_rates_sum/$user->appliquant_rates_count)
+											$receivedAvgRate = (!$user->appliquant_rates_count ? 0 : $user->appliquant_rates_sum/$user->appliquant_rates_count)
 									}} / 5
 								</h5>
 								<small class="text-muted">{{__("Score moyen")}}</small>
@@ -80,7 +81,7 @@
 							<div class="d-flex align-items-center">
 								<div class="flex-grow-1 me-3">
 									<x-star-component
-										:count="$user->initiator_rates_count === 0? 0:$user->initiator_rates_sum/$user->initiator_rates_count"
+										:count="!$user->initiator_rates_count ? 0 : $user->initiator_rates_sum/$user->initiator_rates_count"
 										showCount="0"
 									/>
 								</div>

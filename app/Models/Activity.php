@@ -4,8 +4,10 @@ namespace App\Models;
 
 use App\Models\Scopes\UserChurchDataOnly;
 use App\Traits\Routing\GenerateUniqueSlugTrait;
-use Illuminate\Database\Eloquent\{Attributes\ScopedBy, Collection, Model};
+use Illuminate\Database\Eloquent\{Attributes\ScopedBy, Collection};
 use Illuminate\Database\Eloquent\Relations\{BelongsTo, HasMany, HasManyThrough, MorphOne, MorphToMany};
+use MongoDB\Laravel\Eloquent\Model;
+
 
 /**
  * @property Program $program
@@ -34,7 +36,7 @@ class Activity extends Model
 		'is_in_person' => "boolean",
 	];
 
-	public $withCount = ['activeTrajets'];
+//	public $withCount = ['activeTrajets'];
 
 	public function program(): BelongsTo
 	{
@@ -103,13 +105,14 @@ class Activity extends Model
 
 	public function room(): BelongsTo
 	{
-		return $this->belongsTo(Room::class);
+		return $this->belongsTo(Room::class, "room_id");
 	}
 
 	public function activeTrajets(): HasMany
 	{
 		return $this->trajets()
 			->whereNull('ended_at')
-			->whereColumn('places', '>', 'given_places');
+//			->whereColumn('places', '>', 'given_places')
+			;
 	}
 }

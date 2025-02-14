@@ -35,9 +35,10 @@
 							<td class="text-wrap">{{ ++$key }}</td>
 							<td class="text-wrap">{{ $star->getFullName() }}</td>
 							<td class="text-wrap">
-								@if(auth()->user()->role === TypeRoleEnum::SUPER_ADMIN)
+								@if(auth()->user()->role->isAbove(TypeRoleEnum::ADMIN))
 									<b>{{__("Nom")}}</b>:  {{ $star->department?->name ?? __('Non assigné') }} <br>
-									<b>{{__("Église")}}</b>:  {{ $star->church?->name ?? __('Non assigné') }}
+									<b>{{__("Église")}}</b>:  {{ $star->church?->name ?? __('Non assigné') }} <br>
+									<b>{{__("Rôle")}}</b>:  {{ $star->role->translated() }}
 								@else
 									<b>{{__("Département")}}</b>:  {{ $star->department?->name ?? __('Non assigné') }} <br>
 									<b>{{__("Famille d'Impact")}}</b>:  {{ $star->impactFamily?->name ?? __('Non assigné') }}

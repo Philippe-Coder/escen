@@ -3,19 +3,13 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Concerns\HasUuids;
-use Illuminate\Database\Eloquent\Model;
+use MongoDB\Laravel\Eloquent\Model;
 
 class Room extends Model
 {
-    use HasUuids;
-
-    
     public $timestamps =false;
-    
-    protected $fillable = ['name'];
 
-    protected $primaryKey = "uuid";
+    protected $fillable = ['name'];
 
     protected $keyType = "string";
 

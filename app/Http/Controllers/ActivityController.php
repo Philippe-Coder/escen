@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use App\Enums\{ProgramTypeEnum, TypeImageEnum};
+use App\Enums\{LogActionTypeEnum, ProgramTypeEnum, TypeImageEnum};
 use App\Http\Requests\{ActivityRequest, SearchInDateIntervalRequest};
 use App\Jobs\NotifyConcernedPeopleJob;
-use App\Models\{Activity, Activityable, Department, ImpactFamily, Location, Program, Room};
+use App\Models\{Activity, Activityable, Department, ImpactFamily, Location, Log, Program, Room};
 use App\Traits\File\FileManagementTrait;
 use Illuminate\Database\Eloquent\{Builder, Collection as EloquentCollection};
 use Illuminate\Http\{RedirectResponse, Request, Response};
@@ -48,10 +48,9 @@ class ActivityController extends Controller
 			'date' => $request->date('date'),
 			'end_datetime' => $request->date('end_datetime'),
 			'church_id' => $request->user()->church_id,
-			'room_uuid' => $request->input('room') ? Room::firstOrCreate($request->input('room'))->getAttribute('uuid') : null,
+			'room_id' => $request->input('room') ? Room::firstOrCreate($request->input('room'))->getAttribute('id') : null,
 			'is_online' => $request->collect('types')->contains('online'),
 			'is_in_person' => $request->collect('types')->contains('in_person'),
-
 		]);
 
 		if ($request->hasFile('image')) {
@@ -136,7 +135,7 @@ class ActivityController extends Controller
 
 		$activity->activityables()->delete();
 
-		$activity->activityables()->saveMany($activityables->where(fn($collection) => $collection->whereNotNull()->isNotEmpty()));
+		$activity->activityables()->saveMany($activityables->where(fn($collection) => $collection->whereNotNull()->isNotEmpty())->toArray());
 	}
 
 	public function show(Activity $activity): View
@@ -186,7 +185,7 @@ class ActivityController extends Controller
 
 	public function destroy(Activity $activity): RedirectResponse
 	{
-		if ($activity->trajets->isNotEmpty() or now()->isAfter($activity->getAttribute('date'))) {
+		if ($activity->trajets->isNotEmpty()) {
 			return back()->with('warning', getSentence('sentences.non-deletable-resource', request()->user()->locale));
 		}
 
@@ -195,6 +194,7 @@ class ActivityController extends Controller
 			$image->delete();
 		}
 
+		Log::create(LogActionTypeEnum::DELETE, "Suppression de l'activité", details: $activity->name);
 		$activity->delete();
 		return to_route('activities.index')->with('success', __('Activité supprimée avec succès'));
 	}

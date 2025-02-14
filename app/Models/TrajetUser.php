@@ -7,7 +7,7 @@ use App\Traits\Routing\GenerateUniqueSlugTrait;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOne;
-use Illuminate\Database\Eloquent\Relations\Pivot;
+use MongoDB\Laravel\Eloquent\Model;
 
 /**
  * @property User $appliquant
@@ -15,7 +15,7 @@ use Illuminate\Database\Eloquent\Relations\Pivot;
  * @property Trajet $trajet
  * @property DemandeStatutEnum $status
  */
-class TrajetUser extends Pivot
+class TrajetUser extends Model
 {
 
 	use GenerateUniqueSlugTrait;

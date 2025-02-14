@@ -43,7 +43,6 @@ class AuthenticatedSessionController extends Controller
 
 	public function destroy(Request $request): RedirectResponse
 	{
-		$request->user();
 
 		Log::create(LogActionTypeEnum::OTHERS, "Déconnexion de l'application");
 

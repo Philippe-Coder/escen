@@ -27,10 +27,10 @@ class Log extends Model
 		static::addGlobalScope('order-by-name', fn(Builder $builder) => $builder->orderByDesc('date'));
 	}
 
-	public static function create(LogActionTypeEnum $action, string $description, ?string $details = null): Model|Builder
+	public static function create(LogActionTypeEnum $action, string $description, ?string $details = null, $user = null): Model|Builder
 	{
 		return static::query()->create([
-			'admin_id' => request()->user()->id,
+			'admin_id' => $user->id ??  request()->user()->id,
 			'action' => $action,
 			'description' => $description,
 			'details' => $details,

@@ -4,8 +4,8 @@ namespace App\Models;
 
 use App\Enums\TypeImageEnum;
 use App\Traits\Routing\GenerateUniqueSlugTrait;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
+use MongoDB\Laravel\Eloquent\Model;
 
 /**
  * @property string $image_path
