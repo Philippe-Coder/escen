@@ -33,18 +33,18 @@ class ActivityApiController extends Controller
 	 */
 	public function index(): AnonymousResourceCollection|Response|string
 	{
-		return (ActivityResource::collection(Activity::query()
+		return ActivityResource::collection(Activity::query()
 			->withoutGlobalScope(UserChurchDataOnly::class)
 			->with('church')
 			->with('activityables')
 			->with('image')
-			->withCount('activeTrajets')
+//			->withCount('activeTrajets')
 			->without('reservations')
 			->whereDate('date', '>=', today())
 			->whereDate('date', '<=', today()->addMonth())
 			->orderBy('date')
 			->get()
-		));
+		);
 	}
 
 	/**

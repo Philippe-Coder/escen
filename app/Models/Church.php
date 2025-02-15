@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Traits\HasRelationCount;
 use App\Traits\Routing\GenerateUniqueSlugTrait;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -16,7 +17,7 @@ use MongoDB\Laravel\Eloquent\Model;
  */
 class Church extends Model
 {
-	use GenerateUniqueSlugTrait;
+	use GenerateUniqueSlugTrait, HasRelationCount;
 
 	protected $fillable = ['admin_id', 'name'];
 

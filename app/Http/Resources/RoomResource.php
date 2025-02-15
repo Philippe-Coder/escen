@@ -10,7 +10,7 @@ class RoomResource extends JsonResource
 	public function toArray(Request $request): array
 	{
 		return [
-			'slug' => $this->resource->uuid,
+			'slug' => $this->resource->id,
 			'name' => $this->resource->name
 		];
 	}
