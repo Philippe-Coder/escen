@@ -50,7 +50,8 @@ class UserResource extends JsonResource
 			'papers' => PaperResource::collection($this->whenLoaded('papers')),
 			'profil' => $this->getFileUrl($this->resource->getProfilePicture()),
 			'token' => $this->resource->token,
-			'notificationsCount' => $this->resource->unreadNotifications()->count(),
+			'notificationsCount' => 0,
+//			'notificationsCount' => $this->resource->unreadNotifications()->count(),
 			'canUpdateProfile' => $this->resource->can_update_profile
 		];
 	}

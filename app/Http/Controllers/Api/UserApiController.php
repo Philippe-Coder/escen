@@ -4,16 +4,14 @@ namespace App\Http\Controllers\Api;
 
 use App\Enums\{GenderEnum, PaperEnum, TypeImageEnum, UserValidationStatutEnum};
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Api\User\{
+use App\Http\Requests\Api\User\{PapersRegisterApiRequest,
 	PasswordUpdateApiRequest,
 	UserAccountUpdateApiRequest,
 	UserDeviceTokenUpdateApiRequest,
 	UserPhoneCheckApiRequest,
-	UserRegisterApiRequest
-};
+	UserRegisterApiRequest};
 use App\Http\Resources\ImageResource;
 use App\Http\Resources\UserResource;
-use App\Jobs\NewAccountToValidateNotificationJob;
 use App\Models\{Paper, User};
 use App\Notifications\Accounts\AccountDeletingCanceledNotification;
 use App\Notifications\Accounts\AccountDeletingInitNotification;
@@ -106,74 +104,6 @@ class UserApiController extends Controller
 				'gender' => $gender = $request->enum('gender', GenderEnum::class),
 				'can_update_profile' => false,
 			]);
-
-			// Création de la pièce d'identité
-			/**
-			 * @var Paper $cni
-			 */
-			$cni = $user->papers()->create([
-				'type' => PaperEnum::CNI,
-				'issue_date' => $request->input('cniIssueDate'),
-				'expiration_date' => $request->input('cniExpirationDate'),
-				'reference' => $request->input('cniReference'),
-			]);
-
-			$cni->images()->createMany([
-				[
-					'image_path' => $this->storeFile(
-						$request,
-						($type = TypeImageEnum::CNI_RECTO)->camelLowerName(),
-						static::FOLDER,
-						$user->getFullName() . '_' . $type->slugged()
-					),
-					'type' => $type
-				],
-				[
-					'image_path' => $this->storeFile(
-						$request,
-						($type = TypeImageEnum::CNI_VERSO)->camelLowerName(),
-						static::FOLDER,
-						$user->getFullName() . '_' . $type->slugged()
-					),
-					'type' => $type
-				]
-			]);
-
-			// Création du permis de conduire
-
-			if ($request->hasFile('permisRecto') and $request->hasFile('permisVerso')) {
-				/**
-				 * @var Paper $cni
-				 * @var Paper $permis
-				 */
-				$permis = $user->papers()->create([
-					'type' => PaperEnum::DRIVER_LICENSE,
-					'issue_date' => $request->input('permisIssueDate'),
-					'expiration_date' => $request->input('permisExpirationDate'),
-					'reference' => $request->input('permisReference'),
-				]);
-
-				$permis->images()->createMany([
-					[
-						'image_path' => $this->storeFile(
-							$request,
-							($type = TypeImageEnum::PERMIS_RECTO)->camelLowerName(),
-							static::FOLDER,
-							$user->getFullName() . '_' . $type->slugged()
-						),
-						'type' => $type
-					],
-					[
-						'image_path' => $this->storeFile(
-							$request,
-							($type = TypeImageEnum::PERMIS_VERSO)->camelLowerName(),
-							static::FOLDER,
-							$user->getFullName() . '_' . $type->slugged()
-						),
-						'type' => $type
-					]
-				]);
-			}
 
 			$imagePath = "user_profiles/default-{$gender->camelLowerName()}.jpg";
 
@@ -325,47 +255,6 @@ class UserApiController extends Controller
 		return Str::between(request()->header('Authorization'), ' ', '|');
 	}
 
-	#[OA\Post(
-		path: '/api/users/logout',
-		description: "Permet à l'utilisateur de se déconnecter en supprimant tous les tokens.",
-		summary: "Déconnecter l'utilisateur",
-		tags: ['Authentification'],
-		responses: [
-			new OA\Response(
-				response: 200,
-				description: "Déconnexion réussie",
-				content: new OA\JsonContent(
-					properties: [
-						new OA\Property(property: 'message', type: 'string', example: 'Déconnexion réussie')
-					]
-				)
-			),
-			new OA\Response(
-				response: 500,
-				description: "Erreur interne du serveur",
-				content: new OA\JsonContent(
-					properties: [
-						new OA\Property(property: 'error', type: 'string', example: 'Server error message')
-					]
-				)
-			)
-		]
-	)]
-	public function logout(): Response
-	{
-		/**
-		 * @var User $user
-		 */
-		$user = request()->user();
-
-		$tokenId = $this->getAuthTokenId();
-
-		$user->tokens()->find($tokenId)->delete();
-
-		$user->deviceTokens()->firstWhere('auth_token', $tokenId)?->delete();
-		return __200();
-	}
-
 	public function updateProfilePic(Request $request): Response|ImageResource
 	{
 		$validator = validator($request->all(), [
@@ -400,6 +289,80 @@ class UserApiController extends Controller
 		}
 
 		return new ImageResource($user->getProfilePictureInstance());
+	}
+
+	public function savePapers(Request $request): Response
+	{
+		if (!($validator = PapersRegisterApiRequest::validate())->fails()) {
+			return __422($validator->errors()->first());
+		}
+
+		/**
+		 * @var User $user
+		 * @var Paper $cni
+		 * @var Paper $permis
+		 */
+		$cni = $user->papers()->create([
+			'type' => PaperEnum::CNI,
+			'issue_date' => $request->input('cniIssueDate'),
+			'expiration_date' => $request->input('cniExpirationDate'),
+			'reference' => $request->input('cniReference'),
+		]);
+
+		$cni->images()->createMany([
+			[
+				'image_path' => $this->storeFile(
+					$request,
+					($type = TypeImageEnum::CNI_RECTO)->camelLowerName(),
+					static::FOLDER,
+					$user->getFullName() . '_' . $type->slugged()
+				),
+				'type' => $type
+			],
+			[
+				'image_path' => $this->storeFile(
+					$request,
+					($type = TypeImageEnum::CNI_VERSO)->camelLowerName(),
+					static::FOLDER,
+					$user->getFullName() . '_' . $type->slugged()
+				),
+				'type' => $type
+			]
+		]);
+
+		// Création du permis de conduire
+
+		if ($request->hasFile('permisRecto') and $request->hasFile('permisVerso')) {
+			$permis = $user->papers()->create([
+				'type' => PaperEnum::DRIVER_LICENSE,
+				'issue_date' => $request->input('permisIssueDate'),
+				'expiration_date' => $request->input('permisExpirationDate'),
+				'reference' => $request->input('permisReference'),
+			]);
+
+			$permis->images()->createMany([
+				[
+					'image_path' => $this->storeFile(
+						$request,
+						($type = TypeImageEnum::PERMIS_RECTO)->camelLowerName(),
+						static::FOLDER,
+						$user->getFullName() . '_' . $type->slugged()
+					),
+					'type' => $type
+				],
+				[
+					'image_path' => $this->storeFile(
+						$request,
+						($type = TypeImageEnum::PERMIS_VERSO)->camelLowerName(),
+						static::FOLDER,
+						$user->getFullName() . '_' . $type->slugged()
+					),
+					'type' => $type
+				]
+			]);
+		}
+
+		return __200();
 	}
 
 	public function checkAccountStatus(): Response
@@ -450,7 +413,6 @@ class UserApiController extends Controller
 		return __200(data: []);
 	}
 
-
 	public function cancelAccountDeleting(): Response
 	{
 		/**
@@ -483,5 +445,46 @@ class UserApiController extends Controller
 		$user->notify(new AccountDeletingInitNotification($user->locale->camelLowerName()));
 
 		return $this->logout();
+	}
+
+	#[OA\Post(
+		path: '/api/users/logout',
+		description: "Permet à l'utilisateur de se déconnecter en supprimant tous les tokens.",
+		summary: "Déconnecter l'utilisateur",
+		tags: ['Authentification'],
+		responses: [
+			new OA\Response(
+				response: 200,
+				description: "Déconnexion réussie",
+				content: new OA\JsonContent(
+					properties: [
+						new OA\Property(property: 'message', type: 'string', example: 'Déconnexion réussie')
+					]
+				)
+			),
+			new OA\Response(
+				response: 500,
+				description: "Erreur interne du serveur",
+				content: new OA\JsonContent(
+					properties: [
+						new OA\Property(property: 'error', type: 'string', example: 'Server error message')
+					]
+				)
+			)
+		]
+	)]
+	public function logout(): Response
+	{
+		/**
+		 * @var User $user
+		 */
+		$user = request()->user();
+
+		$tokenId = $this->getAuthTokenId();
+
+		$user->tokens()->find($tokenId)->delete();
+
+		$user->deviceTokens()->firstWhere('auth_token', $tokenId)?->delete();
+		return __200();
 	}
 }

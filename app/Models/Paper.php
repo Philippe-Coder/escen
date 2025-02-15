@@ -6,9 +6,9 @@ use App\Enums\PaperEnum;
 use App\Traits\Routing\GenerateUniqueSlugTrait;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
+use MongoDB\Laravel\Eloquent\Model;
 
 /**
  * @property Collection<array-key, Image> $images

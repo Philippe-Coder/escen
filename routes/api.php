@@ -33,7 +33,11 @@ Route::middleware('set-api-locale')->group(function () {
 
 	Route::middleware('auth:sanctum')->group(function () {
 
-		Route::get('users/check-account-status', [UserApiController::class, 'checkAccountStatus']);
+
+		Route::controller(UserApiController::class)->prefix("users")->group(function () {
+			Route::get('check-account-status', 'checkAccountStatus');
+			Route::post("update-papers", "savePapers");
+		});
 
 		Route::middleware('verified-user')->group(function () {
 

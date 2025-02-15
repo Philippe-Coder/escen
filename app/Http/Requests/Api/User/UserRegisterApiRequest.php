@@ -23,18 +23,6 @@ class UserRegisterApiRequest extends ApiRequestDecorator
 			'password' => ['required'],
 			'gender' => ['required', Rule::enum(GenderEnum::class)],
 
-			'cniRecto' => ['required', 'image', 'mimes:jpeg,png,jpg', 'max:5120'],
-			'cniVerso' => ['required', 'image', 'mimes:jpeg,png,jpg', 'max:5120'],
-			'cniIssueDate' => ['required', 'date_format:Y-m-d', 'before_or_equal:today'],
-			'cniExpirationDate' => ['required', 'date_format:Y-m-d', 'after:cniIssueDate'],
-			'cniReference' => ['required'],
-
-			'permisRecto' => ['nullable', 'image', 'mimes:jpeg,png,jpg', 'max:5120'],
-			'permisVerso' => ['nullable', 'image', 'mimes:jpeg,png,jpg', 'max:5120'],
-			'permisIssueDate' => ['nullable', 'date_format:Y-m-d', 'before_or_equal:today'],
-			'permisExpirationDate' => ['nullable', 'date_format:Y-m-d', 'after:permisIssueDate'],
-			'permisReference' => ['nullable'],
-
 			'departmentId' => ['required_without:impactFamilyId', 'nullable', 'exists:' . Department::class . ',slug'],
 			'impactFamilyId' => ['required_without:departmentId', 'nullable', 'exists:' . ImpactFamily::class . ',slug'],
 			'churchId' => ['required', 'exists:' . Church::class . ',slug'],
@@ -66,18 +54,6 @@ class UserRegisterApiRequest extends ApiRequestDecorator
 			'email' => __('Votre adresse email'),
 			'password' => __('Votre mot de passe'),
 			'gender' => __('Votre genre'),
-
-			'cniRecto' => __("La photo recto de votre pièce d'identité"),
-			'cniVerso' => __("La photo verso de votre pièce d'identité"),
-			'cniReference' => __("La référence de votre pièce d'identité"),
-			'cniIssueDate' => __("La date d'émission de votre pièce d'identité"),
-			'cniExpirationDate' => __("La date d'expiration de votre pièce d'identité"),
-
-			'permisRecto' => __("La photo recto de votre permis de conduire"),
-			'permisVerso' => __("La photo verso de votre permis de conduire"),
-			'permisReference' => __("La référence de votre permis de conduire"),
-			'permisIssueDate' => __("La date d'émission de votre permis de conduire"),
-			'permisExpirationDate' => __("La date d'expiration de votre permis de conduire"),
 
 			'departmentId' => __('Votre département'),
 			'impactFamilyId' => __("Votre Famille d'impact"),
