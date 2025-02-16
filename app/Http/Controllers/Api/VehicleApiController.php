@@ -89,12 +89,13 @@ class VehicleApiController extends Controller
 
 	public function store(Request $request): Response|VehicleResource
 	{
-//		dd($request->input('assuranceCompany') ? InsuranceCompany::firstOrCreate($request->input('assuranceCompany'))->id : null);
 		// Valide les données de la requête en utilisant VehicleApiRequest
 		// Si la validation échoue, retourne une réponse d'erreur 422.
+//		dd($request->file());
 		if (($validator = VehicleStoreApiRequest::validate())->fails()) {
 			return __422($validator->errors()->first());
 		}
+
 
 		/**
 		 * @var Vehicle $vehicle
@@ -174,8 +175,9 @@ class VehicleApiController extends Controller
 			}
 
 			PaperEnum::except([2, 3, 4])->each(function (PaperEnum $paperType) use ($vehicle, $request, $fullName) {
-				if (($paper = $this->storePaper($vehicle, $paperType, $request)) !== false)
+				if (($paper = $this->storePaper($vehicle, $paperType, $request)) !== false) {
 					$this->storePaperImage($paper, $request, $fullName);
+				}
 			});
 
 		} catch (Throwable $exception) {
@@ -235,7 +237,7 @@ class VehicleApiController extends Controller
 					folderName: self::FOLDER,
 					fileName: $fullName . '_' . $paper->type->slugged()
 				),
-				'image_type' => $paper->type,
+				'type' => $paper->type->value,
 			]);
 		}
 	}

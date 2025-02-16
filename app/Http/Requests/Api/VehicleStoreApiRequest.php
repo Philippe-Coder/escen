@@ -47,6 +47,7 @@ class VehicleStoreApiRequest extends ApiRequestDecorator
 			'color' => __("La couleur du véhicule"),
 			'image' => __("La photo de votre véhicule"),
 			'type' => __('Le type du véhicule'),
+			'places' => __('Le nombre de places du véhicule'),
 
 			'assurance' => __("La photo de l'assurance de votre véhicule"),
 			'carteGrise' => __("L'image de la carte grise du véhicule"),
@@ -63,6 +64,7 @@ class VehicleStoreApiRequest extends ApiRequestDecorator
 			'carteGriseReference' => __("La référence de la carte grise"),
 
 			'visiteTechnique' => __("La photo de la visite technique du véhicule"),
+			'visiteTechniqueReference' => __("La référence de la visite technique du véhicule"),
 			'visiteTechniqueIssueDate' => __("La date d'émission de la visite technique du véhicule"),
 			'visiteTechniqueExpirationDate' => __("La d'expiration de la visite technique du véhicule"),
 		];

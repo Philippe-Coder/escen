@@ -3,7 +3,6 @@
 namespace App\Enums;
 
 use App\Traits\EnumToolsTrait;
-use Illuminate\Support\Collection;
 
 enum TypeImageEnum: string
 {
@@ -20,22 +19,16 @@ enum TypeImageEnum: string
 
 	case CNI_VERSO = 'CNI Verso';
 
+	// Supplément
 	case CARTE_GRISE = 'Carte grise';
 
-	case ASSURANCE = "Assurance";
+	case ASSURANCE = 'Assurance';
 
-	case TVM = "Taxe sur les Véhicules à moteur";
+	case TVM = 'Taxe sur les Véhicules à moteur';
 
-	case VISITE_TECHNIQUE = "Visite technique";
+	case CNI = 'CNI';
 
-	/*	public static function getRules(Collection|array $cases): array
-		{
-			$rules = [];
+	case DRIVER_LICENSE = 'Permis de conduire';
 
-			foreach ($cases as $case) {
-				$rules[$case->camelLowerName()] = ['required', 'image', 'mimes:jpeg,png,jpg', 'max:5120'];
-			}
-
-			return $rules;
-		}*/
+	case VISITE_TECHNIQUE = 'Visite Technique';
 }

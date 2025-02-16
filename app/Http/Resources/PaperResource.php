@@ -24,7 +24,7 @@ class PaperResource extends JsonResource
 
 	private function getRemainDays(): int
 	{
-		if (today()->isAfter($this->resource->expiration_date)) {
+		if (!$this->resource->expiration_date or today()->isAfter($this->resource->expiration_date)) {
 			return 0;
 		}
 
