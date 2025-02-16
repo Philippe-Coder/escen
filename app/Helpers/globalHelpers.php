@@ -113,3 +113,12 @@ if (!function_exists('getFirstCharacters')) {
 		return $newString;
 	}
 }
+
+if (!function_exists("diffForHumans")) {
+	function diffInDays(Carbon $endDate, Carbon $startDate = null, bool $asInt = true, bool $absolute = true): int
+	{
+		$diff = ($startDate ?? now())->diffInDays($endDate);
+    if ($absolute) $diff = abs($diff);
+		return $asInt ? (int)$diff : $diff;
+	}
+}

@@ -28,6 +28,6 @@ class PaperResource extends JsonResource
 			return 0;
 		}
 
-		return today()->diffInDays($this->resource->expiration_date);
+		return diffInDays($this->resource->expiration_date, today());
 	}
 }

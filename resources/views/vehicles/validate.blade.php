@@ -29,7 +29,7 @@
 							</h5>
 
 							<hr>
-							<h5 class="mt-4 mb-3 f-w-500">{{ __('About the owner') }}</h5>
+							<h5 class="mt-4 mb-3 f-w-500">{{ __('À propos du propriétaire') }}</h5>
 
 							<div class="d-inline-flex align-items-center justify-content-start w-100 mb-3">
 								<i class="ti ti-mail me-2"></i>
@@ -128,7 +128,7 @@
 									<li class="mb-2">{{ __("Année de validité") }}&nbsp;:
 										{{ $vehicle->tvm->expiration_date->year }}</li>
 									<li class="mb-2">{{ __('Jours restants') }}&nbsp;:
-										{{ ($diff = now()->diffInDays($vehicle->assurance->expiration_date)) > 0 ? $diff : '-' }}
+										{{ ($diff = diffInDays($vehicle->assurance->expiration_date)) > 0 ? $diff : '-' }}
 									</li>
 								</ul>
 
@@ -143,7 +143,7 @@
 										{{ formatDateBasedOnLocale($vehicle->assurance->expiration_date) }}</li>
 									<li class="mb-2 {{ $vehicle->getAssuranceColor()}}">
 										{{ __('Jours restants') }}&nbsp;:
-										{{ ($diff = now()->diffInDays($vehicle->assurance->expiration_date)) >= 1 ? $diff : __("Expirée") }}
+										{{ ($diff = diffInDays($vehicle->assurance->expiration_date)) >= 1 ? $diff : __("Expirée") }}
 									</li>
 									<li class="mb-2">{{ __("Compagnie d'assurance") }}&nbsp;: {{ $vehicle->company?->name ?? '-' }}</li>
 								</ul>
@@ -162,7 +162,7 @@
 									{{--			@dd(today()->isBefore($vehicle->visiteTechnique->expiration_date))--}}
 									<li class="mb-2 {{$vehicle->getVisiteTechniqueColor()}}">
 										{{ __('Jours restants') }}&nbsp;:
-										{{ ($diff = now()->diffInDays($vehicle->visiteTechnique->expiration_date)) > 1 ? $diff : __("Expirée") }}
+										{{ ($diff = diffInDays($vehicle->visiteTechnique->expiration_date)) > 1 ? $diff : __("Expirée") }}
 									</li>
 								</ul>
 
