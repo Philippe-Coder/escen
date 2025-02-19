@@ -11,8 +11,8 @@ class EnsureUserHasVerifiedAccount
 {
 	public function handle(Request $request, Closure $next): Response
 	{
-		if ($request->user()->getAttribute('status') === UserValidationStatutEnum::PENDING)
-			abort(401, __("Vous ne pouvez accéder à l'application sans que votre compte ne soit validé"));
+//		if ($request->user()->getAttribute('status') === UserValidationStatutEnum::PENDING)
+//			abort(401, __("Vous ne pouvez accéder à l'application sans que votre compte ne soit validé"));
 
 		return $next($request);
 	}

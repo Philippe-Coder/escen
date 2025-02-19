@@ -75,7 +75,7 @@ class ProgramController extends Controller
 	{
 		$program->load(['activities' => fn(HasMany $builder) => $builder
 			->with('location')
-			->withCount('trajets')
+//			->withCount('trajets')
 			->orderByDesc('date')
 			->whereYear('date', now()->year)
 		]);

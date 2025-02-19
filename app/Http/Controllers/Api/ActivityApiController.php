@@ -131,8 +131,8 @@ class ActivityApiController extends Controller
 			->with(['reservations' => ['appliquant']])
 			->with('reservations', $callback)
 			->with('church')
-			->withCount(['reservations' => $callback])
-			->withCount('activeTrajets')
+//			->withCount(['reservations' => $callback])
+//			->withCount('activeTrajets')
 			->whereHas('trajets', function ($builder) {
 				return $builder->where('user_id', auth()->id());
 			})

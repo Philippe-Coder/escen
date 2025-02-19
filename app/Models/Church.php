@@ -2,8 +2,10 @@
 
 namespace App\Models;
 
+use App\Traits\CountsRelationships;
 use App\Traits\HasRelationCount;
 use App\Traits\Routing\GenerateUniqueSlugTrait;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -17,7 +19,7 @@ use MongoDB\Laravel\Eloquent\Model;
  */
 class Church extends Model
 {
-	use GenerateUniqueSlugTrait, HasRelationCount;
+	use GenerateUniqueSlugTrait, CountsRelationships;
 
 	protected $fillable = ['admin_id', 'name'];
 
@@ -28,7 +30,7 @@ class Church extends Model
 
 	public function programs(): HasMany
 	{
-		return $this->hasMany(Program::class);
+		return $this->hasMany(Program::class, "church_id", "_id");
 	}
 
 	public function departments(): HasMany
