@@ -8,6 +8,8 @@ enum PaperEnum: string
 {
 	use EnumToolsTrait;
 
+	case IMAGE = 'default';
+
 	case CARTE_GRISE = 'Carte grise';
 
 	case ASSURANCE = "Assurance";

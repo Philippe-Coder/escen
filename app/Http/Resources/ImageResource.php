@@ -25,7 +25,7 @@ class ImageResource extends JsonResource
 	{
 		return [
 			'url' => $this->getFileUrl($this->resource->image_path),
-			'type' => $this->resource->type?->translated(),
+			'type' => $this->resource->type?->translated() ?? "--",
 		];
 	}
 }

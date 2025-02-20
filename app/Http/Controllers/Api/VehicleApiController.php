@@ -146,7 +146,8 @@ class VehicleApiController extends Controller
 						'image',
 						'vehicles_images',
 						$fullName . '_image'
-					)
+					),
+					'type' => PaperEnum::IMAGE
 				]);
 			}
 
