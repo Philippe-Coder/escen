@@ -96,6 +96,7 @@ class VehicleApiController extends Controller
 			return __422($validator->errors()->first());
 		}
 
+//		dd(InsuranceCompany::firstOrCreate($request->input('assuranceCompany'))->id);
 
 		/**
 		 * @var Vehicle $vehicle
@@ -110,9 +111,10 @@ class VehicleApiController extends Controller
 			'type' => $request->enum('type', TypeVehicleEnum::class),
 			'places' => $request->input('places'),
 			'status' => VehicleValidationStatutEnum::PENDING,
-			'company' => InsuranceCompany::firstOrCreate($request->input('assuranceCompany'))->id,
+			'insurance_company_id' => InsuranceCompany::firstOrCreate($request->input('assuranceCompany'))->id,
 		]);
 
+		return __200(data: $vehicle->toArray());
 		if (($processResult = $this->handleDataStorage($vehicle, $request)) !== false) {
 			return $processResult;
 		}

@@ -3,8 +3,7 @@
 namespace App\Models;
 
 use App\Traits\CountsRelationships;
-use Illuminate\Database\Eloquent\Concerns\HasUuids;
-
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use MongoDB\Laravel\Eloquent\Model;
 
@@ -15,11 +14,11 @@ use MongoDB\Laravel\Eloquent\Model;
 class InsuranceCompany extends Model
 {
 	use CountsRelationships;
-	protected $guarded = ['id'];
 
 	public $timestamps = false;
+	protected $guarded = ['id'];
 
-	public static function firstOrCreate(string $name): static|Model
+	public static function firstOrCreate(string $name): Builder|Model|static
 	{
 		return self::query()->firstOrCreate(['name' => $name]);
 	}

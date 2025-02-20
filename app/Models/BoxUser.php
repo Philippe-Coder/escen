@@ -2,23 +2,19 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\Pivot;
+use MongoDB\Laravel\Eloquent\Model;
 
 /**
  * @property int $unread_messages_count
  * @property Box $box
  */
-class BoxUser extends Pivot
+class BoxUser extends Model
 {
-	use HasUuids;
 
 	public $timestamps = false;
 
 	protected $keyType = "string";
-
-	protected $primaryKey = "uuid";
 
 	protected $guarded = false;
 
@@ -47,11 +43,11 @@ class BoxUser extends Pivot
 	 */
 	private function setUnreadMessageCount(): void
 	{
-		$this->update(['unread_messages_count' => $this->unread_messages_count + 1]);
+		$this->update(['unread_messages_count' => $this->increment("unread_messages_count")]);
 	}
 
 	/**
-	 * Réinitialise le nombre de messages non lus à 0
+	 * Réinitialise le nombre de messages non lus
 	 * @return void
 	 */
 	public function setUnreadMessagesCountToZero(): void

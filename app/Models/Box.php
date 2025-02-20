@@ -3,9 +3,10 @@
 namespace App\Models;
 
 use App\Traits\CountsRelationships;
-use Illuminate\Database\Eloquent\{Collection, Model};
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Relations\{BelongsTo, BelongsToMany, HasMany, HasOne};
+use MongoDB\Laravel\Eloquent\Model;
 
 /**
  * @property Trajet $trajet

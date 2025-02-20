@@ -148,7 +148,7 @@ class TrajetApiController extends Controller
 		}
 
 		$endDatetime = $request->input('activity')->end_datetime ?? $request->input('activity')->date->addDay()->setTime(0, 0);
-		if ($time->isAfter($endDatetime))
+		if ($time->isAfter($endDatetime->addHour()))
 			return __422(
 				__(
 					"La date de départ ne peut être après la fin de l'activité"
