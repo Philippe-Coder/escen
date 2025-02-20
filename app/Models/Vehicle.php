@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Traits\CountsRelationships;
 use MongoDB\Laravel\Eloquent\Model;
 use App\Enums\{PaperEnum, TypeVehicleEnum, VehicleValidationStatutEnum};
 use App\Traits\Routing\{FillDeletedModelColumnsTrait, GenerateUniqueSlugTrait};
@@ -22,7 +23,7 @@ use Illuminate\Database\Eloquent\Relations\{BelongsTo, HasMany, MorphMany, Morph
 class Vehicle extends Model
 {
 
-	use GenerateUniqueSlugTrait, FillDeletedModelColumnsTrait;
+	use GenerateUniqueSlugTrait, FillDeletedModelColumnsTrait, CountsRelationships;
 
 	private const PAPERS_POLYMORPHIC_RELATION_DATA = [Paper::class, 'identifiable'];
 

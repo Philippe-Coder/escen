@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\ProgramTypeEnum;
 use App\Models\Scopes\UserChurchDataOnly;
+use App\Traits\CountsRelationships;
 use App\Traits\Routing\GenerateUniqueSlugTrait;
 use Illuminate\Database\Eloquent\Attributes\ScopedBy;
 use Illuminate\Database\Eloquent\Collection;
@@ -18,7 +19,7 @@ use MongoDB\Laravel\Eloquent\Model;
 class Program extends Model
 {
 
-	use GenerateUniqueSlugTrait;
+	use GenerateUniqueSlugTrait, CountsRelationships;
 
 	protected $fillable = [
 		'name',

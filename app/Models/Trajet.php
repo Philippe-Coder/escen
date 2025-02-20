@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Enums\DemandeStatutEnum;
 use App\Enums\TypeTrajetEnum;
 use App\Models\Scopes\UserChurchDataOnly;
+use App\Traits\CountsRelationships;
 use App\Traits\Routing\GenerateUniqueSlugTrait;
 use Illuminate\Database\Eloquent\Attributes\ScopedBy;
 use Illuminate\Database\Eloquent\{Collection, SoftDeletes};
@@ -24,7 +25,7 @@ use MongoDB\Laravel\Eloquent\Model;
 #[ScopedBy(UserChurchDataOnly::class)]
 class Trajet extends Model
 {
-	use GenerateUniqueSlugTrait, SoftDeletes;
+	use GenerateUniqueSlugTrait, SoftDeletes, CountsRelationships;
 
 	public $timestamps = false;
 	protected $guarded = ['id'];

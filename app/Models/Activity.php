@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Models\Scopes\UserChurchDataOnly;
+use App\Traits\CountsRelationships;
 use App\Traits\Routing\GenerateUniqueSlugTrait;
 use Illuminate\Database\Eloquent\{Attributes\ScopedBy, Collection};
 use Illuminate\Database\Eloquent\Relations\{BelongsTo, HasMany, HasManyThrough, MorphOne, MorphToMany};
@@ -24,7 +25,7 @@ use MongoDB\Laravel\Eloquent\Model;
 #[ScopedBy(UserChurchDataOnly::class)]
 class Activity extends Model
 {
-	use GenerateUniqueSlugTrait;
+	use GenerateUniqueSlugTrait, CountsRelationships;
 
 	protected $guarded = ['slug', 'created_at', 'updated_at', 'id'];
 

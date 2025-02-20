@@ -3,6 +3,7 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Traits\CountsRelationships;
 use App\Enums\{GenderEnum, LocaleEnum, PaperEnum, TypeImageEnum, UserValidationStatutEnum};
 use App\Mail\UserPasswordResetLinkMail;
 use App\Models\Scopes\UserChurchDataOnly;
@@ -34,7 +35,7 @@ class User extends Authenticatable implements CanResetPassword
 {
 	use HasApiTokens, HasFactory, Notifiable;
 
-	use GenerateUniqueSlugTrait, FillDeletedModelColumnsTrait;
+	use GenerateUniqueSlugTrait, FillDeletedModelColumnsTrait, CountsRelationships;
 
 	protected $guarded = ['id', 'slug', 'created_at', 'updated_at'];
 

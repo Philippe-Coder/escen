@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Traits\CountsRelationships;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
@@ -13,7 +14,7 @@ use MongoDB\Laravel\Eloquent\Model;
  */
 class Title extends Model
 {
-	use HasUuids;
+	use HasUuids, CountsRelationships;
 
 	protected $fillable = ['name', 'uuid'];
 

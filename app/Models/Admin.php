@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Traits\CountsRelationships;
 use App\Enums\{LocaleEnum, TypeRoleEnum};
 use App\Mail\UserPasswordResetLinkMail;
 use App\Traits\Routing\GenerateUniqueSlugTrait;
@@ -25,7 +26,7 @@ use Illuminate\Support\Facades\Mail;
 class Admin extends Authenticatable implements CanResetPassword
 {
 	use Notifiable;
-	use GenerateUniqueSlugTrait;
+	use GenerateUniqueSlugTrait, CountsRelationships;
 
 	protected $guarded = ['id', 'created_at', 'updated_at', 'slug'];
 

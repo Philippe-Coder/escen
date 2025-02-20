@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Models\Scopes\UserChurchDataOnly;
+use App\Traits\CountsRelationships;
 use App\Traits\Routing\GenerateUniqueSlugTrait;
 use Illuminate\Database\Eloquent\Attributes\ScopedBy;
 use Illuminate\Database\Eloquent\Collection;
@@ -19,7 +20,7 @@ use MongoDB\Laravel\Eloquent\Model;
 #[ScopedBy(UserChurchDataOnly::class)]
 class Department extends Model
 {
-	use GenerateUniqueSlugTrait;
+	use GenerateUniqueSlugTrait, CountsRelationships;
 
 	public $timestamps = false;
 	protected $fillable = ['name', 'admin_id', 'church_id', 'acronym'];

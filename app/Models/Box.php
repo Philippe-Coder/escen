@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Traits\CountsRelationships;
 use Illuminate\Database\Eloquent\{Collection, Model};
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Relations\{BelongsTo, BelongsToMany, HasMany, HasOne};
@@ -14,7 +15,7 @@ use Illuminate\Database\Eloquent\Relations\{BelongsTo, BelongsToMany, HasMany, H
  */
 class Box extends Model
 {
-	use HasUuids;
+	use HasUuids, CountsRelationships;
 
 	public $timestamps = false;
 

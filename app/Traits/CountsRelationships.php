@@ -2,46 +2,18 @@
 
 namespace App\Traits;
 
-use Illuminate\Support\Facades\DB;
-use MongoDB\Laravel\Relations\HasMany;
-
 
 trait CountsRelationships
 {
-	public function scopeWithRelationCount($query, string $relationName)
+	public function __get($name)
 	{
-		$relation = $this->{$relationName}();
+		if (!str($name)->contains("_count"))
+			return parent::__get($name);
 
-		if (!($relation instanceof HasMany)) {
-			throw new \InvalidArgumentException("Relation non supportée : $relationName");
-		}
+		$relationName = str($name)->replace("_count", "");
+		if (method_exists($this, ($methodName = $relationName->camel()->toString())))
+			return $this->{$methodName}()->count();
 
-		$foreignField = $relation->getForeignKeyName();
-		$localField = $relation->getLocalKeyName();
-		$collection = $this->getConnection()->getCollection($this->getTable());
-
-		$pipeline = [
-			[
-				'$lookup' => [
-					'from' => $relation->getRelated()->getTable(),
-					'localField' => $localField,
-					'foreignField' => $foreignField,
-					'as' => $relationName
-				]
-			],
-			[
-				'$addFields' => [
-					"{$relationName}_count" => ['$size' => '$' . $relationName]
-				]
-			]
-		];
-
-		$results = $collection->aggregate($pipeline);
-
-		$items = collect($results)->map(function ($item) {
-			return (object) $item;
-		});
-
-		return $items;
+		return null;
 	}
 }

@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Models\Scopes\UserChurchDataOnly;
+use App\Traits\CountsRelationships;
 use App\Traits\Routing\GenerateUniqueSlugTrait;
 use Illuminate\Database\Eloquent\Attributes\ScopedBy;
 use Illuminate\Database\Eloquent\Collection;
@@ -21,7 +22,7 @@ use Illuminate\Database\Eloquent\Relations\MorphToMany;
 #[ScopedBy(UserChurchDataOnly::class)]
 class ImpactFamily extends Model
 {
-	use GenerateUniqueSlugTrait;
+	use GenerateUniqueSlugTrait, CountsRelationships;
 
 	protected $guarded = ['id', 'slug', 'created_at', 'updated_at'];
 
