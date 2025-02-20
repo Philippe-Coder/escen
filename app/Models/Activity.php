@@ -44,11 +44,6 @@ class Activity extends Model
 		return $this->belongsTo(Program::class);
 	}
 
-	public function trajets(): HasMany
-	{
-		return $this->hasMany(Trajet::class);
-	}
-
 	public function location(): BelongsTo
 	{
 		return $this->belongsTo(Location::class);
@@ -113,7 +108,13 @@ class Activity extends Model
 	{
 		return $this->trajets()
 			->whereNull('ended_at')
-//			->whereColumn('places', '>', 'given_places')
+//			->whereColumn('places', '>', 'given_places') // Syntaxe SQL
+			->whereRaw(['$expr' => ['$gt' => ['$places', '$given_places']]])
 			;
+	}
+
+	public function trajets(): HasMany
+	{
+		return $this->hasMany(Trajet::class);
 	}
 }

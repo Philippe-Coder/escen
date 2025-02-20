@@ -1,6 +1,7 @@
 <?php
 
-use App\Http\Controllers\Api\{ActivityApiController,
+use App\Http\Controllers\Api\{
+	ActivityApiController,
 	Auth\ApiPasswordResetController,
 	BoxApiController,
 	ChurchApiController,
@@ -12,7 +13,8 @@ use App\Http\Controllers\Api\{ActivityApiController,
 	TrajetUserApiController,
 	UserApiController,
 	UserNotificationApiController,
-	VehicleApiController};
+	VehicleApiController
+};
 use Illuminate\Support\Facades\Route;
 
 
@@ -43,8 +45,8 @@ Route::middleware('set-api-locale')->group(function () {
 
 			Route::controller(ActivityApiController::class)->prefix('activities')->group(function () {
 				Route::get('', 'index');
+//				Route::get('with-reservations', 'withReservations');
 				Route::get('{slug}', 'get')->name('activities.trajets');
-				Route::get('with-reservations', 'withReservations');
 			});
 
 			Route::controller(VehicleApiController::class)->prefix('vehicles')->group(function () {

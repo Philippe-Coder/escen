@@ -102,7 +102,7 @@ class ActivityApiController extends Controller
 			->with('activity')
 			->whereNull('ended_at')
 			->whereNull('updated_at')
-			->whereColumn('places', '>', 'given_places') // Ne pas afficher les trajets déjà pleins
+			->whereRaw(['$expr' => ['$gt' => ['$places', '$given_places']]]) // Ne pas afficher les trajets déjà pleins
 			->get()
 		);
 	}
