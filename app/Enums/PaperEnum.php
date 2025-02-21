@@ -8,19 +8,17 @@ enum PaperEnum: string
 {
 	use EnumToolsTrait;
 
-	case IMAGE = 'default';
+	case CARTE_GRISE = 'Carte grise'; // 0
 
-	case CARTE_GRISE = 'Carte grise';
+	case ASSURANCE = "Assurance"; // 1
 
-	case ASSURANCE = "Assurance";
+	case TVM = "Taxe sur les Véhicules à moteur"; // 2
 
-	case TVM = "Taxe sur les Véhicules à moteur";
+	case CNI = "CNI"; // 3
 
-	case CNI = "CNI";
+	case DRIVER_LICENSE = "Permis de conduire"; // 4
 
-	case DRIVER_LICENSE = "Permis de conduire";
-
-	case VISITE_TECHNIQUE = "Visite Technique";
+	case VISITE_TECHNIQUE = "Visite Technique"; // 5
 
 	/**
 	 * @param iterable<array-key, self> $cases

@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Enums\{PaperEnum, TypeVehicleEnum, VehicleValidationStatutEnum};
+use App\Enums\{PaperEnum, TypeImageEnum, TypeVehicleEnum, VehicleValidationStatutEnum};
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\VehicleStoreApiRequest;
 use App\Http\Resources\VehicleResource;
@@ -96,8 +96,6 @@ class VehicleApiController extends Controller
 			return __422($validator->errors()->first());
 		}
 
-//		dd(InsuranceCompany::firstOrCreate($request->input('assuranceCompany'))->id);
-
 		/**
 		 * @var Vehicle $vehicle
 		 */
@@ -114,7 +112,6 @@ class VehicleApiController extends Controller
 			'insurance_company_id' => InsuranceCompany::firstOrCreate($request->input('assuranceCompany'))->id,
 		]);
 
-		return __200(data: $vehicle->toArray());
 		if (($processResult = $this->handleDataStorage($vehicle, $request)) !== false) {
 			return $processResult;
 		}
@@ -149,7 +146,7 @@ class VehicleApiController extends Controller
 						'vehicles_images',
 						$fullName . '_image'
 					),
-					'type' => PaperEnum::IMAGE
+					'type' => TypeImageEnum::IMAGE
 				]);
 			}
 
@@ -177,7 +174,7 @@ class VehicleApiController extends Controller
 				$this->storePaperImage($tvm, $request, $fullName);
 			}
 
-			PaperEnum::except([2, 3, 4])->each(function (PaperEnum $paperType) use ($vehicle, $request, $fullName) {
+			PaperEnum::only([0, 1, 4])->each(function (PaperEnum $paperType) use ($vehicle, $request, $fullName) {
 				if (($paper = $this->storePaper($vehicle, $paperType, $request)) !== false) {
 					$this->storePaperImage($paper, $request, $fullName);
 				}
@@ -240,7 +237,7 @@ class VehicleApiController extends Controller
 					folderName: self::FOLDER,
 					fileName: $fullName . '_' . $paper->type->slugged()
 				),
-				'type' => $paper->type->value,
+				'type' => TypeImageEnum::IMAGE,
 			]);
 		}
 	}

@@ -5,6 +5,9 @@ namespace App\Traits;
 
 trait CountsRelationships
 {
+
+	protected array $relationsCountsAlias = [];
+
 	/**
 	 * Méthode magique pour gérer l'accès dynamique aux propriétés pour le comptage des relations.
 	 *
@@ -23,10 +26,30 @@ trait CountsRelationships
 		if (!str($name)->contains("_count"))
 			return parent::__get($name);
 
+		return $this->countRelation($name);
+	}
+
+	private function countRelation(string $name): int|null
+	{
 		$methodName = str($name)->replace('_count', '')->camel()->toString();
 		if (method_exists($this, $methodName))
 			return $this->{$methodName}()->count();
-
 		return null;
+	}
+
+	/**
+	 * @return array
+	 */
+	public function getRelationsCountsAlias(): array
+	{
+		return $this->relationsCountsAlias;
+	}
+
+	/**
+	 * @param array $relationsCountsAlias
+	 */
+	public function setRelationsCountsAlias(array $relationsCountsAlias): void
+	{
+		$this->relationsCountsAlias = $relationsCountsAlias;
 	}
 }
