@@ -3,7 +3,7 @@
 namespace App\Models;
 
 use App\Traits\CountsRelationships;
-use App\Enums\{LocaleEnum, TypeRoleEnum};
+use App\Enums\{GenderEnum, LocaleEnum, TypeRoleEnum};
 use App\Mail\UserPasswordResetLinkMail;
 use App\Traits\Routing\GenerateUniqueSlugTrait;
 use Illuminate\Contracts\Auth\CanResetPassword;
@@ -21,6 +21,7 @@ use Illuminate\Support\Facades\Mail;
  * @property Church $church
  * @property Church $administratorOf
  * @property LocaleEnum $locale
+ * @property GenderEnum $gender
  * @property TypeRoleEnum $role
  */
 class Admin extends Authenticatable implements CanResetPassword
@@ -38,7 +39,8 @@ class Admin extends Authenticatable implements CanResetPassword
 	protected $casts = [
 		'email_verified_at' => 'datetime',
 		'locale' => LocaleEnum::class,
-		'role' => TypeRoleEnum::class
+		'role' => TypeRoleEnum::class,
+		'gender' => GenderEnum::class
 	];
 
 	public function validated(): HasMany

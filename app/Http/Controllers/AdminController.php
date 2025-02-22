@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\GenderEnum;
 use App\Enums\LogActionTypeEnum;
 use App\Enums\TypeRoleEnum;
 use App\Http\Requests\AdminRequest;
@@ -50,6 +51,7 @@ class AdminController extends Controller
 				'email',
 				'phone',
 				'department_id',
+				'gender'
 			]),
 			'password' => Hash::make($password = Str::random(8)),
 			'role' => TypeRoleEnum::ADMIN,
@@ -82,7 +84,8 @@ class AdminController extends Controller
 			->with('titles', Title::all())
 			->with('impactFamilies', ImpactFamily::all())
 			->with('churches', Church::all())
-			->with('roles', request()->user()->role->getBellow());
+			->with('roles', request()->user()->role->getBellow())
+			->with('genders', GenderEnum::all());
 	}
 
 	/**
@@ -122,7 +125,8 @@ class AdminController extends Controller
 			->with('titles', Title::all())
 			->with('churches', Church::all())
 			->with('star', $star)
-			->with('roles', request()->user()->role->getBellow());
+			->with('roles', request()->user()->role->getBellow())
+			->with('genders', GenderEnum::all());
 	}
 
 	/**

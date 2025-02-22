@@ -2,7 +2,8 @@
 
 namespace App\Http\Requests;
 
-use App\Enums\{LogActionTypeEnum, TypeRoleEnum};
+use Illuminate\Validation\Rule;
+use App\Enums\{GenderEnum, LogActionTypeEnum, TypeRoleEnum};
 use App\Models\{Church, ImpactFamily, Log};
 use Illuminate\Foundation\Http\FormRequest;
 
@@ -39,7 +40,8 @@ class AdminRequest extends FormRequest
 			'department_id' => ['nullable', 'exists:departments,id'],
 			'church_id' => ['nullable', 'exists:' . Church::class . ',id'],
 			'impact_family_id' => ['nullable', 'exists:' . ImpactFamily::class . ',id'],
-			'titles' => ['required']
+			'titles' => ['required'],
+			'gender' => ['required', Rule::enum(GenderEnum::class)],
 		];
 	}
 
@@ -53,7 +55,8 @@ class AdminRequest extends FormRequest
 			'password' => __('Le mot de passe du star'),
 			'department_id' => __('Le département du star'),
 			'impact_family_id' => __("La Famille d'Impact du star"),
-			'titles' => __("Les titres de l'utilisateur")
+			'titles' => __("Les titres de l'utilisateur"),
+			'gender' => __('Le gender du STAR'),
 		];
 	}
 }

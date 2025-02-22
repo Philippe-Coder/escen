@@ -39,7 +39,21 @@
 				<x-forms.error key="phone"/>
 			</div>
 
-			@php($pivots = $star->titles->pluck('id'))
+			<div class="form-group col-md-6">
+				<x-forms.label :content="__('Genre de la STAR')" for="gender" required="0"/>
+				<select class="form-control" id="gender" name="gender" data-trigger>
+					@forelse($genders as $gender)
+						<option value="{{ $gender->value }}"
+							@selected(old('gender', $star->gender?->value) === $gender->value)>{{ $gender->value }}</option>
+					@empty
+						<option value>{{ __("Aucun rôle n'a encore été sélectionné") }}</option>
+					@endforelse
+				</select>
+
+				<x-forms.error key="phone"/>
+			</div>
+
+			@php($pivots = collect($star->title_uuids))
 
 			<div class="form-group col-md-6">
 				<x-forms.label :content="__('Titres du STAR')" for="titles" required/>
