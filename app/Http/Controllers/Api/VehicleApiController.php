@@ -116,14 +116,6 @@ class VehicleApiController extends Controller
 			return $processResult;
 		}
 
-		/*
-		 Retrait à cause du nouveau mode de chargement des notifications
-	   NewVehicleToValidateNotificationJob::dispatch(
-		 $user->getFullName(),
-		 $vehicle->getAttribute('slug'),
-		 $user->church_id
-	 );*/
-
 		// Retourne une ressource VehicleResource contenant le véhicule avec ses images chargées
 		return new VehicleResource($vehicle->load('image', 'papers.images'));
 	}
