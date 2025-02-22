@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Http\Resources\PaperResource;
+use App\Jobs\NewAccountToValidateNotificationJob;
 use App\Enums\{GenderEnum, PaperEnum, TypeImageEnum, UserValidationStatutEnum};
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\User\{PapersRegisterApiRequest,
@@ -125,13 +127,6 @@ class UserApiController extends Controller
 			return __500($exception->getMessage());
 		}
 
-		/*
-		  Retrait à cause du nouveau mode de chargement des notifications
-		  NewAccountToValidateNotificationJob::dispatch(
-			$user->getFullName(),
-			$user->getAttribute('slug'),
-			$request->integer('churchId')
-		);*/
 		return new UserResource($user->load('department', 'church', 'impactFamily', 'papers.images', 'images'));
 	}
 
@@ -291,78 +286,86 @@ class UserApiController extends Controller
 		return new ImageResource($user->getProfilePictureInstance());
 	}
 
-	public function savePapers(Request $request): Response
+	public function updatePapers(Request $request): Response|PaperResource
 	{
 		if (!($validator = PapersRegisterApiRequest::validate())->fails()) {
 			return __422($validator->errors()->first());
 		}
 
-		/**
-		 * @var User $user
-		 * @var Paper $cni
-		 * @var Paper $permis
-		 */
-		$cni = $user->papers()->create([
-			'type' => PaperEnum::CNI,
-			'issue_date' => $request->input('cniIssueDate'),
-			'expiration_date' => $request->input('cniExpirationDate'),
-			'reference' => $request->input('cniReference'),
-		]);
+		$user = $request->user();
 
-		$cni->images()->createMany([
-			[
-				'image_path' => $this->storeFile(
-					$request,
-					($type = TypeImageEnum::CNI_RECTO)->camelLowerName(),
-					static::FOLDER,
-					$user->getFullName() . '_' . $type->slugged()
-				),
-				'type' => $type
-			],
-			[
-				'image_path' => $this->storeFile(
-					$request,
-					($type = TypeImageEnum::CNI_VERSO)->camelLowerName(),
-					static::FOLDER,
-					$user->getFullName() . '_' . $type->slugged()
-				),
-				'type' => $type
-			]
-		]);
+		try {
+			/**
+			 * @var User $user
+			 * @var Paper $cni
+			 * @var Paper $permis
+			 */
+			if ($request->hasFile('cniRecto') and $request->hasFile('cniVerso')) {
 
-		// Création du permis de conduire
+				$cni = $user->papers()->create([
+					'type' => PaperEnum::CNI,
+					'issue_date' => $request->input('cniIssueDate'),
+					'expiration_date' => $request->input('cniExpirationDate'),
+					'reference' => $request->input('cniReference'),
+				]);
 
-		if ($request->hasFile('permisRecto') and $request->hasFile('permisVerso')) {
-			$permis = $user->papers()->create([
-				'type' => PaperEnum::DRIVER_LICENSE,
-				'issue_date' => $request->input('permisIssueDate'),
-				'expiration_date' => $request->input('permisExpirationDate'),
-				'reference' => $request->input('permisReference'),
-			]);
+				$cni->images()->createMany([
+					[
+						'image_path' => $this->storeFile(
+							$request,
+							($type = TypeImageEnum::CNI_RECTO)->camelLowerName(),
+							static::FOLDER,
+							$user->getFullName() . '_' . $type->slugged()
+						),
+						'type' => $type
+					],
+					[
+						'image_path' => $this->storeFile(
+							$request,
+							($type = TypeImageEnum::CNI_VERSO)->camelLowerName(),
+							static::FOLDER,
+							$user->getFullName() . '_' . $type->slugged()
+						),
+						'type' => $type
+					]
+				]);
+			}
 
-			$permis->images()->createMany([
-				[
-					'image_path' => $this->storeFile(
-						$request,
-						($type = TypeImageEnum::PERMIS_RECTO)->camelLowerName(),
-						static::FOLDER,
-						$user->getFullName() . '_' . $type->slugged()
-					),
-					'type' => $type
-				],
-				[
-					'image_path' => $this->storeFile(
-						$request,
-						($type = TypeImageEnum::PERMIS_VERSO)->camelLowerName(),
-						static::FOLDER,
-						$user->getFullName() . '_' . $type->slugged()
-					),
-					'type' => $type
-				]
-			]);
+			// Création du permis de conduire
+			if ($request->hasFile('permisRecto') and $request->hasFile('permisVerso')) {
+				$permis = $user->papers()->create([
+					'type' => PaperEnum::DRIVER_LICENSE,
+					'issue_date' => $request->input('permisIssueDate'),
+					'expiration_date' => $request->input('permisExpirationDate'),
+					'reference' => $request->input('permisReference'),
+				]);
+
+				$permis->images()->createMany([
+					[
+						'image_path' => $this->storeFile(
+							$request,
+							($type = TypeImageEnum::PERMIS_RECTO)->camelLowerName(),
+							static::FOLDER,
+							$user->getFullName() . '_' . $type->slugged()
+						),
+						'type' => $type
+					],
+					[
+						'image_path' => $this->storeFile(
+							$request,
+							($type = TypeImageEnum::PERMIS_VERSO)->camelLowerName(),
+							static::FOLDER,
+							$user->getFullName() . '_' . $type->slugged()
+						),
+						'type' => $type
+					]
+				]);
+			}
+		} catch (Throwable $e) {
+			return __500($e->getMessage());
 		}
 
-		return __200();
+		return new PaperResource($user->papers()->refresh());
 	}
 
 	public function checkAccountStatus(): Response

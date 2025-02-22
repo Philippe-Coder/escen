@@ -9,11 +9,11 @@ class PapersRegisterApiRequest extends ApiRequestDecorator
 	public static function rules(): array
 	{
 		return [
-			'cniRecto' => ['required', 'image', 'mimes:jpeg,png,jpg', 'max:5120'],
-			'cniVerso' => ['required', 'image', 'mimes:jpeg,png,jpg', 'max:5120'],
-			'cniIssueDate' => ['required', 'date_format:Y-m-d', 'before_or_equal:today'],
-			'cniExpirationDate' => ['required', 'date_format:Y-m-d', 'after:cniIssueDate'],
-			'cniReference' => ['required'],
+			'cniRecto' => ['nullable', 'image', 'mimes:jpeg,png,jpg', 'max:5120'],
+			'cniVerso' => ['nullable', 'image', 'mimes:jpeg,png,jpg', 'max:5120'],
+			'cniIssueDate' => ['nullable', 'date_format:Y-m-d', 'before_or_equal:today'],
+			'cniExpirationDate' => ['nullable', 'date_format:Y-m-d', 'after:cniIssueDate'],
+			'cniReference' => ['nullable'],
 
 			'permisRecto' => ['nullable', 'image', 'mimes:jpeg,png,jpg', 'max:5120'],
 			'permisVerso' => ['nullable', 'image', 'mimes:jpeg,png,jpg', 'max:5120'],

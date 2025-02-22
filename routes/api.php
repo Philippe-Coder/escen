@@ -38,7 +38,7 @@ Route::middleware('set-api-locale')->group(function () {
 
 		Route::controller(UserApiController::class)->prefix("users")->group(function () {
 			Route::get('check-account-status', 'checkAccountStatus');
-			Route::post("update-papers", "savePapers");
+			Route::post("update-papers", "updatePapers");
 		});
 
 		Route::middleware('verified-user')->group(function () {
