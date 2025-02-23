@@ -1,7 +1,6 @@
 <?php
 
-use App\Http\Controllers\Api\{
-	ActivityApiController,
+use App\Http\Controllers\Api\{ActivityApiController,
 	Auth\ApiPasswordResetController,
 	BoxApiController,
 	ChurchApiController,
@@ -9,12 +8,12 @@ use App\Http\Controllers\Api\{
 	InsuranceCompanyApiController,
 	LocationApiController,
 	MessageApiController,
+	PaperApiController,
 	TrajetApiController,
 	TrajetUserApiController,
 	UserApiController,
 	UserNotificationApiController,
-	VehicleApiController
-};
+	VehicleApiController};
 use Illuminate\Support\Facades\Route;
 
 
@@ -26,6 +25,7 @@ Route::middleware('set-api-locale')->group(function () {
 	Route::middleware('guest')->prefix('users')->group(function () {
 		Route::controller(UserApiController::class)->group(function () {
 			Route::post('register', 'register');
+			Route::post('register-as-admin', 'registerAsAdmin');
 			Route::post('login', 'login');
 			Route::post('check-phone', 'checkPhoneNumber');
 		});
@@ -40,6 +40,8 @@ Route::middleware('set-api-locale')->group(function () {
 			Route::get('check-account-status', 'checkAccountStatus');
 			Route::post("update-papers", "updatePapers");
 		});
+
+		Route::get("retrieve-user-papers", PaperApiController::class);
 
 		Route::middleware('verified-user')->group(function () {
 

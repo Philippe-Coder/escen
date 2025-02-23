@@ -3,23 +3,24 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
-use App\Traits\CountsRelationships;
 use App\Enums\{GenderEnum, LocaleEnum, PaperEnum, TypeImageEnum, UserValidationStatutEnum};
 use App\Mail\UserPasswordResetLinkMail;
 use App\Models\Scopes\UserChurchDataOnly;
+use App\Traits\CountsRelationships;
 use App\Traits\Routing\{FillDeletedModelColumnsTrait, GenerateUniqueSlugTrait};
 use Illuminate\Contracts\Auth\CanResetPassword;
 use Illuminate\Database\Eloquent\Attributes\ScopedBy;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\{BelongsTo, BelongsToMany, HasMany, HasManyThrough, MorphMany, MorphOne};
-//use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\DatabaseNotificationCollection;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Mail;
 use Laravel\Sanctum\HasApiTokens;
 use MongoDB\Laravel\Auth\User as Authenticatable;
+
+//use Illuminate\Foundation\Auth\User as Authenticatable;
 
 /**
  * @property LocaleEnum $locale
@@ -29,6 +30,7 @@ use MongoDB\Laravel\Auth\User as Authenticatable;
  * @property DatabaseNotificationCollection $notifications
  * @property Image $profilePictureInstance
  * @property Collection<array-key, Vehicle> $vehicles
+ * @property Collection<array-key, Paper> $papers
  */
 #[ScopedBy(UserChurchDataOnly::class)]
 class User extends Authenticatable implements CanResetPassword
@@ -37,17 +39,14 @@ class User extends Authenticatable implements CanResetPassword
 
 	use GenerateUniqueSlugTrait, FillDeletedModelColumnsTrait, CountsRelationships;
 
+	public static array $deletableColumns = [
+		'lastname', 'firstname', 'email', 'phone', 'password'
+	];
 	protected $guarded = ['id', 'slug', 'created_at', 'updated_at'];
-
 	protected $hidden = [
 		'password',
 		'remember_token',
 	];
-
-	public static array $deletableColumns = [
-		'lastname', 'firstname', 'email', 'phone', 'password'
-	];
-
 	protected $casts = [
 		'email_verified_at' => 'datetime',
 		'can_update_profile' => 'boolean',
@@ -215,6 +214,11 @@ class User extends Authenticatable implements CanResetPassword
 	public function deviceTokens(): MorphMany
 	{
 		return $this->morphMany(FcmDeviceToken::class, 'tokenable', null, 'tokenable_id');
+	}
+
+	public function linkedAdminAccount(): \MongoDB\Laravel\Relations\BelongsTo
+	{
+		return $this->belongsTo(Admin::class, 'admin_account_id');
 	}
 
 	public function tripParticipations(): BelongsToMany

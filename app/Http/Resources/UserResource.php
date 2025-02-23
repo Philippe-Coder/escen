@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources;
 
+use App\Models\Title;
 use App\Traits\File\FileManagementTrait;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -52,7 +53,11 @@ class UserResource extends JsonResource
 			'token' => $this->resource->token,
 			'notificationsCount' => 0,
 //			'notificationsCount' => $this->resource->unreadNotifications()->count(),
-			'canUpdateProfile' => $this->resource->can_update_profile
+			'canUpdateProfile' => $this->resource->can_update_profile,
+			'role' => $this->resource->linkedAdminAccount->role->name,
+			'impactFamilyLeaded' => $this->resource->linkedAdminAccount->administeredImpactFamily?->name,
+			'departmentLeaded' => $this->resource->linkedAdminAccount->administeredDepartment?->name,
+			'titles' => Title::query()->whereIn("id", $this->resource->linkedAdminAccount->title_uuids)->pluck("name"),
 		];
 	}
 }

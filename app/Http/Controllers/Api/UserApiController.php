@@ -2,24 +2,24 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Http\Resources\PaperResource;
-use App\Jobs\NewAccountToValidateNotificationJob;
 use App\Enums\{GenderEnum, PaperEnum, TypeImageEnum, UserValidationStatutEnum};
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\User\{PapersRegisterApiRequest,
 	PasswordUpdateApiRequest,
 	UserAccountUpdateApiRequest,
+	UserAsAdminRegisterApiRequest,
 	UserDeviceTokenUpdateApiRequest,
 	UserPhoneCheckApiRequest,
 	UserRegisterApiRequest};
 use App\Http\Resources\ImageResource;
+use App\Http\Resources\PaperResource;
 use App\Http\Resources\UserResource;
-use App\Models\{Paper, User};
+use App\Models\{Admin, Paper, User};
 use App\Notifications\Accounts\AccountDeletingCanceledNotification;
 use App\Notifications\Accounts\AccountDeletingInitNotification;
 use App\OpenApi\{Parameter\RequiredParameter, Response\Response200, Response\Response422, Response\Response500};
 use App\Traits\File\FileManagementTrait;
-use Illuminate\Http\{Request, Response};
+use Illuminate\Http\{Request, Resources\Json\AnonymousResourceCollection, Response};
 use Illuminate\Support\Facades\{Hash};
 use Illuminate\Support\Str;
 use OpenApi\Attributes as OA;
@@ -107,25 +107,74 @@ class UserApiController extends Controller
 				'can_update_profile' => false,
 			]);
 
-			$imagePath = "user_profiles/default-{$gender->camelLowerName()}.jpg";
-
-			if ($request->hasFile('profil'))
-				$imagePath = $this->storeFile($request, 'profil', self::FOLDER, $user->getFullName() . '_');
-
-			$user->images()->create([
-				'image_path' => $imagePath,
-				'type' => TypeImageEnum::IMAGE
-			]);
-
-			$user->setAttribute('token', $authToken = $user->createToken('auth-token')->plainTextToken);
-
-			$user->deviceTokens()->create([
-				'device_token' => $request->input('deviceToken'),
-				'auth_token' => str($authToken)->before('|')
-			]);
+			$this->storeProfilPicAndDeviceToken($request, $user);
 		} catch (Throwable $exception) {
 			return __500($exception->getMessage());
 		}
+
+		return new UserResource($user->load('department', 'church', 'impactFamily', 'papers.images', 'images'));
+	}
+
+	public function storeProfilPicAndDeviceToken(Request $request, User $user): void
+	{
+		$imagePath = "user_profiles/default-{$user->gender->camelLowerName()}.jpg";
+
+		if ($request->hasFile('profil'))
+			$imagePath = $this->storeFile($request, 'profil', self::FOLDER, $user->getFullName() . '_');
+
+		$user->images()->create([
+			'image_path' => $imagePath,
+			'type' => TypeImageEnum::IMAGE
+		]);
+
+		$user->setAttribute('token', $authToken = $user->createToken('auth-token')->plainTextToken);
+
+		$user->deviceTokens()->create([
+			'device_token' => $request->input('deviceToken'),
+			'auth_token' => str($authToken)->before('|')
+		]);
+	}
+
+	public function registerAsAdmin(Request $request): Response|UserResource
+	{
+		if (($validator = UserAsAdminRegisterApiRequest::validate())->fails()) {
+			return __422($validator->errors()->first());
+		}
+
+		if (!$admin = Admin::query()->firstWhere("email", $request->input("email"))) {
+			return __404(__("Aucun compte n'a été trouvé avec ces informations d'identification"));
+		}
+
+		if (!Hash::check($request->input("password"), $admin->getAttribute("password"))) {
+			return __404(__("Aucun compte n'a été trouvé avec ces informations d'identification"));
+		}
+
+		if(User::query()->where("admin_account_id", $admin->id)->exists()) {
+			return __403(__("Un compte utilisateur avec ces informations d'identification existe déjà"));
+		}
+
+		/**
+		 * @var User $user
+		 * @var Admin $admin
+		 */
+		$user = User::query()->create([
+			'locale' => $admin->getAttribute("locale"),
+			'firstname' => $admin->getAttribute('firstname'),
+			'lastname' => $admin->getAttribute('lastname'),
+			'phone' => $admin->getAttribute('phone'),
+			'email' => $admin->getAttribute('email'),
+			'password' => $admin->getAttribute('password'),
+			'department_id' => $admin->getAttribute('department_id'),
+			'impact_family_id' => $admin->getAttribute('impact_family_id'),
+			'church_id' => $admin->getAttribute('church_id'),
+			'gender' => $admin->gender,
+			'device_token' => $request->input('deviceToken'),
+			'status' => UserValidationStatutEnum::PENDING,
+			'can_update_profile' => false,
+			'admin_account_id' => $admin->id
+		]);
+
+		$this->storeProfilPicAndDeviceToken($request, $user);
 
 		return new UserResource($user->load('department', 'church', 'impactFamily', 'papers.images', 'images'));
 	}
@@ -286,7 +335,7 @@ class UserApiController extends Controller
 		return new ImageResource($user->getProfilePictureInstance());
 	}
 
-	public function updatePapers(Request $request): Response|PaperResource
+	public function updatePapers(Request $request): Response|AnonymousResourceCollection
 	{
 		if (!($validator = PapersRegisterApiRequest::validate())->fails()) {
 			return __422($validator->errors()->first());
@@ -365,7 +414,7 @@ class UserApiController extends Controller
 			return __500($e->getMessage());
 		}
 
-		return new PaperResource($user->papers()->refresh());
+		return PaperResource::collection($user->papers);
 	}
 
 	public function checkAccountStatus(): Response
