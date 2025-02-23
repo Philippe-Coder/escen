@@ -17,20 +17,15 @@ use App\Http\Controllers\{ActivityController,
 	TrajetController,
 	UserController,
 	VehicleController};
+use App\Http\Resources\UserResource;
 use App\Jobs\PasswordResetNotificationJob;
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
 
 
 Route::get('test', function () {
-
-	PasswordResetNotificationJob::dispatch(
-		User::query()->first()
-	);
-	/*$user = User::query()->firstWhere('phone', '+228 99245958');
-
-//	$user->notify(new FcmNotification("Hi", "Comment vas-tu", "Ceci est un test"));
-	(new FcmDirectNotification('Hi', 'Comment vas-tu?', $user->getDeviceTokens()))->send();*/
+return "hi";
+//	return new UserResource(User::query()->firstWhere('email', 'esso.p@test.dev'));
 });
 
 Route::get('', fn() => to_route('login'));

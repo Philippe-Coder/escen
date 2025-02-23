@@ -9,13 +9,13 @@ enum TypeRoleEnum: string
 
 	use EnumToolsTrait;
 
-	case ADMIN = 'Admin';
+	case ADMIN = 'Administrateur';
 
-	case SUPER_ADMIN = 'Super-admin';
+	case SUPER_ADMIN = 'Super administrateur';
 
 	case PILOTE = 'Pilote';
 
-	case COPILOTES = 'Copilotes';
+	case COPILOTES = 'Copilote';
 
 	case RESPO_DEP = 'Responsable de département';
 

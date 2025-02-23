@@ -9,6 +9,7 @@
 	"Votre adresse mail": "Votre adresse mail",
 	"Votre mot de passe": "Votre mot de passe",
 	"Ravi de vous revoir": "Ravi de vous revoir",
+	"Aucun compte n'a été trouvé avec ces informations d'identification": "Aucun compte n'a été trouvé avec ces informations d'identification",
 	"Activité ajoutée avec succès": "Activité ajoutée avec succès",
 	"Activité mise à jour avec succès": "Activité mise à jour avec succès",
 	"Cette ressource ne peut être supprimée": "Cette ressource ne peut être supprimée",
@@ -254,7 +255,6 @@
 	"Création de compte pour le dashboard": "Création de compte pour le dashboard",
 	"Cher(e)": "Cher(e)",
 	"Mot de passe oublié": "Mot de passe oublié",
-
 	"Veuillez entrer votre adresse email pour la récupération de votre mot de passe": "Veuillez entrer votre adresse email pour la récupération de votre mot de passe",
 	"Récupérer mon mot de passe": "Récupérer mon mot de passe",
 	"Votre adresse email doit être valide": "Votre adresse email doit être valide",
