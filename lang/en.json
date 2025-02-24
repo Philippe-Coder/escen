@@ -51,6 +51,10 @@
 	"Liste des programmes": "Programs list",
 	"Liste des départements": "Departments list",
 	"Départements": "Departments",
+	"Administrateur": "Administrator",
+	"Super administrateur": "Super Administrator",
+	"Copilote": "Co-pilot",
+	"Responsable de département": "Department Manager",
 	"Ajouter un département": "Add a department",
 	"Nombre des membres du département": "Number of department members",
 	"Nom du département": "Department name",
@@ -308,6 +312,8 @@
 	"Trajets proposés": "Proposed trips",
 	"Garage": "Garage",
 	"Communauté": "Community",
+	"Confirmation de réception": "Receipt Confirmation",
+	"Enregistrement des pièces d'identité effectué avec succès": "ID Documents Successfully Recorded",
 	"Responsable de la Famille d'Impact": "Impact Family Leader",
 	"L'image recto de la pièce de la Taxe sur Véhicule Motorisé du véhicule": "The front image of the Motor Vehicle Tax document of the vehicle",
 	"L'image verso de la pièce de la Taxe sur Véhicule Motorisé du véhicule": "The back image of the Motor Vehicle Tax document of the vehicle",
@@ -510,5 +516,6 @@
 	"Tentative de suppression d'un programme": "Attempting to remove a program",
 	"Tentative de modification d'un programme": "Attempting to modify a program",
 	"Début": "From",
-	"Fin": "To"
+	"Fin": "To",
+	"Enregistrement du département": "Department Registration :data"
 }

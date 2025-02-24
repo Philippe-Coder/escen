@@ -54,10 +54,12 @@ class UserResource extends JsonResource
 			'notificationsCount' => 0,
 //			'notificationsCount' => $this->resource->unreadNotifications()->count(),
 			'canUpdateProfile' => $this->resource->can_update_profile,
-			'role' => $this->resource->linkedAdminAccount->role->name,
-			'impactFamilyLeaded' => $this->resource->linkedAdminAccount->administeredImpactFamily?->name,
-			'departmentLeaded' => $this->resource->linkedAdminAccount->administeredDepartment?->name,
-			'titles' => Title::query()->whereIn("id", $this->resource->linkedAdminAccount->title_uuids)->pluck("name"),
+			'role' => $this->resource->linkedAdminAccount?->role->translated(),
+			'impactFamilyLeaded' => $this->resource->linkedAdminAccount?->administeredImpactFamily?->name,
+			'departmentLeaded' => $this->resource->linkedAdminAccount?->administeredDepartment?->name,
+			'titles' => $this->resource->linkedAdminAccount?->title_uuids ?
+				Title::query()->whereIn("id", $this->resource->linkedAdminAccount?->title_uuids)->pluck("name") :
+				null,
 		];
 	}
 }

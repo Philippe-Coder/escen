@@ -51,6 +51,10 @@
 	"Liste des programmes": "Liste des programmes",
 	"Liste des départements": "Liste des départements",
 	"Départements": "Départements",
+	"Administrateur": "Administrateur",
+	"Super administrateur'": "Super administrateur",
+	"Copilote": "Copilote",
+	"Responsable de département": "Responsable de département",
 	"Ajouter un département": "Ajouter un département",
 	"Nombre des membres du département": "Nombre des membres du département",
 	"Nom du département": "Nom du département",
@@ -309,6 +313,8 @@
 	"Trajets proposés": "Trajets proposés",
 	"Garage": "Garage",
 	"Communauté": "Communauté",
+	"Confirmation de réception": "Confirmation de réception",
+	"Enregistrement des pièces d'identité effectué avec succès": "Enregistrement des pièces d'identité effectué avec succès",
 	"Responsable de la Famille d'Impact": "Responsable de la Famille d'Impact",
 	"L'image recto de la pièce de la Taxe sur Véhicule Motorisé du véhicule": "L'image recto de la pièce de la Taxe sur Véhicule Motorisé du véhicule",
 	"L'image verso de la pièce de la Taxe sur Véhicule Motorisé du véhicule": "L'image verso de la pièce de la Taxe sur Véhicule Motorisé du véhicule",
@@ -507,5 +513,5 @@
 	"Tentative de modification d'un programme": "Tentative de modification d'un programme",
 	"Début": "Début",
 	"Fin": "Au",
-	"Enregistrement du département": "Enregistrement du département :data"
+	"Enregistrement du département": "Enregistrement du département \":data\""
 }

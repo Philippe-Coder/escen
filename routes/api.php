@@ -37,6 +37,7 @@ Route::middleware('set-api-locale')->group(function () {
 
 
 		Route::controller(UserApiController::class)->prefix("users")->group(function () {
+			Route::get('refresh-user-data', 'refreshUserData');
 			Route::get('check-account-status', 'checkAccountStatus');
 			Route::post("update-papers", "updatePapers");
 		});

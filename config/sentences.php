@@ -309,6 +309,20 @@ return [
 	 * ---------------------------------------------------------Politique de gestion des demandes de suppression des comptes---------------------------------------------------------
 	 */
 
+
+
+	/**
+	 * ---------------------------------------------------------Enregistrement des pièces d'identité---------------------------------------------------------
+	 */
+
+	'fr-papers-registered-successfully' => "Bonjour :user, vos pièces d’identité ont bien été enregistrées. Notre équipe les examinera dans les plus brefs délais. Vous serez notifié dès qu’une décision sera prise.",
+
+	'en-papers-registered-successfully' => 'Hello :user, your ID documents have been successfully recorded. Our team will review them as soon as possible. You will be notified once a decision is made.',
+
+	/**
+	 * ---------------------------------------------------------Politique de gestion des demandes de suppression des comptes---------------------------------------------------------
+	 */
+
 	'fr-paragraph-1' => "Chez ICC-Covoiturage, nous nous engageons à protéger la confidentialité et la sécurité de vos données. Si vous
 			souhaitez supprimer votre compte, veuillez suivre les instructions ci-dessous. Notez que cette action est soumise
 			à un délai d'attente de 30 jours pendant lequel vous pouvez annuler la demande. Passé ce délai, la suppression de

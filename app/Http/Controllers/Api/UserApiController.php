@@ -17,6 +17,7 @@ use App\Http\Resources\UserResource;
 use App\Models\{Admin, Paper, User};
 use App\Notifications\Accounts\AccountDeletingCanceledNotification;
 use App\Notifications\Accounts\AccountDeletingInitNotification;
+use App\Notifications\Accounts\PaperSubmittedNotification;
 use App\OpenApi\{Parameter\RequiredParameter, Response\Response200, Response\Response422, Response\Response500};
 use App\Traits\File\FileManagementTrait;
 use Illuminate\Http\{Request, Resources\Json\AnonymousResourceCollection, Response};
@@ -31,6 +32,8 @@ class UserApiController extends Controller
 	use FileManagementTrait;
 
 	private const FOLDER = 'users_id_cards';
+
+	private const RELATIONS = ['department', 'church', 'impactFamily', 'papers.images', 'images'];
 
 	/** @noinspection DuplicatedCode */
 	#[OA\Post(
@@ -112,7 +115,7 @@ class UserApiController extends Controller
 			return __500($exception->getMessage());
 		}
 
-		return new UserResource($user->load('department', 'church', 'impactFamily', 'papers.images', 'images'));
+		return new UserResource($user->load(self::RELATIONS));
 	}
 
 	public function storeProfilPicAndDeviceToken(Request $request, User $user): void
@@ -149,7 +152,7 @@ class UserApiController extends Controller
 			return __404(__("Aucun compte n'a été trouvé avec ces informations d'identification"));
 		}
 
-		if(User::query()->where("admin_account_id", $admin->id)->exists()) {
+		if (User::query()->where("admin_account_id", $admin->id)->exists()) {
 			return __403(__("Un compte utilisateur avec ces informations d'identification existe déjà"));
 		}
 
@@ -174,9 +177,11 @@ class UserApiController extends Controller
 			'admin_account_id' => $admin->id
 		]);
 
+		$admin->update(['linked_user_account_id' => $user->id]);
+
 		$this->storeProfilPicAndDeviceToken($request, $user);
 
-		return new UserResource($user->load('department', 'church', 'impactFamily', 'papers.images', 'images'));
+		return new UserResource($user->load(self::RELATIONS));
 	}
 
 	#[OA\Post(
@@ -414,6 +419,7 @@ class UserApiController extends Controller
 			return __500($e->getMessage());
 		}
 
+		$user->notify(new PaperSubmittedNotification($user));
 		return PaperResource::collection($user->papers);
 	}
 
@@ -538,5 +544,10 @@ class UserApiController extends Controller
 
 		$user->deviceTokens()->firstWhere('auth_token', $tokenId)?->delete();
 		return __200();
+	}
+
+	public function refreshUserData(): UserResource
+	{
+		return new UserResource(request()->user()->load(self::RELATIONS));
 	}
 }

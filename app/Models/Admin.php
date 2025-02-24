@@ -2,16 +2,16 @@
 
 namespace App\Models;
 
-use App\Traits\CountsRelationships;
 use App\Enums\{GenderEnum, LocaleEnum, TypeRoleEnum};
 use App\Mail\UserPasswordResetLinkMail;
+use App\Traits\CountsRelationships;
 use App\Traits\Routing\GenerateUniqueSlugTrait;
 use Illuminate\Contracts\Auth\CanResetPassword;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Relations\{BelongsTo, BelongsToMany, HasMany, HasOne};
-use MongoDB\Laravel\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\Mail;
+use MongoDB\Laravel\Auth\User as Authenticatable;
 
 /**
  * @property Collection<array-key, User> $validated
@@ -20,6 +20,7 @@ use Illuminate\Support\Facades\Mail;
  * @property Department $administeredDepartment
  * @property Church $church
  * @property Church $administratorOf
+ * @property User linkedUserAccount
  * @property LocaleEnum $locale
  * @property GenderEnum $gender
  * @property TypeRoleEnum $role
@@ -125,5 +126,10 @@ class Admin extends Authenticatable implements CanResetPassword
 	public function impactFamily(): BelongsTo
 	{
 		return $this->belongsTo(ImpactFamily::class);
+	}
+
+	public function linkedUserAccount(): BelongsTo
+	{
+		return $this->belongsTo(User::class, 'linked_user_account_id');
 	}
 }
