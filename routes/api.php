@@ -40,6 +40,7 @@ Route::middleware('set-api-locale')->group(function () {
 			Route::get('refresh-user-data', 'refreshUserData');
 			Route::get('check-account-status', 'checkAccountStatus');
 			Route::post("update-papers", "updatePapers");
+			Route::post("update-account-informations", "updateAccountInformations");
 		});
 
 		Route::get("retrieve-user-papers", PaperApiController::class);

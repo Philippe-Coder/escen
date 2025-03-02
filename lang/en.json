@@ -517,5 +517,8 @@
 	"Tentative de modification d'un programme": "Attempting to modify a program",
 	"Début": "From",
 	"Fin": "To",
-	"Enregistrement du département": "Department Registration :data"
+	"Enregistrement du département": "Department Registration \":data\"",
+	"Tentative non-autorisée de suppression du département": "Unauthorized attempt to delete department \":data\"",
+	"Action non autorisée": "Unauthorized action",
+	"Suppression du département": "Suppression du département \":data\""
 }

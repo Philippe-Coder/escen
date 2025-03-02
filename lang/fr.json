@@ -513,5 +513,8 @@
 	"Tentative de modification d'un programme": "Tentative de modification d'un programme",
 	"Début": "Début",
 	"Fin": "Au",
-	"Enregistrement du département": "Enregistrement du département \":data\""
+	"Enregistrement du département": "Enregistrement du département \":data\"",
+	"Tentative non-autorisée de suppression du département": "Tentative non-autorisée de suppression du département \":data\"",
+	"Action non autorisée": "Action non autorisée",
+	"Suppression du département": "Suppression du département"
 }

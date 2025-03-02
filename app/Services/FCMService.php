@@ -25,15 +25,11 @@ class FCMService
 		// Si un seul token est fourni, le convertir en tableau pour uniformiser le traitement.
 		$tokens = is_iterable($tokens) ? $tokens : [$tokens];
 
-		// Prépare la requête HTTP avec les en-têtes nécessaires (authentification et type de contenu).
-		$request = Http::withHeaders([
-			'Authorization' => "Bearer $access_token",
-			'Content-Type' => 'application/json',
-		]);
-
 		// Envoie la notification pour chaque token.
 		foreach ($tokens as $token) {
-			self::performNotificationSending($fcmNotificationBasicData, $token, $request);
+			if (is_null($token))
+				continue;
+			self::performNotificationSending($fcmNotificationBasicData, $token, $access_token);
 		}
 	}
 
@@ -61,12 +57,12 @@ class FCMService
 	 *
 	 * @param FcmNotificationBasicData $basicData Données de base de la notification à envoyer (titre, corps, etc.).
 	 * @param string $token Le token du destinataire pour lequel la notification est envoyée.
-	 * @param PendingRequest $request Requête HTTP configurée pour l'envoi de la notification.
+	 * @param mixed $access_token
 	 */
 	private static function performNotificationSending(
 		FcmNotificationBasicData $basicData,
 		string                   $token,
-		PendingRequest           $request
+		mixed $access_token
 	): void
 	{
 		// Structure les données du message à envoyer, y compris le token du destinataire et le contenu de la notification.
@@ -80,6 +76,12 @@ class FCMService
 				'data' => $basicData->data
 			]
 		];
+
+		// Prépare la requête HTTP avec les en-têtes nécessaires (authentification et type de contenu).
+		$request = Http::withHeaders([
+			'Authorization' => "Bearer $access_token",
+			'Content-Type' => 'application/json',
+		]);
 
 		// Envoie la requête POST à l'API FCM avec les données de la notification.
 		$response = $request->post(env('FIREBASE_API_URL'), $data);

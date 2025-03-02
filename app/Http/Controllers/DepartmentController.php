@@ -23,7 +23,6 @@ class DepartmentController extends Controller
 	{
 		return view('departments.index')->with('departments', Department::query()
 			->with('leader') // Charge le leader de chaque département
-//			->withCount('stars') // Compte le nombre d'étoiles associées à chaque département
 			->get()
 		);
 	}
@@ -142,7 +141,10 @@ class DepartmentController extends Controller
 		try {
 			$this->authorize('destroy', Department::class);
 		} catch (AuthorizationException) {
-			Log::create(LogActionTypeEnum::UNAUTHORIZED_ACTION, "Tentative non-autorisée de suppression d'un département");
+			Log::create(LogActionTypeEnum::UNAUTHORIZED_ACTION,
+				"Tentative non-autorisée de suppression du département",
+				$department->name
+			);
 			abort(403);
 		}
 		// Vérifie si le département a des étoiles associées
@@ -150,6 +152,10 @@ class DepartmentController extends Controller
 			return back()->with('warning', __(config('sentences.non-deletable-resource')));
 		}
 
+		Log::create(LogActionTypeEnum::DELETE,
+			"Suppression du département",
+			$department->name
+		);
 		// Supprime le département
 		$department->delete();
 		return to_route('departments.index')->with('success', __('Département supprimé avec succès'));

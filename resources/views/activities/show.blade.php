@@ -32,11 +32,6 @@
 							 value="{{ ( $activity->name) }}" readonly>
 			</div>
 
-			<div class="form-group col-md-6">
-				<x-forms.label :content="__('Description de l\'activité')" for="content" required="0"/>
-				<div class="form-control" id="content" readonly>{!! $activity->content !!}</div>
-			</div>
-
 			<div class="form-group col-md-6 col-lg-3">
 				<x-forms.label :content="__('Date et heure de début de l\'activité')" for="date" required="0"/>
 				<input class="form-control" id="date"
@@ -58,6 +53,27 @@
 				<x-forms.label :content="__('Salle')" for="room" required="0"/>
 				<input class="form-control" id="room"
 							 value="{{ ( $activity->room?->name ?? '-') }}" readonly>
+			</div>
+
+			<div class="form-group mb-3 col-md-6">
+				<label class="col-sm-3 text-start col-form-label pt-0">Type</label>
+				<div class="col-12 row">
+					<div class="col-6">
+						<div class="form-check form-check-inline">
+							<input class="form-check-input" name="types[]" type="checkbox"
+										 @checked(old('is_in_person', $activity->is_in_person))  value="in_person" id="in-person"
+										 disabled>
+							<label class="form-check-label" for="in-person"> @lang("En présentiel") </label>
+						</div>
+					</div>
+					<div class="col-6">
+						<div class="form-check form-check-inline">
+							<input class="form-check-input" name="types[]" type="checkbox"
+										 @checked(old('is_online', $activity->is_online)) value="online" id="online" disabled>
+							<label class="form-check-label" for="online"> @lang("En ligne") </label>
+						</div>
+					</div>
+				</div>
 			</div>
 
 			<div class="form-group col-md-4">
@@ -101,26 +117,7 @@
 			</div>
 
 			<div class="col-md-6">
-				<div class="form-group mb-4">
-					<label class="col-sm-3 text-start col-form-label pt-0">Type</label>
-					<div class="col-12 row">
-						<div class="col-6">
-							<div class="form-check form-check-inline">
-								<input class="form-check-input" name="types[]" type="checkbox"
-											 @checked(old('is_in_person', $activity->is_in_person))  value="in_person" id="in-person"
-											 disabled>
-								<label class="form-check-label" for="in-person"> @lang("En présentiel") </label>
-							</div>
-						</div>
-						<div class="col-6">
-							<div class="form-check form-check-inline">
-								<input class="form-check-input" name="types[]" type="checkbox"
-											 @checked(old('is_online', $activity->is_online)) value="online" id="online" disabled>
-								<label class="form-check-label" for="online"> @lang("En ligne") </label>
-							</div>
-						</div>
-					</div>
-				</div>
+
 				<div class="accordion card" id="accordionExample">
 					@foreach($activity->activityables->groupBy('activityable_type') as $key => $type)
 						<div class="accordion-item">
@@ -175,14 +172,26 @@
 					@endforeach
 				</div>
 
-				@if($path = $activity->image?->image_path)
-					<button class="btn btn-primary" data-lightbox="{{ Storage::url($path) }}">@lang("Voir l'image")</button>
-				@endif
 			</div>
 
-			<div class="col-md-6">
+			<div class="form-group col-md-6">
+				<x-forms.label :content="__('Description de l\'activité')" for="content" required="0"/>
+				<div class="form-control" id="content" readonly>{!! $activity->content !!}</div>
+			</div>
+
+			<div class="col-md-6 mb-3">
 				<div id="map" style="height: 400px;" class="rounded"></div>
 			</div>
+
+			@if($path = $activity->image?->image_path)
+				<div class="col-md-6">
+					<div class="card bg-dark" data-lightbox="{{ Storage::url($path) }}">
+						<img class="img-fluid card-img" src="{{Storage::url($path)}}" alt="Card image">
+						<div class="card-img-overlay">
+						</div>
+					</div>
+				</div>
+			@endif
 
 		</div>
 		<div class="card-footer text-end">

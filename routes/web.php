@@ -17,15 +17,12 @@ use App\Http\Controllers\{ActivityController,
 	TrajetController,
 	UserController,
 	VehicleController};
-use App\Http\Resources\UserResource;
-use App\Jobs\PasswordResetNotificationJob;
-use App\Models\User;
 use Illuminate\Support\Facades\Route;
 
 
 Route::get('test', function () {
-return "hi";
-//	return new UserResource(User::query()->firstWhere('email', 'esso.p@test.dev'));
+//	($user = User::query()->firstWhere('email', 'carina.d@test.dev'))->notify(new PaperSubmittedNotification($user));
+	return "hi";
 });
 
 Route::get('', fn() => to_route('login'));

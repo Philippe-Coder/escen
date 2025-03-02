@@ -31,6 +31,6 @@ class DepartmentPolicy
 
 	public function delete(Admin $admin, Department $department): bool
 	{
-		return $admin->role->isAbove(TypeRoleEnum::ADMIN) && $department->getAttribute('church_id') === $admin->getAttribute('church_id');
+		return $admin->role->isAbove(TypeRoleEnum::ADMIN) && ($department->getAttribute('church_id') === $admin->getAttribute('church_id'));
 	}
 }
