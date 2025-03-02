@@ -73,16 +73,6 @@ class TrajetUserApiController extends Controller
 			return __422($validator->errors()->first());
 		}
 
-		// Arrête de la procédure si l'utilisateur a déjà une demande non validée
-		if (TrajetUser::query()
-			->where('user_id', auth()->id())
-			->where('trajet_id', $request->input('trajet')->id)
-			->whereIn('status', DemandeStatutEnum::only([0, 1]))
-			->exists()
-		) {
-			return __422(__('Vous avez déjà fait une demande de réservation pour ce trajet.'));
-		}
-
 		/**
 		 * @var User $user
 		 * @var Activity $activity
@@ -91,12 +81,27 @@ class TrajetUserApiController extends Controller
 		$activity = $request->get('trajet')->activity;
 
 		$user = $request->user();
+
+		if($user->papers()->doesntExist()) {
+			return __403(__("Vous devez avoir vos papiers d'identité validés pour faire une demande de trajet"));
+		}
+
+		// Arrête de la procédure si l'utilisateur a déjà une demande non validée
+		if (TrajetUser::query()
+			->where('user_id', auth()->id())
+			->where('trajet_id', $request->input('trajet')->id)
+			->whereIn('status', DemandeStatutEnum::only([0, 1]))
+			->exists()
+		) {
+			return __403(__('Vous avez déjà fait une demande de réservation pour ce trajet.'));
+		}
+
 		if ($activity->trajets()
 			->where('user_id', auth()->id())
 			->whereNotNull('ended_at')
 			->exists()
 		) {
-			return __422('Vous ne pouvez faire de demande de réservation pour une activité sur laquelle vous avez déjà fait une proposition de trajet encore disponible.');
+			return __403('Vous ne pouvez faire de demande de réservation pour une activité sur laquelle vous avez déjà fait une proposition de trajet encore disponible.');
 		}
 
 		try {
@@ -106,6 +111,7 @@ class TrajetUserApiController extends Controller
 			$reservation = TrajetUser::query()->create([
 				'user_id' => auth()->id(),
 				'trajet_id' => $request->input('trajet')->id,
+				'activity_id' => $request->input('trajet')->activity_id,
 				'asked_places' => $request->input('places'),
 				'status' => DemandeStatutEnum::PENDING,
 				'created_at' => now()

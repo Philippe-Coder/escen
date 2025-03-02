@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources;
 
+use App\Models\Activity;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -32,6 +33,7 @@ class ActivityResource extends JsonResource
 			'time' => formatTimeBasedOnLocale($this->resource->date),
 			'program' => ProgramResource::collection($this->whenLoaded('program')),
 			'trajets' => TrajetResource::collection($this->whenLoaded('trajets')),
+//			'reservations' => TrajetUserResource::collection($this->resource->trajets->pluck(('reservations'))),
 			'reservations' => TrajetUserResource::collection($this->whenLoaded('reservations')), // Vérifier pourquoi ça marche sans le tableau vide comme valeur par défaut
 			'reservationsCount' => $this->whenCounted('reservations_count'),
 			'specialImpactFamily' => $this->resource->impactFamilies()->where('impact_families.id', $request->user()->department_id)->exists(),

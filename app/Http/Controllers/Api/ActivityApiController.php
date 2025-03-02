@@ -77,7 +77,7 @@ class ActivityApiController extends Controller
 	 * @param string $slug
 	 * @return Response|ActivityResource|AnonymousResourceCollection
 	 */
-	public function get(string $slug): Response|TrajetResource|AnonymousResourceCollection
+	public function get(string $slug): ActivityResource|Response|AnonymousResourceCollection
 	{
 		/**
 		 * Vu que les deux routes se superposent, je redirige sur l'autre si elle qui est sollicitée
@@ -127,7 +127,7 @@ class ActivityApiController extends Controller
 	{
 		$callback = fn($builder) => $builder->whereRelation('trajet.initiator', 'id', auth()->id())->where('status', DemandeStatutEnum::PENDING);
 
-		$activities = (Activity::query()
+		$activities = Activity::query()
 			->with(['reservations' => ['appliquant']])
 			->with('reservations', $callback)
 			->with('church')
@@ -136,11 +136,10 @@ class ActivityApiController extends Controller
 			->whereHas('trajets', function ($builder) {
 				return $builder->where('user_id', auth()->id());
 			})
-			->whereHas('trajets.reservations', function ($builder) {
+			->whereHas('reservations', function ($builder) {
 				return $builder->where('status', DemandeStatutEnum::PENDING);
 			})
-			->get()
-		);
+			->get();
 
 		return ActivityResource::collection($activities);
 	}

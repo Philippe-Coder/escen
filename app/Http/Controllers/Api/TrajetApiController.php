@@ -162,10 +162,16 @@ class TrajetApiController extends Controller
 		if ($request->input('vehicle')->status !== VehicleValidationStatutEnum::ACCEPTED)
 			return __422(__("Vous ne pouvez mettre à disposition un véhicule non validé"));
 
+
 		/**
 		 * @var User $user
 		 */
 		$user = auth()->user();
+
+		if($user->papers()->doesntExist()) {
+			return __403();
+		}
+
 		if ($user->trajets()
 			->where('activity_id', $request->input('activity')->id)
 			->where('type', $request->input('type'))

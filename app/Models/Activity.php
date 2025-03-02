@@ -6,7 +6,7 @@ use App\Models\Scopes\UserChurchDataOnly;
 use App\Traits\CountsRelationships;
 use App\Traits\Routing\GenerateUniqueSlugTrait;
 use Illuminate\Database\Eloquent\{Attributes\ScopedBy, Collection};
-use Illuminate\Database\Eloquent\Relations\{BelongsTo, HasMany, HasManyThrough, MorphOne, MorphToMany};
+use Illuminate\Database\Eloquent\Relations\{BelongsTo, HasMany, MorphOne, MorphToMany};
 use MongoDB\Laravel\Eloquent\Model;
 
 
@@ -54,15 +54,11 @@ class Activity extends Model
 		return $this->belongsTo(Church::class);
 	}
 
-	public function reservations(): HasManyThrough
+	public function reservations(): HasMany
 	{
-		return $this->trajetUsers();
+		return $this->hasMany(TrajetUser::class);
 	}
 
-	public function trajetUsers(): HasManyThrough
-	{
-		return $this->hasManyThrough(TrajetUser::class, Trajet::class);
-	}
 
 	public function image(): MorphOne
 	{
@@ -109,8 +105,7 @@ class Activity extends Model
 		return $this->trajets()
 			->whereNull('ended_at')
 //			->whereColumn('places', '>', 'given_places') // Syntaxe SQL
-			->whereRaw(['$expr' => ['$gt' => ['$places', '$given_places']]])
-			;
+			->whereRaw(['$expr' => ['$gt' => ['$places', '$given_places']]]);
 	}
 
 	public function trajets(): HasMany
