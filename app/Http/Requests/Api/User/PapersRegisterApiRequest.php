@@ -26,21 +26,16 @@ class PapersRegisterApiRequest extends ApiRequestDecorator
 	public static function messages(): array
 	{
 		return [
-			'email.unique' => 'Cette adresse email est déjà prise',
-			'required_if' => __("vous devez choisir soit un département, soit une Famille d'Impact"),
 			'date_format' => __(':attribute est mal formatée', ['attribute' => ':attribute']),
 			'before_or_equal' => __(':attribute doit être une date antérieure ou égale à :date.', [
 				':attribute' => ':attribute',
-//				':today' => __("Aujourd'hui"),
-			]),
-			'required_without' => __("Vous devez choisir soit une Famille d'Impact ou un département")
+			])
 		];
 	}
 
 	public static function attributes(): array
 	{
 		return [
-
 			'cniRecto' => __("La photo recto de votre pièce d'identité"),
 			'cniVerso' => __("La photo verso de votre pièce d'identité"),
 			'cniReference' => __("La référence de votre pièce d'identité"),

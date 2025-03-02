@@ -49,7 +49,7 @@ class MobileAppUserController extends Controller
 		// Chargement des relations tout en ignorant le scope global pour l'église
 		$scopeCallback = fn(BelongsTo $builder) => $builder->withoutGlobalScope(UserChurchDataOnly::class);
 		$user->load('images')
-			->load('trajets.activity.images')
+			->load('trajets.activity.image')
 			->load(['reservations.trajet' => fn(BelongsTo $builder) => $builder->withoutGlobalScope(UserChurchDataOnly::class)
 				->with(['activity' => $scopeCallback])
 			]);

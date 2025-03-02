@@ -516,5 +516,6 @@
 	"Enregistrement du département": "Enregistrement du département \":data\"",
 	"Tentative non-autorisée de suppression du département": "Tentative non-autorisée de suppression du département \":data\"",
 	"Action non autorisée": "Action non autorisée",
-	"Suppression du département": "Suppression du département"
+	"Suppression du département": "Suppression du département",
+	"Vous devez avoir vos papiers d'identité validés pour faire une demande de trajet": "Vous devez avoir vos papiers d'identité validés pour faire une demande de trajet"
 }

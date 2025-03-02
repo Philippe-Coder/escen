@@ -520,5 +520,6 @@
 	"Enregistrement du département": "Department Registration \":data\"",
 	"Tentative non-autorisée de suppression du département": "Unauthorized attempt to delete department \":data\"",
 	"Action non autorisée": "Unauthorized action",
-	"Suppression du département": "Suppression du département \":data\""
+	"Suppression du département": "Suppression du département \":data\"",
+	"Vous devez avoir vos papiers d'identité validés pour faire une demande de trajet": "You must have your identity papers validated to request a trip"
 }

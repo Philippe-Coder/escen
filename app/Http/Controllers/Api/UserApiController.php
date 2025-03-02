@@ -356,12 +356,15 @@ class UserApiController extends Controller
 			 */
 			if ($request->hasFile('cniRecto') and $request->hasFile('cniVerso')) {
 
-				$cni = $user->papers()->create([
+				$cni = $user->papers()->updateOrCreate([
 					'type' => PaperEnum::CNI,
+				], [
 					'issue_date' => $request->input('cniIssueDate'),
 					'expiration_date' => $request->input('cniExpirationDate'),
 					'reference' => $request->input('cniReference'),
 				]);
+
+				$cni->images()->delete();
 
 				$cni->images()->createMany([
 					[
@@ -387,12 +390,15 @@ class UserApiController extends Controller
 
 			// Création du permis de conduire
 			if ($request->hasFile('permisRecto') and $request->hasFile('permisVerso')) {
-				$permis = $user->papers()->create([
+				$permis = $user->papers()->updateOrCreate([
 					'type' => PaperEnum::DRIVER_LICENSE,
+				], [
 					'issue_date' => $request->input('permisIssueDate'),
 					'expiration_date' => $request->input('permisExpirationDate'),
 					'reference' => $request->input('permisReference'),
 				]);
+
+				$permis->images()->delete();
 
 				$permis->images()->createMany([
 					[

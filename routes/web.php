@@ -16,12 +16,19 @@ use App\Http\Controllers\{ActivityController,
 	TitleController,
 	TrajetController,
 	UserController,
-	VehicleController};
+	VehicleController
+};
+use App\Models\User;
+use App\Notifications\Validations\Users\AccountVerificationSuspendedNotification;
 use Illuminate\Support\Facades\Route;
 
 
 Route::get('test', function () {
-//	($user = User::query()->firstWhere('email', 'carina.d@test.dev'))->notify(new PaperSubmittedNotification($user));
+	/***
+	 * @var User $user
+	 */
+	$user = User::query()->first();
+	$user->notify(new AccountVerificationSuspendedNotification("fr"));
 	return "hi";
 });
 
