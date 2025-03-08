@@ -4,8 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Enums\{GenderEnum, PaperEnum, TypeImageEnum, UserValidationStatutEnum};
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Api\User\{PapersRegisterApiRequest,
-	PasswordUpdateApiRequest,
+use App\Http\Requests\Api\User\{PapersRegisterApiRequest, PasswordUpdateApiRequest,
 	UserAccountUpdateApiRequest,
 	UserAsAdminRegisterApiRequest,
 	UserDeviceTokenUpdateApiRequest,
@@ -342,7 +341,7 @@ class UserApiController extends Controller
 
 	public function updatePapers(Request $request): Response|AnonymousResourceCollection
 	{
-		if (!($validator = PapersRegisterApiRequest::validate())->fails()) {
+		if (($validator = PapersRegisterApiRequest::validate())->fails()) {
 			return __422($validator->errors()->first());
 		}
 
@@ -390,6 +389,7 @@ class UserApiController extends Controller
 
 			// Création du permis de conduire
 			if ($request->hasFile('permisRecto') and $request->hasFile('permisVerso')) {
+//				dd("ici");
 				$permis = $user->papers()->updateOrCreate([
 					'type' => PaperEnum::DRIVER_LICENSE,
 				], [
@@ -426,7 +426,7 @@ class UserApiController extends Controller
 		}
 
 		$user->notify(new PaperSubmittedNotification($user));
-		return PaperResource::collection($user->papers);
+		return PaperResource::collection($user->papers()->with('images')->get());
 	}
 
 	public function checkAccountStatus(): Response

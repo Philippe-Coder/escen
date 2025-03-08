@@ -96,6 +96,8 @@ class VehicleApiController extends Controller
 			return __422($validator->errors()->first());
 		}
 
+		// return __200(data: PaperEnum::getRules(PaperEnum::only([0, 1, 2, 5]), "required"), spread: false);
+
 		/**
 		 * @var Vehicle $vehicle
 		 */
@@ -166,7 +168,7 @@ class VehicleApiController extends Controller
 				$this->storePaperImage($tvm, $request, $fullName);
 			}
 
-			PaperEnum::only([0, 1, 4])->each(function (PaperEnum $paperType) use ($vehicle, $request, $fullName) {
+			PaperEnum::only([0, 1, 2, 5])->each(function (PaperEnum $paperType) use ($vehicle, $request, $fullName) {
 				if (($paper = $this->storePaper($vehicle, $paperType, $request)) !== false) {
 					$this->storePaperImage($paper, $request, $fullName);
 				}

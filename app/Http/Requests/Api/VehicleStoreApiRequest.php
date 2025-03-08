@@ -19,7 +19,7 @@ class VehicleStoreApiRequest extends ApiRequestDecorator
 			'color' => [$isRequired],
 			'places' => [$isRequired],
 			'image' => [$isRequired, 'image', 'mimes:jpeg,png,jpg', 'max:5120'],
-			...PaperEnum::getRules(PaperEnum::only([1, 2, 3, 6]), $isRequired),
+			...PaperEnum::getRules(PaperEnum::only([0, 1, 2, 5]), $isRequired),
 			'type' => [$isRequired, Rule::enum(TypeVehicleEnum::class)],
 
 			'tvmYear' => [$isRequired, 'size:4'],

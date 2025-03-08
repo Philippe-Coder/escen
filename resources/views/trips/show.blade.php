@@ -50,11 +50,11 @@
 								</li>
 							</ul>
 						</div>
-						<h5>@lang("À propos des passagers") ({{ $trajet->accepted_reservations_count }})</h5>
+						<h5>@lang("À propos des passagers") ({{ $trajet->accepted_reservations }})</h5>
 						<hr>
 						@forelse($passagersAcceptes as $reservation)
 							@php($appliquant = $reservation->appliquant)
-							<div class="form-control">
+							<div class="form-control mb-3">
 								<ul>
 									<li class="mb-2"><b>{{ __('Nom & prénoms')}}</b> : <b>{{$appliquant->getFullName()}}</b>
 										<x-blank-link :route="route('app-users.show', $appliquant)"/>

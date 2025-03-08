@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Enums\DemandeStatutEnum;
 use App\Http\Requests\SearchInDateIntervalRequest;
+use App\Models\Scopes\UserChurchDataOnly;
 use App\Models\Trajet;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\View\View;
@@ -51,12 +52,10 @@ class TrajetController extends Controller
 	public function show(Trajet $trajet): View
 	{
 		// Charger le nombre de réservations acceptées pour ce trajet
-		$trajet->loadCount(['reservations as accepted_reservations_count' => function ($query) {
-			$query->where('status', DemandeStatutEnum::ACCEPTED);
-		}]);
+		$trajet->setAttribute('accepted_reservations', $trajet->reservations()->where('status', DemandeStatutEnum::ACCEPTED)->count());
 
 		// Récupérer la liste des passagers acceptés pour le trajet
-		$passagersAcceptes = $trajet->participants()->with('appliquant')->get();
+		$passagersAcceptes = $trajet->participants()->with(['appliquant' => fn($builder) => $builder->withoutGlobalScope(UserChurchDataOnly::class) ])->get();
 
 		// Passer les informations du trajet et des passagers acceptés à la vue
 		return view('trips.show', [
