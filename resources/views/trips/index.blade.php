@@ -8,10 +8,10 @@
 ])
 
 @section('content')
+	@include('partials._search', ['searchRoute' => route('trips.search'), 'start' => $start, 'end' => $end])
 	@if($trajets->isEmpty())
 		<x-empty-list/>
 	@else
-		@include('partials._search', ['searchRoute' => route('trips.search')])
 		<div class="card">
 			<div class="card-body">
 				<div class="dt-responsive">
@@ -36,7 +36,8 @@
 								<td class="text-wrap">
 									<b>{{__("Initiateur")}}</b>: {{ $trajet->initiator->getFullName() }} <br>
 									<b>{{__("Véhicule")}}</b>:
-									{{ $trajet->vehicle->type->translated() }}, {{ $trajet->vehicle->brand }}, {{ $trajet->vehicle->model}}
+									{{ $trajet->vehicle->type->translated() }}, {{ $trajet->vehicle->brand }}
+									, {{ $trajet->vehicle->model}}
 									<br>
 								</td>
 								<td>
@@ -65,7 +66,7 @@
 			</div>
 		</div>
 		<div class="d-flex justify-content-center mt-4">
-{{--			{{ $trajets->links() }}--}}
+			{{--			{{ $trajets->links() }}--}}
 		</div>
 	@endif
 @endsection

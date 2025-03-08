@@ -8,14 +8,14 @@
 						<x-forms.label :content="__('Du')" for="start"/>
 						<div class="form-search">
 							<i class="ph-duotone ph-calendar"></i>
-							<input type="datetime-local" class="form-control no-calendar-icon" id="start" name="start" value="{{old('start', $start ??'')}}"/>
+							<input type="date" class="form-control no-calendar-icon" id="start" name="start" value="{{old('start', $start ??'')}}"/>
 						</div>
 					</li>
 					<li class="list-inline-item col-12 col-md-auto mt-3">
 						<x-forms.label :content="__('Au')" for="end"/>
 						<div class="form-search">
 							<i class="ph-duotone ph-calendar"></i>
-							<input type="datetime-local" class="form-control no-calendar-icon" id="end" name="end" value="{{old('end',$end ??'')}}"/>
+							<input type="date" class="form-control no-calendar-icon" id="end" name="end" value="{{old('end',$end ??'')}}"/>
 						</div>
 					</li>
 					<li class="list-inline-item col-12 col-md-auto mt-3">

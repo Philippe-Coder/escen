@@ -389,7 +389,7 @@ class UserApiController extends Controller
 
 			// Création du permis de conduire
 			if ($request->hasFile('permisRecto') and $request->hasFile('permisVerso')) {
-//				dd("ici");
+
 				$permis = $user->papers()->updateOrCreate([
 					'type' => PaperEnum::DRIVER_LICENSE,
 				], [

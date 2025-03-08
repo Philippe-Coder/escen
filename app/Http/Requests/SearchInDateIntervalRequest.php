@@ -14,9 +14,18 @@ class SearchInDateIntervalRequest extends FormRequest
 	public function rules(): array
 	{
 		return [
-			'start' => ['required', 'date'],
-			'end' => ['required', 'date'],
+			'start' => ['nullable', 'date'],
+			'end' => ['nullable', 'date'],
 			'direction' => ['required']
+		];
+	}
+
+	public function attributes(): array
+	{
+		return [
+			'start' => __('La date de début'),
+			'end' => __('La date de fin'),
+			'direction' => __('La direction de classement')
 		];
 	}
 }

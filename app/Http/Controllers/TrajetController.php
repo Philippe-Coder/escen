@@ -26,20 +26,16 @@ class TrajetController extends Controller
 			->with('initiator:id,lastname,firstname')  // Charger les informations de l'initiateur du trajet
 			->with('activity:id,name,date')  // Charger les informations de l'activité associée
 			->with('vehicle:id,type,brand,model')  // Charger les informations du véhicule associé
-//					->withCount('reservations')  // Compter le nombre total de réservations
-//					->withCount(['reservations as accepted_reservations_count' => fn ($query) => $query->where('status', DemandeStatutEnum::ACCEPTED)])
 			->orderByDesc('created_at'); // Trier les trajets par date de création décroissante
 
-
-		// Todo Rétablir les relations
 		return view('trips.index')
 			->with(
 				'trajets',
 
 				$query->get()
 			)
-			->with('start', now())  // Date de début par défaut pour la recherche
-			->with('end', now())  // Date de fin par défaut pour la recherche
+			->with('start', today())  // Date de début par défaut pour la recherche
+			->with('end', today())  // Date de fin par défaut pour la recherche
 			->with('direction', 'asc');  // Direction de tri par défaut
 	}
 
@@ -55,7 +51,7 @@ class TrajetController extends Controller
 		$trajet->setAttribute('accepted_reservations', $trajet->reservations()->where('status', DemandeStatutEnum::ACCEPTED)->count());
 
 		// Récupérer la liste des passagers acceptés pour le trajet
-		$passagersAcceptes = $trajet->participants()->with(['appliquant' => fn($builder) => $builder->withoutGlobalScope(UserChurchDataOnly::class) ])->get();
+		$passagersAcceptes = $trajet->participants()->with(['appliquant' => fn($builder) => $builder->withoutGlobalScope(UserChurchDataOnly::class)])->get();
 
 		// Passer les informations du trajet et des passagers acceptés à la vue
 		return view('trips.show', [
@@ -77,24 +73,23 @@ class TrajetController extends Controller
 		$query = Trajet::query()
 			->with('initiator:id,lastname,firstname')  // Charger les informations de l'initiateur du trajet
 			->with('activity:id,name,date')  // Charger les informations de l'activité associée
-			->with('vehicle:id,type,brand,model')  // Charger les informations du véhicule associé
-			->withCount('reservations')  // Compter le nombre total de réservations
-			->withCount(['reservations as accepted_reservations_count' => function ($query) {
-				// Compter uniquement les réservations acceptées
-				$query->where('status', DemandeStatutEnum::ACCEPTED);
-			}]);
+			->with('vehicle:id,type,brand,model'); // Charger les informations du véhicule associé
 
 		// Appliquer les filtres de date
-		$query->whereDate($dateColumn, '>=', $request->date('start'));
-		$query->whereDate($dateColumn, '<=', $request->date('end'));
+		$query->when($request->input('start'), fn(Builder $builder) => $builder->whereDate($dateColumn, '>=', $request->date('start')));
+		$query->when($request->input("end"), fn(Builder $builder) => $builder->whereDate($dateColumn, '<=', $request->date('end')));
 
 		// Appliquer l'ordre de tri en fonction de la direction choisie
-		$query->when($request->input('direction') === 'asc', fn(Builder $builder) => $builder->orderBy($dateColumn));
-		$query->when($request->input('direction') === 'desc', fn(Builder $builder) => $builder->orderByDesc($dateColumn));
+		$query->when(
+			$request->input('direction') === 'asc',
+			fn(Builder $builder) => $builder->orderBy($dateColumn),
+			fn(Builder $builder) => $builder->orderByDesc($dateColumn)
+		);
 
 		// Retourner la vue avec les résultats de recherche
 		return view('trips.index')->with('trajets', $query->get())
 			->with('start', $request->date('start'))  // Passer la date de début à la vue
+			->with('end', $request->date('end'))  // Passer la date de début à la vue
 			->with('direction', $request->input('direction'));  // Passer la direction de tri à la vue
 	}
 }
