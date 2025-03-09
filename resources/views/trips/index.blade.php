@@ -13,55 +13,30 @@
 		<x-empty-list/>
 	@else
 		<div class="card">
+			<div class="card-header text-end">
+				<div class="my-auto ">
+					<ul class="nav nav-pills nav-files" id="pills-tab" role="tablist">
+						<li class="nav-item" role="presentation">
+							<button type="button" class="nav-link active" id="pills-home-tab" data-bs-toggle="pill"
+											data-bs-target="#pills-home"
+											role="tab" aria-controls="pills-home" aria-selected="true">
+								<i class="ti ti-layout-grid"></i>
+							</button>
+						</li>
+						<li class="nav-item" role="presentation">
+							<button type="button" class="nav-link" id="pills-profile-tab" data-bs-toggle="pill"
+											data-bs-target="#pills-profile"
+											role="tab" aria-controls="pills-profile" aria-selected="false" tabindex="-1">
+								<i class="ti ti-layout-list"></i>
+							</button>
+						</li>
+					</ul>
+				</div>
+			</div>
 			<div class="card-body">
-				<div class="dt-responsive">
-					<table id="myTable" class="table table-striped table-bordered nowrap">
-						<thead>
-						<tr>
-							<th>#</th>
-							<th>{{ __('Activité') }}</th>
-							<th>{{ __('Initiateur de trajet') }}</th>
-							<th>{{ __('Détails') }}</th>
-							<th></th>
-						</tr>
-						</thead>
-						<tbody>
-						@foreach($trajets as $key => $trajet)
-							<tr>
-								<td class="text-wrap">{{ ++$key }}</td>
-								<td class="text-wrap">
-									<b>{{__("Nom")}}</b>: {{ $trajet->activity->name }} <br>
-									<b>{{__("Date")}}</b>: {{ formatDateBasedOnLocale($trajet->activity->date) }}
-								</td>
-								<td class="text-wrap">
-									<b>{{__("Initiateur")}}</b>: {{ $trajet->initiator->getFullName() }} <br>
-									<b>{{__("Véhicule")}}</b>:
-									{{ $trajet->vehicle->type->translated() }}, {{ $trajet->vehicle->brand }}
-									, {{ $trajet->vehicle->model}}
-									<br>
-								</td>
-								<td>
-									{{ $trajet->places }} {{ __('Places')}} <br>
-									{{ $trajet->reservations_count }} {{ __('Demandes')}}
-								</td>
-								<td class="text-center">
-									<a href="{{ route('trips.show', $trajet) }}" class="btn btn-primary">
-										{{__("Détails")}}
-									</a>
-								</td>
-							</tr>
-						@endforeach
-						</tbody>
-						<tfoot>
-						<tr>
-							<th>#</th>
-							<th>{{ __('Activité') }}</th>
-							<th>{{ __('Initiateur de trajet') }}</th>
-							<th>{{ __('Détails') }}</th>
-							<th></th>
-						</tr>
-						</tfoot>
-					</table>
+				<div class="tab-content" id="pills-tabContent">
+					@include('trips._mosaic')
+					@include('trips._list')
 				</div>
 			</div>
 		</div>

@@ -25,13 +25,13 @@ class TrajetController extends Controller
 		$query = Trajet::query()
 			->with('initiator:id,lastname,firstname')  // Charger les informations de l'initiateur du trajet
 			->with('activity:id,name,date')  // Charger les informations de l'activité associée
-			->with('vehicle:id,type,brand,model')  // Charger les informations du véhicule associé
+			->with('activity.image:imageable_type,imageable_id,image_path')  // Charger les informations de l'activité associée
+			->with('vehicle:id,type,brand,model,immatriculation')  // Charger les informations du véhicule associé
 			->orderByDesc('created_at'); // Trier les trajets par date de création décroissante
 
 		return view('trips.index')
 			->with(
 				'trajets',
-
 				$query->get()
 			)
 			->with('start', today())  // Date de début par défaut pour la recherche
@@ -73,7 +73,8 @@ class TrajetController extends Controller
 		$query = Trajet::query()
 			->with('initiator:id,lastname,firstname')  // Charger les informations de l'initiateur du trajet
 			->with('activity:id,name,date')  // Charger les informations de l'activité associée
-			->with('vehicle:id,type,brand,model'); // Charger les informations du véhicule associé
+			->with('activity.image:imageable_type,imageable_id,image_path')  // Charger les informations de l'activité associée
+			->with('vehicle:id,type,brand,model,immatriculation');
 
 		// Appliquer les filtres de date
 		$query->when($request->input('start'), fn(Builder $builder) => $builder->whereDate($dateColumn, '>=', $request->date('start')));
