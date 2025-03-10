@@ -27,9 +27,9 @@ class ActivityController extends Controller
 			->with('room')
 			->with('location')
 			->orderByDesc('date')
-			->get())
-			->with('start', now())
-			->with('end', now())
+			->get()
+		)->with('start', 0)
+			->with('end', 0)
 			->with('type', '*')
 			->with('direction', 'asc');
 	}
