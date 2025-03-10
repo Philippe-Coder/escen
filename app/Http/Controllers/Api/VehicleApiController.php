@@ -11,6 +11,7 @@ use App\Traits\File\FileManagementTrait;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\{Request, Resources\Json\AnonymousResourceCollection, Response};
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use Throwable;
 
@@ -91,7 +92,7 @@ class VehicleApiController extends Controller
 	{
 		// Valide les données de la requête en utilisant VehicleApiRequest
 		// Si la validation échoue, retourne une réponse d'erreur 422.
-//		dd($request->file());
+//		return __500($request->hasFile("visiteTechnique"));
 		if (($validator = VehicleStoreApiRequest::validate())->fails()) {
 			return __422($validator->errors()->first());
 		}
@@ -131,53 +132,55 @@ class VehicleApiController extends Controller
 		$user = $request->user();
 		$fullName = Str::slug($user->getFullName(), '_');
 
-		try {
-			if ($request->hasFile('image')) {
-				$vehicle->image()->create([
-					'image_path' => $this->storeFile(
-						$request,
-						'image',
-						'vehicles_images',
-						$fullName . '_image'
-					),
-					'type' => TypeImageEnum::IMAGE
-				]);
-			}
-
-			if ($request->has('tvmYear')) {
-				$data = [
-					'type' => PaperEnum::TVM,
-					'expiration_date' => Carbon::create(
-						year: $request->input('tvmYear'),
-						month: 12,
-						day: 31,
-						hour: 23,
-						minute: 59,
-						second: 59
-					),
-					'reference' => $request->input('tvmReference'),
-				];
-				// À refaire manuellement
-				if (($relation = $vehicle->tvm())->exists()) {
-					$relation->update($data);
-					$tvm = $vehicle->tvm;
-				} else {
-					$tvm = $relation->create($data);
-				}
-
-				$this->storePaperImage($tvm, $request, $fullName);
-			}
-
-			PaperEnum::only([0, 1, 2, 5])->each(function (PaperEnum $paperType) use ($vehicle, $request, $fullName) {
-				if (($paper = $this->storePaper($vehicle, $paperType, $request)) !== false) {
-					$this->storePaperImage($paper, $request, $fullName);
-				}
-			});
-
-		} catch (Throwable $exception) {
-			// En cas d'exception, retourne une réponse d'erreur 500.
-			return __500($exception->getMessage());
+//		try {
+		if ($request->hasFile('image')) {
+			$vehicle->image()->create([
+				'image_path' => $this->storeFile(
+					$request,
+					'image',
+					'vehicles_images',
+					$fullName . '_image'
+				),
+				'type' => TypeImageEnum::IMAGE
+			]);
 		}
+
+//			if ($request->has('tvmYear')) {
+		$data = [
+			'type' => PaperEnum::TVM,
+			'expiration_date' => Carbon::create(
+				year: $request->input('tvmYear'),
+				month: 12,
+				day: 31,
+				hour: 23,
+				minute: 59,
+				second: 59
+			),
+			'reference' => $request->input('tvmReference'),
+		];
+		// À refaire manuellement
+		if ($vehicle->tvm()->exists()) {
+			$vehicle->tvm()->update($data);
+		} else {
+			$vehicle->tvm()->create($data);
+		}
+
+		$tvm = $vehicle->tvm()->first();
+
+//		return __500($tvm->expiration_date);
+		$this->storePaperImage($tvm, $request, $fullName);
+//			}
+
+		PaperEnum::only([0, 1, 2, 5])->each(function (PaperEnum $paperType) use ($vehicle, $request, $fullName) {
+			if (($paper = $this->storePaper($vehicle, $paperType, $request)) !== false) {
+				$this->storePaperImage($paper, $request, $fullName);
+			}
+		});
+
+//		} catch (Throwable $exception) {
+		// En cas d'exception, retourne une réponse d'erreur 500.
+//			return __500($exception->getMessage());
+//		}
 		return false;
 	}
 
@@ -223,16 +226,20 @@ class VehicleApiController extends Controller
 	 */
 	private function storePaperImage(Paper $paper, Request $request, string $fullName): void
 	{
-		if ($request->hasFile($fileName = $paper->type->camelLowerName())) {
-			$paper->images()->create([
-				'image_path' => $this->storeFile(
-					request: $request,
-					fileKey: $fileName,
-					folderName: self::FOLDER,
-					fileName: $fullName . '_' . $paper->type->slugged()
-				),
-				'type' => TypeImageEnum::IMAGE,
-			]);
+		try {
+			if ($request->hasFile($fileName = $paper->type->camelLowerName())) {
+				$paper->images()->create([
+					'image_path' => $this->storeFile(
+						request: $request,
+						fileKey: $fileName,
+						folderName: self::FOLDER,
+						fileName: $fullName . '_' . $paper->type->slugged()
+					),
+					'type' => TypeImageEnum::IMAGE,
+				]);
+			}
+		} catch (Throwable) {
+			Log::debug("Papier: " . $paper->id . " Type: " . $paper->type);
 		}
 	}
 

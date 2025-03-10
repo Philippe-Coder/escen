@@ -11,8 +11,8 @@
 						<div class="card-body">
 							<h5 class="card-title">@lang('Initiateur'): {{ $trajet->initiator->getFullName() }}</h5>
 							<p class="card-text">
-								@lang('Véhicule'): {{ $trajet->vehicle->brand }}, @lang('Modèle'): {{ $trajet->vehicle->model }},
-								@lang('Immatriculation'): {{ $trajet->vehicle->immatriculation }}
+								@lang('Véhicule'): {{ $trajet->vehicle->brand }}, <br>@lang('Modèle'): {{ $trajet->vehicle->model }},
+								<br>@lang('Immatriculation'): {{ $trajet->vehicle->immatriculation }}
 							</p>
 							<p class="card-text"><small class="text-muted">
 									@lang('Date de publication'): {{ formatDatetimeBasedOnLocale($trajet->created_at)}}

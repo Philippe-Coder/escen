@@ -2,7 +2,7 @@
 
 namespace App\Console;
 
-use App\Tasks\{ComputeUserRateTask, DeleteUsersTask, RemoveUnusedLocation};
+use App\Tasks\{ComputeUserRateTask, DeleteUsersTask, DisablingExpiredPapersVehicle, RemoveUnusedLocation};
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Console\Kernel as ConsoleKernel;
 
@@ -12,7 +12,7 @@ class Kernel extends ConsoleKernel
 	protected function schedule(Schedule $schedule): void
 	{
 		$schedule->call(RemoveUnusedLocation::class)->weekly();
-//		$schedule->call(DisablingExpiredPapersVehicle::class)->everyMinute();
+		$schedule->call(DisablingExpiredPapersVehicle::class)->everyMinute();
 		$schedule->call(ComputeUserRateTask::class)->daily();
 		$schedule->call(DeleteUsersTask::class)->daily();
 		// $schedule->command('inspire')->hourly();

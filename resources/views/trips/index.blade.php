@@ -13,8 +13,8 @@
 		<x-empty-list/>
 	@else
 		<div class="card">
-			<div class="card-header text-end">
-				<div class="my-auto ">
+			<div class="card-header text-end row">
+				<div class="my-auto col-2">
 					<ul class="nav nav-pills nav-files" id="pills-tab" role="tablist">
 						<li class="nav-item" role="presentation">
 							<button type="button" class="nav-link active" id="pills-home-tab" data-bs-toggle="pill"
@@ -32,6 +32,7 @@
 						</li>
 					</ul>
 				</div>
+				<input type="search" class="form-control col-3">
 			</div>
 			<div class="card-body">
 				<div class="tab-content" id="pills-tabContent">
@@ -41,7 +42,7 @@
 			</div>
 		</div>
 		<div class="d-flex justify-content-center mt-4">
-			{{--			{{ $trajets->links() }}--}}
+			{{ $trajets->links() }}
 		</div>
 	@endif
 @endsection

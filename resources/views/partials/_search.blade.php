@@ -5,14 +5,14 @@
 			<div class="d-sm-flex align-items-center">
 				<ul class="list-inline me-auto my-1">
 					<li class="list-inline-item col-12 col-md-auto">
-						<x-forms.label :content="__('Du')" for="start"/>
+						<x-forms.label :content="__('Du')" for="start" :required="0"/>
 						<div class="form-search">
 							<i class="ph-duotone ph-calendar"></i>
 							<input type="date" class="form-control no-calendar-icon" id="start" name="start" value="{{old('start', $start ??'')}}"/>
 						</div>
 					</li>
 					<li class="list-inline-item col-12 col-md-auto mt-3">
-						<x-forms.label :content="__('Au')" for="end"/>
+						<x-forms.label :content="__('Au')" for="end" :required="0"/>
 						<div class="form-search">
 							<i class="ph-duotone ph-calendar"></i>
 							<input type="date" class="form-control no-calendar-icon" id="end" name="end" value="{{old('end',$end ??'')}}"/>

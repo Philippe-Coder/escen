@@ -33,7 +33,7 @@ class VehicleStoreApiRequest extends ApiRequestDecorator
 			'assuranceCompany' => [$isRequired],
 
 			'visiteTechniqueIssueDate' => [$isRequired, 'date_format:Y-m-d', 'before_or_equal:' . today()->format('Y-m-d')],
-			'visiteTechniqueExpirationDate' => [$isRequired, 'date_format:Y-m-d', 'after:' . request()->date('technicalVisitIssueDate', 'Y-m-d')],
+			'visiteTechniqueExpirationDate' => [$isRequired, 'date_format:Y-m-d', 'after:' . request()->date('visiteTechniqueIssueDate', 'Y-m-d')],
 			'visiteTechniqueReference' => [$isRequired],
 		];
 	}

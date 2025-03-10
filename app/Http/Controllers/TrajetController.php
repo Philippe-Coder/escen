@@ -27,12 +27,13 @@ class TrajetController extends Controller
 			->with('activity:id,name,date')  // Charger les informations de l'activité associée
 			->with('activity.image:imageable_type,imageable_id,image_path')  // Charger les informations de l'activité associée
 			->with('vehicle:id,type,brand,model,immatriculation')  // Charger les informations du véhicule associé
-			->orderByDesc('created_at'); // Trier les trajets par date de création décroissante
+			->orderByDesc('created_at') // Trier les trajets par date de création décroissante
+			->paginate(15);
 
 		return view('trips.index')
 			->with(
 				'trajets',
-				$query->get()
+				$query
 			)
 			->with('start', today())  // Date de début par défaut pour la recherche
 			->with('end', today())  // Date de fin par défaut pour la recherche
@@ -88,7 +89,7 @@ class TrajetController extends Controller
 		);
 
 		// Retourner la vue avec les résultats de recherche
-		return view('trips.index')->with('trajets', $query->get())
+		return view('trips.index')->with('trajets', $query->paginate(15))
 			->with('start', $request->date('start'))  // Passer la date de début à la vue
 			->with('end', $request->date('end'))  // Passer la date de début à la vue
 			->with('direction', $request->input('direction'));  // Passer la direction de tri à la vue
