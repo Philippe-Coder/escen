@@ -145,33 +145,34 @@ class VehicleApiController extends Controller
 			]);
 		}
 
-//			if ($request->has('tvmYear')) {
-		$data = [
-			'type' => PaperEnum::TVM,
-			'expiration_date' => Carbon::create(
-				year: $request->input('tvmYear'),
-				month: 12,
-				day: 31,
-				hour: 23,
-				minute: 59,
-				second: 59
-			),
-			'reference' => $request->input('tvmReference'),
-		];
-		// À refaire manuellement
-		if ($vehicle->tvm()->exists()) {
-			$vehicle->tvm()->update($data);
-		} else {
-			$vehicle->tvm()->create($data);
+		if($request->input("tvmYear")) {
+			$data = [
+				'type' => PaperEnum::TVM,
+				'expiration_date' => Carbon::create(
+					year: $request->input('tvmYear'),
+					month: 12,
+					day: 31,
+					hour: 23,
+					minute: 59,
+					second: 59
+				),
+				'reference' => $request->input('tvmReference'),
+			];
+			// À refaire manuellement
+			if ($vehicle->tvm()->exists()) {
+				$vehicle->tvm()->update($data);
+			} else {
+				$vehicle->tvm()->create($data);
+			}
+
+			$tvm = $vehicle->tvm()->first();
+//		$tvm->expiration_date;
+
+			$this->storePaperImage($tvm, $request, $fullName);
 		}
 
-		$tvm = $vehicle->tvm()->first();
 
-//		return __500($tvm->expiration_date);
-		$this->storePaperImage($tvm, $request, $fullName);
-//			}
-
-		PaperEnum::only([0, 1, 2, 5])->each(function (PaperEnum $paperType) use ($vehicle, $request, $fullName) {
+		PaperEnum::only([0, 1, 5])->each(function (PaperEnum $paperType) use ($vehicle, $request, $fullName) {
 			if (($paper = $this->storePaper($vehicle, $paperType, $request)) !== false) {
 				$this->storePaperImage($paper, $request, $fullName);
 			}
@@ -226,7 +227,6 @@ class VehicleApiController extends Controller
 	 */
 	private function storePaperImage(Paper $paper, Request $request, string $fullName): void
 	{
-		try {
 			if ($request->hasFile($fileName = $paper->type->camelLowerName())) {
 				$paper->images()->create([
 					'image_path' => $this->storeFile(
@@ -238,9 +238,6 @@ class VehicleApiController extends Controller
 					'type' => TypeImageEnum::IMAGE,
 				]);
 			}
-		} catch (Throwable) {
-			Log::debug("Papier: " . $paper->id . " Type: " . $paper->type);
-		}
 	}
 
 	/**
