@@ -355,13 +355,15 @@ class UserApiController extends Controller
 			 * @var Paper $permis
 			 */
 
-			$cni = $user->papers()->updateOrCreate([
-				'type' => PaperEnum::CNI,
-			], [
-				'issue_date' => $request->input('cniIssueDate'),
-				'expiration_date' => $request->input('cniExpirationDate'),
-				'reference' => $request->input('cniReference'),
-			]);
+			if ($request->filled(["cniIssueDate", 'cniIssueDate', 'cniReference'])) {
+				$cni = $user->papers()->updateOrCreate([
+					'type' => PaperEnum::CNI,
+				], [
+					'issue_date' => $request->input('cniIssueDate'),
+					'expiration_date' => $request->input('cniExpirationDate'),
+					'reference' => $request->input('cniReference'),
+				]);
+			}
 
 			if ($request->hasFile('cniRecto') and $request->hasFile('cniVerso')) {
 				$cni->images()->delete();
@@ -388,13 +390,16 @@ class UserApiController extends Controller
 				]);
 			}
 
-			$permis = $user->papers()->updateOrCreate([
-				'type' => PaperEnum::DRIVER_LICENSE,
-			], [
-				'issue_date' => $request->input('permisIssueDate'),
-				'expiration_date' => $request->input('permisExpirationDate'),
-				'reference' => $request->input('permisReference'),
-			]);
+			if ($request->filled(["permisIssueDate", 'permisExpirationDate', 'permisReference'])) {
+				$permis = $user->papers()->updateOrCreate([
+					'type' => PaperEnum::DRIVER_LICENSE,
+				], [
+					'issue_date' => $request->input('permisIssueDate'),
+					'expiration_date' => $request->input('permisExpirationDate'),
+					'reference' => $request->input('permisReference'),
+				]);
+			}
+
 			// Création du permis de conduire
 			if ($request->hasFile('permisRecto') and $request->hasFile('permisVerso')) {
 				$permis->images()->delete();
@@ -420,6 +425,11 @@ class UserApiController extends Controller
 					]
 				]);
 			}
+
+			$user->update([
+				'validated_at' => null,
+				'status' => UserValidationStatutEnum::PENDING
+			]);
 		} catch (Throwable $e) {
 			return __500($e->getMessage());
 		}

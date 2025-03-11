@@ -15,8 +15,8 @@ class PaperResource extends JsonResource
 			'type' => $this->resource->type->translated(),
 			'issueDate' => $this->resource->issue_date ? formatDateForApi($this->resource->issue_date) : "",
 			'expirationDate' => $this->resource->expiration_date ? formatDateForApi($this->resource->expiration_date) : "",
-			'reference' => ($this->resource->reference),
-			'isValide' => $this->resource->is_valide,
+			'reference' => $this->resource->reference ?? '',
+			'isValide' => (bool) $this->resource->is_valide,
 			'images' => ImageResource::collection($this->whenLoaded('images')),
 			'remainingDays' => $this->getRemainDays()
 		];
