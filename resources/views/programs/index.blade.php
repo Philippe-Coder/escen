@@ -23,7 +23,7 @@
           <tr>
             <th>#</th>
             <th>{{ __('Nom') }}</th>
-            <th>{{ __('Thème') }}</th>
+            <th>{{ __('Programmation') }}</th>
             <th>{{ __('Type') }}</th>
             <th>{{ __('Activités') }}</th>
             <th></th>
@@ -34,7 +34,12 @@
             <tr>
               <td class="text-wrap">{{ ++$key }}</td>
               <td class="text-wrap">{{ $program->name }}</td>
-              <td class="text-wrap">{{ $program->theme }}</td>
+              <td class="text-wrap">
+								@lang("Jour"): {{ $program->day?->getName() ?? "--" }} <br>
+								@lang("Heure de date"): {{ $program->start_hour ? formatTimeBasedOnLocale($program->start_hour) : "--" }} <br>
+								@lang("Heure de fin"): {{ $program->end_hour ? formatTimeBasedOnLocale($program->end_hour) : "--" }} <br>
+								@lang("Salle"): {{ $program->room?->name ?? "--" }} <br>
+							</td>
               <td>{{ $program->type->value }}</td>
               <td>{{$program->activities_count . ' '. __('Activités') }}</td>
               <td class="text-center">
@@ -48,6 +53,7 @@
                   <x-edit-dropdown-item route="{{ route('programs.edit', $program) }}"/>
                   <x-delete-dropdown-item
                       onclick="showDeleteModal('{{ route('programs.destroy', $program) }}')"/>
+									<x-dropdown-item :route="route('activities.create', ['program' => $program])" icon="ph-duotone ph-calendar-plus" :content="__('Ajouter une activité')"/>
                 </div>
               </td>
             </tr>

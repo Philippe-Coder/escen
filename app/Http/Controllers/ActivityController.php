@@ -75,8 +75,19 @@ class ActivityController extends Controller
 
 	public function create(): View
 	{
+		/**
+		 * @var Program $defaultProgram
+		 */
+		$defaultProgram = Program::query()->firstWhere('slug', request()->query('program'));
+
 		return view('activities.create')
-			->with('defaultProgram', Program::query()->firstWhere('slug', request()->query('program'))?->getAttribute('id'))
+			->with('defaultProgram', $defaultProgram?->getAttribute('id'))
+			->with('defaultRoom', $defaultProgram?->room?->name)
+			->with('defaultStartHour', $defaultProgram?->nextPlanning()->startDateTime)
+			->with('defaultEndHour', $defaultProgram?->nextPlanning()->endDateTime)
+			->with('defaultInPerson', in_array('in_person', $defaultProgram?->types ?? []))
+			->with('defaultOnline', in_array('online', $defaultProgram?->types ?? []))
+			->with('types', $defaultProgram?->types)
 			->with('programs', Program::all())
 			->with('locations', Location::query()->pluck('name'))
 			->with('rooms', Room::query()->pluck('name'))
@@ -145,7 +156,15 @@ class ActivityController extends Controller
 
 	public function edit(Activity $activity): View
 	{
+		$defaultProgram = $activity->program;
 		return view('activities.edit')
+			->with('defaultProgram', $defaultProgram?->getAttribute('id'))
+			->with('defaultRoom', $defaultProgram?->room?->name)
+			->with('defaultStartHour', $defaultProgram?->nextPlanning()->startDateTime)
+			->with('defaultEndHour', $defaultProgram?->nextPlanning()->endDateTime)
+			->with('defaultInPerson', in_array('in_person', $defaultProgram?->types ?? []))
+			->with('defaultOnline', in_array('online', $defaultProgram?->types ?? []))
+			->with('types', $defaultProgram?->types)
 			->with('programs', Program::all())
 			->with('oldNames', Activity::query()->pluck('name'))
 			->with('locations', Location::query()->pluck('name'))

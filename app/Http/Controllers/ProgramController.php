@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Enums\LogActionTypeEnum;
 use App\Enums\ProgramTypeEnum;
 use App\Http\Requests\ProgramRequest;
-use App\Models\{Church, Log, Program};
+use App\Models\{Church, Log, Program, Room};
 use App\Traits\File\FileManagementTrait;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -27,7 +27,6 @@ class ProgramController extends Controller
 	public function index(): View
 	{
 		return view('programs.index')->with('programs', Program::query()
-//			->withCount('activities')
 			->orderByDesc('name')
 			->get()
 		);
@@ -41,7 +40,10 @@ class ProgramController extends Controller
 	 */
 	public function store(ProgramRequest $request): RedirectResponse
 	{
-		Program::query()->create($request->all());
+		Program::query()->create([
+			...$request->except('room'),
+			"room_id" => Room::firstOrCreate($request->input("room"))->id
+		]);
 		return to_route('programs.index')->with('success', __('Programme enregistré avec succès'));
 	}
 
@@ -60,6 +62,7 @@ class ProgramController extends Controller
 		}
 		return view('programs.create')
 			->with('program', new Program())
+			->with('rooms', Room::query()->pluck("name"))
 			->with('defaultChurch', Church::query()->firstWhere('slug', request()->query('church'))?->getAttribute('id'))
 			->with('oldData', Program::query()->select('name', 'theme')->get())
 			->with('types', ProgramTypeEnum::cases());
@@ -106,6 +109,7 @@ class ProgramController extends Controller
 		}
 		return view('programs.edit')->with('program', $program)
 			->with('oldData', Program::query()->select('name', 'theme')->get())
+			->with('rooms', Room::query()->pluck("name"))
 			->with('churches', Church::all())
 			->with('types', ProgramTypeEnum::cases());
 	}
@@ -125,7 +129,11 @@ class ProgramController extends Controller
 			Log::create(LogActionTypeEnum::OTHERS, "Tentative de modification d'un programme");
 			abort(403);
 		}
-		$program->update($request->all());
+
+		$program->update([
+			...$request->except('room'),
+			'room_id' => Room::firstOrCreate($request->input('room'))->id
+		]);
 		return to_route('programs.index')->with('success', __('Programme mis à jour avec succès'));
 	}
 

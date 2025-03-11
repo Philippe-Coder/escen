@@ -34,16 +34,17 @@
 			<x-forms.error key="content"/>
 		</div>
 
+{{--		@dd(old('program', $activity->program_id ?? $defaultProgram), $programs->pluck('id'))--}}
 		<div class="form-group col-md-6">
 			<x-forms.label :content="__('Programme')" for="program"/>
 			<select class="form-control" data-trigger id="program" name="program">
 				@forelse($programs as $program)
 					<option
-						value="{{ $program->id }}" @selected(old('program', $activity->program_id) === $program->id)>{{ $program->name }}</option>
+						value="{{ $program->id }}" @selected(old('program', $defaultProgram) === $program->id)>{{ $program->name }}</option>
 				@empty
 					<option value>{{ __("Aucun programme n'a encore été enregistré") }}</option>
 				@endforelse
-				<option selected>@lang('Sélectionner un programme')</option>
+				<option @selected(!old('program', $defaultProgram))>@lang('Sélectionner un programme')</option>
 			</select>
 			<x-forms.error key="program"/>
 		</div>
@@ -51,19 +52,19 @@
 		<div class="form-group col-md-3">
 			<x-forms.label :content="__('Date et heure de début de l\'activité')" for="date"/>
 			<input class="form-control" type="datetime-local" name="date" id="date"
-						 value="{{ old('date', $activity->date?->format('Y-m-d H:i')) }}">
+						 value="{{ old('date', $activity->date?->format('Y-m-d H:i') ?? $defaultStartHour) }}">
 			<x-forms.error key="date"/>
 		</div>
 
 		<div class="form-group col-md-3">
 			<x-forms.label :content="__('Date et heure de fin de l\'activité')" for="end-datetime"/>
 			<input class="form-control" type="datetime-local" name="end_datetime" id="end-datetime"
-						 value="{{ old('end_datetime', $activity->end_datetime?->format('Y-m-d H:i')) }}">
+						 value="{{ old('end_datetime', $activity->end_datetime?->format('Y-m-d H:i') ?? $defaultEndHour) }}">
 			<x-forms.error key="date"/>
 		</div>
 
 		<div class="form-group col-lg-8">
-			<x-forms.label :content="__('Sélectionnez les portés de l\'activité')" for="activity-scopes"/>
+			<x-forms.label :content="__('Sélectionnez les portés de l\'activité')" for="activity-scopes" :required="0"/>
 			<select class="form-control" name="activity_scopes" id="activity-scopes" multiple>
 				@if($activity->church)
 					<option value="{{ $activity->church_id }}" selected>{{ $activity->church->name }}</option>
@@ -83,14 +84,14 @@
 				<div class="col-6">
 					<div class="form-check form-check-inline">
 						<input class="form-check-input" name="types[]" type="checkbox"
-									 @checked(old('is_in_person', $activity->is_in_person))  value="in_person" id="in-person">
+									 @checked(old('is_in_person', $activity->is_in_person ?? $defaultInPerson))  value="in_person" id="in-person">
 						<label class="form-check-label" for="in-person"> @lang("En présentiel") </label>
 					</div>
 				</div>
 				<div class="col-6">
 					<div class="form-check form-check-inline">
 						<input class="form-check-input" name="types[]" type="checkbox"
-									 @checked(old('is_online', $activity->is_online)) value="online" id="online">
+									 @checked(old('is_online', $activity->is_online ?? $defaultOnline)) value="online" id="online">
 						<label class="form-check-label" for="online"> @lang("En ligne") </label>
 					</div>
 				</div>
@@ -99,7 +100,7 @@
 
 		<div class="form-group col-md-4">
 			<x-forms.label :content="__('Salle')" for="room"/>
-			<input class="form-control" name="room" id="room" value="{{ old('room') }}">
+			<input class="form-control" name="room" id="room" value="{{ old('room', $defaultRoom) }}">
 			<x-forms.error key="room"/>
 		</div>
 

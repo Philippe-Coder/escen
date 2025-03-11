@@ -5,6 +5,10 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Builder;
 use MongoDB\Laravel\Eloquent\Model;
 
+/**
+ * @property string id
+ * @property string name
+ */
 class Room extends Model
 {
     public $timestamps =false;
