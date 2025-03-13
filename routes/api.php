@@ -14,8 +14,10 @@ use App\Http\Controllers\Api\{ActivityApiController,
 	UserApiController,
 	UserNotificationApiController,
 	VehicleApiController};
+use App\Http\Controllers\Api\FaqApiController;
 use Illuminate\Support\Facades\Route;
 
+Route::get('faqs', FaqApiController::class);
 
 Route::middleware('set-api-locale')->group(function () {
 	Route::get('churches', ChurchApiController::class);

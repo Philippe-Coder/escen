@@ -6,6 +6,7 @@ use App\Http\Controllers\{ActivityController,
 	ChurchController,
 	DashboardController,
 	DepartmentController,
+	FaqController,
 	ImpactFamilyController,
 	LogController,
 	MobileAppUserController,
@@ -16,8 +17,7 @@ use App\Http\Controllers\{ActivityController,
 	TitleController,
 	TrajetController,
 	UserController,
-	VehicleController
-};
+	VehicleController};
 use App\Models\User;
 use App\Notifications\Validations\Users\AccountVerificationSuspendedNotification;
 use Illuminate\Support\Facades\Route;
@@ -54,6 +54,15 @@ Route::middleware('set-locale')->group(function () {
 	});
 
 	Route::middleware('auth')->group(function () {
+
+		Route::controller(FaqController::class)->prefix("faqs")->name("faqs.")->group(function () {
+			Route::get('edite/{faq?}', 'edit')->name('edit');
+			Route::post('enregistrer/{faq?}', 'store')->name('store');
+			Route::post('update-order', 'updateOrder')->name('update-order');
+			Route::post("{faq}/update-status", 'updateStatus')->name("update-status");
+		});
+
+		Route::resource('faqs', FaqController::class)->only(['index', 'destroy', 'show']);
 
 		Route::controller(ProfileController::class)->prefix('mon-compte')->name('stars.profile.')->group(function () {
 			Route::get('', 'show')->name('show');
