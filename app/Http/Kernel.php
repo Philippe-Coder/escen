@@ -2,6 +2,7 @@
 
 	namespace App\Http;
 
+	use App\Http\Middleware\ApiKeyMiddleware;
 	use App\Http\Middleware\EnsureUserHasSuperAdminRoleMiddleware;
 	use App\Http\Middleware\EnsureUserHasVerifiedAccount;
 	use App\Http\Middleware\SetApiLocaleMiddleware;
@@ -70,6 +71,7 @@
 			'set-locale' => SetLocaleMiddleware::class,
 			'set-api-locale' => SetApiLocaleMiddleware::class,
 			'admin' => EnsureUserHasSuperAdminRoleMiddleware::class,
-			'verified-user' => EnsureUserHasVerifiedAccount::class
+			'verified-user' => EnsureUserHasVerifiedAccount::class,
+			'api.key' => ApiKeyMiddleware::class
 		];
 	}
