@@ -12,7 +12,7 @@ class MessageApiRequest extends ApiRequestDecorator
 	{
 		return [
 			'content' => ['required', 'string', 'max:255'],
-			'boxId' => ['required', 'exists:' . Box::class . ',uuid'],
+			'boxId' => ['required', 'exists:' . Box::class . ',id'],
 			'identifier' => ['required', 'string', 'max:20'],
 		];
 	}

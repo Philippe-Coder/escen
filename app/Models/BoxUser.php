@@ -11,7 +11,6 @@ use MongoDB\Laravel\Eloquent\Model;
  */
 class BoxUser extends Model
 {
-
 	public $timestamps = false;
 
 	protected $keyType = "string";
@@ -22,15 +21,19 @@ class BoxUser extends Model
 		'unread_messages_count' => 'integer'
 	];
 
+	protected $attributes = [
+		'unread_messages_count' => 0
+	];
+
 	/**
 	 * Sélectionne une liste de boxUser pour lesquels incrémenter le nombre de messages non lus
-	 * @param string $boxUuid Le box dans lequel est envoyé le message
+	 * @param string $boxId
 	 * @return void
 	 */
-	public static function incrementUnreadMessageCount(string $boxUuid): void
+	public static function incrementUnreadMessageCount(string $boxId): void
 	{
 		self::query()
-			->where('box_uuid', $boxUuid)
+			->where('box_id', $boxId)
 			->whereNot('user_id', auth()->id()) // POur éviter d'incrémenter le compteur de l'expéditeur
 			->get()
 			->each(fn(self $boxUser) => $boxUser->setUnreadMessageCount());
@@ -57,7 +60,7 @@ class BoxUser extends Model
 
 	public function box(): BelongsTo
 	{
-		return $this->belongsTo(Box::class, 'box_uuid');
+		return $this->belongsTo(Box::class, 'box_id');
 	}
 
 	public function user(): BelongsTo

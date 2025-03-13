@@ -5,28 +5,28 @@ namespace App\Mappers;
 use App\Http\Resources\MessageResource;
 use App\Models\Message;
 
-class MessageMapper
+readonly class MessageMapper
 {
-	public readonly string $slug;
+	public string $slug;
 
-	public readonly string $content;
+	public string $content;
 
-	public readonly MiniUserMapper $author;
+	public MiniUserMapper $author;
 
-	public readonly string $createdAt;
+	public string $createdAt;
 
-	public readonly string $date;
-	public readonly bool $isMine;
+	public string $date;
+	public bool $isMine;
 
-	public readonly bool $isSent;
+	public bool $isSent;
 
-	public readonly string $identifier;
+	public string $identifier;
 
-	public readonly string $target;
+	public string $target;
 
 	public function __construct(Message $message)
 	{
-		$this->slug = $message->getAttribute('uuid');
+		$this->slug = $message->getAttribute('id');
 		$this->content = $message->getAttribute('content');
 		$this->author = new MiniUserMapper($author = $message->author);
 		$this->createdAt = MessageResource::formatDateBasedOnInterval($message->getAttribute('created_at'));
@@ -34,7 +34,7 @@ class MessageMapper
 		$this->isSent = true;
 		$this->identifier = $message->getAttribute('identifier');
 		$this->date = formatDateForApi($message->getAttribute('created_at'));
-		$this->target = $message->getAttribute('target_uuid') ?? '';
+		$this->target = $message->getAttribute('target_id') ?? '';
 	}
 
 	public function toJson(): string

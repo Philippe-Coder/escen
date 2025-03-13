@@ -4,9 +4,8 @@ namespace App\Models;
 
 use App\Casts\MessageEncryptedContentCast;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Concerns\HasUuids;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\{BelongsTo};
+use MongoDB\Laravel\Eloquent\Model;
 
 /**
  * @property User $author
@@ -15,13 +14,7 @@ use Illuminate\Database\Eloquent\Relations\{BelongsTo};
  */
 class Message extends Model
 {
-	use HasUuids;
-
 	public $timestamps = false;
-
-	protected $keyType = "string";
-
-	protected $primaryKey = "uuid";
 
 	protected $guarded = false;
 
@@ -52,6 +45,6 @@ class Message extends Model
 
 	public function target(): BelongsTo
 	{
-		return $this->belongsTo(static::class, 'target_uuid');
+		return $this->belongsTo(static::class, 'target_id');
 	}
 }

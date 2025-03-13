@@ -10,7 +10,7 @@ return new class extends Migration {
 	public function up(): void
 	{
 		Schema::create('boxes', function (Blueprint $table) {
-			$table->uuid()->primary();
+			$table->id();
 			$table->foreignIdFor(Trajet::class);
 		});
 	}

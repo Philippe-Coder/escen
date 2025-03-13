@@ -4,7 +4,6 @@ namespace App\Models;
 
 use App\Traits\CountsRelationships;
 use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Relations\{BelongsTo, BelongsToMany, HasMany, HasOne};
 use MongoDB\Laravel\Eloquent\Model;
 
@@ -16,15 +15,11 @@ use MongoDB\Laravel\Eloquent\Model;
  */
 class Box extends Model
 {
-	use HasUuids, CountsRelationships;
+	use CountsRelationships;
 
 	public $timestamps = false;
 
 	protected $guarded = false;
-
-	protected $keyType = "string";
-
-	protected $primaryKey = "uuid";
 
 	public function trajet(): BelongsTo
 	{

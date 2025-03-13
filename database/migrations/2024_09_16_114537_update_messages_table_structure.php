@@ -12,7 +12,7 @@ return new class extends Migration {
 		Schema::dropIfExists('messages');
 
 		Schema::create('messages', function (Blueprint $table) {
-			$table->uuid()->primary();
+			$table->id();
 			$table->string('content');
 			$table->timestamp('created_at');
 			$table->foreignIdFor(User::class);

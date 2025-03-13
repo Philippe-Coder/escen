@@ -12,7 +12,7 @@ class MessageResource extends JsonResource
 	public function toArray(Request $request): array
 	{
 		return [
-			'slug' => $this->resource->uuid,
+			'slug' => $this->resource->id,
 			'content' => $this->resource->content,
 			'createdAt' => $this->formatDateBasedOnInterval($this->resource->created_at),
 			'date' => formatDateForApi($this->resource->created_at),
@@ -20,7 +20,7 @@ class MessageResource extends JsonResource
 			'isMine' => $this->resource->user_id === auth()->id(),
 			'isSent' => true,
 			'identifier' => $this->resource->identifier,
-			'target' => $this->resource->target_uuid ?? ''
+			'target' => $this->resource->target_id ?? ''
 		];
 	}
 

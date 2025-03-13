@@ -21,7 +21,7 @@ class SendNewMessageJob implements ShouldQueue
 		public readonly string   $author,
 		public readonly Message  $message,
 		public readonly string   $activity,
-		public readonly string   $boxUuid
+		public readonly string $boxId
 	)
 	{
 	}
@@ -36,7 +36,7 @@ class SendNewMessageJob implements ShouldQueue
 			body: $this->author . ': ' . $this->message->content,
 			deviceTokens: $this->targets,
 			data: [
-				'boxId' => $this->boxUuid,
+				'boxId' => $this->boxId,
 				'message' => (new MessageMapper($this->message))->toJson()
 			]
 		))->send();

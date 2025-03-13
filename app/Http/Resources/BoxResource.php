@@ -18,7 +18,7 @@ class BoxResource extends JsonResource
 		}
 
 		return [
-			'slug' => $this->resource->uuid,
+			'slug' => $this->resource->id,
 			'trajet' => new TrajetResource($this->resource->trajet),
 			'activity' => new ActivityResource($this->resource->activity),
 			'messages' => $this->when(
@@ -28,7 +28,7 @@ class BoxResource extends JsonResource
 				),
 				[]
 			),
-			'boxUser' => new BoxUserResource($this->resource->pivot),
+			'boxUser' => new BoxUserResource($this->resource->boxUsers?->first()),
 			'users' => UserMiniResource::collection($this->whenLoaded(
 				'users',
 				$this->resource->users,

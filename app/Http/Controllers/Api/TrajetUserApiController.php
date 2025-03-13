@@ -7,7 +7,7 @@ use App\Enums\TypeTrajetEnum;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\Trips\{TrajetUserApiRequest, TrajetUserApiUpdateRequest};
 use App\Http\Resources\{HistoricalResource, TrajetUserResource};
-use App\Models\{Activity, Box, TrajetUser, User};
+use App\Models\{Activity, Box, BoxUser, TrajetUser, User};
 use App\Notifications\NotifyOtherInitiatorThatAnAppliquantHasBeenAccepted;
 use App\Notifications\Trips\{ReservationCanceledNotification,
 	TripIntegrationRequestNotification,
@@ -82,7 +82,11 @@ class TrajetUserApiController extends Controller
 
 		$user = $request->user();
 
-		if($user->papers()->doesntExist()) {
+		if ($user->papers()->doesntExist()) {
+			return __403(__("Vous devez avoir vos papiers d'identité validés pour faire une demande de trajet"));
+		}
+
+		if ($user->is_validated) {
 			return __403(__("Vous devez avoir vos papiers d'identité validés pour faire une demande de trajet"));
 		}
 
@@ -245,19 +249,25 @@ class TrajetUserApiController extends Controller
 						'activity_id' => $activity->getAttribute('id')
 					]);
 
-					$box->boxUsers()->firstOrCreate(
+					BoxUser::query()->firstOrCreate(
 						[
 							'user_id' => auth()->id()
 						],
 						[
 							'trajet_user_id' => $reservation->getAttribute('id'),
+							'box_id' => $box->id,
+							'activity_id' => $activity->id,
 						]
 					);
 
-					$box->boxUsers()->create([
+					BoxUser::query()->create([
 						'user_id' => $reservation->getAttribute('user_id'),
 						'trajet_user_id' => $reservation->getAttribute('id'),
+						'box_id' => $box->id,
+						'activity_id' => $activity->id,
 					]);
+
+					$box->users()->attach($reservation->getAttribute('user_id'));
 
 					$trajet->update(['given_places' => $trajet->getAttribute('given_places') + $reservation->getAttribute('asked_places')]);
 

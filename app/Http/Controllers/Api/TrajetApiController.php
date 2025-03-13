@@ -10,6 +10,7 @@ use App\Jobs\DeletingOrCancelingTripJob;
 use App\Jobs\RateTripInitiatorNotificationNotificationJob;
 use App\Models\{Box, Location, Scopes\UserChurchDataOnly, Trajet, TrajetUser, User};
 use Illuminate\Http\{Request, Resources\Json\AnonymousResourceCollection, Response};
+use Illuminate\Support\Str;
 use Throwable;
 
 class TrajetApiController extends Controller
@@ -148,6 +149,7 @@ class TrajetApiController extends Controller
 		}
 
 		$endDatetime = $request->input('activity')->end_datetime ?? $request->input('activity')->date->addDay()->setTime(0, 0);
+
 		if ($time->isAfter($endDatetime->addHour()))
 			return __422(
 				__(
@@ -168,16 +170,21 @@ class TrajetApiController extends Controller
 		 */
 		$user = auth()->user();
 
-		if($user->papers()->doesntExist()) {
-			return __403();
+		if ($user->papers()->doesntExist()) {
+			return __403(__("Vous ne pouvez faire de proposition de trajet tant que vous n'avez pas fournis au moins une pièce d'identité"));
+		}
+
+		if (!$user->validated_at) {
+			return __403(__("Vous ne pouvez faire de proposition de trajet tant que votre identité n'a pas encore été validée"));
 		}
 
 		if ($user->trajets()
 			->where('activity_id', $request->input('activity')->id)
 			->where('type', $request->input('type'))
+			->whereNull("updated_at")
 			->exists()
 		) {
-			return __422("Vous ne pouvez faire deux propositions de trajet pour une même activité");
+			return __422(__("Vous ne pouvez faire deux propositions de trajet pour une même activité"));
 		}
 
 		if ($user->reservations()->whereRelation('trajet', fn($builder) => $builder->where('activity_id', $request->input('activity')->id))->exists()) {
@@ -202,17 +209,18 @@ class TrajetApiController extends Controller
 				'church_id' => $request->input('activity')->church_id,
 				'vehicle_id' => $request->input('vehicle')->id,
 				'given_places' => 0,
-				'created_at' => now()
+				'created_at' => now(),
+				'updated_at' => null
 			]);
 
 			$box = $trajet->box()->create([
 				'activity_id' => $request->input('activity')->id
 			]);
 
-			$box->boxUsers()->create([
-				'user_id' => auth()->id(),
-				'trajet_user_id' => uniqid()
+			$box->users()->attach(auth()->id(), [
+				'trajet_user_id' => Str::uuid()->toString()
 			]);
+
 		} catch (Throwable $exception) {
 			return __500($exception->getMessage());
 		}
