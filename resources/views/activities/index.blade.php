@@ -1,4 +1,4 @@
-@php use App\Enums\ProgramTypeEnum;use Illuminate\Support\Str; @endphp
+@php use App\Enums\ActivityStatusEnum;use App\Enums\ProgramTypeEnum;use Illuminate\Support\Str; @endphp
 @extends('base', [
     'title' => __('Liste des activités'),
     'page_name' => __('Liste des activités'),
@@ -40,8 +40,10 @@
 							<x-forms.label :content="__('Type')" for="type" required="0"/>
 							<select class="form-select" name="type" id="type">
 								<option value="*" @selected($type ==="*")>@lang('Tous')</option>
-								<option value="{{ ProgramTypeEnum::ORDINARY->value }}" @selected($type === ProgramTypeEnum::ORDINARY->value)>{{ ProgramTypeEnum::ORDINARY->translated() }}</option>
-								<option value="{{ ProgramTypeEnum::EXTRAORDINARY->value }}" @selected($type === ProgramTypeEnum::EXTRAORDINARY->value)>{{ ProgramTypeEnum::EXTRAORDINARY->translated() }}</option>
+								<option
+									value="{{ ProgramTypeEnum::ORDINARY->value }}" @selected($type === ProgramTypeEnum::ORDINARY->value)>{{ ProgramTypeEnum::ORDINARY->translated() }}</option>
+								<option
+									value="{{ ProgramTypeEnum::EXTRAORDINARY->value }}" @selected($type === ProgramTypeEnum::EXTRAORDINARY->value)>{{ ProgramTypeEnum::EXTRAORDINARY->translated() }}</option>
 							</select>
 						</li>
 					</ul>
@@ -49,7 +51,7 @@
 
 						<li class="list-inline-item align-bottom">
 							<button type="submit" class="d-inline-flex d-xxl-none btn btn-link-primary align-items-center"
-								 data-bs-toggle="offcanvas" data-bs-target="#offcanvas_mail_filter">
+											data-bs-toggle="offcanvas" data-bs-target="#offcanvas_mail_filter">
 								<i class="ti ti-filter f-16"></i> @lang('Filtrer')
 							</button>
 							<button class="d-none d-xxl-inline-flex btn btn-link-primary align-items-center">
@@ -76,14 +78,15 @@
 					<tr>
 						<th>#</th>
 						<th>{{ __('Nom') }}</th>
-						<th>{{ __('Date et Lieu') }}</th>
+						<th>@lang('Date et lieu')</th>
 						<th>{{ __('Description') }}</th>
 						<th></th>
 					</tr>
 					</thead>
 					<tbody>
 					@foreach ($activities as $key => $activity)
-						<tr>
+						<tr
+							class="{{ $activity->status === ActivityStatusEnum::PASSED ? 'table-secondary' : ($activity->status === ActivityStatusEnum::CANCELED ? 'table-danger' : '' ) }}">
 							<td class="text-wrap">{{ ++$key }}</td>
 							<td class="text-wrap">
 								<b>{{ __('Nom') }}</b>: {{ $activity->name }} <br>
@@ -108,6 +111,14 @@
 									<x-edit-dropdown-item route="{{ route('activities.edit', $activity) }}"/>
 									<x-delete-dropdown-item
 										onclick="showDeleteModal('{{ route('activities.destroy', $activity) }}')"/>
+									@if($activity->status === ActivityStatusEnum::COMING)
+										<a class="dropdown-item" href="javascript:void(0);" data-pc-animate="blur"
+											 class="btn btn-primary" data-bs-toggle="modal"
+											 data-bs-target="#cancelActivityModal"
+											 onclick="showCancelModal('{{ $activity->name }}', '{{ route("activities.cancel", $activity) }}')">
+											<i class="ph-duotone ph-x-square"></i> @lang("Annuler")
+										</a>
+										@endif
 								</div>
 							</td>
 						</tr>
@@ -117,7 +128,7 @@
 					<tr>
 						<th>#</th>
 						<th>{{ __('Nom') }}</th>
-						<th>{{ __('Lieu') }}</th>
+						<th>@lang('Date et lieu')</th>
 						<th>{{ __('Description') }}</th>
 						<th></th>
 					</tr>
@@ -126,10 +137,43 @@
 			</div>
 		</div>
 	</div>
+
+	@include("activities._cancel-modal")
+
 @endsection
 
 @section('script')
 	@include('partials._dt-scripts')
+
+	<script>
+		var animateModal = document.getElementById('animateModal');
+		animateModal.addEventListener('show.bs.modal', function (event) {
+			var button = event.relatedTarget;
+			var recipient = button.getAttribute('data-pc-animate');
+			animateModal.classList.add('anim-' + recipient);
+			if (recipient == 'let-me-in' || recipient == 'make-way' || recipient == 'slip-from-top') {
+				document.body.classList.add('anim-' + recipient);
+			}
+		});
+		animateModal.addEventListener('hidden.bs.modal', function (event) {
+			removeClassByPrefix(animateModal, 'anim-');
+			removeClassByPrefix(document.body, 'anim-');
+		});
+
+		function removeClassByPrefix(node, prefix) {
+			for (let i = 0; i < node.classList.length; i++) {
+				let value = node.classList[i];
+				if (value.startsWith(prefix)) {
+					node.classList.remove(value);
+				}
+			}
+		}
+
+		function showCancelModal(activityName, url) {
+			document.getElementById("activity-cancel-form").setAttribute("action", url);
+			document.getElementById("activity-name").innerText = activityName;
+		}
+	</script>
 @endsection
 
 @section('style')

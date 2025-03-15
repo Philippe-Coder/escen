@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\ActivityStatusEnum;
 use App\Models\Scopes\UserChurchDataOnly;
 use App\Traits\CountsRelationships;
 use App\Traits\Routing\GenerateUniqueSlugTrait;
@@ -29,15 +30,17 @@ class Activity extends Model
 
 	protected $guarded = ['slug', 'created_at', 'updated_at', 'id'];
 
-
 	protected $casts = [
 		'date' => 'datetime',
 		'end_datetime' => 'datetime',
 		'is_online' => "boolean",
 		'is_in_person' => "boolean",
+		'status' => ActivityStatusEnum::class
 	];
 
-//	public $withCount = ['activeTrajets'];
+	protected $attributes = [
+		'status' => ActivityStatusEnum::COMING
+	];
 
 	public function program(): BelongsTo
 	{

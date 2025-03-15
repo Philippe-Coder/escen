@@ -2,8 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use App\Enums\{LogActionTypeEnum, ProgramTypeEnum, TypeImageEnum};
+use App\Enums\{ActivityStatusEnum, LogActionTypeEnum, ProgramTypeEnum, TypeImageEnum};
 use App\Http\Requests\{ActivityRequest, SearchInDateIntervalRequest};
+use App\Jobs\CancelTrajetBasedOnItActivityJob;
 use App\Jobs\NotifyConcernedPeopleJob;
 use App\Models\{Activity, Activityable, Department, ImpactFamily, Location, Log, Program, Room};
 use App\Traits\File\FileManagementTrait;
@@ -172,36 +173,6 @@ class ActivityController extends Controller
 			->with('rooms', Room::query()->pluck('name'));
 	}
 
-	public function update(ActivityRequest $request, Activity $activity): RedirectResponse
-	{
-		$location = Location::query()->firstOrCreate(['name' => $request->input('location')]);
-
-		$activity->update([
-			...$request->all(),
-			'location_id' => $location->getAttribute('id'),
-			'room_uuid' => $request->input('room') ? Room::firstOrCreate($request->input('room'))->getAttribute('uuid') : null,
-			'is_online' => $request->collect('types')->contains('online'),
-			'is_in_person' => $request->collect('types')->contains('in_person'),
-		]);
-
-		if ($request->hasFile('image')) {
-			if ($oldImage = $activity->image) {
-				$this->deleteFile($oldImage->image_path);
-				$oldImage->delete();
-			}
-			$activity->image()->create([
-				'image_path' => $this->storeFile($request, 'image', self::FOLDER),
-				'type' => TypeImageEnum::IMAGE
-			]);
-		}
-		$departments = $request->collect('departments');
-		$impactFamilies = $request->collect('impactFamilies');
-
-		$this->saveActivityables($departments, $impactFamilies, $activity);
-
-		return to_route('activities.index')->with('success', __('Activité mise à jour avec succès'));
-	}
-
 	public function destroy(Activity $activity): RedirectResponse
 	{
 		if ($activity->trajets->isNotEmpty()) {
@@ -245,8 +216,8 @@ class ActivityController extends Controller
 	{
 		$query = Activity::query()->with('program')->with('location');
 
-		$query->whereDate('date', '>=', $request->date('start'));
-		$query->whereDate('date', '<=', $request->date('end'));
+		$query->when($request->date("start"), fn($builder) => $builder->whereDate('date', '>=', $request->date('start')));
+		$query->when($request->date("end"), fn($builder) => $builder->whereDate('date', '<=', $request->date('end')));
 
 		$query->when($request->input('direction') === 'asc', fn(Builder $builder) => $builder->orderBy('date'));
 		$query->when($request->input('direction') === 'desc', fn(Builder $builder) => $builder->orderByDesc('date'));
@@ -287,5 +258,50 @@ class ActivityController extends Controller
 		});
 
 		return to_route('activities.index')->with('success', $activities->count() . ' ' . __("Activités reprogrammées avec succès"));
+	}
+
+	public function cancel(Activity $activity): RedirectResponse
+	{
+		if ($activity->status !== ActivityStatusEnum::COMING) {
+			Log::create(LogActionTypeEnum::OTHERS, "Tentative d'annulation d'une activité", $activity->name);
+			return back()->with('error', __("Impossible d'annuler une activité qui n'est plus à venir."));
+		}
+
+		$activity->update(['status' => ActivityStatusEnum::CANCELED]);
+		Log::create(LogActionTypeEnum::UPDATE, "Annulation d'une activité", $activity->name);
+
+		CancelTrajetBasedOnItActivityJob::dispatch($activity);
+
+		return back()->with('success', __('Activité annulée avec succès'));
+	}
+
+	public function update(ActivityRequest $request, Activity $activity): RedirectResponse
+	{
+		$location = Location::query()->firstOrCreate(['name' => $request->input('location')]);
+
+		$activity->update([
+			...$request->all(),
+			'location_id' => $location->getAttribute('id'),
+			'room_uuid' => $request->input('room') ? Room::firstOrCreate($request->input('room'))->getAttribute('uuid') : null,
+			'is_online' => $request->collect('types')->contains('online'),
+			'is_in_person' => $request->collect('types')->contains('in_person'),
+		]);
+
+		if ($request->hasFile('image')) {
+			if ($oldImage = $activity->image) {
+				$this->deleteFile($oldImage->image_path);
+				$oldImage->delete();
+			}
+			$activity->image()->create([
+				'image_path' => $this->storeFile($request, 'image', self::FOLDER),
+				'type' => TypeImageEnum::IMAGE
+			]);
+		}
+		$departments = $request->collect('departments');
+		$impactFamilies = $request->collect('impactFamilies');
+
+		$this->saveActivityables($departments, $impactFamilies, $activity);
+
+		return to_route('activities.index')->with('success', __('Activité mise à jour avec succès'));
 	}
 }
