@@ -4,6 +4,7 @@ use App\Http\Controllers\{ActivityController,
 	AdminController,
 	CalendarController,
 	ChurchController,
+	ContactMessageController,
 	DashboardController,
 	DepartmentController,
 	FaqController,
@@ -55,6 +56,13 @@ Route::middleware('set-locale')->group(function () {
 
 	Route::middleware('auth')->group(function () {
 
+		Route::controller(ContactMessageController::class)->prefix("messages")->name("messages.")->group(function () {
+			Route::get('contacts', 'index')->name('index');
+			Route::get('{contact_message}', 'show')->name('show');
+			Route::patch('{contact_message}/mark-as-read', 'markAsProcessed')->name('mark-as-process');
+			Route::patch('{contact_message}/process', 'process')->name('process');
+		});
+
 		Route::controller(FaqController::class)->prefix("faqs")->name("faqs.")->group(function () {
 			Route::get('edite/{faq?}', 'edit')->name('edit');
 			Route::post('enregistrer/{faq?}', 'store')->name('store');
@@ -84,6 +92,7 @@ Route::middleware('set-locale')->group(function () {
 			Route::post('search', 'search')->name('search');
 			Route::get('reprogrammation', 'reprogrammation')->name('reprogrammation');
 			Route::post('reprogrammation', 'storeReprogrammation')->name('store-reprogrammation');
+			Route::patch('{activity}/cancel', 'cancel')->name('cancel');
 		});
 
 		Route::resource('activites', ActivityController::class)
@@ -101,6 +110,7 @@ Route::middleware('set-locale')->group(function () {
 		Route::resource('stars', AdminController::class);
 
 		Route::controller(UserController::class)->prefix('utilisateurs')->name('users.')->group(function () {
+			Route::resource('faqs', FaqController::class)->only(['index', 'destroy', 'show']);
 			Route::get('nouvelles-demandes', 'unverified')->name('unverified');
 			Route::get('', 'verified')->name('verified');
 			Route::get('{user}/valider', 'showValidation')->name('show-verification');

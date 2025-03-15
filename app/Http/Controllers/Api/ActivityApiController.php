@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Enums\ActivityStatusEnum;
 use App\Enums\DemandeStatutEnum;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\{ActivityResource, TrajetResource};
@@ -42,6 +43,7 @@ class ActivityApiController extends Controller
 			->without('reservations')
 			->whereDate('date', '>=', today())
 			->whereDate('date', '<=', today()->addMonth())
+			->where('status', ActivityStatusEnum::COMING)
 			->orderBy('date')
 			->get()
 		);
@@ -139,6 +141,7 @@ class ActivityApiController extends Controller
 			->whereHas('reservations', function ($builder) {
 				return $builder->where('status', DemandeStatutEnum::PENDING);
 			})
+			->where('status', ActivityStatusEnum::COMING)
 			->get();
 
 		return ActivityResource::collection($activities);
