@@ -131,10 +131,11 @@ class UserApiController extends Controller
 		]);
 
 		$user->setAttribute('token', $authToken = $user->createToken('auth-token')->plainTextToken);
+		dd(str($authToken)->before('|')->toString());
 
 		$user->deviceTokens()->create([
 			'device_token' => $request->input('deviceToken'),
-			'auth_token' => str($authToken)->before('|')
+			'auth_token' => str($authToken)->before('|')->toString()
 		]);
 	}
 
@@ -225,7 +226,7 @@ class UserApiController extends Controller
 
 			$user->deviceTokens()->create([
 				'device_token' => $request->input('deviceToken'),
-				'auth_token' => str($authToken)->before('|')
+				'auth_token' => str($authToken)->before('|')->toString()
 			]);
 		} catch (Throwable $exception) {
 			return __500($exception->getMessage());
@@ -557,7 +558,7 @@ class UserApiController extends Controller
 
 		$user->tokens()->find($tokenId)->delete();
 
-		$user->deviceTokens()->firstWhere('auth_token', $tokenId)?->delete();
+		$user->deviceTokens()->where('auth_token', $tokenId)?->delete();
 		return __200();
 	}
 
