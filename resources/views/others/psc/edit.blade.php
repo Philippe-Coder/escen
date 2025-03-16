@@ -1,7 +1,7 @@
 @extends('base', [
-    'title' => __("Conditions générales d'utilisation"),
-    'page_name' => __("Conditions générales d'utilisation"),
-    'breadcrumbs' => [__("psc"), __("Éditer")],
+    'title' => __("Politique de suppression de compte"),
+    'page_name' => __("Politique de suppression de compte"),
+    'breadcrumbs' => [__("PSC"), __("Éditer")],
 ])
 @section('content')
 	<div class="card">

@@ -4,10 +4,12 @@ use App\Http\Controllers\Api\{ActivityApiController,
 	Auth\ApiPasswordResetController,
 	BoxApiController,
 	ChurchApiController,
+	ContactApiController,
 	HistoricalApiController,
 	InsuranceCompanyApiController,
 	LocationApiController,
 	MessageApiController,
+	OtherResourcesApiController,
 	PaperApiController,
 	TrajetApiController,
 	TrajetUserApiController,
@@ -15,9 +17,21 @@ use App\Http\Controllers\Api\{ActivityApiController,
 	UserNotificationApiController,
 	VehicleApiController};
 use App\Http\Controllers\Api\FaqApiController;
+
 use Illuminate\Support\Facades\Route;
 
-Route::get('faqs', FaqApiController::class);
+
+Route::middleware('api.key')->group(function () {
+	Route::get('faqs', FaqApiController::class);
+	Route::post('contact', ContactApiController::class);
+
+	Route::controller(OtherResourcesApiController::class)->group(function () {
+		Route::get('mentions-legales', 'legalNotices');
+		Route::get('politique-de-suppression-de-compte', 'psc');
+		Route::get('conditions-generales-d-utilisation', 'cgu');
+	});
+
+});
 
 Route::middleware('set-api-locale')->group(function () {
 	Route::get('churches', ChurchApiController::class);

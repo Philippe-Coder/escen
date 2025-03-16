@@ -9,7 +9,7 @@
 			<a href="{{ route("psc.edit") }}" class="btn btn-primary">@lang("Éditer")</a>
 		</div>
 		<div class="card-body">
-			<div type="text" id="" class="form-control" readonly>{!! $psc !!}</div>
+			<div type="text" id="" class="form-control">{!! $psc !!}</div>
 		</div>
 		<div class="card-footer text-end">
 			<a href="{{ route("psc.edit") }}" class="btn btn-primary">@lang("Éditer")</a>

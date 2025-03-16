@@ -9,7 +9,7 @@
 			<a href="{{ route("cgu.edit") }}" class="btn btn-primary">@lang("Éditer")</a>
 		</div>
 		<div class="card-body">
-			<div type="text" id="" class="form-control" readonly>{!! $cgu !!}</div>
+			<div type="text" id="" class="form-control">{!! $cgu !!}</div>
 		</div>
 		<div class="card-footer text-end">
 			<a href="{{ route("cgu.edit") }}" class="btn btn-primary">@lang("Éditer")</a>
