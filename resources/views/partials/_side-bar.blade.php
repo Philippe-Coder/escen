@@ -379,6 +379,15 @@
 							<span class="pc-mtext">{{__("Mentions légales")}}</span>
 						</a>
 					</li>
+
+					<li class="pc-item">
+						<a href="{{ route('settings.index') }}" class="pc-link">
+						<span class="pc-micon">
+							<i class="ph-duotone ph-gear"></i>
+						</span>
+							<span class="pc-mtext">{{__("Paramètres")}}</span>
+						</a>
+					</li>
 				</ul>
 
 					{{-- <li class="pc-item pc-caption">

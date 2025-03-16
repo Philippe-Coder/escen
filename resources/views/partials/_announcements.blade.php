@@ -18,7 +18,7 @@
 						<div class="flex-grow-1 ms-3">
 							<span class="float-end text-sm text-muted">
 								@php
-									if(($date = $item->created_at)->diffInDays() > 1){
+									if(($date = $item->updated_at)->diffInDays() > 1){
 										echo formatDatetimeBasedOnLocale($date, join: true);
 									} elseif ($date->diffInDays() === 1){
 										echo __("Hier");

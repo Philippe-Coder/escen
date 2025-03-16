@@ -32,6 +32,8 @@ class ActivityController extends Controller
 		)->with('start', 0)
 			->with('end', 0)
 			->with('type', '*')
+			->with('status', ActivityStatusEnum::all())
+			->with('defaultStatus', '*')
 			->with('direction', 'asc');
 	}
 
@@ -222,11 +224,17 @@ class ActivityController extends Controller
 		$query->when($request->input('direction') === 'asc', fn(Builder $builder) => $builder->orderBy('date'));
 		$query->when($request->input('direction') === 'desc', fn(Builder $builder) => $builder->orderByDesc('date'));
 		$query->when($request->input('type') !== '*', fn(Builder $builder) => $builder->whereRelation('program', 'type', $request->enum('type', ProgramTypeEnum::class)));
+		$query->when(
+			$request->enum('status', ActivityStatusEnum::class) !== '*',
+			fn(Builder $builder) => $builder->where('status', $request->enum("status", ActivityStatusEnum::class)),
+		);
 
 		return view('activities.index')->with('activities', $query->get())
 			->with('start', $request->date('start'))
 			->with('end', $request->date('end'))
 			->with('type', $request->input('type'))
+			->with('defaultStatus', $request->enum('status', ActivityStatusEnum::class) ?? "*")
+			->with('status', ActivityStatusEnum::all())
 			->with('direction', $request->input('direction'));
 	}
 

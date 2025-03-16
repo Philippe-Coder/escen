@@ -5,7 +5,7 @@
 @php($userFormatedNotifications = getUserFormatedNotifications())
 
 <head>
-	<title> {{ $title ?? 'Title' }} |{{ env('APP_NAME') }}</title>
+	<title> {{ $title ?? 'Title' }} | {{ env('APP_NAME') }}</title>
 	@include('partials._head')
 </head>
 
