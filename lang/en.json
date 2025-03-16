@@ -584,5 +584,10 @@
 	"Cette action est irréversible.": "This action is irreversible.",
 	"Tentative d'annulation d'une activité": "Attempt to cancel an activity: :data",
 	"Impossible d'annuler une activité qui n'est plus à venir": "Unable to cancel an activity that is no longer upcoming.",
-	"Confirmer l'annulation": "Confirm cancellation"
+	"Confirmer l'annulation": "Confirm cancellation",
+	"À venir": "À venir",
+	"Passée": "Passed",
+	"Conditions générales d'utilisation": "Terms and Conditions of Use",
+	"CGU": "TCU",
+	"Éditer": "Edit"
 }

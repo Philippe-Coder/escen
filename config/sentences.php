@@ -310,7 +310,6 @@ return [
 	 */
 
 
-
 	/**
 	 * ---------------------------------------------------------Enregistrement des pièces d'identité---------------------------------------------------------
 	 */
@@ -342,5 +341,33 @@ return [
 	'en-paragraph-3' => "If you have any questions regarding deleting your account or if you are experiencing any difficulties, please contact us contact at",
 
 	'fr-paragraph-4' => "Nous vous remercions d'avoir utilisé ICC-Covoiturage et espérons pouvoir répondre à vos besoins à l'avenir.",
-	'en-paragraph-4' => "We thank you for using ICC-Carpooling and hope to meet your needs in the future."
+	'en-paragraph-4' => "We thank you for using ICC-Carpooling and hope to meet your needs in the future.",
+
+
+	/**
+	 * --------------------------------------------------------- Trajets annulés à cause de l'annulation de l'activité ---------------------------------------------------------
+	 */
+	'fr-trip-cancelled-by-activity-for-appliquant' => "Le trajet lié à l’activité :activity (:startDateTime) est annulé car l’activité a été annulée.
+	Merci pour votre compréhension",
+
+	'en-trip-cancelled-by-activity-for-appliquant' => "The trip linked to activity :activity (:startDateTime) is canceled because the activity has been canceled.
+	Thank you for your understanding.",
+
+	'fr-trip-cancelled-by-activity-for-initiator' => 'Votre trajet lié à l’activité :activity (:startDateTime) est annulé car l’activité a été annulée.
+	Merci pour votre compréhension',
+
+	'en-trip-cancelled-by-activity-for-initiator' => 'Your trip linked to activity :activity (:startDateTime) is canceled because the activity has been canceled.
+	Thank you for your understanding.',
+
+
+	/**
+	 * --------------------------------------------------------- Alerte d'annulation d'une activité ---------------------------------------------------------
+	 */
+	'fr-activity-cancelling-alert' => "Êtes-vous sûr de vouloir annuler cette activité ? Cette action est <strong>irréversible</strong>,
+						toutes les personnes concernées seront <strong>immédiatement notifiées</strong>, et tous les trajets liés
+						seront automatiquement annulés.",
+
+	'en-activity-cancelling-alert' => "Are you sure you want to cancel this activity? This action is <strong>irreversible</strong>.
+		All affected parties will be <strong>immediately notified</strong>, and all related trips
+		will be automatically canceled.",
 ];

@@ -582,5 +582,10 @@
 	"Cette action est irréversible.": "Cette action est irréversible.",
 	"Tentative d'annulation d'une activité": "Tentative d'annulation d'une activité: :data",
 	"Impossible d'annuler une activité qui n'est plus à venir.": "Impossible d'annuler une activité qui n'est plus à venir.",
-	"Confirmer l'annulation": "Confirmer l'annulation"
+	"Confirmer l'annulation": "Confirmer l'annulation",
+	"À venir": "À venir",
+	"Passée": "Passée",
+	"Annulée": "Annulée",
+	"Conditions générales d'utilisation": "Conditions générales d'utilisation",
+	"CGU": "CGU"
 }
