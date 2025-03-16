@@ -93,7 +93,6 @@
 @endsection
 
 @section("script")
-	<script src="{{ asset('assets/js/plugins/ckeditor/classic/ckeditor.js') }}"></script>
 	<script src="{{ asset('assets/js/plugins/ckeditor/classic/lang/fr.js') }}"></script>
 
 	<script>
@@ -122,8 +121,6 @@
 				]
 			},
 			placeholder: '{{ __("Veuillez saisir votre réponse ici") }}',
-		}).then(editor => {
-			// editor.ui.view.editable.element.style.minHeight = "125px";
 		}).catch((error) => {
 			console.error(error);
 		});

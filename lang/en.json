@@ -602,5 +602,7 @@
 	"Numéro de téléphone": "Phone number",
 	"Détails d'un message": "Details of a message",
 	"Date de traitement": "Processing date",
-	"Auteur de la réponse": "Author of the answer"
+	"Auteur de la réponse": "Author of the answer",
+	"À": "To",
+	"Envoyer la réponse": "Send reply"
 }
