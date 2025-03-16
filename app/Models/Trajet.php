@@ -21,6 +21,7 @@ use MongoDB\Laravel\Eloquent\Model;
  * @property Collection<array-key, Message> $messages
  * @property Collection<array-key, User> $participants
  * @property Collection<array-key, User> $users
+ * @property Collection<array-key, TrajetUser> $reservations
  */
 #[ScopedBy(UserChurchDataOnly::class)]
 class Trajet extends Model

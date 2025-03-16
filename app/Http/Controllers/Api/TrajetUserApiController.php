@@ -14,6 +14,7 @@ use App\Notifications\Trips\{ReservationCanceledNotification,
 	TripIntegrationValidationNotification};
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\{Request, Response};
+use Illuminate\Support\Str;
 use Throwable;
 
 class TrajetUserApiController extends Controller
@@ -254,11 +255,13 @@ class TrajetUserApiController extends Controller
 							'user_id' => auth()->id()
 						],
 						[
-							'trajet_user_id' => $reservation->getAttribute('id'),
+//							'trajet_user_id' => Str::uuid()->toString(),
 							'box_id' => $box->id,
 							'activity_id' => $activity->id,
 						]
 					);
+
+					$box->users()->sync([auth()->id()]);
 
 					BoxUser::query()->create([
 						'user_id' => $reservation->getAttribute('user_id'),

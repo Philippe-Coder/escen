@@ -44,6 +44,8 @@ class HistoricalResource extends JsonResource
 		 * @var User $user
 		 */
 		$user = request()->user();
+//		dd($user->reservations()->with(['trajet'])
+//			->pluck('trajet_id'));
 
 		$trajets = $user->reservations()->with(['trajet'])
 			->get()->sortByDesc('departure_time')->pluck('trajet')

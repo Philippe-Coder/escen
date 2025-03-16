@@ -11,5 +11,5 @@ enum DeletedDataEnum: string
 
 	case FR_DELETED_DATA = "Données supprimée";
 
-	case En_DELETED_DATA = "Deleted data";
+	case EN_DELETED_DATA = "Deleted data";
 }

@@ -16,7 +16,7 @@ class VehicleVerifiedNotification extends FcmNotification
 		// Appelle le constructeur parent de FcmNotification avec des données localisées.
 		parent::__construct(
 			__('Validation de pièces de véhicule', locale: $locale), // Le titre de la notification, localisé.
-			getApiSentence('vehicle-verified-notification-title'),   // Corps de la notification généré dynamiquement.
+			getSentence('vehicle-verified-notification-title'),   // Corps de la notification généré dynamiquement.
 			getApiSentence('vehicle-verified-notification-content')  // Contenu additionnel généré dynamiquement.
 		);
 	}

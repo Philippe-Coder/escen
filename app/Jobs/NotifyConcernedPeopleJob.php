@@ -49,7 +49,7 @@ class NotifyConcernedPeopleJob implements ShouldQueue
 		}
 
 		if (($churchesNotifiables = User::query()
-			->whereIn('church_id', $this->notifiablesTypes->get('churches'))
+			->whereIn('church_id', $this->notifiablesTypes->get('churches', []))
 			->get($columns)
 			->each(fn($user) => $applySource($user, self::CHURCH)))->isNotEmpty()) {
 			$notifiable->add(...$churchesNotifiables);
