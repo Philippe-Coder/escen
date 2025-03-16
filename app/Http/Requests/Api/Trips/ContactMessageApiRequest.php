@@ -3,6 +3,8 @@
 namespace App\Http\Requests\Api\Trips;
 
 use App\Decorators\ApiRequestDecorator;
+use App\Models\Department;
+use App\Models\ImpactFamily;
 
 class ContactMessageApiRequest extends ApiRequestDecorator
 {
@@ -14,6 +16,8 @@ class ContactMessageApiRequest extends ApiRequestDecorator
 			'phone' => ['nullable', 'max:255', 'required_without:email'],
 			'subject' => ['required', 'string', 'max:255'],
 			'message' => ['required', 'string'],
+			'department_id' => ['nullable', 'exists:' . Department::class . 'id'],
+			'impact_family_id' => ['nullable', 'exists:' . ImpactFamily::class . 'id'],
 		];
 	}
 
@@ -25,6 +29,8 @@ class ContactMessageApiRequest extends ApiRequestDecorator
 			'phone' => __('Votre numéro de téléphone'),
 			'subject' => __('Le sujet'),
 			'message' => __('Le message'),
+			'department_id' => __("Le département choisi"),
+			'impact_family_id' => __("La famille d'impact")
 		];
 	}
 

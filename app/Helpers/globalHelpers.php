@@ -118,7 +118,26 @@ if (!function_exists("diffForHumans")) {
 	function diffInDays(Carbon $endDate, Carbon $startDate = null, bool $asInt = true, bool $absolute = true): int
 	{
 		$diff = ($startDate ?? now())->diffInDays($endDate);
-    if ($absolute) $diff = abs($diff);
+		if ($absolute) $diff = abs($diff);
 		return $asInt ? (int)$diff : $diff;
+	}
+}
+
+if (!function_exists('transformStringBasedOnParts')) {
+	/**
+	 * Transforme une phrase en remplaçant les balises de remplacement par leurs valeurs correspondantes.
+	 *
+	 * @param string $sentence La phrase contenant des balises de remplacement à remplacer.
+	 * @param array<string, int|string> $tags Un tableau associatif où les clés sont les balises de remplacement
+	 * (sans deux-points) et les valeurs sont les remplacements.
+	 * @return string La phrase transformée avec toutes les balises de remplacement remplacées par leurs valeurs correspondantes.
+	 */
+	function transformStringBasedOnParts(string $sentence, array $tags): string
+	{
+		$sentence = str($sentence);
+		foreach ($tags as $tag => $value) {
+			$sentence = $sentence->replace(":$tag", $value);
+		}
+		return $sentence->toString();
 	}
 }

@@ -594,5 +594,13 @@
 	"Mise à jour de la politique de suppression de compte": "Updated Account Deletion Policy",
 	"Politique de suppression de compte mise à jour avec succès": "Account Deletion Policy Successfully Updated",
 	"Mentions légales": "Legal notices",
-	"Mentions légales mises à jour avec succès": "Legal notices successfully updated"
+	"Mentions légales mises à jour avec succès": "Legal notices successfully updated",
+	"Famille d'impact": "Impact family",
+	"Répondre": "Answer",
+	"Marquer comme traité": "Mark as processed",
+	"Objet": "Subject",
+	"Numéro de téléphone": "Phone number",
+	"Détails d'un message": "Details of a message",
+	"Date de traitement": "Processing date",
+	"Auteur de la réponse": "Author of the answer"
 }

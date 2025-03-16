@@ -3,6 +3,7 @@
 namespace App\Models;
 
 
+use App\Enums\ContactMessageMailStatusEnum;
 use MongoDB\Laravel\Eloquent\Model;
 use MongoDB\Laravel\Relations\BelongsTo;
 
@@ -16,7 +17,9 @@ class ContactMessage extends Model
 		'email',
 		'subject',
 		'message',
-		'admin_id'
+		'admin_id',
+		'department_id',
+		'impact_family_id'
 	];
 
 	protected $casts = [
@@ -24,7 +27,8 @@ class ContactMessage extends Model
 	];
 
 	protected $attributes = [
-		'updated_at' => null
+		'updated_at' => null,
+		'mail_status' => ContactMessageMailStatusEnum::PENDING
 	];
 
 	protected static function booted(): void
@@ -37,5 +41,15 @@ class ContactMessage extends Model
 	public function admin(): BelongsTo
 	{
 		return $this->belongsTo(Admin::class);
+	}
+
+	public function department(): BelongsTo
+	{
+		return $this->belongsTo(Department::class);
+	}
+
+	public function impactFamily(): BelongsTo
+	{
+		return $this->belongsTo(ImpactFamily::class, 'impact_family_id');
 	}
 }
