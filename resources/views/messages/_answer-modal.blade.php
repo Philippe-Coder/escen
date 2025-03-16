@@ -27,15 +27,17 @@
 									 readonly>
 					</div>
 					<div class="form-group">
-						<label class="form-label" for="exampleInputEmail4">@lang("Objet")</label>
-						<input type="email" class="form-control" id="exampleInputEmail4" placeholder="@lang("Objet")">
+						<label class="form-label" for="subject">@lang("Objet")</label>
+						<input type="email" name="subject" class="form-control" id="exampleInputEmail4" placeholder="@lang("Objet")"
+									 value="{{ old("subject") }}">
 					</div>
-					<textarea id="answer_subject" name="answer_subject"></textarea>
+					<textarea id="answer" name="answer">{{ old("answer") }}</textarea>
 				</form>
 			</div>
 			<div class="modal-footer">
 				<div class="flex-grow-1 text-end">
-					<button class="btn btn-primary" data-bs-dismiss="modal" type="button" onclick="document.getElementById('process-form').submit()">@lang("Envoyer la réponse")</button>
+					<button class="btn btn-primary" data-bs-dismiss="modal" type="button"
+									onclick="document.getElementById('process-form').submit()">@lang("Envoyer la réponse")</button>
 				</div>
 			</div>
 		</div>

@@ -9,7 +9,7 @@
 			<a href="{{ route("legal_notices.edit") }}" class="btn btn-primary">@lang("Éditer")</a>
 		</div>
 		<div class="card-body">
-			<div type="text" id="" class="form-control">{!! $legalNotice !!}</div>
+			<div type="text" class="form-control">{!! $legalNotice !!}</div>
 		</div>
 		<div class="card-footer text-end">
 			<a href="{{ route("legal_notices.edit") }}" class="btn btn-primary">@lang("Éditer")</a>

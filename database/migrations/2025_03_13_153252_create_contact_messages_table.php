@@ -15,6 +15,8 @@ return new class extends Migration {
 			$table->string('phone')->nullable();
 			$table->string('subject');
 			$table->text('message');
+			$table->string('answer_subject')->nullable();
+			$table->text('answer')->nullable();
 			$table->foreignIdFor(Admin::class)->nullable();
 			$table->timestamps();
 		});

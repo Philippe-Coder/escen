@@ -4,10 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\ContactMessageAnswerRequest;
 use App\Jobs\ContactMessageAnswerMailJob;
-use App\Mail\ContactMessageAnswerMail;
 use App\Models\ContactMessage;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Support\Facades\Mail;
 use Illuminate\View\View;
 
 class ContactMessageController extends Controller
@@ -43,13 +41,17 @@ class ContactMessageController extends Controller
 
 	public function process(ContactMessageAnswerRequest $request, ContactMessage $contactMessage): RedirectResponse
 	{
+		if($contactMessage->updated_at) {
+			return back()->with('error', __('Le message a déjà été traité.'));
+		}
+
 		$contactMessage->update([
 			'answer' => $request->input("answer"),
-			'answer_subject' => $request->input("answer_subject"),
+			'answer_subject' => $request->input("subject"),
 			'admin_id' => auth()->id()
 		]);
 
-		ContactMessageAnswerMailJob::dispatch($contactMessage, $request->input('answer'), $request->input('answer_subject'));
+		ContactMessageAnswerMailJob::dispatch($contactMessage, $request->input('subject'), $request->input('answer'),);
 
 		return back()->with('success', __('Le message a été marqué comme traité, votre message est en expédition.'));
 	}

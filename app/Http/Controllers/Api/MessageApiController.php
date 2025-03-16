@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Enums\DemandeStatutEnum;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\Trips\MessageApiRequest;
 use App\Http\Resources\MessageResource;
@@ -27,15 +26,13 @@ class MessageApiController extends Controller
 		 */
 		$box = $request->get('box');
 
-		$targets = $box->trajet->users()
-			->whereNot('users.id', ($user = $request->user())->id)
-			->wherePivot('status', DemandeStatutEnum::ACCEPTED)
-			->pluck('device_token');
+		$targets = $box->users()->whereNot('id', ($user = $request->user())->id)
+			->with('deviceTokens:device_token,tokenable_id,tokenable_type')
+			->get()
+			->pluck('deviceTokens.*.device_token')
+			->flatten();
 
 		$trajet = $box->trajet;
-
-		if ($trajet->initiator->getAttribute('id') !== auth()->id())
-			$targets->add($trajet->initiator->getAttribute('device_token'));
 
 		BoxUser::incrementUnreadMessageCount($box->getAttribute('id'));
 

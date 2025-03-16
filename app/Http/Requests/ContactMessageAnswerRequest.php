@@ -16,7 +16,7 @@ class ContactMessageAnswerRequest extends FormRequest
 	{
 		return [
 			'subject' => ['required', 'string', 'max:255'],
-			'answer' => ['required', 'string', 'max:1024'],
+			'answer' => ['required', 'string', 'max:5120'],
 		];
 	}
 

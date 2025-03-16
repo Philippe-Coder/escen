@@ -13,14 +13,14 @@ class ContactMessageAnswerMail extends Mailable implements ShouldQueue
 {
 	use Queueable, SerializesModels;
 
-	public function __construct(private readonly string $adminSubject, private readonly string $answer)
+	public function __construct(private readonly string $answerSubject, private readonly string $answer)
 	{
 	}
 
 	public function envelope(): Envelope
 	{
 		return new Envelope(
-			subject: $this->adminSubject,
+			subject: $this->answerSubject,
 		);
 	}
 
@@ -29,7 +29,7 @@ class ContactMessageAnswerMail extends Mailable implements ShouldQueue
 		return new Content(
 			view: 'mails.message-answer',
 			with: [
-				'answer' => $this->answer
+				'answer' => $this->answer,
 			]
 		);
 	}

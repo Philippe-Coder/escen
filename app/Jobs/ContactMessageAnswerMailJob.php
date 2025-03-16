@@ -26,9 +26,12 @@ class ContactMessageAnswerMailJob implements ShouldQueue
 	 */
 	public function handle(): void
 	{
-		// TOdo Finaliser tout ça
 		try {
-			Mail::to($this->contactMessage->email)->send(new ContactMessageAnswerMail($this->subject, $this->answer));
+			Mail::to($this->contactMessage->email)->send(new ContactMessageAnswerMail(
+				$this->subject,
+				$this->answer)
+			);
+
 			$this->contactMessage->update([
 				'updated_at' => now(),
 				'mail_status' => ContactMessageMailStatusEnum::SUCCEED
@@ -37,7 +40,6 @@ class ContactMessageAnswerMailJob implements ShouldQueue
 			$this->contactMessage->update([
 				'mail_status' => ContactMessageMailStatusEnum::FAILED
 			]);
-
 			throw $e;
 		}
 	}

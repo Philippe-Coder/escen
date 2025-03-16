@@ -23,6 +23,21 @@
 		@endunless
 		<div class="card-body row">
 
+			<div class="form-group col-md-4">
+				<x-forms.label :content="__('Nom de l\'expéditeur')" for="name" :required="0"/>
+				<input class="form-control" id="name" value="{{ $contactMessage->name }}" readonly>
+			</div>
+
+			<div class="form-group col-md-4">
+				<x-forms.label :content="__('Mail')" for="email" :required="0"/>
+				<input class="form-control" id="email" value="{{ $contactMessage->email ?? "--" }}" readonly>
+			</div>
+
+			<div class="form-group col-md-4">
+				<x-forms.label :content="__('Numéro de téléphone')" for="phone" :required="0"/>
+				<input class="form-control" id="phone" value="{{ $contactMessage->phone ?? "--" }}" readonly>
+			</div>
+
 			<div class="form-group col-12">
 				<x-forms.label :content="__('Objet')" for="subject" :required="0"/>
 				<textarea class="form-control" id="subject" readonly>{!! $contactMessage->subject !!}</textarea>
@@ -31,16 +46,6 @@
 			<div class="form-group col-12">
 				<x-forms.label :content="__('Message')" for="message" :required="0"/>
 				<textarea class="form-control" id="message" readonly>{!! $contactMessage->message !!}</textarea>
-			</div>
-
-			<div class="form-group col-md-6">
-				<x-forms.label :content="__('Mail')" for="email" :required="0"/>
-				<input class="form-control" id="email" value="{{ $contactMessage->email ?? "--" }}" readonly>
-			</div>
-
-			<div class="form-group col-md-6">
-				<x-forms.label :content="__('Numéro de téléphone')" for="phone" :required="0"/>
-				<input class="form-control" id="phone" value="{{ $contactMessage->phone ?? "--" }}" readonly>
 			</div>
 
 			<div class="form-group col-md-6">
@@ -74,7 +79,7 @@
 			@if($contactMessage->answer)
 				<div class="form-group col-12">
 					<x-forms.label :content="__('Réponse')" for="answer" :required="0"/>
-					<textarea class="form-control" id="answer" readonly>{!! $contactMessage->answer !!}</textarea>
+					<div type="text" class="form-control">{!! $contactMessage->answer !!}</div>
 				</div>
 			@endif
 
@@ -108,7 +113,7 @@
 			});
 		}
 
-		ClassicEditor.create(document.querySelector('#answer_subject'), {
+		ClassicEditor.create(document.querySelector('#answer'), {
 			language: '{{ app()->getLocale() }}',
 			removePlugins: ['MediaEmbed', 'EasyImage', 'ImageUpload', 'CKFinder', 'Table', 'TableToolbar'],
 			toolbar: {

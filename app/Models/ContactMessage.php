@@ -19,7 +19,11 @@ class ContactMessage extends Model
 		'message',
 		'admin_id',
 		'department_id',
-		'impact_family_id'
+		'impact_family_id',
+		'updated_at',
+		'mail_status',
+		"answer_subject",
+		"answer"
 	];
 
 	protected $casts = [
