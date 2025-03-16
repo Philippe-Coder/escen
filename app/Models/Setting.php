@@ -9,6 +9,8 @@ use MongoDB\Laravel\Eloquent\Model;
 class Setting extends Model
 {
 	public const CGU = "CGU";
+	public const PSC = "PSC";
+	const LEGAL_NOTICES = "MENTIONS LÉGALES";
 
 	protected $fillable = [
     "name",

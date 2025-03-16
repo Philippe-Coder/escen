@@ -370,6 +370,15 @@
 							<span class="pc-mtext">{{__("PSC")}}</span>
 						</a>
 					</li>
+
+					<li class="pc-item">
+						<a href="{{ route('legal_notices.show') }}" class="pc-link">
+						<span class="pc-micon">
+							<i class="ph-duotone ph-newspaper-clipping"></i>
+						</span>
+							<span class="pc-mtext">{{__("Mentions légales")}}</span>
+						</a>
+					</li>
 				</ul>
 
 					{{-- <li class="pc-item pc-caption">

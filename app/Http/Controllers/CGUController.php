@@ -11,12 +11,12 @@ class CGUController extends Controller
 {
 	public function show(): View
 	{
-		return view('cgu.show')->with("cgu", Setting::findByName(Setting::CGU)?->value);
+		return view('others.cgu.show')->with("cgu", Setting::findByName(Setting::CGU)?->value);
 	}
 
 	public function edit(): View
 	{
-		return view('cgu.edit')->with('cgu', Setting::findByName(Setting::CGU)?->value);
+		return view('others.cgu.edit')->with('cgu', Setting::findByName(Setting::CGU)?->value);
 	}
 
 	public function update(CGURequest $request): RedirectResponse

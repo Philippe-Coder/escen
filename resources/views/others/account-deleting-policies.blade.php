@@ -8,7 +8,6 @@
 		<div style="text-align: center;">
 			<img src="{{ asset('assets/images/logo-icc.png') }}" class="logo-image" alt="Logo">
 			<h2>{{__('Politique de gestion des demandes de suppression de compte')}}</h2>
-			{{--			<p>{{__('Veuillez vous connecter pour continuer')}}</p>--}}
 		</div>
 		<section
 			class="text-justify">{{ getSentence('paragraph-1',  $locale = LocaleEnum::tryFromAppLocale(app()->getLocale()))  }}</section>
