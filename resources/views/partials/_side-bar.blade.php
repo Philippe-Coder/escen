@@ -343,6 +343,33 @@
 							<span class="pc-mtext">{{__("FAQs")}}</span>
 						</a>
 					</li>
+
+					<li class="pc-item">
+						<a href="{{ route('messages.index') }}" class="pc-link">
+						<span class="pc-micon">
+							<i class="ph-duotone ph-messenger-logo"></i>
+						</span>
+							<span class="pc-mtext">{{__("Messages")}}</span>
+						</a>
+					</li>
+
+					<li class="pc-item">
+						<a href="{{ route('cgu.show') }}" class="pc-link">
+						<span class="pc-micon">
+							<i class="ph-duotone ph-newspaper-clipping"></i>
+						</span>
+							<span class="pc-mtext">{{__("CGU")}}</span>
+						</a>
+					</li>
+
+					<li class="pc-item">
+						<a href="{{ route('psc.show') }}" class="pc-link">
+						<span class="pc-micon">
+							<i class="ph-duotone ph-newspaper-clipping"></i>
+						</span>
+							<span class="pc-mtext">{{__("PSC")}}</span>
+						</a>
+					</li>
 				</ul>
 
 					{{-- <li class="pc-item pc-caption">
