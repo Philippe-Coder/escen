@@ -19,6 +19,7 @@ class BoxResource extends JsonResource
 
 		return [
 			'slug' => $this->resource->id,
+			'enabled' => $this->resource->enabled,
 			'trajet' => new TrajetResource($this->resource->trajet),
 			'activity' => new ActivityResource($this->resource->activity),
 			'messages' => $this->when(

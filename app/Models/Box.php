@@ -21,6 +21,10 @@ class Box extends Model
 
 	protected $guarded = false;
 
+	protected $attributes = ['enabled' => true];
+
+	protected $casts = ['enabled' => 'bool'];
+
 	public function trajet(): BelongsTo
 	{
 		return $this->belongsTo(Trajet::class);
