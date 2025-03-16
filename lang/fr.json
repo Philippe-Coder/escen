@@ -602,5 +602,8 @@
 	"Date de traitement": "Date de traitement",
 	"Auteur de la réponse": "Auteur de la réponse",
 	"À": "À",
-	"Envoyer la réponse": "Envoyer la réponse"
+	"Envoyer la réponse": "Envoyer la réponse",
+	"Vous n'êtes pas autorisé à supprimer le paramètre": "Vous n'êtes pas autorisé à supprimer le paramètre :data",
+	"Parametrès supprimé avec succès": "Parametrès supprimé avec succès",
+	"Parametrè mis à jour avec succès": "Parametrè mis à jour avec succès"
 }

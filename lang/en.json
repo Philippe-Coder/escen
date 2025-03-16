@@ -604,5 +604,8 @@
 	"Date de traitement": "Processing date",
 	"Auteur de la réponse": "Author of the answer",
 	"À": "To",
-	"Envoyer la réponse": "Send reply"
+	"Envoyer la réponse": "Send reply",
+	"Vous n'êtes pas autorisé à supprimer le paramètre": "You are not allowed to delete the setting :data",
+	"Parametrès supprimé avec succès": "Parameter successfully deleted",
+	"Parametrè mis à jour avec succès": "Parameter updated successfully"
 }

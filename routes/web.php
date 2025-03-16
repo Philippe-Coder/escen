@@ -3,34 +3,32 @@
 use App\Http\Controllers\{ActivityController,
 	AdminController,
 	CalendarController,
+	CGUController,
 	ChurchController,
 	ContactMessageController,
 	DashboardController,
 	DepartmentController,
 	FaqController,
 	ImpactFamilyController,
+	LegalNoticesController,
 	LogController,
 	MobileAppUserController,
 	NotificationController,
 	ProfileController,
 	ProgramController,
+	PSCController,
 	SetLocaleController,
+	SettingController,
 	TitleController,
 	TrajetController,
 	UserController,
 	VehicleController};
-use App\Models\User;
-use App\Notifications\Validations\Users\AccountVerificationSuspendedNotification;
+
 use Illuminate\Support\Facades\Route;
 
 
 Route::get('test', function () {
-	/***
-	 * @var User $user
-	 */
-	$user = User::query()->first();
-	$user->notify(new AccountVerificationSuspendedNotification("fr"));
-	return "hi";
+//	return view("mails.message-answer");
 });
 
 Route::get('', fn() => to_route('login'));
@@ -167,6 +165,30 @@ Route::middleware('set-locale')->group(function () {
 		Route::controller(LogController::class)->prefix('logs')->name('logs.')->group(function () {
 			Route::get('', 'index')->name('index');
 			Route::post('filtrer', 'filter')->name('filter');
+		});
+
+		Route::controller(CGUController::class)->prefix("conditions-generales-d-utilisation")->name("cgu.")->group(function () {
+			Route::get('', 'show')->name('show');
+			Route::get('modifier', 'edit')->name('edit');
+			Route::post('enregistrer', 'update')->name('update');
+		});
+
+		Route::controller(PSCController::class)->prefix("politique-de-suppression-de-compte")->name("psc.")->group(function () {
+			Route::get('', 'show')->name('show');
+			Route::get('modifier', 'edit')->name('edit');
+			Route::post('enregistrer', 'update')->name('update');
+		});
+
+
+		Route::controller(LegalNoticesController::class)->prefix("mentions-legales")->name("legal_notices.")->group(function () {
+			Route::get('', 'show')->name('show');
+			Route::get('modifier', 'edit')->name('edit');
+			Route::post('enregistrer', 'update')->name('update');
+		});
+
+		Route::controller(SettingController::class)->prefix("parametres")->name("settings.")->group(function () {
+			Route::get('', 'index')->name('index');
+      Route::post('{setting}/modifier', 'update')->name('update');
 		});
 	});
 
