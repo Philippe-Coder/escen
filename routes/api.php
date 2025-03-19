@@ -17,12 +17,15 @@ use App\Http\Controllers\Api\{ActivityApiController,
 	UserNotificationApiController,
 	VehicleApiController};
 use App\Http\Controllers\Api\FaqApiController;
-
 use Illuminate\Support\Facades\Route;
 
 
 Route::middleware('api.key')->group(function () {
-	Route::get('faqs', FaqApiController::class);
+	Route::controller(FaqApiController::class)->prefix("faqs")->group(function () {
+		Route::get('', 'index');
+		Route::get('top', 'top');
+	});
+
 	Route::post('contact', ContactApiController::class);
 
 	Route::controller(OtherResourcesApiController::class)->group(function () {
@@ -87,6 +90,7 @@ Route::middleware('set-api-locale')->group(function () {
 				Route::patch('{slug}/appliquant-rate', 'appliquantRate');
 				Route::patch('{slug}/cancel', 'cancel');
 				Route::delete('{slug}', 'destroy');
+				Route::get('has-trip-in-progress', 'hasTripInProgress');
 			});
 
 			Route::controller(TrajetUserApiController::class)->prefix('reservations')->group(function () {

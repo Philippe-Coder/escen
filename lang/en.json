@@ -606,6 +606,20 @@
 	"À": "To",
 	"Envoyer la réponse": "Send reply",
 	"Vous n'êtes pas autorisé à supprimer le paramètre": "You are not allowed to delete the setting :data",
-	"Parametrès supprimé avec succès": "Parameter successfully deleted",
-	"Parametrè mis à jour avec succès": "Parameter updated successfully"
+	"Paramètre supprimé avec succès": "Parameter successfully deleted",
+	"Paramètre mis à jour avec succès": "Parameter updated successfully",
+	"Lien Facebook": "Facebook Link",
+  "Lien Instagram": "Instagram Link",
+  "Lien Youtube": "Youtube Link",
+  "Lien Tiktok": "Tiktok Link",
+  "Mail De Contact": "Contact Mail",
+  "Mail De Support": "Support Mail",
+  "Numéro De Téléphone De Contact": "Contact Phone Number",
+  "Adresse": "Address",
+  "Clé Api Google Maps": "Google Maps API Key",
+	"Paramètres": "Settings",
+	"Lien de l'application mobile sur Apple App Store": "Link to the mobile application on Apple App Store",
+  "Lien de l'application mobile sur Play Store": "Link to the mobile application on Play Store",
+	"Rappelle de lancement de trajet": "Journey launch reminder",
+	"N'oubliez pas de lancer votre trajet": "Remember to start your journey for :activity which starts in :delay"
 }
