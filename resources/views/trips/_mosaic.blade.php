@@ -6,7 +6,7 @@
 			<div class="col-md-6 col-xxl-4">
 				<div class="pc-component">
 					<div class="card mb-3">
-						<img class="img-fluid card-img-top" src="{{ Storage::url($trajet->activity->image->image_path) }}"
+						<img class="img-fluid card-img-top" src="{{ Storage::url($trajet->activity?->image->image_path ?? "") }}"
 								 alt="Card image cap">
 						<div class="card-body">
 							<h5 class="card-title">@lang('Initiateur'): {{ $trajet->initiator->getFullName() }}</h5>
