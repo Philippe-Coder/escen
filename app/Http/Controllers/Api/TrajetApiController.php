@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Enums\{DemandeStatutEnum, TypeTrajetEnum, VehicleValidationStatutEnum};
+use App\Enums\{DemandeStatutEnum, TripStatutEnum, TypeTrajetEnum, VehicleValidationStatutEnum};
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\Trips\TrajetApiRequest;
 use App\Http\Resources\TrajetResource;
@@ -298,7 +298,8 @@ class TrajetApiController extends Controller
 		$trajet->reservations()->update(['status' => DemandeStatutEnum::CANCELED]);
 
 		$trajet->update([
-			'updated_at' => now()
+			'updated_at' => now(),
+			'status' => TripStatutEnum::CANCELED
 		]);
 
 		DeletingOrCancelingTripJob::dispatch($trajet);
@@ -359,5 +360,27 @@ class TrajetApiController extends Controller
 		]);
 
 		return __200();
+	}
+
+	public function launch(Trajet $trip): Response
+	{
+		$trip->update(['status' => TripStatutEnum::STARTED]);
+		return __200(__("Trajet lancé avec succès", locale: $trip->initiator->locale->value));
+	}
+
+	public function hasTripInProgress(): AnonymousResourceCollection
+	{
+		/**
+		 * @var User $user
+		 */
+		$user = auth()->user();
+
+    $tripInProgress = $user->trajets()
+	    ->with("reservations.appliquant")
+	    ->where('status', TripStatutEnum::STARTED)
+	    ->where('rated', false)
+	    ->get();
+
+		return TrajetResource::collection($tripInProgress);
 	}
 }

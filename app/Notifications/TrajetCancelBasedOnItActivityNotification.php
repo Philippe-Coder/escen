@@ -18,7 +18,7 @@ class TrajetCancelBasedOnItActivityNotification extends FcmNotification
 
 	final function makeSentence(): string
 	{
-		return transformStringBasedOnParts(
+		return transformStringBasedOnTokens(
 			getSentence(
 				$this->isInitiator ? "trip-cancelled-by-activity-for-initiator" : "trip-cancelled-by-activity-for-appliquant", $this->userLocale
 			), [

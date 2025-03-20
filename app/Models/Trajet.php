@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\DemandeStatutEnum;
+use App\Enums\TripStatutEnum;
 use App\Enums\TypeTrajetEnum;
 use App\Models\Scopes\UserChurchDataOnly;
 use App\Traits\CountsRelationships;
@@ -39,10 +40,17 @@ class Trajet extends Model
 		'created_at' => 'datetime',
 		'updated_at' => 'datetime',
 		'ended_at' => 'datetime',
+		'status' => TripStatutEnum::class,
+		'rated' => 'bool'
 	];
 
 	protected $with = [
 		'location'
+	];
+
+	protected $attributes = [
+		'status' => TripStatutEnum::PENDING,
+		'rated' => false
 	];
 
 	public function activity(): BelongsTo

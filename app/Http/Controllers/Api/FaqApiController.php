@@ -9,8 +9,12 @@ use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 
 class FaqApiController extends Controller
 {
-	public function __invoke(): AnonymousResourceCollection
+	public function index(): AnonymousResourceCollection
 	{
 		return FaqResource::collection(Faq::query()->where('is_active', true)->get());
+	}
+
+	public function top() : AnonymousResourceCollection {
+		return FaqResource::collection(Faq::query()->where('is_active', true)->take(5)->get());
 	}
 }
