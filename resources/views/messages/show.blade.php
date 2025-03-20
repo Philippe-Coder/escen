@@ -40,20 +40,25 @@
 
 			<div class="form-group col-12">
 				<x-forms.label :content="__('Objet')" for="subject" :required="0"/>
-				<textarea class="form-control" id="subject" readonly>{!! $contactMessage->subject !!}</textarea>
+				<div class="form-control" id="subject" readonly>{!! $contactMessage->subject !!}</div>
 			</div>
 
 			<div class="form-group col-12">
 				<x-forms.label :content="__('Message')" for="message" :required="0"/>
-				<textarea class="form-control" id="message" readonly>{!! $contactMessage->message !!}</textarea>
+				<div class="form-control" id="message" readonly>{!! $contactMessage->message !!}</div>
 			</div>
 
-			<div class="form-group col-md-6">
+			<div class="form-group col-md-4">
+				<x-forms.label :content="__('Campus')" for="campus" :required="0"/>
+				<input class="form-control" id="campus" value="{{ $contactMessage->church?->name ?? "--" }}" readonly>
+			</div>
+
+			<div class="form-group col-md-4">
 				<x-forms.label :content="__('Département')" for="department" :required="0"/>
 				<input class="form-control" id="department" value="{{ $contactMessage->department?->name ?? "--" }}" readonly>
 			</div>
 
-			<div class="form-group col-md-6">
+			<div class="form-group col-md-4">
 				<x-forms.label :content="__('Famille d\'impact')" for="impact-family" :required="0"/>
 				<input class="form-control" id="impact-family" value="{{ $contactMessage->impactFamily?->name ?? "--" }}" readonly>
 			</div>
