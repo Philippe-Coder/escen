@@ -2,11 +2,13 @@
 
 namespace App\Console;
 
-use App\Tasks\{ChangeActivityStatusTask,
+use App\Tasks\{AutoLaunchTripTask,
+	ChangeActivityStatusTask,
 	ComputeUserRateTask,
 	DeleteUsersTask,
 	DisablingExpiredPapersVehicle,
-	RemoveUnusedLocation};
+	RemoveUnusedLocation,
+	WarnInitiatorToLaunchTripTask};
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Console\Kernel as ConsoleKernel;
 
@@ -20,7 +22,8 @@ class Kernel extends ConsoleKernel
 		$schedule->call(ComputeUserRateTask::class)->daily();
 		$schedule->call(DeleteUsersTask::class)->daily();
 		$schedule->call(ChangeActivityStatusTask::class)->everyThirtyMinutes();
-		// $schedule->command('inspire')->hourly();
+		$schedule->call(WarnInitiatorToLaunchTripTask::class)->everyFiveMinutes();
+		$schedule->call(AutoLaunchTripTask::class)->everyFiveMinutes();
 	}
 
 	protected function commands(): void

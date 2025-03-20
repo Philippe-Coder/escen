@@ -123,7 +123,7 @@ if (!function_exists("diffForHumans")) {
 	}
 }
 
-if (!function_exists('transformStringBasedOnParts')) {
+if (!function_exists('transformStringBasedOnTokens')) {
 	/**
 	 * Transforme une phrase en remplaçant les balises de remplacement par leurs valeurs correspondantes.
 	 *
@@ -132,7 +132,7 @@ if (!function_exists('transformStringBasedOnParts')) {
 	 * (sans deux-points) et les valeurs sont les remplacements.
 	 * @return string La phrase transformée avec toutes les balises de remplacement remplacées par leurs valeurs correspondantes.
 	 */
-	function transformStringBasedOnParts(string $sentence, array $tags): string
+	function transformStringBasedOnTokens(string $sentence, array $tags): string
 	{
 		$sentence = str($sentence);
 		foreach ($tags as $tag => $value) {

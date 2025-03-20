@@ -13,21 +13,36 @@ class Setting extends Model
 	public const PSC = "PSC";
 	const LEGAL_NOTICES = "MENTIONS LÉGALES";
 
-	const FACEBOOK_LINK = "LIEN FACEBOOK";
 
-	const INSTAGRAM_LINK = "LIEN INSTAGRAM";
+	const FACEBOOK_LINK = "Lien Facebook";
 
-	const YOUTUBE_LINK = "LIEN YOUTUBE";
+	const INSTAGRAM_LINK = "Lien Instagram";
 
-	const TIKTOK_LINK = "LIEN TIKTOK";
+	const YOUTUBE_LINK = "Lien Youtube";
 
-	const CONTACT_MAIL = "MAIL DE CONTACT";
+	const TIKTOK_LINK = "Lien Tiktok";
 
-	const SUPPORT_MAIL = "MAIL DE SUPPORT";
+	const CONTACT_MAIL = "Mail De Contact";
 
-	const CONTACT_PHONE = "NUMÉRO DE TÉLÉPHONE DE CONTACT";
+	const SUPPORT_MAIL = "Mail De Support";
 
-	const ADDRESS = "ADRESSE";
+	const CONTACT_PHONE = "Numéro De Téléphone De Contact";
+
+	const ADDRESS = "Adresse";
+
+	const APP_URL_ON_PLAY_STORE = "Lien de l'application mobile sur Apple App Store";
+
+	const APP_URL_ON_APPLLE_APP_STORE = "Lien de l'application mobile sur Play Store";
+
+	const GOOGLE_MAPS_API_KEY = "Clé Api Google Maps";
+	
+	const POLYLINE_API_KEY = "Clé API Polyline";
+	
+	const PLACE_API_KEY = "Clé API Places";
+	
+	const DISTANCE_AND_TIME_KEY = "Clé API Distance et Temps";
+
+
 
 	public const NOT_DELETABLE_SETTINGS = [
 		self::CGU,

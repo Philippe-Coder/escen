@@ -10,8 +10,11 @@ class OtherResourcesResource extends JsonResource
 
 	public function toArray(Request $request): array
 	{
+		app()->setLocale("fr");
+		
 		return [
-			'content' => $this->resource->value
+			'content' => $this->resource->value,
+			'updated_at' => formatDateBasedOnLocale($this->resource->updated_at),
 		];
 	}
 }

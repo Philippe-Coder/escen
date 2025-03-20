@@ -623,5 +623,6 @@
   "Clé API Places": "Clé API Places (Utile pour l'autocomplétion des adresses et la récupération de détails sur un lieu)",
   "Clé API Distance et Temps": "Clé API Distance et Temps (Utile pour les estimations de trajets)",
 	"Rappelle de lancement de trajet": "Rappelle de lancement de trajet",
-	"N'oubliez pas de lancer votre trajet": "N'oubliez pas de lancer votre trajet pour :activity qui commence dans :delay"
+	"N'oubliez pas de lancer votre trajet": "N'oubliez pas de lancer votre trajet pour l'activité :activity qui commence dans :delay",
+	"Trajet lancé avec succès": "Trajet lancé avec succès"
 }

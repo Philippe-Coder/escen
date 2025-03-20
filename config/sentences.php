@@ -370,4 +370,12 @@ return [
 	'en-activity-cancelling-alert' => "Are you sure you want to cancel this activity? This action is <strong>irreversible</strong>.
 		All affected parties will be <strong>immediately notified</strong>, and all related trips
 		will be automatically canceled.",
+
+
+	/**
+	 * --------------------------------------------------------- Alerte de lancement automatique d'un trajet ---------------------------------------------------------
+	 */
+	'fr-trip-auto-launch' => "Votre trajet :type prévu à :date pour l'activité :activity vient d'être lancé. <br> <strong>Ps: 121.8</strong>",
+
+	'en-trip-auto-launch' => "Your trip :type planned for :date for the activity :activity has just been launched. <br> <strong>Ps: 121.8</strong>",
 ];

@@ -621,5 +621,6 @@
 	"Lien de l'application mobile sur Apple App Store": "Link to the mobile application on Apple App Store",
   "Lien de l'application mobile sur Play Store": "Link to the mobile application on Play Store",
 	"Rappelle de lancement de trajet": "Journey launch reminder",
-	"N'oubliez pas de lancer votre trajet": "Remember to start your journey for :activity which starts in :delay"
+	"N'oubliez pas de lancer votre trajet": "Remember to start your journey for activity :activity which starts in :delay",
+	"Trajet lancé avec succès": "Journey successfully launched"
 }
