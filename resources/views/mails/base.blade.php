@@ -97,7 +97,9 @@
 	<div class="card-body scroll-block">
 		<div class="mail-details">
 			<h4><b>{{ $title ?? "Mail title" }}</b></h4>
-			<h5 class="mt-4 mb-3">{{__("Cher(e)")}} {{ $fullName ?? 'User full name' }},</h5>
+			@isset($fullName)
+				<h5 class="mt-4 mb-3">{{__("Cher(e)")}} {{ $fullName }},</h5>
+			@endisset
 			<p class="text-muted indent-text">
 				{!! $content ?? "Lorem Ipsum is simply dummy text of the printing and
 				<b>typesetting industry</b>. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s,

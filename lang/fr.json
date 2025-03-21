@@ -624,5 +624,7 @@
   "Clé API Distance et Temps": "Clé API Distance et Temps (Utile pour les estimations de trajets)",
 	"Rappelle de lancement de trajet": "Rappelle de lancement de trajet",
 	"N'oubliez pas de lancer votre trajet": "N'oubliez pas de lancer votre trajet pour l'activité :activity qui commence dans :delay",
-	"Trajet lancé avec succès": "Trajet lancé avec succès"
+	"Trajet lancé avec succès": "Trajet lancé avec succès",
+	"Mise à jour d'informations de trajet": "Mise à jour d'informations de trajet",
+	"Changement d'informations du trajet": "Changement d'informations du trajet avec :data"
 }
