@@ -23,6 +23,7 @@
 					<tr>
 						<th>#</th>
 						<th>{{ __('Nom') }}</th>
+						<th>{{ __('Code') }}</th>
 						<th>{{ __('Responsable') }}</th>
 						<th>{{ __("Hôte") }}</th>
 						<th>{{ __("Nombre des membres de la Famille d'Impact") }}</th>
@@ -34,6 +35,7 @@
 						<tr>
 							<td class="text-wrap">{{ ++$key }}</td>
 							<td class="text-wrap">{{ $family->name }}</td>
+							<td class="text-wrap">{{ $family->code ?? '--' }}</td>
 							<td class="text-wrap">{{ $family->leader?->getFullName() ?? __('Non assigné')}}</td>
 							<td class="text-wrap">{{ $family->host_name ?? __('Non assigné')}}</td>
 							<td>{{ $family->getAllMembersCount() }} </td>
@@ -56,7 +58,9 @@
 					<tr>
 						<th>#</th>
 						<th>{{ __('Nom') }}</th>
+						<th>{{ __('Code') }}</th>
 						<th>{{ __('Responsable') }}</th>
+						<th>{{ __("Hôte") }}</th>
 						<th>{{ __("Nombre des membres de la Famille d'Impact") }}</th>
 						<th></th>
 					</tr>
