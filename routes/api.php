@@ -9,8 +9,10 @@ use App\Http\Controllers\Api\{ActivityApiController,
 	InsuranceCompanyApiController,
 	LocationApiController,
 	MessageApiController,
+	NewsLetterApiController,
 	OtherResourcesApiController,
 	PaperApiController,
+	SettingController,
 	TrajetApiController,
 	TrajetUserApiController,
 	UserApiController,
@@ -27,6 +29,8 @@ Route::middleware('api.key')->group(function () {
 	});
 
 	Route::post('contact', ContactApiController::class);
+	Route::get('settings', SettingController::class);
+	Route::get('news-letter', NewsLetterApiController::class);
 
 	Route::controller(OtherResourcesApiController::class)->group(function () {
 		Route::get('mentions-legales', 'legalNotices');
@@ -84,13 +88,15 @@ Route::middleware('set-api-locale')->group(function () {
 			Route::controller(TrajetApiController::class)->prefix('trajets')->group(function () {
 				Route::post('', 'store');
 				Route::get('', 'index');
+				Route::get('has-trip-in-progress', 'hasTripInProgress');
 				Route::get('{slug}', 'get');
 				Route::patch('{slug}/end', 'end');
 				Route::patch('{slug}/initiator-rate', 'initiatorRate');
 				Route::patch('{slug}/appliquant-rate', 'appliquantRate');
 				Route::patch('{slug}/cancel', 'cancel');
+				Route::patch('{slug}/update', 'update');
 				Route::delete('{slug}', 'destroy');
-				Route::get('has-trip-in-progress', 'hasTripInProgress');
+				Route::get('{slug}/launch', 'destroy');
 			});
 
 			Route::controller(TrajetUserApiController::class)->prefix('reservations')->group(function () {
