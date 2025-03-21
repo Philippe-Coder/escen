@@ -221,7 +221,7 @@ class TrajetUserApiController extends Controller
 
 		try {
 			$decision = $request->enum('status', DemandeStatutEnum::class);
-			$reason = $request->str('reason');
+			$reason = $request->str('reason')->toString();
 
 			$appliquant = $reservation->appliquant;
 			if ($decision === DemandeStatutEnum::ACCEPTED) {
