@@ -44,7 +44,7 @@ class ImpactFamilyController extends Controller
 			: Location::emptyLocation()->getAttribute('id');
 
 		$impactFamily = ImpactFamily::query()->create([
-			...$request->only(['name', 'host_name', 'host_email', 'host_phone']),
+			...$request->only(['name', 'host_name', 'host_email', 'host_phone', 'code']),
 			// Crée ou récupère une localisation
 			'location_id' => $locationId,
 			'admin_id' => $request->input('leader'), // Récupère l'ID du leader
@@ -135,7 +135,7 @@ class ImpactFamilyController extends Controller
 			: Location::emptyLocation()->getAttribute('id');
 
 		$impactFamily->update([
-			...$request->only(['name', 'host_name', 'host_phone', 'host_email']),
+			...$request->only(['name', 'host_name', 'host_phone', 'host_email', 'code']),
 			'admin_id' => $request->input('leader'),
 			// Crée ou récupère une localisation
 			'location' => $locationId,

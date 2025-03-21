@@ -10,11 +10,17 @@
       </button>
     </div>
     <div class="card-body row">
-      <div class="form-group">
+      <div class="form-group col-md-8">
         <x-forms.label :content="__('Nom de la famille d\'impact')" for="name"/>
         <input class="form-control" name="name" id="name" value="{{ old('name', $impactFamily->name) }}">
         <x-forms.error key="name" />
       </div>
+
+			<div class="form-group col-md-4">
+				<x-forms.label :content="__('Code de la famille d\'impact')" for="code"/>
+				<input class="form-control" name="code" id="code" value="{{ old('code', $impactFamily->code) }}">
+				<x-forms.error key="code" />
+			</div>
 
       <div class="form-group col-md-6">
         <x-forms.label :content="__('Situation géographique du domicile')" for="location" required="0" />

@@ -22,6 +22,7 @@ class ImpactFamilyRequest extends FormRequest
 	{
 		return [
 			'name' => 'required',
+			'code' => ['required'],
 			'location' => ['nullable'],
 			'leader' => ['nullable', 'exists:admins,id'],
 			'host_name' => ['nullable', 'string', 'max:255'],
@@ -35,6 +36,7 @@ class ImpactFamilyRequest extends FormRequest
 	{
 		return [
 			'name' => __("Le nom de la famille d'impact"),
+			'code' => __("Le code de la famille d'impact"),
 			'location' => __("Le lieu de rencontre de la famille d'impact"),
 			'leader' => __("Le responsable de la famille d'impact"),
 			'host_name' => __("Le nom de l'hôte de la famille d'impact"),
