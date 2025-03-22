@@ -10,7 +10,7 @@ enum TripStatutEnum: string
 
 	case PENDING = 'En attente';
 
-	case PROCESSING = 'En cours';
+	case STARTED = 'En cours';
 
 	case ENDED = 'Terminé';
 

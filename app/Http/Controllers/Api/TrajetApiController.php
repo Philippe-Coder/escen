@@ -448,21 +448,12 @@ class TrajetApiController extends Controller
 
 			$locationId = Location::firstOrCreate($request->input('address'), $request->input('coordinates'))->id;
 
-			$trip->update([
-				'location_id' => $locationId,
-				'departure_time' => $time,
-				'places' => $request->input('places'),
-				'type' => $request->enum('type', TypeTrajetEnum::class),
-				'vehicle_id' => $request->input('vehicle')->id,
-			]);
-
-			$box = $trip->box()->create([
-				'activity_id' => $request->input('activity')->id
-			]);
-
-			$box->users()->attach(auth()->id(), [
-				'trajet_user_id' => Str::uuid()->toString()
-			]);
+			$trip->location_id = $locationId;
+			$trip->departure_time = $time;
+			$trip->places = $request->integer('places');
+			$trip->type = $request->enum('type', TypeTrajetEnum::class);
+			$trip->vehicle_id = $request->input('vehicle')->id;
+			$trip->save();
 
 			NotifyParticipantsAboutTripUpdateJob::dispatch(
 				$trip->initiator->getFullName(),
