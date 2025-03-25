@@ -37,6 +37,15 @@
 							</select>
 						</li>
 						<li class="list-inline-item col-12 col-md-auto mt-3">
+							<x-forms.label :content="__('Direction')" for="direction" required="0"/>
+							<select class="form-select" name="direction" id="direction">
+								<option value="*" @selected($defaultStatus ==="*")>@lang('Tout')</option>
+								@foreach($status as $_status)
+									<option value="{{ $_status->value }}" @selected($defaultStatus === $_status->value )>{{ $_status->value }}</option>
+								@endforeach
+							</select>
+						</li>
+						<li class="list-inline-item col-12 col-md-auto mt-3">
 							<x-forms.label :content="__('Type')" for="type" required="0"/>
 							<select class="form-select" name="type" id="type">
 								<option value="*" @selected($type ==="*")>@lang('Tous')</option>
@@ -118,7 +127,7 @@
 											 onclick="showCancelModal('{{ $activity->name }}', '{{ route("activities.cancel", $activity) }}')">
 											<i class="ph-duotone ph-x-square"></i> @lang("Annuler")
 										</a>
-										@endif
+									@endif
 								</div>
 							</td>
 						</tr>

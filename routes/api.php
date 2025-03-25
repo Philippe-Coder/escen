@@ -30,7 +30,7 @@ Route::middleware('api.key')->group(function () {
 
 	Route::post('contact', ContactApiController::class);
 	Route::get('settings', SettingController::class);
-	Route::get('news-letter', NewsLetterApiController::class);
+	Route::post('news-letter', NewsLetterApiController::class);
 
 	Route::controller(OtherResourcesApiController::class)->group(function () {
 		Route::get('mentions-legales', 'legalNotices');

@@ -23,12 +23,14 @@ use App\Http\Controllers\{ActivityController,
 	TrajetController,
 	UserController,
 	VehicleController};
-
+use App\Mail\NewsLetter\WelcomeMail;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Route;
 
 
 Route::get('test', function () {
-//	return view("mails.message-answer");
+	Mail::to("test@test.dev")->send(new WelcomeMail);
+	return view("mails.news-letters.welcome");
 });
 
 Route::get('', fn() => to_route('login'));
@@ -188,7 +190,7 @@ Route::middleware('set-locale')->group(function () {
 
 		Route::controller(SettingController::class)->prefix("parametres")->name("settings.")->group(function () {
 			Route::get('', 'index')->name('index');
-      Route::post('{setting}/modifier', 'update')->name('update');
+			Route::post('{setting}/modifier', 'update')->name('update');
 		});
 	});
 

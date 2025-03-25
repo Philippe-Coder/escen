@@ -8,7 +8,7 @@
 		<div class="card-body row">
 			@foreach($settings as $setting)
 				<div class="col-md-6 mb-3">
-					<x-forms.label :content="$setting->name" :for="$setting->id"/>
+					<x-forms.label :content="__($setting->name)" :for="$setting->id"/>
 					<div class="input-group">
 						<input type="text" name="{{ $setting->name }}" id="{{ $setting->id }}" class="form-control" placeholder=""
 									 value="{{ $setting->value }}">

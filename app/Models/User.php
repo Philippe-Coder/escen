@@ -42,7 +42,9 @@ class User extends Authenticatable implements CanResetPassword
 	public static array $deletableColumns = [
 		'lastname', 'firstname', 'email', 'phone', 'password'
 	];
+
 	protected $guarded = ['id', 'slug', 'created_at', 'updated_at'];
+
 	protected $hidden = [
 		'password',
 		'remember_token',
@@ -89,9 +91,9 @@ class User extends Authenticatable implements CanResetPassword
 		return $this->belongsTo(Church::class, 'church_id');
 	}
 
-	public function idCardImages(): MorphMany
+	public function idCardImages(): null|MorphMany
 	{
-		return $this->idCard()->images();
+		return $this->idCard()?->images();
 	}
 
 	public function images(): MorphMany
@@ -109,9 +111,9 @@ class User extends Authenticatable implements CanResetPassword
 		return $this->morphMany(Paper::class, 'identifiable');
 	}
 
-	public function driverLicenceImages(): null|string
+	public function driverLicenceImages(): null|MorphMany
 	{
-		return $this->driverLicence()->images();
+		return $this->driverLicence()?->images();
 	}
 
 	public function driverLicence(): null|Model|Paper

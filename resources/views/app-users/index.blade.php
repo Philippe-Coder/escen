@@ -15,7 +15,7 @@
 							<div class="col-12 col-md-6">
 								<div class="form-group">
 									<x-forms.label :content="__('Rechercher un nom ou numéro de téléphone')" for="search-query" required="0"/>
-									<div class="form-search my-1">b
+									<div class="form-search my-1">
 										<i class="ti ti-search"></i>
 										<input type="search" class="form-control"
 													 placeholder="{{ __('Rechercher un nom ou numéro de téléphone') }}" id="searchQuery"

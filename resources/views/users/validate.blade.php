@@ -53,15 +53,58 @@
 				<input type="text" id="name" class="form-control" value="{{ __($user->gender->value)  }}" readonly>
 			</div>
 
-			<div class="form-group col-md-6">
-				<x-forms.label :content="__('Photo d\'identité')" for="name" required="0"/>
+			@if($user->idCardImages->isNotEmpty())
+				<div class="card overflow-hidden">
+					<div class="row g-0">
+						<div class="col-md-4">
+							<img src="{{Storage::url($user->idCardImages[0]->image_path)}}" class="img-fluid rounded-md-start" alt="...">
+						</div>
+						<div class="col-md-4">
+							<img src="{{Storage::url($user->idCardImages[1]->image_path)}}" class="img-fluid rounded-md-start" alt="...">
+						</div>
+						<div class="col-md-4">
+							<div class="card-body">
+								<h5 class="card-title">{{ $user->idCard()->type?->translated() }}</h5>
+								<p class="card-text">
+								<ul>
+									<li>@lang("Référence"): {{ $user->idCard()->reference }}</li>
+									<li>@lang("Date d'émission"): {{ formatDateBasedOnLocale($user->idCard()->issue_date) }}</li>
+									<li>@lang("Date d'expiration"): {{ formatDateBasedOnLocale($user->idCard()->expiration_date) }}</li>
+								</ul>
+								</p>
+								<p class="card-text"><small class="text-muted">Last updated 3 mins ago</small></p>
+							</div>
+						</div>
+					</div>
+				</div>
+			@endif
 
-				<button type="button" id="name" class="btn btn-primary col-12" data-pc-animate="blur" data-bs-toggle="modal"
-								data-bs-target="#previewer"
-								onclick='feelPreviewer("")'>
-					<i class="ph-duotone ph-eye"></i> {{ __("Voir la pièce d'identité") }}
-				</button>
-			</div>
+			@if($user->driverLicenceImages->isNotEmpty())
+				<div class="card overflow-hidden">
+					<div class="row g-0">
+						<div class="col-md-4">
+							<img src="{{Storage::url($user->driverLicenceImages[0]->image_path)}}" class="img-fluid rounded-md-start" alt="...">
+						</div>
+						<div class="col-md-4">
+							<img src="{{Storage::url($user->driverLicenceImages[1]->image_path)}}" class="img-fluid rounded-md-start" alt="...">
+						</div>
+						<div class="col-md-4">
+							<div class="card-body">
+								<h5 class="card-title">{{ $user->driverLicence()->type?->translated() }}</h5>
+								<p class="card-text">
+									<ul>
+										<li>@lang("Référence"): {{ $user->driverLicence()->reference }}</li>
+										<li>@lang("Date d'émission"): {{ formatDateBasedOnLocale($user->driverLicence()->issue_date) }}</li>
+										<li>@lang("Date d'expiration"): {{ formatDateBasedOnLocale($user->driverLicence()->expiration_date) }}</li>
+									</ul>
+								</p>
+								<p class="card-text"><small class="text-muted">@lang("Date de dépôt"): {{ formatDatetimeBasedOnLocale($user->updated_at) }}</small></p>
+							</div>
+						</div>
+					</div>
+				</div>
+			@endif
+
 			@if($user->status === UserValidationStatutEnum::PENDING or $user->status === UserValidationStatutEnum::TEMPORALLY_REFUSED )
 				<div class="card-footer text-end">
 					<button class="btn btn-success" data-pc-animate="blur" type="button" data-bs-toggle="modal"

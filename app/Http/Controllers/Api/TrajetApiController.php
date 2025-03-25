@@ -455,6 +455,8 @@ class TrajetApiController extends Controller
 			$trip->vehicle_id = $request->input('vehicle')->id;
 			$trip->save();
 
+			$trip = Trajet::query()->find($trip->id);
+
 			NotifyParticipantsAboutTripUpdateJob::dispatch(
 				$trip->initiator->getFullName(),
 				$trip->load("participants.deviceTokens")->participants->pluck("deviceTokens.device_token")
@@ -464,6 +466,6 @@ class TrajetApiController extends Controller
 			return __500($exception->getMessage());
 		}
 
-		return new TrajetResource($trip->load('activity'));
+		return new TrajetResource($trip->load('activity', 'vehicle'));
 	}
 }
