@@ -624,5 +624,8 @@
 	"N'oubliez pas de lancer votre trajet": "Remember to start your journey for activity :activity which starts in :delay",
 	"Trajet lancé avec succès": "Journey successfully launched",
 	"Mise à jour d'informations de trajet": "Updated journey information",
-	"Changement d'informations du trajet": "Change of trip information with :data"
+	"Changement d'informations du trajet": "Change of trip information with :data",
+	"Mise à jour du campus": "Campus information update: :data",
+	"Suppression de campus": "Campus deletion: :data",
+	"Ajout de campus": "Adding campus: :data"
 }

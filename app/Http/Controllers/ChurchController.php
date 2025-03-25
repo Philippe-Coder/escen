@@ -2,8 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\LogActionTypeEnum;
 use App\Http\Requests\ChurchRequest;
-use App\Models\{Admin, Church};
+use App\Models\{Admin, Church, Log};
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
@@ -24,18 +25,6 @@ class ChurchController extends Controller
 	}
 
 	/**
-	 * Affiche le formulaire de création d'une nouvelle église.
-	 *
-	 * @return View La vue du formulaire de création.
-	 */
-	public function create(): View
-	{
-		return view('churches.create')
-			->with('responsables', request()->user()->fromMyChurch()) // Récupère les responsables de l'église actuelle
-			->with('church', new Church); // Crée une nouvelle instance de l'église
-	}
-
-	/**
 	 * Stocke une nouvelle église dans la base de données.
 	 *
 	 * @param ChurchRequest $request Les données de la requête pour créer l'église.
@@ -49,7 +38,20 @@ class ChurchController extends Controller
 			'admin_id' => $request->input('responsable') // Récupère l'ID du responsable
 		]);
 
+		Log::create(LogActionTypeEnum::CREATE, "Ajout de campus", $request->input('name'));
 		return to_route('churches.index')->with('success', __('Église ajoutée avec succès'));
+	}
+
+	/**
+	 * Affiche le formulaire de création d'une nouvelle église.
+	 *
+	 * @return View La vue du formulaire de création.
+	 */
+	public function create(): View
+	{
+		return view('churches.create')
+			->with('responsables', request()->user()->fromMyChurch()) // Récupère les responsables de l'église actuelle
+			->with('church', new Church); // Crée une nouvelle instance de l'église
 	}
 
 	/**
@@ -77,6 +79,27 @@ class ChurchController extends Controller
 	}
 
 	/**
+	 * Supprime une église existante de la base de données.
+	 *
+	 * @param Church $church L'église à supprimer.
+	 * @return RedirectResponse La redirection vers la liste des églises avec un message de succès.
+	 */
+	public function destroy(Church $church): RedirectResponse
+	{
+		// Vérifie si l'église a des programmes ou si c'est l'église par défaut
+		if ($church->programs->isNotEmpty() || $church->getAttribute('id') == 1) {
+			return back()->with('warning', __(config('sentences.non-deletable-resource')));
+		}
+
+		// Réaffecte le responsable de l'église à l'église de base
+		$church->responsable->update(['church_id' => 1]);
+
+		Log::create(LogActionTypeEnum::DELETE, "Suppression de campus", $church->name);
+		$church->delete(); // Supprime l'église
+		return back()->with('success', __('Église supprimée avec succès'));
+	}
+
+	/**
 	 * Met à jour les informations d'une église existante.
 	 *
 	 * @param ChurchRequest $request Les données mises à jour.
@@ -97,26 +120,7 @@ class ChurchController extends Controller
 				->update(['church_id' => $church->getAttribute('id')]);
 		}
 
+		Log::create(LogActionTypeEnum::UPDATE, "Mise à jour du campus", $church->name);
 		return to_route('churches.show', $church)->with('success', __('Église modifiée avec succès'));
-	}
-
-	/**
-	 * Supprime une église existante de la base de données.
-	 *
-	 * @param Church $church L'église à supprimer.
-	 * @return RedirectResponse La redirection vers la liste des églises avec un message de succès.
-	 */
-	public function destroy(Church $church): RedirectResponse
-	{
-		// Vérifie si l'église a des programmes ou si c'est l'église par défaut
-		if ($church->programs->isNotEmpty() || $church->getAttribute('id') == 1) {
-			return back()->with('warning', __(config('sentences.non-deletable-resource')));
-		}
-
-		// Réaffecte le responsable de l'église à l'église de base
-		$church->responsable->update(['church_id' => 1]);
-
-		$church->delete(); // Supprime l'église
-		return back()->with('success', __('Église supprimée avec succès'));
 	}
 }
