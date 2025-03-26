@@ -627,5 +627,8 @@
 	"Changement d'informations du trajet": "Change of trip information with :data",
 	"Mise à jour du campus": "Campus information update: :data",
 	"Suppression de campus": "Campus deletion: :data",
-	"Ajout de campus": "Adding campus: :data"
+	"Ajout de campus": "Adding campus: :data",
+	"Ajout de programme": "Adding program: :data",
+	"Mise à jour de programme": "Program update: :data",
+	"Suppression de programme": "Program update: :data"
 }

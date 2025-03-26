@@ -44,6 +44,8 @@ class ProgramController extends Controller
 			...$request->except('room'),
 			"room_id" => Room::firstOrCreate($request->input("room"))->id
 		]);
+
+		Log::create(LogActionTypeEnum::CREATE, "Ajout de programme", $request->input("name"));
 		return to_route('programs.index')->with('success', __('Programme enregistré avec succès'));
 	}
 
@@ -134,6 +136,9 @@ class ProgramController extends Controller
 			...$request->except('room'),
 			'room_id' => Room::firstOrCreate($request->input('room'))->id
 		]);
+
+		Log::create(LogActionTypeEnum::UPDATE, 'Mise à jour de programme', $request->input('name'));
+
 		return to_route('programs.index')->with('success', __('Programme mis à jour avec succès'));
 	}
 
@@ -163,6 +168,9 @@ class ProgramController extends Controller
 
 		// Supprimer les relations d'images et ensuite le programme
 		$program->images()->delete();
+
+		Log::create(LogActionTypeEnum::DELETE, "Suppression de programme", $program->name);
+
 		$program->delete();
 		return to_route('programs.index')->with('success', __('Programme supprimé avec succès'));
 	}
