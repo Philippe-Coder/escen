@@ -15,7 +15,7 @@ class AutoLaunchTripTask
 			->with("initiator")
 			->with("activity")
 			->where("status", TripStatutEnum::PENDING)
-			->whereDate("departure_date", '<', now())
+			->where("departure_time", '<', now())
 			->get();
 
 		self::launchTrips($trips);

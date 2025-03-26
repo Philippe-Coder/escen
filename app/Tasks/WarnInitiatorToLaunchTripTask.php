@@ -20,12 +20,16 @@ class WarnInitiatorToLaunchTripTask
 			->where('departure_time', '>=', $time)
 			->where('departure_time', '<=', $timeEnd)
 			->get()->each(function (Trajet $trajet) {
+				$diff = now()->diffInMinutes($trajet->departure_time);
+				$locale = $trajet->initiator->locale->value;
+				$delay = $diff == 0 ? __('quelques secondes', locale: $locale) : "$diff minutes";
+
 				(new FcmDirectNotification(
-					__("Rappelle de lancement de trajet"),
-					__("N'oubliez pas de lancer votre trajet pour :activity qui commence dan :delay ", [
+					__("Rappelle de lancement de trajet", locale: $locale),
+					__("N'oubliez pas votre trajet", [
 						'activity' => $trajet->activity->name,
-						'delay' => formatDatetimeBasedOnLocale($trajet->departure_time)
-					]),
+						'delay' => $delay
+					], locale: $locale),
 					$trajet->initiator->getDeviceTokens()
 				))->send();
 			}
