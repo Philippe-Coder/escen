@@ -623,7 +623,7 @@
   "Clé API Places": "Clé API Places (Utile pour l'autocomplétion des adresses et la récupération de détails sur un lieu)",
   "Clé API Distance et Temps": "Clé API Distance et Temps (Utile pour les estimations de trajets)",
 	"Rappelle de lancement de trajet": "Rappelle de lancement de trajet",
-	"N'oubliez pas de lancer votre trajet": "N'oubliez pas de lancer votre trajet pour l'activité :activity qui commence dans :delay",
+	"N'oubliez pas votre trajet": "N'oubliez pas votre trajet pour l'activité :activity qui commence dans :delay",
 	"Trajet lancé avec succès": "Trajet lancé avec succès",
 	"Mise à jour d'informations de trajet": "Mise à jour d'informations de trajet",
 	"Changement d'informations du trajet": "Changement d'informations du trajet avec :data",
@@ -632,5 +632,9 @@
 	"Ajout de campus": "Ajout du campus: :data",
 	"Ajout de programme": "Ajout du programme: :data",
 	"Mise à jour de programme": "Mise à jour du programme: :data",
-	"Suppression de programme": "Suppression du programme: :data"
+	"Suppression de programme": "Suppression du programme: :data",
+	"Mise à jour d'une activité": "Mise à jour de l'activité: :data",
+	"Suppression d'une activité": "Suppression d activité: :data",
+	"quelques secondes": "quelques secondes",
+	"Ajout d'une activité": "Ajout de l'activité: :data"
 }

@@ -73,6 +73,7 @@ class ActivityController extends Controller
 			$activity
 		);
 
+		Log::create(LogActionTypeEnum::CREATE, "Ajout d'une activité", $request->input('name'));
 		return to_route('activities.index')->with('success', __('Activité ajoutée avec succès'));
 	}
 
@@ -186,7 +187,7 @@ class ActivityController extends Controller
 			$image->delete();
 		}
 
-		Log::create(LogActionTypeEnum::DELETE, "Suppression de l'activité", details: $activity->name);
+		Log::create(LogActionTypeEnum::DELETE, "Suppression d'une activité", details: $activity->name);
 		$activity->delete();
 		return to_route('activities.index')->with('success', __('Activité supprimée avec succès'));
 	}
@@ -310,6 +311,7 @@ class ActivityController extends Controller
 
 		$this->saveActivityables($departments, $impactFamilies, $activity);
 
+		Log::create(LogActionTypeEnum::UPDATE, "Mise à jour d'une activité", $request->input('name'));
 		return to_route('activities.index')->with('success', __('Activité mise à jour avec succès'));
 	}
 }
