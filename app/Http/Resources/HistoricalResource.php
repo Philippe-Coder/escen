@@ -44,10 +44,10 @@ class HistoricalResource extends JsonResource
 		 * @var User $user
 		 */
 		$user = request()->user();
-//		dd($user->reservations()->with(['trajet'])
-//			->pluck('trajet_id'));
 
-		$trajets = $user->reservations()->with(['trajet'])
+		$trajets = $user->reservations()
+			->orderByDesc('created_at')
+			->with(['trajet'])
 			->get()->sortByDesc('departure_time')->pluck('trajet')
 			->map(
 				fn($trajet) => $trajet->load(['activity', 'vehicle', 'initiator'])
@@ -60,22 +60,5 @@ class HistoricalResource extends JsonResource
 			);
 
 		return TrajetResource::collection($trajets);
-
-		/*TrajetResource::collection(
-			$request->user()
-				->tripParticipations()
-				->orderByDesc('departure_time')
-				->with('activity')
-				->with('vehicle')
-				->with('initiator')
-				->with(['reservations' => fn(HasMany $builder) => $builder
-					->with('appliquant')
-					->without(['trajet'])
-					->where('user_id', $request->user()->id)
-					->orderByDesc('created_at')
-				])
-				->get()
-				->unique('id')
-		);*/
 	}
 }
