@@ -274,6 +274,8 @@ class TrajetUserApiController extends Controller
 
 					$trajet->update(['given_places' => $trajet->getAttribute('given_places') + $reservation->getAttribute('asked_places')]);
 
+					$trajet->users()->attach($reservation->getAttribute('user_id'));
+
 					$activity->reservations()
 						->where('trajet_user.user_id', $appliquant->getAttribute('id'))
 						->where('trajet_user.status', DemandeStatutEnum::PENDING)
