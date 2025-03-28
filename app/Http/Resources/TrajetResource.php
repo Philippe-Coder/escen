@@ -66,6 +66,12 @@ class TrajetResource extends JsonResource
 			'departureTime' => formatDateForApi($this->resource->departure_time),
 			'places' => $this->resource->places - $this->resource->given_places,
 			'type' => $this->resource->type->translated(),
+			'endedAt' => !is_null($this->resource->ended_at) ? formatDatetimeBasedOnLocale($this->resource->ended_at) : "",
+			'isRated' => (bool)$this->resource->rated,
+			'status' => $this->resource->status->camelLowerName(),
+			'boxSlug' => $this->resource->box?->id,
+			'canceledAt' => !is_null($this->resource->updated_at) ? formatDatetimeBasedOnLocale($this->resource->updated_at, join: true) : "",
+			'hasReserved' => $this->hasUserAlreadyReservedOnThisTrajet(),
 			'vehicle' => new VehicleResource($this->whenLoaded('vehicle')),
 			'activity' => new ActivityResource($this->whenLoaded('activity')),
 			'initiator' => new UserMiniResource($this->whenLoaded('initiator')),
@@ -75,10 +81,6 @@ class TrajetResource extends JsonResource
 				TrajetUserResource::collection($this->whenLoaded('reservations')),
 				[]
 			),
-			'endedAt' => !is_null($this->resource->ended_at) ? formatDatetimeBasedOnLocale($this->resource->ended_at) : "",
-			'boxSlug' => $this->resource->box?->id,
-			'canceledAt' => !is_null($this->resource->updated_at) ? formatDatetimeBasedOnLocale($this->resource->updated_at, join: true) : "",
-			'hasReserved' => $this->hasUserAlreadyReservedOnThisTrajet()
 		];
 	}
 

@@ -2,16 +2,17 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Jobs\NotifyParticipantsAboutTripUpdateJob;
 use App\Enums\{DemandeStatutEnum, TripStatutEnum, TypeTrajetEnum, VehicleValidationStatutEnum};
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\Trips\TrajetApiRequest;
 use App\Http\Resources\TrajetResource;
 use App\Jobs\DeletingOrCancelingTripJob;
+use App\Jobs\NotifyParticipantsAboutTripUpdateJob;
 use App\Jobs\RateTripInitiatorNotificationNotificationJob;
 use App\Models\{Box, Location, Scopes\UserChurchDataOnly, Trajet, TrajetUser, User};
 use Illuminate\Http\{Request, Resources\Json\AnonymousResourceCollection, Response};
 use Illuminate\Support\Str;
+use MongoDB\Laravel\Eloquent\Builder;
 use Throwable;
 
 class TrajetApiController extends Controller
@@ -244,11 +245,12 @@ class TrajetApiController extends Controller
 			}
 
 			$trajet->update([
-				'ended_at' => now()
+				'ended_at' => now(),
+				'status' => TripStatutEnum::ENDED
 			]);
 
 			RateTripInitiatorNotificationNotificationJob::dispatch(
-				$trajet->participants()->with('user')->get()->pluck('user'),
+				$trajet->participants()->with('user.deviceTokens')->get()->pluck('user'),
 				$trajet->initiator
 			);
 		} catch (Throwable $throwable) {
@@ -256,6 +258,90 @@ class TrajetApiController extends Controller
 		}
 
 		return new TrajetResource($trajet->load(['reservations.appliquant', 'activity', 'vehicle']));
+	}
+
+	public function update(Request $request, string $slug): Response|TrajetResource
+	{
+
+		/**
+		 * @var Trajet $trip
+		 */
+
+		if (!$trip = Trajet::query()->firstWhere("slug", $slug)) {
+			return __404();
+		}
+
+		if (($validator = TrajetApiRequest::validate())->fails()) {
+			return __422($validator->errors()->first());
+		}
+
+		try {
+			$time = $request->str('departureDate')->substr(0, 16)->toDate('Y-m-d\TH:i');
+		} catch (Throwable) {
+			return __422(__("Le format de la date ou de l'heure de départ n'est pas correcte"));
+		}
+
+		$endDatetime = $request->input('activity')->end_datetime ?? $request->input('activity')->date->addDay()->setTime(0, 0);
+
+		if ($time->isAfter($endDatetime->addHour()))
+			return __422(
+				__(
+					"La date de départ ne peut être après la fin de l'activité"
+				) . ' : '
+				. formatDatetimeBasedOnLocale($endDatetime)
+			);
+
+		if ($time->isBefore(now()))
+			return __422(__('La date de départ ne peut être une date passée'));
+
+		if ($request->input('vehicle')->status !== VehicleValidationStatutEnum::ACCEPTED)
+			return __422(__('Vous ne pouvez mettre à disposition un véhicule non validé'));
+
+
+		/**
+		 * @var User $user
+		 */
+		$user = auth()->user();
+
+		if ($user->papers()->doesntExist()) {
+			return __403(__("Vous ne pouvez faire de proposition de trajet tant que vous n'avez pas fournis au moins une pièce d'identité"));
+		}
+
+		if (!$user->validated_at) {
+			return __403(__("Vous ne pouvez faire de proposition de trajet tant que votre identité n'a pas encore été validée"));
+		}
+
+		if ($trip->status !== TripStatutEnum::PENDING) {
+			return __422(__("Vous ne pouvez mettre à jour un trajet qui n'est plus d'actualité'"));
+		}
+
+		if ($user->reservations()->whereRelation('trajet', fn($builder) => $builder->where('activity_id', $request->input('activity')->id))->exists()) {
+			return __422(__('Vous ne pouvez faire de proposition sur un trajet où avez déjà fait des demandes de réservations'));
+		}
+
+		try {
+
+			$locationId = Location::firstOrCreate($request->input('address'), $request->input('coordinates'))->id;
+
+			$trip->location_id = $locationId;
+			$trip->departure_time = $time;
+			$trip->places = $request->integer('places');
+			$trip->type = $request->enum('type', TypeTrajetEnum::class);
+			$trip->vehicle_id = $request->input('vehicle')->id;
+			$trip->save();
+
+			$trip = Trajet::query()->find($trip->id);
+
+			NotifyParticipantsAboutTripUpdateJob::dispatch(
+				$trip->initiator->getFullName(),
+				$trip->load("participants.deviceTokens")->participants->pluck("deviceTokens.device_token")
+			);
+
+		} catch (Throwable $exception) {
+			return __500($exception->getMessage());
+		}
+
+		return new TrajetResource($trip->load('activity', 'vehicle'));
 	}
 
 	public function destroy(string $slug): Response
@@ -376,96 +462,23 @@ class TrajetApiController extends Controller
 		 */
 		$user = auth()->user();
 
-    $tripInProgress = $user->trajets()
-	    ->with("reservations.appliquant")
-	    ->where('status', TripStatutEnum::STARTED)
-	    ->where('rated', false)
-	    ->get();
+		$tripInProgress = $user->trajets()
+			->with("reservations.appliquant")
+			->with("activity")
+			->orWhere('status', TripStatutEnum::STARTED)
+			->orWhere(fn(Builder $builder) => $builder->whereNotNull('ended_at')->where('rated', false))
+			->get();
+
+		$tripInProgress->push(...$user->tripParticipations()
+			->with('reservations')
+			->where('status', TripStatutEnum::ENDED)
+			->whereRelation('reservations', function (Builder $builder) {
+				$builder->where('status', DemandeStatutEnum::ACCEPTED);
+				$builder->whereNull('initiator_rate');
+			})->get());
+
+//		dd($tripInProgress->whereNotNull());
 
 		return TrajetResource::collection($tripInProgress);
-	}
-
-	public function update(Request $request, string $slug): Response|TrajetResource
-	{
-
-		/**
-		 * @var Trajet $trip
-		 */
-
-		if(!$trip = Trajet::query()->firstWhere("slug", $slug)) {
-			return __404();
-		}
-
-		if (($validator = TrajetApiRequest::validate())->fails()) {
-			return __422($validator->errors()->first());
-		}
-
-		try {
-			$time = $request->str('departureDate')->substr(0, 16)->toDate('Y-m-d\TH:i');
-		} catch (Throwable) {
-			return __422(__("Le format de la date ou de l'heure de départ n'est pas correcte"));
-		}
-
-		$endDatetime = $request->input('activity')->end_datetime ?? $request->input('activity')->date->addDay()->setTime(0, 0);
-
-		if ($time->isAfter($endDatetime->addHour()))
-			return __422(
-				__(
-					"La date de départ ne peut être après la fin de l'activité"
-				) . ' : '
-				. formatDatetimeBasedOnLocale($endDatetime)
-			);
-
-		if ($time->isBefore(now()))
-			return __422(__('La date de départ ne peut être une date passée'));
-
-		if ($request->input('vehicle')->status !== VehicleValidationStatutEnum::ACCEPTED)
-			return __422(__('Vous ne pouvez mettre à disposition un véhicule non validé'));
-
-
-		/**
-		 * @var User $user
-		 */
-		$user = auth()->user();
-
-		if ($user->papers()->doesntExist()) {
-			return __403(__("Vous ne pouvez faire de proposition de trajet tant que vous n'avez pas fournis au moins une pièce d'identité"));
-		}
-
-		if (!$user->validated_at) {
-			return __403(__("Vous ne pouvez faire de proposition de trajet tant que votre identité n'a pas encore été validée"));
-		}
-
-		if ($trip->status !== TripStatutEnum::PENDING) {
-			return __422(__("Vous ne pouvez mettre à jour un trajet qui n'est plus d'actualité'"));
-		}
-
-		if ($user->reservations()->whereRelation('trajet', fn($builder) => $builder->where('activity_id', $request->input('activity')->id))->exists()) {
-			return __422(__('Vous ne pouvez faire de proposition sur un trajet où avez déjà fait des demandes de réservations'));
-		}
-
-		try {
-
-			$locationId = Location::firstOrCreate($request->input('address'), $request->input('coordinates'))->id;
-
-			$trip->location_id = $locationId;
-			$trip->departure_time = $time;
-			$trip->places = $request->integer('places');
-			$trip->type = $request->enum('type', TypeTrajetEnum::class);
-			$trip->vehicle_id = $request->input('vehicle')->id;
-			$trip->save();
-
-			$trip = Trajet::query()->find($trip->id);
-
-			NotifyParticipantsAboutTripUpdateJob::dispatch(
-				$trip->initiator->getFullName(),
-				$trip->load("participants.deviceTokens")->participants->pluck("deviceTokens.device_token")
-			);
-
-		} catch (Throwable $exception) {
-			return __500($exception->getMessage());
-		}
-
-		return new TrajetResource($trip->load('activity', 'vehicle'));
 	}
 }

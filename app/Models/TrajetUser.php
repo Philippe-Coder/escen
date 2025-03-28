@@ -30,8 +30,8 @@ class TrajetUser extends Model
 		'created_at' => 'datetime',
 		'updated_at' => 'datetime',
 		'places' => 'integer',
-		'appliquant_rate' => 'float',
-		'initiator_rate' => 'float',
+		'appliquant_rate' => 'float', // Note donnée par le passager
+		'initiator_rate' => 'float', // Note donnée par l'initiateur
 	];
 
 	protected $attributes = [
