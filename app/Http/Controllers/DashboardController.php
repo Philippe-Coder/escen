@@ -50,17 +50,17 @@ class DashboardController extends Controller
 		try {
 			// Récupère les trajets avec des réservations comptées et les données associées
 			$data = Trajet::query()
-				->withCount('reservations') // Compte le nombre de réservations pour chaque trajet
+//				->withCount('reservations') // Compte le nombre de réservations pour chaque trajet
 				->with('initiator:id,lastname,firstname') // Charge l'initiateur du trajet
-				->with('activity:id,name', 'activity.images:image_path') // Charge l'activité et son image
+				->with('activity:id,name', 'activity.image:image_path') // Charge l'activité et son image
 				->orderByDesc('created_at') // Trie par date de création, de la plus récente à la plus ancienne
 				->where('type', $type) // Filtre par type de trajet
 				->limit(5) // Limite les résultats aux 5 premiers
 				->get()
-				->each(function (Trajet $trajet) { // Pour chaque trajet récupéré
+				->map(function (Trajet $trajet) { // Pour chaque trajet récupéré
 					$data = new stdClass();
 					// Récupère l'URL de l'image associée à l'activité
-					$data->image = Storage::url($trajet->activity->image?->getAttribute('image_path') ?? '');
+					$data->image = $trajet->activity->image?->getAttribute('image_path') ? Storage::url($trajet->activity->image->getAttribute('image_path')) : '';
 					$data->initiator = $trajet->initiator->getFullName(); // Récupère le nom complet de l'initiateur
 					$data->activityName = $trajet->activity->getAttribute('name'); // Récupère le nom de l'activité
 					$data->date = formatDateBasedOnLocale($trajet->getAttribute('created_at')); // Formate la date selon la locale
@@ -72,7 +72,6 @@ class DashboardController extends Controller
 		} catch (Throwable $e) {
 			return __500($e->getMessage()); // Retourne une réponse d'erreur 500 en cas d'exception
 		}
-
 		return __200(data: [$data]); // Retourne une réponse 200 avec les données des trajets
 	}
 }

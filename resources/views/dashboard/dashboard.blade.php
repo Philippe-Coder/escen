@@ -22,6 +22,7 @@
 			listGroup.innerHTML = ''; // Clear existing list items
 
 			trajets.forEach(trajet => {
+			console.log("Trajet: ", trajet)
 				const listItem = document.createElement('li');
 				listItem.classList.add('list-group-item');
 
@@ -63,7 +64,6 @@
 		function getTrajets(type, position) {
 			$.get(`${trajetUrl}/${type}`)
 				.then(trajets => {
-					// renderTrajets(trajets[0], position);
 					document.getElementById(`trajet-stats-tab-${position}-pane`).classList.add('fade');
 					document.getElementById(`trajet-stats-tab-${position}-pane`).classList.add('show');
 					document.getElementById(`loader-${position}`).classList.add('d-none');
@@ -73,6 +73,7 @@
 						document.getElementById(`trajet-data-not-found-${position}`).classList.remove('d-none');
 					} else {
 						document.getElementById(`trajet-data-not-found-${position}`).classList.add('d-none');
+						renderTrajets(trajets[0], position);
 					}
 				})
 				.catch(error => {
