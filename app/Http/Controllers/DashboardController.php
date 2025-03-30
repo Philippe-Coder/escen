@@ -50,11 +50,11 @@ class DashboardController extends Controller
 		try {
 			// Récupère les trajets avec des réservations comptées et les données associées
 			$data = Trajet::query()
-//				->withCount('reservations') // Compte le nombre de réservations pour chaque trajet
 				->with('initiator:id,lastname,firstname') // Charge l'initiateur du trajet
 				->with('activity:id,name', 'activity.image:image_path') // Charge l'activité et son image
 				->orderByDesc('created_at') // Trie par date de création, de la plus récente à la plus ancienne
 				->where('type', $type) // Filtre par type de trajet
+				->whereDate('departure_time', today())
 				->limit(5) // Limite les résultats aux 5 premiers
 				->get()
 				->map(function (Trajet $trajet) { // Pour chaque trajet récupéré
