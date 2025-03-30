@@ -634,5 +634,7 @@
 	"Mise à jour d'une activité": "Activity update: :data",
 	"quelques secondes": "a few seconds",
 	"Suppression d'une activité": "Deleting activity: :data",
-	"Ajout d'une activité": "Adding activity: :data"
+	"Ajout d'une activité": "Adding activity: :data",
+	"Valide": "Valid",
+	"Invalide": "Invalid"
 }

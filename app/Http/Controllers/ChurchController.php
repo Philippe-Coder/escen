@@ -62,7 +62,10 @@ class ChurchController extends Controller
 	 */
 	public function show(Church $church): View
 	{
-		return view('churches.show')->with('church', $church);
+		return view('churches.show')
+			->with('church', $church)
+			->with("members", $church->members()->with(['impactFamily', 'department'])->paginate(20))
+			->with("stars", $church->stars()->with(["impactFamily", "department"])->paginate(20));
 	}
 
 	/**

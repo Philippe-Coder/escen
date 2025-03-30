@@ -55,4 +55,9 @@ class Church extends Model
 	{
 		return $this->morphMany(Activity::class, 'parentable');
 	}
+
+	public function members(): HasMany
+	{
+		return $this->hasMany(User::class);
+	}
 }

@@ -636,5 +636,7 @@
 	"Mise à jour d'une activité": "Mise à jour de l'activité: :data",
 	"Suppression d'une activité": "Suppression d activité: :data",
 	"quelques secondes": "quelques secondes",
-	"Ajout d'une activité": "Ajout de l'activité: :data"
+	"Ajout d'une activité": "Ajout de l'activité: :data",
+	"Valide": "Valide",
+	"Invalide": "Invalide"
 }
