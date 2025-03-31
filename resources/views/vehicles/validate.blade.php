@@ -128,7 +128,7 @@
 									<li class="mb-2">{{ __("Année de validité") }}&nbsp;:
 										{{ $vehicle->tvm->expiration_date->year }}</li>
 									<li class="mb-2">{{ __('Jours restants') }}&nbsp;:
-										{{ ($diff = diffInDays($vehicle->assurance->expiration_date)) > 0 ? $diff : '-' }}
+										{{ ($diff = diffInDays($vehicle->tvm->expiration_date)) > 0 ? $diff : '--' }}
 									</li>
 								</ul>
 
@@ -143,7 +143,7 @@
 										{{ formatDateBasedOnLocale($vehicle->assurance->expiration_date) }}</li>
 									<li class="mb-2 {{ $vehicle->getAssuranceColor()}}">
 										{{ __('Jours restants') }}&nbsp;:
-										{{ ($diff = diffInDays($vehicle->assurance->expiration_date)) >= 1 ? $diff : __("Expirée") }}
+										{{ $vehicle->assurance->expiration_date->isPast() ? __("Expirée") : diffInDays($vehicle->assurance->expiration_date) }}
 									</li>
 									<li class="mb-2">{{ __("Compagnie d'assurance") }}&nbsp;: {{ $vehicle->company?->name ?? '-' }}</li>
 								</ul>

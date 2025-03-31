@@ -2,12 +2,12 @@
 
 namespace App\Models;
 
-use App\Traits\CountsRelationships;
-use MongoDB\Laravel\Eloquent\Model;
 use App\Enums\{PaperEnum, TypeVehicleEnum, VehicleValidationStatutEnum};
+use App\Traits\CountsRelationships;
 use App\Traits\Routing\{FillDeletedModelColumnsTrait, GenerateUniqueSlugTrait};
 use Illuminate\Database\Eloquent\{Collection};
 use Illuminate\Database\Eloquent\Relations\{BelongsTo, HasMany, MorphMany, MorphOne};
+use MongoDB\Laravel\Eloquent\Model;
 
 /**
  * @property User $user
