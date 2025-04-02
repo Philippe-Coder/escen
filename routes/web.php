@@ -10,6 +10,7 @@ use App\Http\Controllers\{ActivityController,
 	DepartmentController,
 	FaqController,
 	ImpactFamilyController,
+	InsuranceCompanyController,
 	LegalNoticesController,
 	LogController,
 	MobileAppUserController,
@@ -71,6 +72,11 @@ Route::middleware('set-locale')->group(function () {
 		});
 
 		Route::resource('faqs', FaqController::class)->only(['index', 'destroy', 'show']);
+
+		Route::controller(InsuranceCompanyController::class)->prefix("compagnies-d-assurance")->name("insurance-companies.")->group(function () {
+			Route::get('', 'index')->name("index");
+			Route::get('{insuranceCompany}/details', 'show')->name("show");
+		});
 
 		Route::controller(ProfileController::class)->prefix('mon-compte')->name('stars.profile.')->group(function () {
 			Route::get('', 'show')->name('show');

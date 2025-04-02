@@ -266,6 +266,7 @@ class ActivityController extends Controller
 			$this->saveActivityables($activity->departments, $activity->impactFamilies, $activity);
 		});
 
+		Log::create(LogActionTypeEnum::OTHERS, "Reprogrammation des activités", $activities->pluck('name')->implode(', '));
 		return to_route('activities.index')->with('success', $activities->count() . ' ' . __("Activités reprogrammées avec succès"));
 	}
 
