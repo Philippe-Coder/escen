@@ -22,9 +22,10 @@ use App\Http\Controllers\Api\FaqApiController;
 use Illuminate\Support\Facades\Route;
 
 
-Route::middleware('api.key')->group(function () {
+//Route::middleware('api.key')->group(function () {
 	Route::controller(FaqApiController::class)->prefix("faqs")->group(function () {
 		Route::get('', 'index');
+		
 		Route::get('top', 'top');
 	});
 
@@ -38,7 +39,7 @@ Route::middleware('api.key')->group(function () {
 		Route::get('conditions-generales-d-utilisation', 'cgu');
 	});
 
-});
+//});
 
 Route::middleware('set-api-locale')->group(function () {
 	Route::get('churches', ChurchApiController::class);
