@@ -3,7 +3,6 @@
 namespace App\Notifications;
 
 use App\Jobs\SendFcmNotificationJob;
-use Google\Exception;
 
 readonly class FcmDirectNotification
 {
@@ -16,10 +15,10 @@ readonly class FcmDirectNotification
 	 * @param array|null $data Les données supplémentaires à inclure dans la notification (optionnelles).
 	 */
 	public function __construct(
-		protected string          $title,         // Le titre de la notification.
-		protected string          $body,          // Le corps du message de la notification.
-		protected iterable|string $deviceTokens,  // Les tokens des appareils destinataires.
-		protected ?array          $data = null    // Données additionnelles (optionnelles).
+		private string          $title,         // Le titre de la notification.
+		private string          $body,          // Le corps du message de la notification.
+		private iterable|string $deviceTokens,  // Les tokens des appareils destinataires.
+		private ?array          $data = null    // Données additionnelles (optionnelles).
 	)
 	{
 	}
