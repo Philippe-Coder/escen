@@ -85,9 +85,9 @@ class DepartmentController extends Controller
 	public function update(DepartmentRequest $request, Department $department): RedirectResponse
 	{
 		try {
-			$this->authorize('edit', Department::class);
+			$this->authorize('udpate', Department::class);
 		} catch (AuthorizationException) {
-			Log::create(LogActionTypeEnum::UNAUTHORIZED_ACTION, "Tentative non-autorisée de modification d'un département");
+			Log::create(LogActionTypeEnum::UNAUTHORIZED_ACTION, "Tentative non-autorisée de modification d'un département", $department->name);
 			abort(403);
 		}
 		// Met à jour le département avec les nouvelles données
@@ -122,7 +122,7 @@ class DepartmentController extends Controller
 		try {
 			$this->authorize('create', Department::class);
 		} catch (AuthorizationException) {
-			Log::create(LogActionTypeEnum::UNAUTHORIZED_ACTION, "Tentative non-autorisée de mise à jour d'un département");
+			Log::create(LogActionTypeEnum::UNAUTHORIZED_ACTION, "Tentative non-autorisée de mise à jour d'un département", $department->name);
 			abort(403);
 		}
 		return view('departments.edit')
