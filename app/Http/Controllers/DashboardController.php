@@ -4,11 +4,13 @@ namespace App\Http\Controllers;
 
 use App\Enums\TypeTrajetEnum;
 use App\Enums\VehicleValidationStatutEnum;
+use App\Models\Scopes\UserChurchDataOnly;
 use App\Models\Trajet;
 use App\Models\Vehicle;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
+use MongoDB\Laravel\Eloquent\Builder;
 use stdClass;
 use Throwable;
 
@@ -26,8 +28,10 @@ class DashboardController extends Controller
 	{
 		// Récupère les véhicules avec leur image et utilisateur, en filtrant ceux dont le statut est 'PENDING'
 		$vehicles = Vehicle::query()
+			->whereRelation("user", "church_id", auth()->user()->church_id)
 			->with('image') // Charge l'image associée à chaque véhicule
-			->with('user') // Charge l'utilisateur associé à chaque véhicule
+//			->with('user') // Charge l'utilisateur associé à chaque véhicule
+			->with('user', fn($builder) => $builder->withoutGlobalScope(UserChurchDataOnly::class)) // Charge l'utilisateur associé à chaque véhicule
 			->where('status', VehicleValidationStatutEnum::PENDING) // Filtre les véhicules en attente de validation
 			->orderByDesc('validated_at') // Trie par date de validation, de la plus récente à la plus ancienne
 			->limit(5) // Limite les résultats aux 5 premiers
