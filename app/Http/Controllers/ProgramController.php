@@ -42,7 +42,7 @@ class ProgramController extends Controller
 	{
 		Program::query()->create([
 			...$request->except('room'),
-			"room_id" => Room::firstOrCreate($request->input("room"))->id
+			"room_id" => $request->input('room') ? Room::firstOrCreate($request->input("room"))->id : null
 		]);
 
 		Log::create(LogActionTypeEnum::CREATE, "Ajout de programme", $request->input("name"));
@@ -134,7 +134,7 @@ class ProgramController extends Controller
 
 		$program->update([
 			...$request->except('room'),
-			'room_id' => Room::firstOrCreate($request->input('room'))->id
+			"room_id" => $request->input('room') ? Room::firstOrCreate($request->input("room"))->id : null
 		]);
 
 		Log::create(LogActionTypeEnum::UPDATE, 'Mise à jour de programme', $request->input('name'));
