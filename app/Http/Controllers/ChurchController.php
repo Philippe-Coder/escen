@@ -21,7 +21,19 @@ class ChurchController extends Controller
 	public function index(): View
 	{
 		// Récupère toutes les églises avec leurs responsables associés
-		return view('churches.index')->with('churches', Church::query()->with('responsable')->get());
+		return view('churches.index')->with('churches', Church::query()
+			->with(['responsable', 'programs.activities'])
+			->get()
+			->map(function ($church) {
+			// Compter le nombre total d'activités à partir des programs
+			$totalActivities = $church->programs
+				->flatMap(fn($program) => $program->activities) // Rassemble toutes les activités
+				->count();
+
+			// Ajouter le nombre d'activités à chaque église
+			$church->activities_count = $totalActivities;
+			return $church;
+		}));
 	}
 
 	/**
