@@ -636,5 +636,6 @@
 	"Suppression d'une activité": "Deleting activity: :data",
 	"Ajout d'une activité": "Adding activity: :data",
 	"Valide": "Valid",
-	"Invalide": "Invalid"
+	"Invalide": "Invalid",
+	"Éditer un titre": "Edit a title"
 }
