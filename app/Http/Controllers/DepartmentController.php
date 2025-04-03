@@ -85,7 +85,7 @@ class DepartmentController extends Controller
 	public function update(DepartmentRequest $request, Department $department): RedirectResponse
 	{
 		try {
-			$this->authorize('udpate', Department::class);
+			$this->authorize('update', Department::class);
 		} catch (AuthorizationException) {
 			Log::create(LogActionTypeEnum::UNAUTHORIZED_ACTION, "Tentative non-autorisée de modification d'un département", $department->name);
 			abort(403);
