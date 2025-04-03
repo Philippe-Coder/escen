@@ -148,9 +148,15 @@ class ActivityController extends Controller
 			return null;
 		}));*/
 
+		$data = [];
+		if ($activityables->where(fn($collection) => $collection->whereNotNull()->isNotEmpty())->isNotEmpty()) {
+			$data = [...$activityables->where(fn($collection) => $collection->whereNotNull()->isNotEmpty())];
+		}
+
 		$activity->activityables()->delete();
 
-		$activity->activityables()->saveMany(...$activityables->where(fn($collection) => $collection->whereNotNull()->isNotEmpty()));
+		if (count($data) > 0)
+			$activity->activityables()->saveMany($data);
 	}
 
 	public function show(Activity $activity): View
