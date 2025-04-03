@@ -150,7 +150,7 @@ class ActivityController extends Controller
 
 		$activity->activityables()->delete();
 
-		$activity->activityables()->saveMany($activityables->where(fn($collection) => $collection->whereNotNull()->isNotEmpty())->toArray());
+		$activity->activityables()->saveMany(...$activityables->where(fn($collection) => $collection->whereNotNull()->isNotEmpty()));
 	}
 
 	public function show(Activity $activity): View
