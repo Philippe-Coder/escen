@@ -31,7 +31,6 @@ readonly class FcmDirectNotification
 	 */
 	public function send(): void
 	{
-		dd($this);
 		// Envoie la notification via FCM de manière asynchrone avec dispatch.
 		dispatch(fn() => FCMService::sendNotification(
 			new FcmNotificationBasicData(
@@ -39,7 +38,8 @@ readonly class FcmDirectNotification
 				body: $this->body,   // Passe le corps de la notification.
 				data: $this->data    // Passe les données supplémentaires si présentes.
 			),
-			$this->deviceTokens  // Passe les tokens des appareils destinataires.
+//			$this->deviceTokens  // Passe les tokens des appareils destinataires.
+			[]
 		));
 	}
 }
