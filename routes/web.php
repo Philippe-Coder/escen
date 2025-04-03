@@ -24,17 +24,15 @@ use App\Http\Controllers\{ActivityController,
 	TrajetController,
 	UserController,
 	VehicleController};
-use App\Mail\NewsLetter\WelcomeMail;
 use App\Models\User;
 use App\Notifications\FcmDirectNotification;
-use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Route;
 
 
 Route::get('test', function () {
 //	Mail::to("ezecsossougah@gmail.com")->send(new WelcomeMail);
-	dd(User::query()->first()->deviceTokens->pluck('device_token'));
-	(new FcmDirectNotification("Hi", "Just a test", User::query()->first()->deviceTokens->pluck("device_token")))->send();
+//	dd(User::query()->first()->deviceTokens->pluck('device_token')->toArray());
+	(new FcmDirectNotification("Hi", "Just a test", User::query()->first()->deviceTokens->pluck("device_token")->toArray()))->send();
 	return view("mails.news-letters.welcome");
 });
 
