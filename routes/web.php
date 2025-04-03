@@ -30,7 +30,7 @@ use Illuminate\Support\Facades\Route;
 
 
 Route::get('test', function () {
-	Mail::to("test@test.dev")->send(new WelcomeMail);
+	Mail::to("ezecsossougah@gmail.com")->send(new WelcomeMail);
 	return view("mails.news-letters.welcome");
 });
 
