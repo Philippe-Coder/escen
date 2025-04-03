@@ -26,7 +26,6 @@ class DepartmentPolicy
 
 	public function update(Admin $admin, Department $department): bool
 	{
-//		return true;
 		return $admin->role->isAbove(TypeRoleEnum::ADMIN);
 	}
 

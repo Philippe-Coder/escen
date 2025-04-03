@@ -43,6 +43,6 @@ enum TypeRoleEnum: string
 
 	public function isAbove(self $role, bool $orEqual = true): bool
 	{
-		return $orEqual ? $this->getOrder() >= $role->getOrder() : $this->getOrder() > $role->getOrder();
+		return $orEqual ? $this->getOrder() <= $role->getOrder() : $this->getOrder() < $role->getOrder();
 	}
 }
