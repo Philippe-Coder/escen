@@ -1,0 +1,42 @@
+<?php
+
+namespace App\Jobs;
+
+use App\Notifications\FcmNotificationBasicData;
+use App\Services\FCMService;
+use Illuminate\Bus\Queueable;
+use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Foundation\Bus\Dispatchable;
+use Illuminate\Queue\InteractsWithQueue;
+use Illuminate\Queue\SerializesModels;
+
+class SendFcmNotificationJob implements ShouldQueue
+{
+	use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
+
+	protected string $title;
+	protected string $body;
+	protected ?array $data;
+	protected array $deviceTokens;
+
+	public function __construct(string $title, string $body, ?array $data, array $deviceTokens)
+	{
+		$this->title = $title;
+		$this->body = $body;
+		$this->data = $data;
+		$this->deviceTokens = $deviceTokens;
+	}
+
+	public function handle()
+	{
+		FCMService::sendNotification(
+			new FcmNotificationBasicData(
+				title: $this->title,
+				body: $this->body,
+				data: $this->data
+			),
+			$this->deviceTokens
+		);
+	}
+}
+
