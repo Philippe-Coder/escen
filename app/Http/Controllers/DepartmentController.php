@@ -139,7 +139,7 @@ class DepartmentController extends Controller
 	public function destroy(Department $department): RedirectResponse
 	{
 		try {
-			$this->authorize('destroy', Department::class);
+			$this->authorize('destroy', $department);
 		} catch (AuthorizationException) {
 			Log::create(LogActionTypeEnum::UNAUTHORIZED_ACTION,
 				"Tentative non-autorisée de suppression du département",
