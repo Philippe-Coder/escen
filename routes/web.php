@@ -32,7 +32,7 @@ use Illuminate\Support\Facades\Route;
 
 
 Route::get('test', function () {
-//	Mail::to("ezecsossougah@gmail.com")->send(new WelcomeMail);
+	Mail::to("ezecsossougah@gmail.com")->send(new WelcomeMail);
 	(new FcmDirectNotification("Hi", "Just a test", User::query()->first()->deviceTokens->pluck("device_token")))->send();
 	return view("mails.news-letters.welcome");
 });
