@@ -4,6 +4,7 @@ namespace App\Jobs;
 
 use App\Notifications\FcmNotificationBasicData;
 use App\Services\FCMService;
+use Google\Exception;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
@@ -27,7 +28,10 @@ class SendFcmNotificationJob implements ShouldQueue
 		$this->deviceTokens = $deviceTokens;
 	}
 
-	public function handle()
+	/**
+	 * @throws Exception
+	 */
+	public function handle(): void
 	{
 		FCMService::sendNotification(
 			new FcmNotificationBasicData(
