@@ -155,7 +155,7 @@ class ImpactFamilyController extends Controller
 	public function destroy(ImpactFamily $impactFamily): RedirectResponse
 	{
 		try {
-			$this->authorize('create', ImpactFamily::class);
+			$this->authorize('create', $impactFamily);
 		} catch (AuthorizationException) {
 			Log::create(LogActionTypeEnum::UNAUTHORIZED_ACTION, "Tentative non-autorisée de suppression d'une famille d'impact");
 			abort(403);
