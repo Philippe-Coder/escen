@@ -156,7 +156,7 @@ class ActivityController extends Controller
 		$activity->activityables()->delete();
 
 		if (count($data) > 0)
-			$activity->activityables()->saveMany($data);
+			$activity->activityables()->saveMany(...$data);
 	}
 
 	public function show(Activity $activity): View
