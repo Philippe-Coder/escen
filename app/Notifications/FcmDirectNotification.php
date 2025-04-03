@@ -31,6 +31,7 @@ readonly class FcmDirectNotification
 	 */
 	public function send(): void
 	{
+		dd($this);
 		// Envoie la notification via FCM de manière asynchrone avec dispatch.
 		dispatch(fn() => FCMService::sendNotification(
 			new FcmNotificationBasicData(
