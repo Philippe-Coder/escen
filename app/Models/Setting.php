@@ -30,16 +30,16 @@ class Setting extends Model
 
 	const ADDRESS = "Adresse";
 
-	const APP_URL_ON_PLAY_STORE = "Lien de l'application mobile sur Apple App Store";
+	const APP_URL_ON_APPLE_APP_STORE = "Lien de l'application mobile sur Apple App Store";
 
-	const APP_URL_ON_APPLLE_APP_STORE = "Lien de l'application mobile sur Play Store";
+	const APP_URL_ON_PLAY_STORE = "Lien de l'application mobile sur Play Store";
 
 	const GOOGLE_MAPS_API_KEY = "Clé Api Google Maps";
-	
+
 	const POLYLINE_API_KEY = "Clé API Polyline";
-	
+
 	const PLACE_API_KEY = "Clé API Places";
-	
+
 	const DISTANCE_AND_TIME_KEY = "Clé API Distance et Temps";
 
 
