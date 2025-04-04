@@ -131,7 +131,7 @@ class UserApiController extends Controller
 		]);
 
 		$user->setAttribute('token', $authToken = $user->createToken('auth-token')->plainTextToken);
-		dd(str($authToken)->before('|')->toString());
+		// dd(str($authToken)->before('|')->toString());
 
 		$user->deviceTokens()->create([
 			'device_token' => $request->input('deviceToken'),
