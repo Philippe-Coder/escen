@@ -90,7 +90,7 @@ class UserApiController extends Controller
 			return __422($validator->errors()->first());
 		}
 
-		try {
+//		try {
 			/**
 			 * @var User $user
 			 */
@@ -111,9 +111,9 @@ class UserApiController extends Controller
 			]);
 
 			$this->storeProfilPicAndDeviceToken($request, $user);
-		} catch (Throwable $exception) {
-			return __500($exception->getMessage());
-		}
+//		} catch (Throwable $exception) {
+//			return __500($exception->getMessage());
+//		}
 
 		return new UserResource($user->load(self::RELATIONS));
 	}

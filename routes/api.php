@@ -13,6 +13,7 @@ use App\Http\Controllers\Api\{ActivityApiController,
 	OtherResourcesApiController,
 	PaperApiController,
 	SettingController,
+	StatisticApiController,
 	TrajetApiController,
 	TrajetUserApiController,
 	UserApiController,
@@ -22,15 +23,16 @@ use App\Http\Controllers\Api\FaqApiController;
 use Illuminate\Support\Facades\Route;
 
 
-//Route::middleware('api.key')->group(function () {
+Route::middleware('api.key')->group(function () {
 	Route::controller(FaqApiController::class)->prefix("faqs")->group(function () {
 		Route::get('', 'index');
-		
+
 		Route::get('top', 'top');
 	});
 
-	Route::post('contact', ContactApiController::class);
 	Route::get('settings', SettingController::class);
+	Route::get('statistics', StatisticApiController::class);
+	Route::post('contact', ContactApiController::class);
 	Route::post('news-letter', NewsLetterApiController::class);
 
 	Route::controller(OtherResourcesApiController::class)->group(function () {
@@ -39,7 +41,7 @@ use Illuminate\Support\Facades\Route;
 		Route::get('conditions-generales-d-utilisation', 'cgu');
 	});
 
-//});
+});
 
 Route::middleware('set-api-locale')->group(function () {
 	Route::get('churches', ChurchApiController::class);
