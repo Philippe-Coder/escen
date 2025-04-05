@@ -15,7 +15,7 @@ class SettingRequest extends FormRequest
 	public function rules(): array
 	{
 		return [
-			'value' => ['required']
+			'value' => ['nullable', 'string']
 		];
 	}
 
