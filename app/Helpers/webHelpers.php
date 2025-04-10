@@ -27,7 +27,7 @@ if (!function_exists('getUserFormatedNotifications')) {
 				->orWhere('impact_family_id', request()->user()->administeredImpactFamily?->id)
 			)
 			->get()->each(
-				fn(User $user) => $user->setAttribute('url', route('users.show', $user))
+				fn(User $user) => $user->setAttribute('url', route('users.show-verification', $user))
 					->setAttribute('title', __("Nouveau compte d'utilisateur à valider"))
 					->setAttribute('date', $user->getAttribute('created_at')->format('Y-m-d'))
 					->setAttribute('content', $user->getFullName())
