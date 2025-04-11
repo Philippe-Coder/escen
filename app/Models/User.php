@@ -91,9 +91,9 @@ class User extends Authenticatable implements CanResetPassword
 		return $this->belongsTo(Church::class, 'church_id');
 	}
 
-	public function idCardImages(): null|MorphMany
+	public function idCardImages(): MorphMany|null
 	{
-		return $this->idCard()?->images();
+		return $this->idCard->first()?->images();
 	}
 
 	public function images(): MorphMany
@@ -101,9 +101,9 @@ class User extends Authenticatable implements CanResetPassword
 		return $this->morphMany(Image::class, 'imageable');
 	}
 
-	public function idCard(): null|Model|Paper
+	public function idCard(): MorphMany
 	{
-		return $this->papers()->firstWhere('type', PaperEnum::CNI);
+		return $this->papers()->where('type', PaperEnum::CNI);
 	}
 
 	public function papers(): null|Model|MorphMany
@@ -113,12 +113,12 @@ class User extends Authenticatable implements CanResetPassword
 
 	public function driverLicenceImages(): null|MorphMany
 	{
-		return $this->driverLicence()?->images();
+		return $this->driverLicence->first()?->images();
 	}
 
-	public function driverLicence(): null|Model|Paper
+	public function driverLicence(): MorphMany
 	{
-		return $this->papers()->firstWhere('type', PaperEnum::DRIVER_LICENSE);
+		return $this->papers()->where('type', PaperEnum::DRIVER_LICENSE);
 	}
 
 	public function validator(): BelongsTo

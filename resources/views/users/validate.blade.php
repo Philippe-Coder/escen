@@ -53,7 +53,7 @@
 				<input type="text" id="name" class="form-control" value="{{ __($user->gender->value)  }}" readonly>
 			</div>
 
-			@if($user->idCardImages->isNotEmpty())
+			@if(!is_null($user->idCardImages()?->get()->isNotEmpty()))
 				<div class="card overflow-hidden">
 					<div class="row g-0">
 						<div class="col-md-4">
@@ -64,12 +64,13 @@
 						</div>
 						<div class="col-md-4">
 							<div class="card-body">
-								<h5 class="card-title">{{ $user->idCard()->type?->translated() }}</h5>
+								@php($idCard = $user->idCard->first())
+								<h5 class="card-title">{{ $idCard?->type?->translated() ?? "--" }}</h5>
 								<p class="card-text">
 								<ul>
-									<li>@lang("Référence"): {{ $user->idCard()->reference }}</li>
-									<li>@lang("Date d'émission"): {{ formatDateBasedOnLocale($user->idCard()->issue_date) }}</li>
-									<li>@lang("Date d'expiration"): {{ formatDateBasedOnLocale($user->idCard()->expiration_date) }}</li>
+									<li>@lang("Référence"): {{ $idCard->reference }}</li>
+									<li>@lang("Date d'émission"): {{ formatDateBasedOnLocale($idCard->issue_date) }}</li>
+									<li>@lang("Date d'expiration"): {{ formatDateBasedOnLocale($idCard->expiration_date) }}</li>
 								</ul>
 								</p>
 								<p class="card-text"><small class="text-muted">Last updated 3 mins ago</small></p>
@@ -79,7 +80,7 @@
 				</div>
 			@endif
 
-			@if($user->driverLicenceImages->isNotEmpty())
+			@if(!is_null($user->driverLicenceImages()?->get()?->isNotEmpty()))
 				<div class="card overflow-hidden">
 					<div class="row g-0">
 						<div class="col-md-4">
@@ -90,12 +91,13 @@
 						</div>
 						<div class="col-md-4">
 							<div class="card-body">
-								<h5 class="card-title">{{ $user->driverLicence()->type?->translated() }}</h5>
+								@php($driverLicence = $user->driverLicence->first())
+								<h5 class="card-title">{{ $driverLicence->type?->translated() }}</h5>
 								<p class="card-text">
 									<ul>
-										<li>@lang("Référence"): {{ $user->driverLicence()->reference }}</li>
-										<li>@lang("Date d'émission"): {{ formatDateBasedOnLocale($user->driverLicence()->issue_date) }}</li>
-										<li>@lang("Date d'expiration"): {{ formatDateBasedOnLocale($user->driverLicence()->expiration_date) }}</li>
+										<li>@lang("Référence"): {{ $driverLicence->reference }}</li>
+										<li>@lang("Date d'émission"): {{ formatDateBasedOnLocale($driverLicence->issue_date) }}</li>
+										<li>@lang("Date d'expiration"): {{ formatDateBasedOnLocale($driverLicence->expiration_date) }}</li>
 									</ul>
 								</p>
 								<p class="card-text"><small class="text-muted">@lang("Date de dépôt"): {{ formatDatetimeBasedOnLocale($user->updated_at) }}</small></p>
