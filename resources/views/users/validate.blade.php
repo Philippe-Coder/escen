@@ -55,7 +55,7 @@
 
 			@if(!is_null($user->idCardImages()?->get()->isNotEmpty()))
 				<div class="card overflow-hidden">
-					<div class="row g-0">
+					<div class="row g-0 p-2">
 						<div class="col-md-4">
 							<img src="{{Storage::url($user->idCardImages[0]->image_path)}}" class="img-fluid rounded-md-start" alt="...">
 						</div>
@@ -82,7 +82,7 @@
 
 			@if(!is_null($user->driverLicenceImages()?->get()?->isNotEmpty()))
 				<div class="card overflow-hidden">
-					<div class="row g-0">
+					<div class="row g-0 p-2">
 						<div class="col-md-4">
 							<img src="{{Storage::url($user->driverLicenceImages[0]->image_path)}}" class="img-fluid rounded-md-start" alt="...">
 						</div>
