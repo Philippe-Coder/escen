@@ -378,4 +378,13 @@ return [
 	'fr-trip-auto-launch' => "Votre trajet :type prévu à :date pour l'activité :activity vient d'être lancé. <br> <strong>Ps: 121.8</strong>",
 
 	'en-trip-auto-launch' => "Your trip :type planned for :date for the activity :activity has just been launched. <br> <strong>Ps: 121.8</strong>",
+
+
+	/**
+	 * --------------------------------------------------------- Nomination d'un pilote de famille d'impact ---------------------------------------------------------
+	 */
+
+	'fr-impact-family-new-pilot' => "Bienvenue sur l'application Covoiturage ICC Togo – Vous êtes maintenant Hôte de Famille d'Impact",
+	'en-impact-family-new-pilot' => "Welcome to the ICC Togo Carpooling App – You are now an Impact Family Host.",
+
 ];

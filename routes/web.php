@@ -24,7 +24,10 @@ use App\Http\Controllers\{ActivityController,
 	TrajetController,
 	UserController,
 	VehicleController};
+use App\Mail\ImpactFamilyNewHostMail;
 use App\Mail\NewsLetter\WelcomeMail;
+use App\Models\Admin;
+use App\Models\ImpactFamily;
 use App\Models\User;
 use App\Notifications\FcmDirectNotification;
 use Illuminate\Support\Facades\Mail;
@@ -32,10 +35,14 @@ use Illuminate\Support\Facades\Route;
 
 
 Route::get('test', function () {
-	Mail::to("ezecsossougah@gmail.com")->send(new WelcomeMail());
-//	dd(User::query()->first()->deviceTokens->pluck('device_token')->toArray());
-//	(new FcmDirectNotification("Hi", "Just a test", User::query()->first()->deviceTokens->pluck("device_token")->toArray()))->send();
-	return view("mails.news-letters.welcome");
+
+	/**
+	 * @var ImpactFamily $impactFamily
+	 */
+	$impactFamily = ImpactFamily::query()->find("67fc4ac9fe31bc8b3701d9e3");
+//	dd($impactFamily);
+	Mail::to($impactFamily->leader)->send(new ImpactFamilyNewHostMail($impactFamily));
+//	return view("mails.base");
 });
 
 Route::get('', fn() => to_route('login'));

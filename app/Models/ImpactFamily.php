@@ -18,6 +18,7 @@ use Illuminate\Database\Eloquent\Relations\MorphToMany;
  * @property Collection<array-key, User> $adminMembers
  * @property Church $church
  * @property Admin $leader
+ * @property Location $location
  */
 #[ScopedBy(UserChurchDataOnly::class)]
 class ImpactFamily extends Model

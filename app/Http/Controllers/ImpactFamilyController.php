@@ -2,11 +2,13 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\ImpactFamilyRequest;
-use App\Models\{Admin, Department, ImpactFamily, Location, Log};
 use App\Enums\LogActionTypeEnum;
+use App\Http\Requests\ImpactFamilyRequest;
+use App\Mail\ImpactFamilyNewHostMail;
+use App\Models\{Admin, ImpactFamily, Location, Log};
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\View\View;
 
 /**
@@ -43,6 +45,10 @@ class ImpactFamilyController extends Controller
 			Location::firstOrCreate($request->input('location'), $request->input('coordinates', '0,0'))->getAttribute('id')
 			: Location::emptyLocation()->getAttribute('id');
 
+		/**
+		 * @var ImpactFamily $impactFamily
+		 */
+
 		$impactFamily = ImpactFamily::query()->create([
 			...$request->only(['name', 'host_name', 'host_email', 'host_phone', 'code']),
 			// Crée ou récupère une localisation
@@ -50,6 +56,11 @@ class ImpactFamilyController extends Controller
 			'admin_id' => $request->input('leader'), // Récupère l'ID du leader
 			'church_id' => $request->user()->church_id, // Récupère l'ID de l'église de l'utilisateur,
 		]);
+
+		if ($request->input('leader')) {
+			Admin::query()->find($request->input('leader'))->update(["impact_family_id" => $impactFamily->id]);
+			Mail::to($impactFamily->leader)->send(new ImpactFamilyNewHostMail($impactFamily));
+		}
 
 		Log::create(LogActionTypeEnum::CREATE, "Création de la famille d'impact", $impactFamily->getAttribute('name'));
 
@@ -80,6 +91,36 @@ class ImpactFamilyController extends Controller
 					->get(['id', 'lastname', 'firstname'])
 			)
 			->with('locations', Location::query()->orderBy('name')->pluck('name'));
+	}
+
+	/**
+	 * Met à jour une famille d'impact existante dans la base de données.
+	 *
+	 * @param ImpactFamilyRequest $request Les données de la demande validées.
+	 * @param ImpactFamily $impactFamily La famille d'impact à mettre à jour.
+	 * @return RedirectResponse La redirection vers la liste des familles d'impact.
+	 */
+	public function update(ImpactFamilyRequest $request, ImpactFamily $impactFamily): RedirectResponse
+	{
+		$locationId = $request->input('location') ?
+			Location::firstOrCreate($request->input('location'), $request->input('coordinates', '0,0'))->getAttribute('id')
+			: Location::emptyLocation()->getAttribute('id');
+
+		$impactFamily->update([
+			...$request->only(['name', 'host_name', 'host_phone', 'host_email', 'code']),
+			'admin_id' => $request->input('leader'),
+			// Crée ou récupère une localisation
+			'location' => $locationId,
+			'church_id' => $request->user()->church_id,
+		]);
+
+		if ($impactFamily->wasChanged("admin_id")) {
+			Admin::query()->find($request->input('leader'))->update(['impact_family_id' => $impactFamily->id]);
+			Mail::to($impactFamily->leader)->send(new ImpactFamilyNewHostMail($impactFamily));
+		}
+
+		Log::create(LogActionTypeEnum::UPDATE, "Modification de la famille d'impact", $impactFamily->getAttribute('name'));
+		return to_route('impact-families.index')->with('success', __('Impact Family updated successfully'));
 	}
 
 	/**
@@ -119,31 +160,6 @@ class ImpactFamilyController extends Controller
 			)
 			->with('locations', Location::query()->orderBy('name')->pluck('name'))
 			->with('impactFamily', $impactFamily);
-	}
-
-	/**
-	 * Met à jour une famille d'impact existante dans la base de données.
-	 *
-	 * @param ImpactFamilyRequest $request Les données de la demande validées.
-	 * @param ImpactFamily $impactFamily La famille d'impact à mettre à jour.
-	 * @return RedirectResponse La redirection vers la liste des familles d'impact.
-	 */
-	public function update(ImpactFamilyRequest $request, ImpactFamily $impactFamily): RedirectResponse
-	{
-		$locationId = $request->input('location') ?
-			Location::firstOrCreate($request->input('location'), $request->input('coordinates', '0,0'))->getAttribute('id')
-			: Location::emptyLocation()->getAttribute('id');
-
-		$impactFamily->update([
-			...$request->only(['name', 'host_name', 'host_phone', 'host_email', 'code']),
-			'admin_id' => $request->input('leader'),
-			// Crée ou récupère une localisation
-			'location' => $locationId,
-			'church_id' => $request->user()->church_id,
-		]);
-
-		Log::create(LogActionTypeEnum::UPDATE, "Modification de la famille d'impact", $impactFamily->getAttribute('name'));
-		return to_route('impact-families.index')->with('success', __('Impact Family updated successfully'));
 	}
 
 	/**

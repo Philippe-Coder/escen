@@ -100,55 +100,63 @@
 			@isset($fullName)
 				<h5 class="mt-4 mb-3">{{__("Cher(e)")}} {{ $fullName }},</h5>
 			@endisset
-			<p class="text-muted indent-text">
-				{!! $content ?? "Lorem Ipsum is simply dummy text of the printing and
-				<b>typesetting industry</b>. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s,
-				when an unknown printer took a galley of type and scrambled it to make a type <b>specimen book</b>. It has
-				survived not only five centuries, but also the leap into electronic typesetting, remaining essentially
-				unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages,
-				 and more recently with desktop publishing software like <abbr title='Aldus PageMaker' class='initialism'>
-				 Aldus PageMaker</abbr> including versions of Lorem Ipsum." !!}
-			</p>
-			<p class="mt-3 mb-0">{{__("Chaleureusement en Christ")}},</p>
-			<h5 class="mb-4">{{ $church ?? env("CHURCH_NAME") }}.</h5>
-			<span class="text-sm">{!! $more ?? "" !!}</span>
-			@if(false)
+			@isset($content)
+				<p class="text-muted indent-text">
+					{!! $content
+	//??
+	//"Lorem Ipsum is simply dummy text of the printing and
+	//				<b>typesetting industry</b>. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s,
+	//				when an unknown printer took a galley of type and scrambled it to make a type <b>specimen book</b>. It has
+	//				survived not only five centuries, but also the leap into electronic typesetting, remaining essentially
+	//				unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages,
+	//				 and more recently with desktop publishing software like <abbr title='Aldus PageMaker' class='initialism'>
+	//				 Aldus PageMaker</abbr> including versions of Lorem Ipsum."
+					 !!}
+
+					@endisset
+
+				</p>
+				@yield("content")
+				<p class="mt-3 mb-0">{{__("Chaleureusement en Christ", locale:  $locale?->value ?? null)}},</p>
+				<h5 class="mb-4">{{ $church ?? env("CHURCH_NAME") }}.</h5>
+				<span class="text-sm">{!! $more ?? "" !!}</span>
+				@if(false)
+					<hr class="my-3">
+					<h5 class="mb-3"><b><i class="ti ti-paperclip me-2"></i> 3 Attachments</b></h5>
+					<ul class="list-inline">
+						<li class="list-inline-item">
+							<div class="card bg-body border">
+								<div class="card-body p-3">
+									<div class="media align-items-center">
+										<div class="media-body me-2">
+											<h5 class="mb-0 text-truncate">table_denar.pdf </h5>
+										</div>
+										<a href="#" class="avtar avtar-xs btn-link-secondary text-secondary">
+											<i class="ti ti-download f-16"></i>
+										</a>
+									</div>
+								</div>
+							</div>
+						</li>
+						<li class="list-inline-item">
+							<div class="card bg-body border">
+								<div class="card-body p-3">
+									<div class="media align-items-center">
+										<div class="media-body me-2">
+											<h5 class="mb-0 text-truncate">handmade.mp2</h5>
+										</div>
+										<a href="#" class="avtar avtar-xs btn-link-secondary text-secondary">
+											<i class="ti ti-download f-16"></i>
+										</a>
+									</div>
+								</div>
+							</div>
+						</li>
+					</ul>
+				@endif
 				<hr class="my-3">
-				<h5 class="mb-3"><b><i class="ti ti-paperclip me-2"></i> 3 Attachments</b></h5>
-				<ul class="list-inline">
-					<li class="list-inline-item">
-						<div class="card bg-body border">
-							<div class="card-body p-3">
-								<div class="media align-items-center">
-									<div class="media-body me-2">
-										<h5 class="mb-0 text-truncate">table_denar.pdf </h5>
-									</div>
-									<a href="#" class="avtar avtar-xs btn-link-secondary text-secondary">
-										<i class="ti ti-download f-16"></i>
-									</a>
-								</div>
-							</div>
-						</div>
-					</li>
-					<li class="list-inline-item">
-						<div class="card bg-body border">
-							<div class="card-body p-3">
-								<div class="media align-items-center">
-									<div class="media-body me-2">
-										<h5 class="mb-0 text-truncate">handmade.mp2</h5>
-									</div>
-									<a href="#" class="avtar avtar-xs btn-link-secondary text-secondary">
-										<i class="ti ti-download f-16"></i>
-									</a>
-								</div>
-							</div>
-						</div>
-					</li>
-				</ul>
-			@endif
-			<hr class="my-3">
-			<span class="text-sm">{{__("Ce message est envoyé automatiquement, merci de ne par y répondre")}}.</span>
 		</div>
+		<span class="text-sm">{{__("Ce message est envoyé automatiquement, merci de ne par y répondre", locale:  $locale?->value ?? null)}}.</span>
 	</div>
 </div>
 </body>
