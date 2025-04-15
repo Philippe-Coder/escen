@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Enums\LogActionTypeEnum;
 use App\Http\Requests\ImpactFamilyRequest;
-use App\Mail\ImpactFamilyNewHostMail;
+use App\Mail\ImpactFamilyNewPilotMail;
 use App\Models\{Admin, ImpactFamily, Location, Log};
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Http\RedirectResponse;
@@ -59,7 +59,7 @@ class ImpactFamilyController extends Controller
 
 		if ($request->input('leader')) {
 			Admin::query()->find($request->input('leader'))->update(["impact_family_id" => $impactFamily->id]);
-			Mail::to($impactFamily->leader)->send(new ImpactFamilyNewHostMail($impactFamily));
+			Mail::to($impactFamily->leader)->send(new ImpactFamilyNewPilotMail($impactFamily));
 		}
 
 		Log::create(LogActionTypeEnum::CREATE, "Création de la famille d'impact", $impactFamily->getAttribute('name'));
@@ -116,7 +116,7 @@ class ImpactFamilyController extends Controller
 
 		if ($impactFamily->wasChanged("admin_id")) {
 			Admin::query()->find($request->input('leader'))->update(['impact_family_id' => $impactFamily->id]);
-			Mail::to($impactFamily->leader)->send(new ImpactFamilyNewHostMail($impactFamily));
+			Mail::to($impactFamily->leader)->send(new ImpactFamilyNewPilotMail($impactFamily));
 		}
 
 		Log::create(LogActionTypeEnum::UPDATE, "Modification de la famille d'impact", $impactFamily->getAttribute('name'));

@@ -383,7 +383,6 @@ return [
 	/**
 	 * --------------------------------------------------------- Nomination d'un pilote de famille d'impact ---------------------------------------------------------
 	 */
-
 	'fr-impact-family-new-pilot' => "Bienvenue sur l'application Covoiturage ICC Togo – Vous êtes maintenant Hôte de Famille d'Impact",
 	'en-impact-family-new-pilot' => "Welcome to the ICC Togo Carpooling App – You are now an Impact Family Host.",
 

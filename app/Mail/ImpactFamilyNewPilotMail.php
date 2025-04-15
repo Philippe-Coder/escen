@@ -2,7 +2,6 @@
 
 namespace App\Mail;
 
-use App\Enums\LocaleEnum;
 use App\Models\ImpactFamily;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -11,7 +10,7 @@ use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
 
-class ImpactFamilyNewHostMail extends Mailable implements ShouldQueue
+class ImpactFamilyNewPilotMail extends Mailable implements ShouldQueue
 {
 	use Queueable, SerializesModels;
 
