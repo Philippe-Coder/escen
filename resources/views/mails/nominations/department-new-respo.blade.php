@@ -1,6 +1,6 @@
 @php use App\Enums\LocaleEnum;use App\Models\Setting; @endphp
 @extends("mails.base", [
-	"title" => getSentence("impact-family-new-pilot", $locale),
+	"title" => getSentence("department-new-respo", $locale),
 	"fullName" => $fullName
 ])
 
@@ -9,7 +9,7 @@
 
 		<p>
 			Nous sommes heureux de vous annoncer que votre profil a été activé en tant que
-			<strong>Responsable du Département</strong> <strong>{{ $depatementName }}</strong> à
+			<strong>Responsable du Département</strong> <strong>{{ $departmentName }}</strong> à
 			<strong>{{ $churchName }}</strong> sur l’application
 			<strong>Covoiturage ICC Togo</strong>.
 		</p>

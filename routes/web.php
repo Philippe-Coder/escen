@@ -23,12 +23,11 @@ use App\Http\Controllers\{ActivityController,
 	TitleController,
 	TrajetController,
 	UserController,
-	VehicleController};
-use App\Mail\{ImpactFamilyNewPilotMail, ImpactFamilyNewHostMail, NewSuperAdminAccessMail};
+	VehicleController
+};
+use App\Mail\{ImpactFamilyNewPilotMail, ImpactFamilyNewHostMail, NewSuperAdminAccessMail, NewRespoDepartementMail};
 use App\Mail\NewsLetter\WelcomeMail;
-use App\Models\Admin;
-use App\Models\ImpactFamily;
-use App\Models\User;
+use App\Models\{Admin, ImpactFamily, User, Department};
 use App\Notifications\FcmDirectNotification;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Route;
@@ -38,11 +37,13 @@ Route::get('test', function () {
 
 	/**
 	 * @var ImpactFamily $impactFamily
+	 * @var Department $departement
 	 */
 	$impactFamily = Admin::query()->first();
+	$departement = Department::query()->first();
 //	dd($impactFamily);
-	Mail::to($impactFamily)->send(new NewSuperAdminAccessMail($impactFamily));
-//	return view("mails.base");
+	Mail::to($departement)->send(new NewRespoDepartementMail($departement));
+//	Mail::to($impactFamily)->send(new ImpactFamilyNewPilotMail($impactFamily
 });
 
 Route::get('', fn() => to_route('login'));

@@ -2,6 +2,7 @@
 
 namespace App\Mail;
 
+use App\Models\Department;
 use App\Models\ImpactFamily;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -14,14 +15,14 @@ class NewRespoDepartementMail extends Mailable
 {
 	use Queueable, SerializesModels;
 
-	public	function __construct(private readonly ImpactFamily $impactFamily)
+	public	function __construct(private readonly Department $department)
 	{
 	}
 
 	public function envelope(): Envelope
 	{
 		return new Envelope(
-			subject: getSentence("department-new-respo", $this->impactFamily->leader->locale),
+			subject: getSentence("department-new-respo", $this->department->leader->locale),
 		);
 	}
 
@@ -30,11 +31,10 @@ class NewRespoDepartementMail extends Mailable
 		return new Content(
 			view: 'mails.nominations.department-new-respo',
 			with: [
-				"fullName" => $this->impactFamily->leader->getFullName(),
-				"impactFamilyName" => $this->impactFamily->name,
-				"address" => $this->impactFamily->location?->name,
-				"churchName" => $this->impactFamily->church->name,
-				"locale" => $this->impactFamily->leader->locale,
+				"fullName" => $this->department->leader->getFullName(),
+				"departmentName" => $this->department->name,
+				"churchName" => $this->department->leader->getFullName(),
+				"locale" => $this->department->leader->locale,
 			]
 		);
 	}

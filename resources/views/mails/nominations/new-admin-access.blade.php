@@ -44,7 +44,8 @@
 	@else
 		<h4>Congratulations!</h4>
 		<p>
-			You have been appointed as a <strong>Super Administrator</strong> of the ICC Togo application for the campus <strong>{{$churchName}}</strong>.
+			You have been appointed as a <strong>Super Administrator</strong> of the ICC Togo application for the campus
+			<strong>{{$churchName}}</strong>.
 		</p>
 		<p>
 			This role grants you extended rights across the entire platform, including the ability to:
