@@ -1,3 +1,4 @@
+@php use App\Models\Admin; @endphp
 <form action="{{ $action }}" method="post">
 	@csrf
 	@isset($method)

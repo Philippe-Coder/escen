@@ -24,7 +24,7 @@
 		</ul>
 
 		<p>
-			<strong>🔑 Vos accès sont désormais activés.</strong>
+			<strong>Vos accès sont désormais activés.</strong>
 			Vous pouvez vous connecter à votre espace pilote depuis l’application et commencer par approuver les comptes des
 			membres de votre famille.
 		</p>
@@ -69,7 +69,7 @@
 		</ul>
 
 		<p>
-			<strong>🔑 Your access credentials are now active.</strong>
+			<strong>Your access credentials are now active.</strong>
 			You may log in to your Pilot dashboard via the application and begin by approving your family members’ accounts.
 		</p>
 

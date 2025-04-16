@@ -5,7 +5,10 @@ namespace App\Http\Controllers;
 use App\Enums\LogActionTypeEnum;
 use App\Http\Requests\ChurchRequest;
 use App\Models\{Admin, Church, Log};
+use App\Mail\ImpactFamilyNewPilotMail;
+use App\Mail\NewAdminAccess;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\View\View;
 
 /**
@@ -50,6 +53,10 @@ class ChurchController extends Controller
 			'admin_id' => $request->input('responsable') // Récupère l'ID du responsable
 		]);
 
+		if ($request->input('responsable')) {
+			Mail::to($admin = Admin::query()->find($request->input("responsable")))->send(new NewAdminAccess($admin));
+		}
+
 		Log::create(LogActionTypeEnum::CREATE, "Ajout de campus", $request->input('name'));
 		return to_route('churches.index')->with('success', __('Église ajoutée avec succès'));
 	}
@@ -89,7 +96,7 @@ class ChurchController extends Controller
 	public function edit(Church $church): View
 	{
 		return view('churches.edit')
-			->with('responsables', $church->stars->add(...request()->user()->fromMyChurch())) // Récupère les responsables, y compris ceux de l'église actuelle
+			->with('responsables', request()->user()->fromMyChurch()) // Récupère les responsables, y compris ceux de l'église actuelle
 			->with('church', $church); // Passe l'église actuelle à la vue
 	}
 
@@ -101,6 +108,7 @@ class ChurchController extends Controller
 	 */
 	public function destroy(Church $church): RedirectResponse
 	{
+		// Todo revoir les contrôles
 		// Vérifie si l'église a des programmes ou si c'est l'église par défaut
 		if ($church->programs->isNotEmpty() || $church->getAttribute('id') == 1) {
 			return back()->with('warning', __(config('sentences.non-deletable-resource')));
@@ -123,16 +131,17 @@ class ChurchController extends Controller
 	 */
 	public function update(ChurchRequest $request, Church $church): RedirectResponse
 	{
-		$oldAdminId = $church->getAttribute('admin_id'); // Récupère l'ID de l'ancien administrateur
+		/**
+		 * @var Admin $admin
+		 */
+		$church->update([
+			$request->except('responsable'),
+			'admin_id' => $request->input('responsable')
+		]); // Met à jour l'église avec les nouvelles données
 
-		$church->update($request->all()); // Met à jour l'église avec les nouvelles données
-
-		// Si l'administrateur a changé
-		if ($oldAdminId !== ($newAdminId = $church->getAttribute('admin_id'))) {
-			// Met à jour l'ID de l'église du nouvel administrateur
-			Admin::query()
-				->firstWhere('id', $newAdminId)
-				->update(['church_id' => $church->getAttribute('id')]);
+		if ($church->wasChanged('admin_id')) {
+			Admin::query()->find($request->input('responsable'))->update(['church_id' => $church->id]);
+			Mail::to($admin = Admin::query()->find($request->input('responsable')))->send(new NewAdminAccess($admin));
 		}
 
 		Log::create(LogActionTypeEnum::UPDATE, "Mise à jour du campus", $church->name);

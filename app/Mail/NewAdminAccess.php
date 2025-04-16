@@ -22,7 +22,7 @@ class NewAdminAccess extends Mailable implements ShouldQueue
 	public function envelope(): Envelope
 	{
 		return new Envelope(
-			subject: __('Activation de votre accès Administrateur – Application Covoiturage ICC Togo', locale: $this->admin->locale),
+			subject: __('Activation de votre accès Administrateur – Application Covoiturage ICC Togo', locale: $this->admin->locale->value),
 		);
 	}
 
