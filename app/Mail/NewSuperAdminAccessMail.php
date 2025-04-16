@@ -11,7 +11,7 @@ use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
 
-class NewSuperAdminAccessMail extends Mailable
+class NewSuperAdminAccessMail extends Mailable implements ShouldQueue
 {
 	use Queueable, SerializesModels;
 
@@ -22,7 +22,7 @@ class NewSuperAdminAccessMail extends Mailable
 	public function envelope(): Envelope
 	{
 		return new Envelope(
-			subject: getSentence("impact-family-new-pilot", $this->admin->locale),
+			subject: __("Accès Super Administrateur – Application ICC Togo", locale:  $this->admin->locale),
 		);
 	}
 
@@ -33,6 +33,7 @@ class NewSuperAdminAccessMail extends Mailable
 			with: [
 				"fullName" => $this->admin->getFullName(),
 				"locale" => $this->admin->locale,
+				"churchName" => $this->admin->church->name
 			]
 		);
 	}

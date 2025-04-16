@@ -24,7 +24,7 @@ use App\Http\Controllers\{ActivityController,
 	TrajetController,
 	UserController,
 	VehicleController};
-use App\Mail\{ImpactFamilyNewPilotMail, ImpactFamilyNewHostMail};
+use App\Mail\{ImpactFamilyNewPilotMail, ImpactFamilyNewHostMail, NewSuperAdminAccessMail};
 use App\Mail\NewsLetter\WelcomeMail;
 use App\Models\Admin;
 use App\Models\ImpactFamily;
@@ -39,9 +39,9 @@ Route::get('test', function () {
 	/**
 	 * @var ImpactFamily $impactFamily
 	 */
-	$impactFamily = ImpactFamily::query()->find("67fc4ac9fe31bc8b3701d9e3");
+	$impactFamily = Admin::query()->first();
 //	dd($impactFamily);
-	Mail::to($impactFamily->leader)->send(new ImpactFamilyNewHostMail($impactFamily));
+	Mail::to($impactFamily)->send(new NewSuperAdminAccessMail($impactFamily));
 //	return view("mails.base");
 });
 

@@ -7,7 +7,7 @@
 @section("content")
 	@if($locale === LocaleEnum::FR)
 
-		<h4>🎉 Félicitations !</h4>
+		<h4>Félicitations !</h4>
 		<p>
 			Vous avez été désigné(e) en tant que <strong>Super Administrateur</strong> de l’application ICC Togo.
 		</p>
@@ -16,7 +16,7 @@
 		</p>
 		<ul>
 			<li>Gérer l’ensemble des utilisateurs (ajouts, modifications, suppressions)</li>
-			<li>Attribuer des rôles (Pilote, Hôte, Responsable, Évangéliste, etc.)</li>
+			<li>Attribuer des rôles (Pilote, Responsable, etc.)</li>
 			<li>Créer, modifier ou supprimer des départements, familles, programmes et activités</li>
 			<li>Superviser les inscriptions, publications et trajets sur l’ensemble de l’application</li>
 			<li>Accéder aux paramètres techniques et à la configuration générale</li>
@@ -41,7 +41,7 @@
 		</p>
 
 	@else
-		<h4>🎉 Congratulations!</h4>
+		<h4>Congratulations!</h4>
 		<p>
 			You have been appointed as a <strong>Super Administrator</strong> of the ICC Togo application.
 		</p>
@@ -50,7 +50,7 @@
 		</p>
 		<ul>
 			<li>Manage all users (add, edit, delete)</li>
-			<li>Assign roles (Driver, Host, Leader, Evangelist, etc.)</li>
+			<li>Assign roles (Driver, Leader, etc.)</li>
 			<li>Create, edit, or delete departments, families, programs, and events</li>
 			<li>Oversee registrations, posts, and rides throughout the application</li>
 			<li>Access technical settings and general configuration</li>
