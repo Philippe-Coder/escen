@@ -21,14 +21,14 @@ class NewRespoDepartementMail extends Mailable
 	public function envelope(): Envelope
 	{
 		return new Envelope(
-			subject: getSentence("impact-family-new-pilot", $this->impactFamily->leader->locale),
+			subject: getSentence("department-new-respo", $this->impactFamily->leader->locale),
 		);
 	}
 
 	public function content(): Content
 	{
 		return new Content(
-			view: 'mails.nominations.impact-family-new-pilot',
+			view: 'mails.nominations.department-new-respo',
 			with: [
 				"fullName" => $this->impactFamily->leader->getFullName(),
 				"impactFamilyName" => $this->impactFamily->name,

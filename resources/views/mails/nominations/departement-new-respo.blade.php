@@ -8,38 +8,45 @@
 	@if($locale === LocaleEnum::FR)
 
 		<p>
-			Nous avons la joie de vous informer que vous avez été enregistré(e) en tant qu’
-			<strong>Hôte de Famille d’Impact</strong> <strong>{{ $impactFamilyName }}</strong>,
-			<strong>{{ $address }}</strong> de <strong>{{ $churchName }}</strong> sur l’application
+			Nous sommes heureux de vous annoncer que votre profil a été activé en tant que
+			<strong>Responsable du Département</strong> <strong>{{ $depatementName }}</strong> à
+			<strong>{{ $churchName }}</strong> sur l’application
 			<strong>Covoiturage ICC Togo</strong>.
 		</p>
 
-		<p>Ce rôle est essentiel pour faciliter :</p>
+		<p>🎯 Vos responsabilités incluent désormais :</p>
 		<ul>
-			<li>La coordination des trajets des membres de votre Famille d’Impact.</li>
-			<li>La participation aux cultes et événements ICC.</li>
-			<li>La fraternité, l'entraide et la vie communautaire dans votre zone géographique.</li>
+			<li>La création et la planification des activités et programmes.</li>
+			<li>L’approbation des demandes d’adhésion des membres à votre département.</li>
+			<li>Le suivi de la participation et de l’engagement au sein de votre équipe.</li>
 		</ul>
+
 		<p>
-			Nous vous remercions d’avoir ouvert votre maison pour la cause du Royaume de Dieu !<br>
-			Que Dieu vous bénisse et bénisse votre maison dans le nom puissant de notre Seigneur Jésus Christ !
-		</p>
-		<div class="alert alert-info mt-4">
-			<strong>🛠 Besoin d’aide ou de support ?</strong><br>
+			🛠 Pour accéder à votre espace responsable, connectez-vous simplement à l’application ou au
+			site https://admin.covoiturageicctogo.org avec vos identifiants.
 			Contactez-nous à tout moment à l’adresse suivante :
-			<a href="mailto:{{ Setting::findByName(Setting::SUPPORT_MAIL)?->value }}">
+			<a href="https://admin.covoiturageicctogo.org">https://admin.covoiturageicctogo.org</a>
+			avec vos identifiants. Vous y retrouverez un tableau de bord dédié à la gestion de votre département.
+		</p>
+
+		<p>
+			🙏 Merci pour votre disponibilité et votre leadership dans l’œuvre de Dieu. Votre rôle est précieux pour le bon
+			fonctionnement de l’Église et pour l’édification des membres.
+		</p>
+
+		<p>
+			Pour toute assistance technique ou question, n’hésitez pas à nous écrire à : <a
+				href="mailto:{{ Setting::findByName(Setting::SUPPORT_MAIL)?->value }}">
 				{{ Setting::findByName(Setting::SUPPORT_MAIL)?->value ?? "support@covoiturageicctogo.org"}}
 			</a>
-		</div>
-
-		<p class="mt-3">
-			Merci de votre engagement dans l’œuvre de Dieu. Que votre maison continue d’être un canal de bénédiction pour
-			plusieurs !
 		</p>
 
 		<div class="alert alert-info mt-4">
-			<strong>Que Dieu vous bénisse richement,</strong><br>
-			L’équipe Covoiturage ICC Togo <br>
+			<strong>Que Dieu vous fortifie et vous accompagne dans cette mission !</strong><br>
+			Fraternellement <br>
+			<strong>
+				L’équipe ICC Togo – Application & Support Technique
+			</strong>
 			<strong>
 				<a href="mailto:{{ Setting::findByName(Setting::SUPPORT_MAIL)?->value }}">
 					{{ Setting::findByName(Setting::SUPPORT_MAIL)?->value ?? "support@covoiturageicctogo.org"}}
@@ -50,36 +57,43 @@
 	@else
 
 		<p>
-			We are pleased to inform you that you have been registered as
-			<strong>{{ $address }}</strong> of <strong>{{ $churchName }}</strong> on the
+			We are pleased to inform you that your profile has been activated as
+			<strong>Head of the</strong> <strong>{{ $depatementName }}</strong> of <strong>{{ $churchName }}</strong> on the
 			<strong>ICC Togo Carpooling</strong> app.
-			<strong>Impact Family Host</strong> <strong>{{ $impactFamilyName }}</strong>,
 		</p>
 
-		<p>This role is essential to facilitate:</p>
+		<p>🎯 Your responsibilities now include:</p>
 		<ul>
-			<li>The coordination of rides for members of your Impact Family.</li>
-			<li>Participation in ICC services and events.</li>
-			<li>Fellowship, mutual support, and community life in your geographical area.</li>
+			<li>Creating and scheduling activities and programs.</li>
+			<li>Approving membership requests for your department.</li>
+			<li>Monitoring participation and engagement within your team.</li>
 		</ul>
+
 		<p>
-			We thank you for opening your home for the cause of God's Kingdom!<br>
-			May God bless you and your home in the mighty name of our Lord Jesus Christ!
+			<strong>🛠 Accessing Your Dashboard:</strong> <br>
+			To access your dedicated management space, simply log in to the application or visit
+			<a href="https://admin.covoiturageicctogo.org">
+				https://admin.covoiturageicctogo.org
+			</a> using your credentials. You will find a dashboard tailored to your department’s needs.
 		</p>
+
+		<p>
+			🙏We sincerely appreciate your willingness to serve and your leadership in God’s work. Your role is vital to the
+			smooth functioning of the Church and the edification of its members.
+		</p>
+
+
 		<div class="alert alert-info mt-4">
-			<strong>Need help or support?</strong><br>
-			Contact us anytime at the following address:
+			<strong>For technical assistance or any questions, please contact us at:</strong><br>
 			<a href="mailto:{{ Setting::findByName(Setting::SUPPORT_MAIL)?->value }}">
 				{{ Setting::findByName(Setting::SUPPORT_MAIL)?->value ?? "support@covoiturageicctogo.org" }}
 			</a>
 		</div>
-		<p class="mt-3">
-			Thank you for your commitment to God's work. May your home continue to be a channel of blessing for many!
-		</p>
 
 		<div class="alert alert-info mt-4">
-			<strong>Blessings,</strong><br>
-			The ICC Togo Carpooling Team <br>
+			<strong>May God strengthen and guide you in this mission!</strong><br>
+			In Christian fellowship <br>
+			<strong>The ICC Togo Team – Application & Technical Support</strong>
 			<strong>
 				<a href="mailto:{{ Setting::findByName(Setting::SUPPORT_MAIL)?->value }}">
 					{{ Setting::findByName(Setting::SUPPORT_MAIL)?->value ?? "support@covoiturageicctogo.org"}}
