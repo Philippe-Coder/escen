@@ -96,7 +96,7 @@ class ChurchController extends Controller
 	public function edit(Church $church): View
 	{
 		return view('churches.edit')
-			->with('responsables', $church->stars->add(...request()->user()->fromMyChurch())) // Récupère les responsables, y compris ceux de l'église actuelle
+			->with('responsables', request()->user()->fromMyChurch()) // Récupère les responsables, y compris ceux de l'église actuelle
 			->with('church', $church); // Passe l'église actuelle à la vue
 	}
 
