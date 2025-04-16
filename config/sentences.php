@@ -383,7 +383,28 @@ return [
 	/**
 	 * --------------------------------------------------------- Nomination d'un pilote de famille d'impact ---------------------------------------------------------
 	 */
-	'fr-impact-family-new-pilot' => "Bienvenue sur l'application Covoiturage ICC Togo – Vous êtes maintenant Hôte de Famille d'Impact",
-	'en-impact-family-new-pilot' => "Welcome to the ICC Togo Carpooling App – You are now an Impact Family Host.",
+	'fr-impact-family-new-pilot' => "Bienvenue sur l'application Covoiturage ICC Togo – Votre rôle de Pilote de Famille",
+	'en-impact-family-new-pilot' => "Welcome to the ICC Togo Carpooling App – You are now an Impact Family Pilot.",
+
+
+	/**
+	 * --------------------------------------------------------- Nomination d'un hote de famille d'impact ---------------------------------------------------------
+	 */
+	'fr-impact-family-new-host' => "Bienvenue sur l'application Covoiturage ICC Togo – Vous êtes maintenant Hôte de Famille d'Impact",
+	'en-impact-family-new-host' => "Welcome to the ICC Togo Carpooling App – You are now an Impact Family Host.",
+
+
+	/**
+	 * --------------------------------------------------------- Activation du compte Responsable d'un département ---------------------------------------------------------
+	 */
+	'fr-department-new-respo' => "Activation de votre compte Responsable de Département – Application ICC",
+	'en-department-new-respo' => "Your Department Leader Account Has Been Activated – ICC Application.",
+
+
+	/**
+	 * --------------------------------------------------------- Mise à jour du role utilisateur ---------------------------------------------------------
+	 */
+	'fr-update-role-assign' => "Mise à jour de votre rôle – Vous avez été assigné(e) en tant que ",
+	'en-update-role-assign' => "Role Update – You have been assigned as ",
 
 ];
