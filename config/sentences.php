@@ -388,7 +388,7 @@ return [
 
 
 	/**
-	 * --------------------------------------------------------- Nomination d'un hote de famille d'impact ---------------------------------------------------------
+	 * --------------------------------------------------------- Nomination d'un hôte de famille d'impact ---------------------------------------------------------
 	 */
 	'fr-impact-family-new-host' => "Bienvenue sur l'application Covoiturage ICC Togo – Vous êtes maintenant Hôte de Famille d'Impact",
 	'en-impact-family-new-host' => "Welcome to the ICC Togo Carpooling App – You are now an Impact Family Host.",

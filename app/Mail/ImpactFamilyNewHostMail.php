@@ -28,7 +28,7 @@ class ImpactFamilyNewHostMail extends Mailable
 	public function content(): Content
 	{
 		return new Content(
-			view: 'mails.nominations.impact-family-new-pilot',
+			view: 'mails.nominations.impact-family-new-host',
 			with: [
 				"fullName" => $this->impactFamily->leader->getFullName(),
 				"impactFamilyName" => $this->impactFamily->name,
