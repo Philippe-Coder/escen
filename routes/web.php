@@ -24,12 +24,8 @@ use App\Http\Controllers\{ActivityController,
 	TrajetController,
 	UserController,
 	VehicleController};
-use App\Mail\{ImpactFamilyNewPilotMail, ImpactFamilyNewHostMail, NewSuperAdminAccessMail};
-use App\Mail\NewsLetter\WelcomeMail;
+use App\Mail\{AdminCreateMail};
 use App\Models\Admin;
-use App\Models\ImpactFamily;
-use App\Models\User;
-use App\Notifications\FcmDirectNotification;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Route;
 
@@ -37,11 +33,11 @@ use Illuminate\Support\Facades\Route;
 Route::get('test', function () {
 
 	/**
-	 * @var ImpactFamily $impactFamily
+	 * @var Admin $impactFamily
 	 */
 	$impactFamily = Admin::query()->first();
 //	dd($impactFamily);
-	Mail::to($impactFamily)->send(new NewSuperAdminAccessMail($impactFamily));
+	Mail::to($impactFamily)->send(new AdminCreateMail($impactFamily->locale, "Full name", "test@est.dev", "12345688"));
 //	return view("mails.base");
 });
 
