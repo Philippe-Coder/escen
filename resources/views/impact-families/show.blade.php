@@ -22,16 +22,16 @@
         @lang("Supprimer")
       </button>
     </div>
-    <div class="card-body">
-      <div class="form-group">
-        <x-forms.label :content="__('Nom du département')" for="name" required="0"/>
+    <div class="card-body row">
+      <div class="form-group col-md-6">
+        <x-forms.label :content="__('Nom de la famille d\'impact')" for="name" required="0"/>
         <input class="form-control" name="name" id="name" placeholder="{{ __('') }}"
                value="{{ ( $impactFamily->name) }}" readonly>
         <x-forms.error key="name"/>
       </div>
 
-      <div class="form-group">
-        <x-forms.label :content="__('Responsable du département')" for="responsable" required="0"/>
+      <div class="form-group col-md-6">
+        <x-forms.label :content="__('Responsable de la famille d\'impact')" for="responsable" required="0"/>
         <input class="form-control" name="responsable" id="responsable"
                value="{{ ($impactFamily->leader?->getFullName()) }}" readonly>
         <x-forms.error key="responsable"/>
