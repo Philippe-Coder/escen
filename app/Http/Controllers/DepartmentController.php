@@ -4,9 +4,11 @@ namespace App\Http\Controllers;
 
 use App\Enums\LogActionTypeEnum;
 use App\Http\Requests\DepartmentRequest;
-use App\Models\{Department, Log, User};
+use App\Models\{Admin, Department, Log, User};
+use App\Mail\NewRespoDepartementMail;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\View\View;
 
 /**
@@ -51,7 +53,8 @@ class DepartmentController extends Controller
 		]);
 
 		// Met à jour le leader du département pour l'associer à celui-ci
-		$department->leader()?->update(['department_id' => $department->getAttribute('id')]);
+		$admin = Admin::query()->find($request->input('admin_id'))->update(['department_id' => $department->getAttribute('id')]);
+		Mail::to($admin)->send(new NewRespoDepartementMail($department));
 
 		Log::create(LogActionTypeEnum::CREATE, "Enregistrement du département $department->name");
 		return to_route('departments.index')->with('success', __('Département ajouté avec succès'));
@@ -92,9 +95,10 @@ class DepartmentController extends Controller
 		}
 		// Met à jour le département avec les nouvelles données
 		$department->update($request->all());
-		$department->fresh();
-		if (($adminId = $request->input('admin_id')) && $adminId !== $department->getAttribute('admin_id')) {
-			User::query()->find($adminId)->update(['department_id' => $department->getAttribute('id')]);
+
+		if ($department->wasChanged('admin_id')) {
+			($admin = Admin::query()->find($request->input('admin_id')))->update(['department_id' => $department->getAttribute('id')]);
+			Mail::to($admin)->send(new NewRespoDepartementMail($department));
 		}
 
 		return to_route('departments.index')->with('success', __('Département modifié avec succès'));

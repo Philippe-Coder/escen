@@ -11,7 +11,7 @@ use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
 
-class NewRespoDepartementMail extends Mailable
+class NewRespoDepartementMail extends Mailable implements ShouldQueue
 {
 	use Queueable, SerializesModels;
 

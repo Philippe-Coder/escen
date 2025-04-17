@@ -7,6 +7,11 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use MongoDB\Laravel\Eloquent\Model;
 
+/**
+ * @property string name
+ * @property string code
+ * @property string value
+ */
 class Setting extends Model
 {
 	public const CGU = "CGU";
