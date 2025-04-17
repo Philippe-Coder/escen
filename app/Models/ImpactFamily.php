@@ -12,6 +12,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
+use MongoDB\Laravel\Relations\BelongsToMany;
 
 /**
  * @property Collection<array-key, User> $userMembers
@@ -72,5 +73,10 @@ class ImpactFamily extends Model
 	public function activities(): MorphToMany
 	{
 		return $this->morphToMany(Activity::class, 'parentable');
+	}
+
+	public function coLeaderAdmins(): BelongsToMany
+	{
+		return $this->belongsToMany(Admin::class, null, 'coLeaders');
 	}
 }

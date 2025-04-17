@@ -3,6 +3,7 @@
 namespace App\Mail;
 
 use App\Enums\LocaleEnum;
+use App\Models\Setting;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
@@ -20,6 +21,19 @@ class UserPasswordResetLinkMail extends Mailable implements ShouldQueue
 	{
 		$this->locale = $locale->camelLowerName();
 		$this->url = $this->resetUrl($token, $source);
+	}
+
+	protected function resetUrl(string $token, string $source = null): string
+	{
+		$additionalData = [];
+		if ($source) {
+			$additionalData['source'] = $source;
+		}
+		return url(route('password.reset', [
+			'token' => $token,
+			'email' => $this->mail,
+			...$additionalData
+		], false));
 	}
 
 	public function envelope(): Envelope
@@ -44,27 +58,20 @@ class UserPasswordResetLinkMail extends Mailable implements ShouldQueue
 
 	private function message(): string
 	{
-		return getSentence("user-password-reset-link-message", LocaleEnum::tryFromAppLocale($this->locale))
-			->replace(':url', $this->url)
-			->replace(':appName', env("APP_NAME"));
+		return transformStringBasedOnTokens(
+			getSentence('user-password-reset-link-message', LocaleEnum::tryFromAppLocale($this->locale)), [
+			'url' => $this->url,
+			'appName' => env('APP_NAME'),
+			'support-mail' => Setting::findByName(Setting::SUPPORT_MAIL)->value,
+			'support-phone' => Setting::findByName(Setting::CONTACT_PHONE)->value,
+		]);
 	}
 
 	private function more(): string
 	{
-		return getSentence("user-password-reset-bottom-link", LocaleEnum::tryFromAppLocale($this->locale))
-			->replace(':url', $this->url);
-	}
-
-	protected function resetUrl(string $token, string $source = null): string
-	{
-		$additionalData = [];
-		if ($source) {
-			$additionalData['source'] = $source;
-		}
-		return url(route('password.reset', [
-			'token' => $token,
-			'email' => $this->mail,
-			...$additionalData
-		], false));
+		return transformStringBasedOnTokens(
+			getSentence("user-password-reset-bottom-link", LocaleEnum::tryFromAppLocale($this->locale)), [
+			'url' => $this->url
+		]);
 	}
 }

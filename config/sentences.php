@@ -126,7 +126,7 @@ return [
 			<ul>
 			    <li>Email: :email</li>
 			    <li>Default password: :password</li>
-			    <li><a href=':login-url'>Login link</a></li>
+			    <li>Login link: <a href=':login-url'>:login-url</a></li>
 			</ul> <br>
 
 			We recommend that you log in as soon as possible and change your password to secure your account.
@@ -138,8 +138,8 @@ return [
 			</ol>
 
 			<p>If you have any questions or encounter difficulties when logging in, feel free to contact us
-			at <a href='mailto:contact@neostart.tech' style='color: #6610f2; text-decoration: none;'>contact@neostart.tech</a>
-			or by phone at <a href='tel:+22890422020' style='color: #6610f2; text-decoration: none;'><strong>+228 90 42 20 20</strong></a>.</p>
+			at <a href='mailto::support-mail' style='color: #6610f2; text-decoration: none;'>:support-mail</a>
+			or by phone at <a href='tel::support-phone' style='color: #6610f2; text-decoration: none;'><strong>:support-phone</strong></a>.</p>
 
 			<p>Thank you for being part of the team, and we look forward to working with you on this carpooling project.</p>",
 
@@ -152,7 +152,7 @@ return [
 				<ul>
 					<li>E-mail : :email</li>
 			    <li>Mot de passe par défaut : :password</li>
-			    <li><a href=':login-url'>Lien de connexion</a></li>
+			    <li>Lien de connexion: <a href=':login-url'>:login-url</a></li>
 				</ul> <br>
 
 				Nous vous recommandons de vous connecter dès que possible et de changer votre mot de passe afin de sécuriser votre compte.
@@ -164,8 +164,8 @@ return [
         </ol>
 
         <p>Si vous avez des questions ou rencontrez des difficultés lors de la connexion, n'hésitez pas à nous contacter
-        sur <a href='mailto:contact@neostart.tech' style='color: #6610f2; text-decoration: none;'>contact@neostart.tech</a>
-        ou par téléphone au <a href='tel:+22890422020' style='color: #6610f2; text-decoration: none;'><strong>+228 90 42 20 20</strong></a>.</p>
+        sur <a href='mailto::support-mail' style='color: #6610f2; text-decoration: none;'>:support-mail</a>
+        ou par téléphone au <a href='tel::support-phone' style='color: #6610f2; text-decoration: none;'><strong>:support-phone</strong></a>.</p>
 
         <p>Merci de faire partie de l'équipe et au plaisir de collaborer avec vous sur ce projet de covoiturage.</p>",
 
@@ -189,8 +189,8 @@ return [
 	    <p>Pour assurer la sécurité de votre compte, nous vous recommandons de choisir un mot de passe fort et de ne pas le partager avec d'autres personnes.</p>
 
 	    <p>Si vous avez des questions ou avez besoin d'assistance supplémentaire, n'hésitez pas à nous contacter à
-	    <a href='mailto:contact@neostart.tech' style='color: #6610f2; text-decoration: none;'>contact@neostart.tech</a>
-	    ou par téléphone au <a href='tel:+22890422020' style='color: #6610f2; text-decoration: none;'><strong>+228 90 42 20 20</strong></a>.</p>
+	    <a href='mailto::support-mail' style='color: #6610f2; text-decoration: none;'>:support-mail</a>
+	    ou par téléphone au <a href='tel::support-phone' style='color: #6610f2; text-decoration: none;'><strong>:support-phone</strong></a>.</p>
     ",
 
 
@@ -207,8 +207,8 @@ return [
 			To ensure the security of your account, we recommend choosing a strong password and not sharing it with others.
 
 			If you have any questions or need further assistance, feel free to contact us at
-			<a href='mailto:contact@neostart.tech' style='color: #6610f2; text-decoration: none;'>contact@neostart.tech</a>
-			or by phone at <a href='tel:+22890422020' style='color: #6610f2; text-decoration: none;'><strong>+228 90 42 20 20</strong></a>.",
+			<a href='mailto::support-mail' style='color: #6610f2; text-decoration: none;'>:support-mail</a>
+			or by phone at <a href='tel::support-phone' style='color: #6610f2; text-decoration: none;'><strong>:support-phone</strong></a>.",
 
 
 	"en-user-password-reset-bottom-link" => "If you're having trouble clicking the \"Reset My Password\" button, copy and

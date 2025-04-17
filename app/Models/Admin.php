@@ -132,4 +132,9 @@ class Admin extends Authenticatable implements CanResetPassword
 	{
 		return $this->belongsTo(User::class, 'linked_user_account_id');
 	}
+
+	public function leadingFamilies(): BelongsToMany
+	{
+		return $this->belongsToMany(ImpactFamily::class, null, null, 'coLeaders');
+	}
 }

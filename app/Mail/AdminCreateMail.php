@@ -3,6 +3,7 @@
 namespace App\Mail;
 
 use App\Enums\LocaleEnum;
+use App\Models\Setting;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
@@ -53,10 +54,12 @@ class AdminCreateMail extends Mailable implements ShouldQueue
 
 	private function getMessage(string $locale): string
 	{
-		return getSentence('admin-account-creating-mail', LocaleEnum::tryFromAppLocale($locale))
-//			->replace(':fullName', $this->fullName)
-			->replace(':email', $this->email)
-			->replace(':password', $this->password)
-			->replace(':login-url', route('login'));
+		return transformStringBasedOnTokens(getSentence('admin-account-creating-mail', LocaleEnum::tryFromAppLocale($locale)), [
+			'email' => $this->email,
+			'password' => $this->password,
+			'login-url' => route('login'),
+			'support-mail' => Setting::findByName(Setting::SUPPORT_MAIL)->value,
+			'support-phone' => Setting::findByName(Setting::CONTACT_PHONE)->value,
+		]);
 	}
 }
