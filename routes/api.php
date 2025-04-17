@@ -91,6 +91,7 @@ Route::middleware('set-api-locale')->group(function () {
 					Route::post('', 'store');
 					Route::get('{slug}', 'get');
 					Route::post('{slug}/update', 'update');
+					Route::delete('{slug}', 'destroy');
 				});
 			});
 

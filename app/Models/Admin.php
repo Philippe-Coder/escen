@@ -20,7 +20,7 @@ use MongoDB\Laravel\Auth\User as Authenticatable;
  * @property Department $administeredDepartment
  * @property Church $church
  * @property Church $administratorOf
- * @property User linkedUserAccount
+ * @property User $linkedUserAccount
  * @property LocaleEnum $locale
  * @property GenderEnum $gender
  * @property TypeRoleEnum $role

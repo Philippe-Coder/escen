@@ -2,7 +2,7 @@
 
 namespace App\Http\Resources;
 
-use App\Models\Church;
+use App\Enums\DayEnum;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -33,21 +33,24 @@ use Illuminate\Http\Resources\Json\JsonResource;
  *     )
  * )
  */
-
 class ProgramResource extends JsonResource
 {
-    /**
-     * Transform the resource into an array.
-     *
-     * @return array<string, mixed>
-     */
-    public function toArray(Request $request): array
-    {
-        return [
-            'name'=>$this->resource->name,
-            'theme'=>$this->resource->theme,
-            'churches' => ChurchResource::collection($this->whenLoaded('churches')),
-            'type'=>$this->resource->type,
-        ];
-    }
+	/**
+	 * Transform the resource into an array.
+	 *
+	 * @return array<string, mixed>
+	 */
+	public function toArray(Request $request): array
+	{
+		return [
+			'slug' => $this->resource->id,
+			'name' => $this->resource->name,
+			'theme' => $this->resource->theme,
+			'types' => $this->resource->types,
+			'day' => $this->resource->day ? DayEnum::from($this->resource->day->value)?->getName() : null,
+			'start_hour' => formatDatetimeBasedOnLocale($this->resource->start_hour),
+			'end_hour' => formatDatetimeBasedOnLocale($this->resource->end_hour),
+			'room' => new RoomResource($this->resource->room)
+		];
+	}
 }
