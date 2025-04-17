@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Enums\{GenderEnum, PaperEnum, TypeImageEnum, UserValidationStatutEnum};
+use App\Enums\{GenderEnum, LogActionTypeEnum, PaperEnum, TypeImageEnum, UserValidationStatutEnum};
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\User\{PapersRegisterApiRequest,
 	PasswordUpdateApiRequest,
@@ -14,7 +14,7 @@ use App\Http\Requests\Api\User\{PapersRegisterApiRequest,
 use App\Http\Resources\ImageResource;
 use App\Http\Resources\PaperResource;
 use App\Http\Resources\UserResource;
-use App\Models\{Admin, Paper, User};
+use App\Models\{Admin, Log, Paper, User};
 use App\Notifications\Accounts\AccountDeletingCanceledNotification;
 use App\Notifications\Accounts\AccountDeletingInitNotification;
 use App\Notifications\Accounts\PaperSubmittedNotification;
@@ -232,6 +232,47 @@ class UserApiController extends Controller
 			return __500($exception->getMessage());
 		}
 
+		return new UserResource($user->load('department', 'church', 'impactFamily', 'papers.images', 'images'));
+	}
+
+
+	public function loginAsAdmin(Request $request): Response|UserResource
+	{
+		$validator = validator($request->all(), [
+			'email' => ['required'],
+			'password' => ['required'],
+		]);
+
+		if ($validator->fails()) {
+			return __422(trans('auth.failed'));
+		}
+
+		try {
+			/**
+			 * @var User $user
+			 * @var Admin $admin
+			 */
+			$admin = Admin::query()->firstWhere('email', $request->input('email'));
+			if (!$admin or !Hash::check($request->input('password'), $admin->getAttribute('password'))) {
+				return __422(trans('auth.failed'));
+			}
+
+			$user = auth()->user();
+
+			$user->update([
+				'department_id' => $admin->getAttribute('department_id'),
+				'impact_family_id' => $admin->getAttribute('impact_family_id'),
+				'church_id' => $admin->getAttribute('church_id'),
+				'admin_account_id' => $admin->id
+			]);
+
+			$admin->update(['linked_user_account_id' => $user->id]);
+
+		} catch (Throwable $exception) {
+			return __500($exception->getMessage());
+		}
+
+		Log::create(LogActionTypeEnum::OTHERS, "Connexion au compte d'administrateur", user: $admin);
 		return new UserResource($user->load('department', 'church', 'impactFamily', 'papers.images', 'images'));
 	}
 
