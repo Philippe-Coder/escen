@@ -23,19 +23,71 @@
       </button>
     </div>
     <div class="card-body row">
-      <div class="form-group col-md-6">
+      <div class="form-group col-md-4">
         <x-forms.label :content="__('Nom de la famille d\'impact')" for="name" required="0"/>
-        <input class="form-control" name="name" id="name" placeholder="{{ __('') }}"
-               value="{{ ( $impactFamily->name) }}" readonly>
-        <x-forms.error key="name"/>
+        <input class="form-control" id="name" value="{{ $impactFamily->name }}" readonly>
       </div>
 
-      <div class="form-group col-md-6">
-        <x-forms.label :content="__('Responsable de la famille d\'impact')" for="responsable" required="0"/>
-        <input class="form-control" name="responsable" id="responsable"
-               value="{{ ($impactFamily->leader?->getFullName()) }}" readonly>
-        <x-forms.error key="responsable"/>
+			<div class="form-group col-md-4">
+				<x-forms.label :content="__('Code de la famille d\'impact')" for="code" required="0"/>
+				<input class="form-control" id="code" value="{{ $impactFamily->code ?? "--" }}" readonly>
+			</div>
+
+			<div class="form-group col-md-4">
+				<x-forms.label :content="__('Reponsable de la famille d\'impact')" for="mail" required="0"/>
+				<input class="form-control" id="mail" value="{{ $impactFamily->leader->getFullName() }}" readonly>
+			</div>
+
+      <div class="form-group col-md-4">
+        <x-forms.label :content="__('Nom de l\'hôte de la famille d\'impact')" for="responsable" required="0"/>
+        <input class="form-control" id="responsable" value="{{ ($impactFamily->host_name) }}" readonly>
       </div>
+
+			<div class="form-group col-md-4">
+				<x-forms.label :content="__('Contact de l\'hôte de la famille d\'impact')" for="phone" required="0"/>
+				<input class="form-control" id="phone" value="{{ $impactFamily->host_phone ?? "--" }}" readonly>
+			</div>
+
+			<div class="form-group col-md-4">
+				<x-forms.label :content="__('mail de l\'hôte de la famille d\'impact')" for="mail" required="0"/>
+				<input class="form-control" id="mail" value="{{ $impactFamily->host_email ?? "--" }}" readonly>
+			</div>
+
+			@if($impactFamily->)
+
+			<div class="table-responsive">
+				<table class="table">
+					<thead>
+					<tr>
+						<th>#</th>
+						<th>First Name</th>
+						<th>Last Name</th>
+						<th>Username</th>
+					</tr>
+					</thead>
+					<tbody>
+					<tr>
+						<td>1</td>
+						<td>Mark</td>
+						<td>Otto</td>
+						<td>@mdo</td>
+					</tr>
+					<tr>
+						<td>2</td>
+						<td>Jacob</td>
+						<td>Thornton</td>
+						<td>@fat</td>
+					</tr>
+					<tr>
+						<td>3</td>
+						<td>Larry</td>
+						<td>the Bird</td>
+						<td>@twitter</td>
+					</tr>
+					</tbody>
+				</table>
+			</div>
+
       <h5>@lang("Liste des membres")</h5>
       <hr>
       <div class="accordion accordion-flush mt-3" id="activities-accordion">
@@ -134,7 +186,7 @@
 					</div>
 				</div>
 			</div>
-			<label class="form-label mt-3">@lang("Lieu de rencontre de la Famille d'Impact")</label>
+			<label class="form-label mt-3">@lang("Lieu de rencontre de la Famille d'Impact"): {{ $impactFamily->location?->name }}</label>
 			<div id="map" style="height: 300px;" class="rounded mt-3"></div>
 
 		</div>

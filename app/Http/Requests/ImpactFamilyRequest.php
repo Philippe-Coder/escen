@@ -20,6 +20,7 @@ class ImpactFamilyRequest extends FormRequest
 
 	public function rules(): array
 	{
+//		dd($this->all());
 		return [
 			'name' => 'required',
 			'code' => ['required'],
@@ -28,7 +29,8 @@ class ImpactFamilyRequest extends FormRequest
 			'host_name' => ['nullable', 'string', 'max:255'],
 			'host_phone' => ['nullable', 'string', 'max:255'],
 			'host_email' => ['nullable', 'email', 'max:255'],
-			'coordinates' => ['required_with:location']
+			'coordinates' => ['required_with:location'],
+			'co_pilots' => ['nullable', 'array']
 		];
 	}
 

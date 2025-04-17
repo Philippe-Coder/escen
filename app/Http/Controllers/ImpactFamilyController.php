@@ -57,6 +57,8 @@ class ImpactFamilyController extends Controller
 			'church_id' => $request->user()->church_id, // Récupère l'ID de l'église de l'utilisateur,
 		]);
 
+		$impactFamily->coLeaderAdmins()->sync($request->collect('co_pilots'));
+
 		if ($request->input('leader')) {
 			Admin::query()->find($request->input('leader'))->update(["impact_family_id" => $impactFamily->id]);
 			Mail::to($impactFamily->leader)->send(new ImpactFamilyNewPilotMail($impactFamily));
@@ -113,6 +115,8 @@ class ImpactFamilyController extends Controller
 			'location' => $locationId,
 			'church_id' => $request->user()->church_id,
 		]);
+
+		$impactFamily->coLeaderAdmins()->sync($request->collect('co_pilots'));
 
 		if ($impactFamily->wasChanged("admin_id")) {
 			Admin::query()->find($request->input('leader'))->update(['impact_family_id' => $impactFamily->id]);
