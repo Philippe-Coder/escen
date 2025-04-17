@@ -37,8 +37,10 @@ class ChurchApiController extends Controller
 		return ChurchResource::collection(Church::query()
 			->with('departments')
 			->with('impactFamilies')
-			->whereHas('departments')
-			->orWhereHas('impactFamilies')
+			->when(
+				request()->header(env('API_KEY_HEADER_NAME')) === env("MOBILE_APP_API_KEY"),
+				fn($builder) => $builder->whereHas('departments')->orWhereHas('impactFamilies')
+			)
 			->get());
 	}
 }

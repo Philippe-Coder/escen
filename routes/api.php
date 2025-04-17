@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\{ActivityApiController,
 	BoxApiController,
 	ChurchApiController,
 	ContactApiController,
+	GoogleApiKeysApiController,
 	HistoricalApiController,
 	InsuranceCompanyApiController,
 	LocationApiController,
@@ -40,103 +41,105 @@ Route::middleware('api.key')->group(function () {
 		Route::get('politique-de-suppression-de-compte', 'psc');
 		Route::get('conditions-generales-d-utilisation', 'cgu');
 	});
-
 });
 
-Route::middleware('set-api-locale')->group(function () {
-	Route::get('churches', ChurchApiController::class);
-	Route::get('locations', LocationApiController::class);
-	Route::get('insurance-companies', InsuranceCompanyApiController::class);
+	Route::get('google-maps-keys', GoogleApiKeysApiController::class);
 
-	Route::middleware('guest')->prefix('users')->group(function () {
-		Route::controller(UserApiController::class)->group(function () {
-			Route::post('register', 'register');
-			Route::post('register-as-admin', 'registerAsAdmin');
-			Route::post('login', 'login');
-			Route::post('check-phone', 'checkPhoneNumber');
+
+	Route::middleware('set-api-locale')->group(function () {
+		Route::get('churches', ChurchApiController::class);
+		Route::get('locations', LocationApiController::class);
+		Route::get('insurance-companies', InsuranceCompanyApiController::class);
+
+		Route::middleware('guest')->prefix('users')->group(function () {
+			Route::controller(UserApiController::class)->group(function () {
+				Route::post('register', 'register');
+				Route::post('register-as-admin', 'registerAsAdmin');
+				Route::post('login', 'login');
+				Route::post('check-phone', 'checkPhoneNumber');
+			});
+
+			Route::post('reset-password', ApiPasswordResetController::class);
 		});
 
-		Route::post('reset-password', ApiPasswordResetController::class);
-	});
-
-	Route::middleware('auth:sanctum')->group(function () {
+		Route::middleware('auth:sanctum')->group(function () {
 
 
-		Route::controller(UserApiController::class)->prefix("users")->group(function () {
-			Route::get('refresh-user-data', 'refreshUserData');
-			Route::get('check-account-status', 'checkAccountStatus');
-			Route::post("update-papers", "updatePapers");
-			Route::post("update-account-informations", "updateAccountInformations");
-		});
+			Route::controller(UserApiController::class)->prefix("users")->group(function () {
+				Route::get('refresh-user-data', 'refreshUserData');
+				Route::get('check-account-status', 'checkAccountStatus');
+				Route::post("update-papers", "updatePapers");
+				Route::post("update-account-informations", "updateAccountInformations");
+			});
 
-		Route::get("retrieve-user-papers", PaperApiController::class);
+			Route::get("retrieve-user-papers", PaperApiController::class);
 
-		Route::middleware('verified-user')->group(function () {
+			Route::middleware('verified-user')->group(function () {
 
-			Route::controller(ActivityApiController::class)->prefix('activities')->group(function () {
-				Route::get('', 'index');
+				Route::controller(ActivityApiController::class)->prefix('activities')->group(function () {
+					Route::get('', 'index');
 //				Route::get('with-reservations', 'withReservations');
-				Route::get('{slug}', 'get')->name('activities.trajets');
+					Route::get('{slug}', 'get')->name('activities.trajets');
+				});
+
+				Route::controller(VehicleApiController::class)->prefix('vehicles')->group(function () {
+					Route::post('', 'store')->name("api.vehicles.store");
+					Route::get('', 'index');
+					Route::get('{slug}', 'get');
+					Route::get('{slug}/trajets', 'getTrajets');
+					Route::delete('{slug}', 'destroy');
+					Route::patch('{slug}', 'update');
+				});
+
+				Route::controller(TrajetApiController::class)->prefix('trajets')->group(function () {
+					Route::post('', 'store');
+					Route::get('', 'index');
+					Route::get('has-trip-in-progress', 'hasTripInProgress');
+					Route::get('{slug}', 'get');
+					Route::patch('{slug}/end', 'end');
+					Route::patch('{slug}/initiator-rate', 'initiatorRate');
+					Route::patch('{slug}/appliquant-rate', 'appliquantRate');
+					Route::patch('{slug}/cancel', 'cancel');
+					Route::patch('{slug}/update', 'update');
+					Route::delete('{slug}', 'destroy');
+					Route::get('{slug}/launch', 'destroy');
+				});
+
+				Route::controller(TrajetUserApiController::class)->prefix('reservations')->group(function () {
+					Route::post('', 'store');
+					Route::get('', 'index');
+					Route::patch('{slug}', 'update');
+					Route::patch('{slug}/cancel', 'cancel');
+					Route::get('{slug}', 'get');
+				});
+
+				Route::controller(UserNotificationApiController::class)->prefix('notifications')->group(function () {
+					Route::get('', 'index');
+					Route::get('unread-count', 'unReadCount');
+					Route::put('{slug}/read', 'markAsRead');
+					Route::put('', 'markAllAsRead');
+					Route::delete('', 'deleteAll');
+				});
+
+				Route::controller(UserApiController::class)->prefix('users')->group(function () {
+					Route::post('logout', 'logout');
+					Route::post('update-device-token', 'updateDeviceToken');
+					Route::post('update-password', 'updatePassWord');
+					Route::patch('update-locale', 'updateLocale');
+					Route::get('can-update-profile', 'getCanUpdateProfile');
+					Route::post('init-account-deleting', 'initAccountDeleting');
+					Route::post('cancel-account-deleting', 'cancelAccountDeleting');
+				});
+
+
+				Route::controller(BoxApiController::class)->prefix('my-boxes')->group(function () {
+					Route::get('', 'index');
+					Route::get('{slug}', 'get');
+					Route::patch('{slug}', 'markAsRead');
+				});
+
+				Route::post('messages', MessageApiController::class);
+				Route::get('historical', HistoricalApiController::class);
 			});
-
-			Route::controller(VehicleApiController::class)->prefix('vehicles')->group(function () {
-				Route::post('', 'store')->name("api.vehicles.store");
-				Route::get('', 'index');
-				Route::get('{slug}', 'get');
-				Route::get('{slug}/trajets', 'getTrajets');
-				Route::delete('{slug}', 'destroy');
-				Route::patch('{slug}', 'update');
-			});
-
-			Route::controller(TrajetApiController::class)->prefix('trajets')->group(function () {
-				Route::post('', 'store');
-				Route::get('', 'index');
-				Route::get('has-trip-in-progress', 'hasTripInProgress');
-				Route::get('{slug}', 'get');
-				Route::patch('{slug}/end', 'end');
-				Route::patch('{slug}/initiator-rate', 'initiatorRate');
-				Route::patch('{slug}/appliquant-rate', 'appliquantRate');
-				Route::patch('{slug}/cancel', 'cancel');
-				Route::patch('{slug}/update', 'update');
-				Route::delete('{slug}', 'destroy');
-				Route::get('{slug}/launch', 'destroy');
-			});
-
-			Route::controller(TrajetUserApiController::class)->prefix('reservations')->group(function () {
-				Route::post('', 'store');
-				Route::get('', 'index');
-				Route::patch('{slug}', 'update');
-				Route::patch('{slug}/cancel', 'cancel');
-				Route::get('{slug}', 'get');
-			});
-
-			Route::controller(UserNotificationApiController::class)->prefix('notifications')->group(function () {
-				Route::get('', 'index');
-				Route::get('unread-count', 'unReadCount');
-				Route::put('{slug}/read', 'markAsRead');
-				Route::put('', 'markAllAsRead');
-				Route::delete('', 'deleteAll');
-			});
-
-			Route::controller(UserApiController::class)->prefix('users')->group(function () {
-				Route::post('logout', 'logout');
-				Route::post('update-device-token', 'updateDeviceToken');
-				Route::post('update-password', 'updatePassWord');
-				Route::patch('update-locale', 'updateLocale');
-				Route::get('can-update-profile', 'getCanUpdateProfile');
-				Route::post('init-account-deleting', 'initAccountDeleting');
-				Route::post('cancel-account-deleting', 'cancelAccountDeleting');
-			});
-
-
-			Route::controller(BoxApiController::class)->prefix('my-boxes')->group(function () {
-				Route::get('', 'index');
-				Route::get('{slug}', 'get');
-				Route::patch('{slug}', 'markAsRead');
-			});
-
-			Route::post('messages', MessageApiController::class);
-			Route::get('historical', HistoricalApiController::class);
 		});
 	});
-});

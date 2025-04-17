@@ -43,7 +43,6 @@ class Setting extends Model
 	const DISTANCE_AND_TIME_KEY = "Clé API Distance et Temps";
 
 
-
 	public const NOT_DELETABLE_SETTINGS = [
 		self::CGU,
 		self::PSC,

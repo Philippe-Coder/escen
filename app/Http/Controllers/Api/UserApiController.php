@@ -462,7 +462,7 @@ class UserApiController extends Controller
 		return __200(data: ['data' => request()->user()->can_update_profile]);
 	}
 
-	public function updateAccountInformations(Request $request): Response
+	public function updateAccountInformations(Request $request): Response|UserResource
 	{
 		if (($validator = UserAccountUpdateApiRequest::validate())->fails()) {
 			return __422($validator->errors()->first());
@@ -482,9 +482,7 @@ class UserApiController extends Controller
 			'can_update_profile' => false,
 		]);
 
-		// Todo notifier les admin concernés
-
-		return __200(data: []);
+		return new UserResource($request->user()->load('department', 'church', 'impactFamily', 'papers.images', 'images'));
 	}
 
 	public function cancelAccountDeleting(): Response
