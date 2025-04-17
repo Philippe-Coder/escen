@@ -5,6 +5,7 @@
 	use App\Http\Middleware\ApiKeyMiddleware;
 	use App\Http\Middleware\EnsureUserHasSuperAdminRoleMiddleware;
 	use App\Http\Middleware\EnsureUserHasVerifiedAccount;
+	use App\Http\Middleware\HasUserAdminAccountMiddleware;
 	use App\Http\Middleware\SetApiLocaleMiddleware;
 	use App\Http\Middleware\SetLocaleMiddleware;
 	use Illuminate\Foundation\Http\Kernel as HttpKernel;
@@ -72,6 +73,7 @@
 			'set-api-locale' => SetApiLocaleMiddleware::class,
 			'admin' => EnsureUserHasSuperAdminRoleMiddleware::class,
 			'verified-user' => EnsureUserHasVerifiedAccount::class,
-			'api.key' => ApiKeyMiddleware::class
+			'api.key' => ApiKeyMiddleware::class,
+			'has-admin-access' => HasUserAdminAccountMiddleware::class
 		];
 	}

@@ -58,8 +58,9 @@ if (!function_exists('formatDateBasedOnLocale')) {
 }
 
 if (!function_exists('formatDatetimeBasedOnLocale')) {
-	function formatDatetimeBasedOnLocale(Carbon $date, string $dateFormat = 'dS M Y', string $timeFormat = 'H:i', bool $join = false): string
+	function formatDatetimeBasedOnLocale(Carbon $date = null, string $dateFormat = 'dS M Y', string $timeFormat = 'H:i', bool $join = false): string
 	{
+		if(!$date) return "";
 		if (app()->getLocale() === 'en') {
 			$format = str($timeFormat)->replace('H:i', 'h:i a');
 		}
