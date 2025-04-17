@@ -42,6 +42,10 @@ class User extends Authenticatable implements CanResetPassword
 	public static array $deletableColumns = [
 		'lastname', 'firstname', 'email', 'phone', 'password'
 	];
+	/**
+	 * @var mixed|null
+	 */
+	public mixed $getFullName;
 
 	protected $guarded = ['id', 'slug', 'created_at', 'updated_at'];
 

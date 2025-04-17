@@ -1,6 +1,6 @@
 @php use App\Enums\LocaleEnum;use App\Models\Setting; @endphp
 @extends("mails.base", [
-	"title" => getSentence("impact-family-new-pilot", $locale),
+	"title" => getSentence("impact-family-new-host", $locale),
 	"fullName" => $fullName
 ])
 
@@ -24,6 +24,7 @@
 			Nous vous remercions d’avoir ouvert votre maison pour la cause du Royaume de Dieu !<br>
 			Que Dieu vous bénisse et bénisse votre maison dans le nom puissant de notre Seigneur Jésus Christ !
 		</p>
+
 		<div class="alert alert-info mt-4">
 			<strong>🛠 Besoin d’aide ou de support ?</strong><br>
 			Contactez-nous à tout moment à l’adresse suivante :

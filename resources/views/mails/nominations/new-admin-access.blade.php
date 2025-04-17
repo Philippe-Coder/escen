@@ -41,8 +41,13 @@
 
 	@else
 		<p>
+<<<<<<< HEAD
+			You have been appointed as a <strong>Super Administrator</strong> of the ICC Togo application for the campus
+			<strong>{{$churchName}}</strong>.
+=======
 			We are pleased to inform you that you have been added as an <strong>Administrator</strong> on the <strong>ICC Togo
 				Carpooling</strong> application for the <strong>{{$churchName}}</strong> campus.
+>>>>>>> 3084c571db88cb49c17fc3c5957bf1268b8f1c04
 		</p>
 		<p>
 			As an administrator, you now have access to the following features:
