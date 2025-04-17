@@ -31,6 +31,7 @@ use MongoDB\Laravel\Auth\User as Authenticatable;
  * @property Image $profilePictureInstance
  * @property Collection<array-key, Vehicle> $vehicles
  * @property Collection<array-key, Paper> $papers
+ * @property Admin $linkedAdminAccount
  */
 #[ScopedBy(UserChurchDataOnly::class)]
 class User extends Authenticatable implements CanResetPassword

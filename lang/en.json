@@ -640,5 +640,7 @@
 	"Éditer un titre": "Edit a title",
 	"Accès Super Administrateur – Application ICC Togo": "Super Administrator Access – ICC Togo Application",
 	"Activation de votre accès Administrateur – Application Covoiturage ICC Togo": "Activating your Administrator access – ICC Togo Carpooling Application",
-	"Responsable de la famille d'impact": "Impact Family Manager"
+	"Responsable de la famille d'impact": "Impact Family Manager",
+	"Vous ne disposez pas des accréditations pour cette fonctionnalité": "You do not have the credentials for this feature",
+	"Connexion au compte d'administrateur": "Login to the administrator account"
 }
