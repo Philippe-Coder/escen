@@ -44,6 +44,7 @@ class UserResource extends JsonResource
 			'phone' => $this->resource->phone,
 			'locale' => $this->resource->locale,
 			'gender' => $this->resource->gender,
+			'status' => $this->resource->status,
 			'deviceToken' => $this->resource->device_token,
 			'church' => new ChurchResource($this->whenLoaded('church')),
 			'department' => new DepartmentResource($this->whenLoaded('department')),
