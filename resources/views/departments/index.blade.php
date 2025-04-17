@@ -11,11 +11,11 @@
 @section('content')
 	<div class="card">
 		@can('create', Department::class)
-		<div class="card-header text-end">
-			<a href="{{ route('departments.create') }}" class="btn btn-primary">
-				{{ __('Ajouter un département') }}
-			</a>
-		</div>
+			<div class="card-header text-end">
+				<a href="{{ route('departments.create') }}" class="btn btn-primary">
+					{{ __('Ajouter un département') }}
+				</a>
+			</div>
 		@endcan
 		<div class="card-body">
 			<div class="dt-responsive">
