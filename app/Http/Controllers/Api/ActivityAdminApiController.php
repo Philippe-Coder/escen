@@ -1,0 +1,152 @@
+<?php
+
+namespace App\Http\Controllers\Api;
+
+use App\Enums\LogActionTypeEnum;
+use App\Enums\TypeImageEnum;
+use App\Http\Controllers\ActivityController;
+use App\Http\Controllers\Controller;
+use App\Http\Requests\Api\ActivityApiRequest;
+use App\Http\Resources\ActivityAdminResource;
+use App\Http\Resources\DepartmentResource;
+use App\Http\Resources\ImpactFamilyResource;
+use App\Jobs\NotifyConcernedPeopleJob;
+use App\Models\Activity;
+use App\Models\Location;
+use App\Models\Log;
+use App\Models\Room;
+use App\Traits\File\FileManagementTrait;
+use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
+use Illuminate\Http\Response;
+
+class ActivityAdminApiController extends Controller
+{
+
+	use FileManagementTrait;
+
+	private const FOLDER = 'activities';
+
+	public function index(): AnonymousResourceCollection
+	{
+		return ActivityAdminResource::collection(
+			auth()->user()->church->activities()
+				->with('program')
+				->with('room')
+				->with('location')
+				->orderByDesc('date')
+				->get()
+		);
+	}
+
+	public function store(Request $request): ActivityAdminResource|Response
+	{
+
+		if (($validator = ActivityApiRequest::validate())->fails()) {
+			return __422($validator->errors()->first());
+		}
+
+		/**
+		 * @var Activity $activity
+		 */
+		$activity = Activity::query()->create([
+			...$request->only(['name', 'content', 'youtube', 'instagram', 'facebook']),
+			'location_id' => Location::firstOrCreate(
+				$request->input('location'),
+				$request->input('coordinates')
+			)->getAttribute('id'),
+			'date' => $request->date('start_datetime'),
+			'end_datetime' => $request->date('end_datetime'),
+			'church_id' => $request->user()->church_id,
+			'program_id' => $request->input('program'),
+			'room_id' => $request->input('room') ? Room::firstOrCreate($request->input('room'))->getAttribute('id') : null,
+			'is_online' => $request->collect('types')->contains('online'),
+			'is_in_person' => $request->collect('types')->contains('in_person'),
+		]);
+
+		if ($request->hasFile('image')) {
+			$activity->image()->create([
+				'image_path' => $this->storeFile($request, 'image', self::FOLDER),
+				'type' => TypeImageEnum::IMAGE
+			]);
+		}
+
+		$departments = $request->collect('departments');
+		$impactFamilies = $request->collect('impactFamilies');
+
+		ActivityController::saveActivityables($departments, $impactFamilies, $activity);
+
+		NotifyConcernedPeopleJob::dispatch(
+			$request->collect(['departments', 'impactFamilies']), // Les publics cibles,
+			$activity
+		);
+
+		Log::create(
+			LogActionTypeEnum::CREATE,
+			"Ajout d'une activité",
+			$request->input('name'),
+			auth()->user()->linkedAdminAccount
+		);
+
+		return new ActivityAdminResource($activity->load(['program', 'image']));
+	}
+
+	public function update(Request $request, string $slug): Response|ActivityAdminResource
+	{
+		/**
+		 * @var Activity $activity
+		 */
+
+		if (!$activity = Activity::query()->firstWhere("slug", $slug)) {
+			return __404();
+		}
+
+		$activity->update([
+			...$request->only(['name', 'content', 'youtube', 'instagram', 'facebook']),
+			'location_id' => Location::firstOrCreate(
+				$request->input('location'),
+				$request->input('coordinates')
+			)->getAttribute('id'),
+			'date' => $request->date('start_datetime'),
+			'end_datetime' => $request->date('end_datetime'),
+			'church_id' => $request->user()->church_id,
+			'program_id' => $request->input('program'),
+			'room_id' => $request->input('room') ? Room::firstOrCreate($request->input('room'))->getAttribute('id') : null,
+			'is_online' => $request->collect('types')->contains('online'),
+			'is_in_person' => $request->collect('types')->contains('in_person'),
+		]);
+
+		if ($request->hasFile('image')) {
+			$activity->image()->delete();
+
+			$activity->image()->create([
+				'image_path' => $this->storeFile($request, 'image', self::FOLDER),
+				'type' => TypeImageEnum::IMAGE
+			]);
+		}
+
+		$departments = $request->collect('departments');
+		$impactFamilies = $request->collect('impactFamilies');
+
+		ActivityController::saveActivityables($departments, $impactFamilies, $activity);
+
+		Log::create(
+			LogActionTypeEnum::UPDATE,
+			"Mise à jour d'une activité",
+			$request->input('name'),
+			auth()->user()->linkedAdminAccount
+		);
+
+		return new ActivityAdminResource($activity->fresh()->load(['program', 'image']));
+	}
+
+	public function loadDepartments(): AnonymousResourceCollection
+	{
+		return DepartmentResource::collection(auth()->user()->church->departments);
+	}
+
+	public function loadImpactFamilies(): AnonymousResourceCollection
+	{
+		return ImpactFamilyResource::collection(auth()->user()->church->impactFamilies);
+	}
+}

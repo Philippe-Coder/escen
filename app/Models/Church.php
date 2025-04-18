@@ -13,6 +13,8 @@ use MongoDB\Laravel\Eloquent\Model;
 /**
  * @property Collection<array-key, Program> $programs
  * @property Collection<array-key, Admin> $stars
+ * @property Collection<array-key, Department> $departments
+ * @property Collection<array-key, ImpactFamily> $impactFamilies
  * @property Admin $responsable
  */
 class Church extends Model

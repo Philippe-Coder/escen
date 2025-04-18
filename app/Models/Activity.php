@@ -28,7 +28,36 @@ class Activity extends Model
 {
 	use GenerateUniqueSlugTrait, CountsRelationships;
 
-	protected $guarded = ['slug', 'created_at', 'updated_at', 'id'];
+//	protected $guarded = ['slug', 'created_at', 'updated_at', 'id'];
+
+	protected $fillable = [
+		'status',
+		'name',
+		'program_id',
+		'content',
+		'youtube',
+		'instagram',
+		'facebook',
+		'location_id',
+		'date',
+		'end_datetime',
+		'church_id',
+		'room_id',
+		'is_online',
+		'is_in_person',
+		'slug',
+		'updated_at',
+		'created_at',
+//		'activity_scopes',
+//		'churches',
+//		'coordinates',
+//		'departments',
+//		'impactFamilies',
+//		'program',
+//		'room',
+//		'types',
+	];
+
 
 	protected $casts = [
 		'date' => 'datetime',

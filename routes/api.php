@@ -1,6 +1,7 @@
 <?php
 
-use App\Http\Controllers\Api\{ActivityApiController,
+use App\Http\Controllers\Api\{ActivityAdminApiController,
+	ActivityApiController,
 	Auth\ApiPasswordResetController,
 	BoxApiController,
 	ChurchApiController,
@@ -86,12 +87,24 @@ Route::middleware('set-api-locale')->group(function () {
 			});
 
 			Route::middleware("has-admin-access")->prefix('admin')->group(function () {
+
 				Route::controller(ProgramApiController::class)->prefix('programs')->group(function () {
 					Route::get('', 'index');
 					Route::post('', 'store');
 					Route::get('{slug}', 'get');
 					Route::post('{slug}/update', 'update');
 					Route::delete('{slug}', 'destroy');
+				});
+
+				Route::controller(ActivityAdminApiController::class)->prefix('activities')->group(function () {
+					Route::get('', 'index');
+					Route::post('', 'store');
+					Route::post('{slug}/update', 'update');
+					Route::delete('{slug}', 'destroy');
+
+					Route::get('load-impact-families', 'loadImpactFamilies');
+					Route::get('load-departments', 'loadDepartments');
+					Route::get('{slug}', 'get');
 				});
 			});
 

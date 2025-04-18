@@ -43,7 +43,7 @@ class ActivityController extends Controller
 		 * @var Activity $activity
 		 */
 		$activity = Activity::query()->create([
-			...$request->only(['name', 'program_id', 'content', 'maps_location', 'youtube', 'instagram', 'facebook']),
+			...$request->only(['name', 'program_id', 'content', 'youtube', 'instagram', 'facebook']),
 			'location_id' => Location::firstOrCreate(
 				$request->input('location'),
 				$request->input('coordinates')
@@ -105,7 +105,7 @@ class ActivityController extends Controller
 	 * @param Activity $activity
 	 * @return void
 	 */
-	public function saveActivityables(EloquentCollection|Collection $departments, EloquentCollection|Collection $impactFamilies, Activity $activity): void
+	public static function saveActivityables(EloquentCollection|Collection $departments, EloquentCollection|Collection $impactFamilies, Activity $activity): void
 	{
 		$churchId = $activity->getAttribute('church_id');
 

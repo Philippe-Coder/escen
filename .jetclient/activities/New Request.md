@@ -1,7 +1,7 @@
 ```toml
 name = 'New Request'
-method = 'POST'
-url = 'http://localhost:8000/api/admin/programs/68011d705b48d1299d03bfd2/update'
+method = 'GET'
+url = 'http://localhost:8000/api/locations'
 sortWeight = 1000000
 id = 'c820f5c4-1512-40a2-b7cd-9d0e867c4913'
 

@@ -16,5 +16,13 @@ key = 'Accept'
 value = 'Application/json'
 
 [auth.bearer]
-token = '85|bTyL2YU3qRxkBtlStbVd1a1nAO4D0tq5WtkjsB564c83b15e'
+token = '67f8f3b08026fb4313099a52|u9L8WNm3kuvx5dFjnPWp1HL6fqY8t8qyHWJXp6yG4ba8b5be'
+```
+
+#### Variables
+
+```json5
+{
+
+}
 ```
