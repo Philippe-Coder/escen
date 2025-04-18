@@ -43,9 +43,9 @@ if (!function_exists('getUserLocale')) {
 }
 
 if (!function_exists('formatDateForApi')) {
-	function formatDateForApi(Carbon $date): string
+	function formatDateForApi(Carbon $date = null): string
 	{
-		return str($date->toDateTimeString())->replaceFirst(' ', 'T') . 'Z';
+		return $date ? str($date->toDateTimeString())->replaceFirst(' ', 'T') . 'Z' : "";
 	}
 }
 

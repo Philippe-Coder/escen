@@ -45,11 +45,12 @@ class ProgramResource extends JsonResource
 		return [
 			'slug' => $this->resource->id,
 			'name' => $this->resource->name,
+			'type' => $this->resource->type,
 			'theme' => $this->resource->theme,
 			'types' => $this->resource->types,
 			'day' => $this->resource->day ? DayEnum::from($this->resource->day->value)?->getName() : null,
-			'start_hour' => formatDatetimeBasedOnLocale($this->resource->start_hour),
-			'end_hour' => formatDatetimeBasedOnLocale($this->resource->end_hour),
+			'start_hour' => $this->resource->start_hour?->format("H:i") ?? '',
+			'end_hour' => $this->resource->end_hour?->format('H:i') ?? '',
 			'room' => new RoomResource($this->resource->room)
 		];
 	}
