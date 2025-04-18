@@ -101,6 +101,7 @@ Route::middleware('set-api-locale')->group(function () {
 					Route::post('', 'store');
 					Route::post('{slug}/update', 'update');
 					Route::delete('{slug}', 'destroy');
+					Route::post('{slug}/cancel', 'cancel');
 
 					Route::get('load-impact-families', 'loadImpactFamilies');
 					Route::get('load-departments', 'loadDepartments');

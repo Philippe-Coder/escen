@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Enums\ActivityStatusEnum;
 use App\Enums\LogActionTypeEnum;
 use App\Enums\TypeImageEnum;
 use App\Http\Controllers\ActivityController;
@@ -10,6 +11,7 @@ use App\Http\Requests\Api\ActivityApiRequest;
 use App\Http\Resources\ActivityAdminResource;
 use App\Http\Resources\DepartmentResource;
 use App\Http\Resources\ImpactFamilyResource;
+use App\Jobs\CancelTrajetBasedOnItActivityJob;
 use App\Jobs\NotifyConcernedPeopleJob;
 use App\Models\Activity;
 use App\Models\Location;
@@ -26,6 +28,8 @@ class ActivityAdminApiController extends Controller
 	use FileManagementTrait;
 
 	private const FOLDER = 'activities';
+
+	private const RELATIONS = ['image', 'program'];
 
 	public function index(): AnonymousResourceCollection
 	{
@@ -88,7 +92,50 @@ class ActivityAdminApiController extends Controller
 			auth()->user()->linkedAdminAccount
 		);
 
-		return new ActivityAdminResource($activity->load(['program', 'image']));
+		return new ActivityAdminResource($activity->load(static::RELATIONS));
+	}
+
+	public function loadDepartments(): AnonymousResourceCollection
+	{
+		return DepartmentResource::collection(auth()->user()->church->departments);
+	}
+
+	public function loadImpactFamilies(): AnonymousResourceCollection
+	{
+		return ImpactFamilyResource::collection(auth()->user()->church->impactFamilies);
+	}
+
+	public function cancel(string $slug): ActivityAdminResource|Response
+	{
+		/**
+		 * @var Activity $activity
+		 */
+		if (!$activity = Activity::query()->firstWhere('slug', $slug)) {
+			return __404();
+		}
+
+//		if ($activity->status !== ActivityStatusEnum::COMING) {
+//			Log::create(
+//				LogActionTypeEnum::OTHERS,
+//				"Tentative d'annulation d'une activité",
+//				$activity->name,
+//				auth()->user()->linkedAdminAccount
+//			);
+//			return __422("Impossible d'annuler une activité qui n'est plus à venir");
+//		}
+
+		$activity->update(['status' => ActivityStatusEnum::CANCELED]);
+
+		Log::create(
+			LogActionTypeEnum::UPDATE,
+			"Annulation d'une activité",
+			$activity->name,
+			auth()->user()->linkedAdminAccount
+		);
+
+		CancelTrajetBasedOnItActivityJob::dispatch($activity);
+
+		return new ActivityAdminResource($activity->fresh()->load(static::RELATIONS));
 	}
 
 	public function update(Request $request, string $slug): Response|ActivityAdminResource
@@ -99,6 +146,10 @@ class ActivityAdminApiController extends Controller
 
 		if (!$activity = Activity::query()->firstWhere("slug", $slug)) {
 			return __404();
+		}
+
+		if (($validator = ActivityApiRequest::validate())->fails()) {
+			return __422($validator->errors()->first());
 		}
 
 		$activity->update([
@@ -137,16 +188,7 @@ class ActivityAdminApiController extends Controller
 			auth()->user()->linkedAdminAccount
 		);
 
-		return new ActivityAdminResource($activity->fresh()->load(['program', 'image']));
+		return new ActivityAdminResource($activity->fresh()->load(static::RELATIONS));
 	}
 
-	public function loadDepartments(): AnonymousResourceCollection
-	{
-		return DepartmentResource::collection(auth()->user()->church->departments);
-	}
-
-	public function loadImpactFamilies(): AnonymousResourceCollection
-	{
-		return ImpactFamilyResource::collection(auth()->user()->church->impactFamilies);
-	}
 }

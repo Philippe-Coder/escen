@@ -9,6 +9,7 @@ class TrajetCancelBasedOnItActivityNotification extends FcmNotification
 {
 	public function __construct(private readonly string $activityName, private readonly Carbon $activityDate, private readonly LocaleEnum $userLocale, private readonly bool $isInitiator = false)
 	{
+		$this->locale = $this->userLocale->value;
 		parent::__construct(
 			__("Annulation du trajet", locale: $userLocale->value),
 			__("Activité annulée", locale:  $userLocale->value),
@@ -23,7 +24,7 @@ class TrajetCancelBasedOnItActivityNotification extends FcmNotification
 				$this->isInitiator ? "trip-cancelled-by-activity-for-initiator" : "trip-cancelled-by-activity-for-appliquant", $this->userLocale
 			), [
 				'activity' => $this->activityName,
-				'startDateTime' => formatDatetimeBasedOnLocale($this->activityDate, $this->userLocale->value)
+				'startDateTime' => formatDatetimeBasedOnLocale($this->activityDate)
 			]
 		);
 

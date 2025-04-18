@@ -5,7 +5,7 @@ id = '381c68cb-cc14-4742-b52e-1eec5b200be4'
 
 [[headers]]
 key = 'Locale'
-value = 'en'
+value = 'fr'
 
 [[headers]]
 key = 'Content-Type'
