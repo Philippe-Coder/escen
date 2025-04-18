@@ -114,15 +114,15 @@ class ActivityAdminApiController extends Controller
 			return __404();
 		}
 
-//		if ($activity->status !== ActivityStatusEnum::COMING) {
-//			Log::create(
-//				LogActionTypeEnum::OTHERS,
-//				"Tentative d'annulation d'une activité",
-//				$activity->name,
-//				auth()->user()->linkedAdminAccount
-//			);
-//			return __422("Impossible d'annuler une activité qui n'est plus à venir");
-//		}
+		if ($activity->status !== ActivityStatusEnum::COMING) {
+			Log::create(
+				LogActionTypeEnum::OTHERS,
+				"Tentative d'annulation d'une activité",
+				$activity->name,
+				auth()->user()->linkedAdminAccount
+			);
+			return __422("Impossible d'annuler une activité qui n'est plus à venir");
+		}
 
 		$activity->update(['status' => ActivityStatusEnum::CANCELED]);
 
