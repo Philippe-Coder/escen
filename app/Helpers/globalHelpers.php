@@ -50,9 +50,10 @@ if (!function_exists('formatDateForApi')) {
 }
 
 if (!function_exists('formatDateBasedOnLocale')) {
-	function formatDateBasedOnLocale(Carbon $date, string $format = 'dS M Y'): string
+	function formatDateBasedOnLocale(Carbon $date = null, string $format = 'dS M Y'): string
 	{
-//		dd($date->translatedFormat("dS M Y "));
+		if (!$date) return "";
+
 		return $date->translatedFormat($format);
 	}
 }
@@ -60,7 +61,7 @@ if (!function_exists('formatDateBasedOnLocale')) {
 if (!function_exists('formatDatetimeBasedOnLocale')) {
 	function formatDatetimeBasedOnLocale(Carbon $date = null, string $dateFormat = 'dS M Y', string $timeFormat = 'H:i', bool $join = false): string
 	{
-		if(!$date) return "";
+		if (!$date) return "";
 		if (app()->getLocale() === 'en') {
 			$format = str($timeFormat)->replace('H:i', 'h:i a');
 		}
