@@ -272,7 +272,11 @@ class UserApiController extends Controller
 			return __500($exception->getMessage());
 		}
 
-		Log::create(LogActionTypeEnum::OTHERS, "Connexion au compte d'administrateur", user: $admin);
+		Log::create(
+			LogActionTypeEnum::OTHERS,
+			"Connexion au compte d'administrateur",
+			$user->getFullName(),
+			$admin);
 		return new UserResource($user->load('department', 'church', 'impactFamily', 'papers.images', 'images'));
 	}
 
