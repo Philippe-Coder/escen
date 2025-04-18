@@ -30,7 +30,7 @@ class WarnInitiatorToLaunchTripTask
 						'activity' => $trajet->activity->name,
 						'delay' => $delay
 					], locale: $locale),
-					$trajet->initiator->getDeviceTokens()
+					$trajet->initiator->getDeviceTokens()->toArray()
 				))->send();
 			}
 			);
