@@ -27,7 +27,10 @@
 							<td class="text-wrap">{{ ++$key }}</td>
 							<td class="text-wrap">{{ $user->getFullName() }}</td>
 							<td class="text-wrap">{{ $user->updated_at->translatedFormat('d F Y') }}</td>
-							<td>{{ $user->department->name }}</td>
+							<td>
+								<strong>@lang("Département")</strong>: {{ $user->department?->name ?? "--" }} <br>
+								<strong>@lang("Famille d'impact")</strong>: {{ $user->impactFamily?->name ?? "--" }}
+							</td>
 							<td class="text-center">
 								<a href="{{ route('users.show-verification', $user) }}" class="btn btn-primary">
 									{{ __('Traiter') }}
