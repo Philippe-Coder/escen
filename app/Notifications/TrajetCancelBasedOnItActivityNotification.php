@@ -24,7 +24,7 @@ class TrajetCancelBasedOnItActivityNotification extends FcmNotification
 			getSentence(
 				$this->isInitiator ? "trip-cancelled-by-activity-for-initiator" : "trip-cancelled-by-activity-for-appliquant", $this->userLocale
 			), [
-				'activity' => $this->activityName,
+				'activity' => "Test",
 				'startDateTime' => formatDatetimeBasedOnLocale($this->activityDate)
 			]
 		);
