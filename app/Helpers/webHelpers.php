@@ -15,7 +15,7 @@ if (!function_exists('getUserFormatedNotifications')) {
 				->orWhere('impact_family_id', request()->user()->administeredImpactFamily?->id)
 			)
 			->get()->each(
-				fn(Vehicle $vehicle) => $vehicle->setAttribute('url', route('vehicles.show', $vehicle))
+				fn(Vehicle $vehicle) => $vehicle->setAttribute('url', route('vehicles.show-verification', $vehicle))
 					->setAttribute('title', __('Nouveau véhicule à valider'))
 					->setAttribute('date', $vehicle->getAttribute('created_at')->format('Y-m-d'))
 					->setAttribute('content', $vehicle->getAttribute('type')->value . ' ' . $vehicle->getAttribute('brand') . ' ' . $vehicle->getAttribute('model'))
