@@ -4,9 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Enums\LogActionTypeEnum;
 use App\Http\Requests\ChurchRequest;
-use App\Models\{Admin, Church, Log};
-use App\Mail\ImpactFamilyNewPilotMail;
 use App\Mail\NewAdminAccess;
+use App\Models\{Admin, Church, Log};
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\View\View;
@@ -28,15 +27,15 @@ class ChurchController extends Controller
 			->with(['responsable', 'programs.activities'])
 			->get()
 			->map(function ($church) {
-			// Compter le nombre total d'activités à partir des programs
-			$totalActivities = $church->programs
-				->flatMap(fn($program) => $program->activities) // Rassemble toutes les activités
-				->count();
+				// Compter le nombre total d'activités à partir des programs
+				$totalActivities = $church->programs
+					->flatMap(fn($program) => $program->activities) // Rassemble toutes les activités
+					->count();
 
-			// Ajouter le nombre d'activités à chaque église
-			$church->activities_count = $totalActivities;
-			return $church;
-		}));
+				// Ajouter le nombre d'activités à chaque église
+				$church->activities_count = $totalActivities;
+				return $church;
+			}));
 	}
 
 	/**
@@ -132,7 +131,8 @@ class ChurchController extends Controller
 	public function update(ChurchRequest $request, Church $church): RedirectResponse
 	{
 		/**
-		 * @var Admin $admin
+		 * @var Admin $newAdmin
+		 * @var Admin $oldAdmin
 		 */
 		$church->update([
 			$request->except('responsable'),
@@ -140,8 +140,14 @@ class ChurchController extends Controller
 		]); // Met à jour l'église avec les nouvelles données
 
 		if ($church->wasChanged('admin_id')) {
-			Admin::query()->find($request->input('responsable'))->update(['church_id' => $church->id]);
-			Mail::to($admin = Admin::query()->find($request->input('responsable')))->send(new NewAdminAccess($admin));
+			$oldAdmin = Admin::query()->find($church->getOriginal('admin_id'));
+			$newAdmin = Admin::query()->find($request->input('responsable'));
+
+			$oldAdmin->administeredDepartment()->update(['admin_id', null]);
+			$oldAdmin->administeredImpactFamily()->update(['admin_id', null]);
+
+			$newAdmin->update(['church_id' => $church->id]);
+			Mail::to($newAdmin)->send(new NewAdminAccess($newAdmin));
 		}
 
 		Log::create(LogActionTypeEnum::UPDATE, "Mise à jour du campus", $church->name);

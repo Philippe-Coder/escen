@@ -27,7 +27,7 @@ class ProgramApiRequest extends ApiRequestDecorator
 	public static function attributes(): array
 	{
 		return [
-			'name' => __("Le nom du type du programme"),
+			'name' => __("Le nom du programme"),
 			'theme' => __("Le thème du programme"),
 			'type' => __("Le type du programme"),
 			'day' => __("Le jour habituel de tenu du programme"),
