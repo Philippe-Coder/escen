@@ -21,6 +21,7 @@ use App\Traits\File\FileManagementTrait;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Http\Response;
+use function App\Http\Controllers\null;
 
 class ActivityAdminApiController extends Controller
 {
@@ -189,6 +190,16 @@ class ActivityAdminApiController extends Controller
 		);
 
 		return new ActivityAdminResource($activity->fresh()->load(static::RELATIONS));
+	}
+
+	public function getParentables(): Response
+	{
+		return (new ActivityController)->getParentables();
+	}
+	
+	public function get()
+	{
+		
 	}
 
 }

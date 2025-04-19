@@ -99,6 +99,7 @@ Route::middleware('set-api-locale')->group(function () {
 				Route::controller(ActivityAdminApiController::class)->prefix('activities')->group(function () {
 					Route::get('', 'index');
 					Route::post('', 'store');
+					Route::get('get-parentables', 'getParentables');
 					Route::post('{slug}/update', 'update');
 					Route::delete('{slug}', 'destroy');
 					Route::post('{slug}/cancel', 'cancel');
