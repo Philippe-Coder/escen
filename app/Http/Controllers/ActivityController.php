@@ -214,9 +214,29 @@ class ActivityController extends Controller
 		$church->type = 'churches';
 		$church->shortType = getFirstCharacters('churches');
 
-		$parentables = collect([$church])
-			->add(...Department::query()->select('id', 'name')->get()->map(fn($department) => $callBack($department, 'departments')));
-		$parentables->add(...ImpactFamily::query()->select('id', 'name')->get()->map(fn($impactFamily) => $callBack($impactFamily, 'impact_Families')));
+		$department = new stdClass();
+
+		$department->id = "*";
+		$department->name = __("Tous les départements");
+		$department->type = 'departments';
+		$department->shortType = '*';
+
+		$impactFamily = new stdClass();
+
+		$impactFamily->id = '*';
+		$impactFamily->name = __("Toutes les familles d'impact");
+		$impactFamily->type = 'impact_Families';
+		$impactFamily->shortType = '*';
+
+		$parentables = collect([$church, $department, $impactFamily]);
+
+		Department::query()->select('id', 'name')->get()
+			->map(fn($department) => $callBack($department, 'departments'))
+			->each(fn($department) => $parentables->add($department));
+
+		ImpactFamily::query()->select('id', 'name')->get()
+			->map(fn($impactFamily) => $callBack($impactFamily, 'impact_Families'))
+			->each(fn($impactFamily) => $parentables->add($impactFamily));
 
 		return __200(data: ['data' => $parentables]);
 	}
