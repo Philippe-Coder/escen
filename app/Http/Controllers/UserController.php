@@ -128,6 +128,7 @@ class UserController extends Controller
 		// Notifie l'utilisateur en fonction de la décision.
 		if ($decision === UserValidationStatutEnum::ACCEPTED) {
 			$user->notify(new AccountVerifiedNotification(Str::lower($user->locale->name)));
+			$user->papers()->update(['is_valide' => true]);
 		} elseif ($decision === UserValidationStatutEnum::TEMPORALLY_REFUSED) {
 			$user->notify(new AccountVerificationSuspendedNotification(Str::lower($user->locale->name)));
 		}
