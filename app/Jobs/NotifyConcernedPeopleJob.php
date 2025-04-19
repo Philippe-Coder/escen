@@ -29,30 +29,42 @@ class NotifyConcernedPeopleJob implements ShouldQueue
 
 	public function handle(): void
 	{
-		$columns = ['device_token', 'locale', 'firstname', 'lastname', 'id'];
+		$columns = ['locale', 'firstname', 'lastname', 'id'];
 
 		$applySource = fn($user, $source) => $user->source = $source;
 
 		$notifiable = collect();
 
-		if (($departmentNotifiables = User::query()->whereIn('department_id', $this->notifiablesTypes->get('departments'))
-			->get($columns)
-			->each(fn($user) => $applySource($user, self::DEPARTMENT)))->isNotEmpty()) {
-			$notifiable->add(...$departmentNotifiables);
+		if (
+			$this->notifiablesTypes->get('departments', collect())->isNotEmpty() or
+			$this->notifiablesTypes->get('impactFamilies', collect())->isNotEmpty()
+		) {
+
+			if (($departmentNotifiables = User::query()->whereIn('department_id', $this->notifiablesTypes->get('departments'))
+				->with('deviceTokens')
+				->get($columns)
+				->each(fn($user) => $applySource($user, self::DEPARTMENT)))->isNotEmpty()) {
+				$notifiable->add(...$departmentNotifiables);
+			}
+
+			if (($impactFamiliesNotifiables = User::query()
+				->whereIn('impact_family_id', $this->notifiablesTypes->get('impactFamilies'))
+				->with('deviceTokens')
+				->get($columns)
+				->each(fn($user) => $applySource($user, self::IMPACT_FAMILY)))->isNotEmpty()) {
+				$notifiable->add(...$impactFamiliesNotifiables);
+			}
 		}
 
-		if (($impactFamiliesNotifiables = User::query()
-			->whereIn('impact_family_id', $this->notifiablesTypes->get('impactFamilies'))
-			->get($columns)
-			->each(fn($user) => $applySource($user, self::IMPACT_FAMILY)))->isNotEmpty()) {
-			$notifiable->add(...$impactFamiliesNotifiables);
-		}
-
-		if (($churchesNotifiables = User::query()
-			->whereIn('church_id', $this->notifiablesTypes->get('churches', []))
-			->get($columns)
-			->each(fn($user) => $applySource($user, self::CHURCH)))->isNotEmpty()) {
-			$notifiable->add(...$churchesNotifiables);
+		if (
+			$this->notifiablesTypes->get('departments', collect())->isEmpty() and
+			$this->notifiablesTypes->get('impactFamilies', collect())->isEmpty()
+		) {
+			$notifiable = User::query()
+				->with('deviceTokens')
+				->get($columns)
+				->where('church_id', auth()->user()->church_id)
+				->each(fn($user) => $applySource($user, self::CHURCH));
 		}
 
 		$notifiable->unique('id')->each(function ($user) {
