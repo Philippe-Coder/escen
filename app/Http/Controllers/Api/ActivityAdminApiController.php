@@ -65,8 +65,8 @@ class ActivityAdminApiController extends Controller
 			'church_id' => $request->user()->church_id,
 			'program_id' => $request->input('program'),
 			'room_id' => $request->input('room') ? Room::firstOrCreate($request->input('room'))->getAttribute('id') : null,
-			'is_online' => $request->collect('types')->contains('online'),
-			'is_in_person' => $request->collect('types')->contains('in_person'),
+			'is_online' => $request->boolean('online'),
+			'is_in_person' => $request->boolean('in_person'),
 		]);
 
 		if ($request->hasFile('image')) {
@@ -196,10 +196,10 @@ class ActivityAdminApiController extends Controller
 	{
 		return (new ActivityController)->getParentables();
 	}
-	
+
 	public function get()
 	{
-		
+
 	}
 
 }
