@@ -1,3 +1,4 @@
+@php use App\Enums\UserValidationStatutEnum; @endphp
 <div class="tab-pane fade" id="pills-profile" role="tabpanel" tabindex="0">
 	<div class="table-responsive card bg-transparent border-0 shadow-none">
 		<table class="table table-borderless file-card">
@@ -24,7 +25,8 @@
 						{{--            <b>{{ __('Couleur') }}</b>: {{ $user->color }}--}}
 					</td>
 					<td>
-						<b>{{ __('Statut du compte') }}</b>: {{ $user->status->translated() }} <br>
+						<b>{{ __('Statut du compte') }}</b>:
+						<input type="checkbox" id="{{ $user->slug }}" @checked($user->status === UserValidationStatutEnum::ACCEPTED) readonly> <br>
 						<b>{{ __('Validateur') }}</b>: {{ $user->validator?->getFullName() ?? '-' }} <br>
 						<b>{{ __('Date de validation') }}</b>:
 						{{ $user->validated_at ? formatDatetimeBasedOnLocale($user->validated_at) :'-' }}
