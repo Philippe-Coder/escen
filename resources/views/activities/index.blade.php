@@ -95,7 +95,7 @@
 					<tbody>
 					@foreach ($activities as $key => $activity)
 						<tr
-							class="{{ $activity->status === ActivityStatusEnum::PASSED ? 'table-secondary' : ($activity->status === ActivityStatusEnum::CANCELED ? 'table-danger' : '' ) }}">
+							class="{{ $activity->status === ActivityStatusEnum::PASSED ? 'table-secondary' : ($activity->status === ActivityStatusEnum::CANCELED ? 'table-danger' : 'table-success' ) }}">
 							<td class="text-wrap">{{ ++$key }}</td>
 							<td class="text-wrap">
 								<b>{{ __('Nom') }}</b>: {{ $activity->name }} <br>
