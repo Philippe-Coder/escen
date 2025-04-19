@@ -110,7 +110,7 @@ class ChurchController extends Controller
 		// Todo revoir les contrôles
 		// Vérifie si l'église a des programmes ou si c'est l'église par défaut
 		if ($church->programs->isNotEmpty() || $church->getAttribute('id') == 1) {
-			return back()->with('warning', __(config('sentences.non-deletable-resource')));
+			return back()->with('warning', getSentence('non-deletable-resource'));
 		}
 
 		// Réaffecte le responsable de l'église à l'église de base

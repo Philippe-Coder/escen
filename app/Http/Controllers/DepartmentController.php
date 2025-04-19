@@ -153,7 +153,7 @@ class DepartmentController extends Controller
 		}
 		// Vérifie si le département a des étoiles associées
 		if ($department->stars->isNotEmpty()) {
-			return back()->with('warning', __(config('sentences.non-deletable-resource')));
+			return back()->with('warning', getSentence('non-deletable-resource'));
 		}
 
 		Log::create(LogActionTypeEnum::DELETE,

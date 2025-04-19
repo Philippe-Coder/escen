@@ -163,7 +163,7 @@ class AdminController extends Controller
 		}
 
 		if ($star->validated->isNotEmpty() or $star->administeredDepartment) {
-			return back()->with('warning', __(config('sentences.non-deletable-resource')));
+			return back()->with('warning', getSentence('non-deletable-resource'));
 		}
 
 		$star->titles()->detach();

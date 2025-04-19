@@ -158,7 +158,7 @@ class ProgramController extends Controller
 		}
 		// Vérifier si le programme a des activités associées
 		if ($program->activities()->exists()) {
-			return back()->with('warning', __(config('sentences.non-deletable-resource')));
+			return back()->with('warning', getSentence('non-deletable-resource'));
 		}
 
 		// Supprimer toutes les images associées au programme

@@ -86,7 +86,7 @@ class ProgramApiController extends Controller
 
 		// Vérifier si le programme a des activités associées
 		if ($program->activities()->exists()) {
-			return __422(__(config('sentences.non-deletable-resource')));
+			return __422(getSentence('non-deletable-resource'));
 		}
 
 		// Supprimer les relations d'images et ensuite le programme

@@ -182,7 +182,7 @@ class ImpactFamilyController extends Controller
 		}
 		// Vérifie si des utilisateurs ou administrateurs sont associés à la famille d'impact
 		if ($impactFamily->userMembers->isNotEmpty() || $impactFamily->adminMembers->isNotEmpty()) {
-			return back()->with('error', __('non-deletable-resource'));
+			return back()->with('error', getSentence('non-deletable-resource'));
 		}
 
 		Log::create(LogActionTypeEnum::DELETE, "Suppression de la famille d'impact", $impactFamily->getAttribute('name'));

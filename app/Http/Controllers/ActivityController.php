@@ -185,7 +185,7 @@ class ActivityController extends Controller
 	public function destroy(Activity $activity): RedirectResponse
 	{
 		if ($activity->trajets->isNotEmpty()) {
-			return back()->with('warning', getSentence('sentences.non-deletable-resource', request()->user()->locale));
+			return back()->with('warning', getSentence('non-deletable-resource', request()->user()->locale));
 		}
 
 		if ($image = $activity->image) {
