@@ -1,8 +1,8 @@
 @extends('base', [
-	'title' => __('Demandes de confirmationssss'),
+	'title' => __('Demandes de confirmation'),
 	'page_name' => __('Demandes de confirmation'),
 	'breadcrumbs' => [
-		__('Demandes de confirmation'),
+		__('Demandes de confirmationssss'),
 		__('Liste')
 	]
 ])
