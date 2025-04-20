@@ -1,5 +1,5 @@
 @extends('base', [
-	'title' => __("Tableau de bord"),
+	'title' => __("Tableau de borde"),
 	'page_name' => __("Tableau de bord"),
 	'breadcrumbs' => [__('Tableau de bord')]
 ])
