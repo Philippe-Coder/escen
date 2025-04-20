@@ -371,6 +371,7 @@ class ActivityController extends Controller
 			'published_at' => now(),
 		]);
 
+		Log::create(LogActionTypeEnum::UPDATE, "Publication d'activité", $activity->name);
 		return back()->with('success', __("Activité publiée avec succès"));
 	}
 }

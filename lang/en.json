@@ -644,5 +644,6 @@
 	"Vous ne disposez pas des accréditations pour cette fonctionnalité": "You do not have the credentials for this feature",
 	"Connexion au compte d'administrateur": "Login to the administrator account with the :data account",
 	"Publier": "Publish",
-	"Activité publiée avec succès": "Activité publiée avec succès"
+	"Activité publiée avec succès": "Activité publiée avec succès",
+	"Publication d'activité": "Publication of activity: :data"
 }

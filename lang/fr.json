@@ -634,7 +634,7 @@
 	"Mise à jour de programme": "Mise à jour du programme: :data",
 	"Suppression de programme": "Suppression du programme: :data",
 	"Mise à jour d'une activité": "Mise à jour de l'activité: :data",
-	"Suppression d'une activité": "Suppression d activité: :data",
+	"Suppression d'une activité": "Suppression de l'activité: :data",
 	"quelques secondes": "quelques secondes",
 	"Ajout d'une activité": "Ajout de l'activité: :data",
 	"Valide": "Valide",
@@ -646,5 +646,6 @@
 	"Vous ne disposez pas des accréditations pour cette fonctionnalité": "Vous ne disposez pas des accréditations pour cette fonctionnalité",
 	"Connexion au compte d'administrateur": "Connexion au compte d'administrateur avec le compte :data",
 	"Publier": "Publier",
-	"Activité publiée avec succès": "Activité publiée avec succès"
+	"Activité publiée avec succès": "Activity successfully published",
+	"Publication d'activité": "Publication de l'activité: :data"
 }
