@@ -1,5 +1,5 @@
 @extends('base', [
-	'title' => __('Demandes de confirmation'),
+	'title' => __('Demandes de confirmationssss'),
 	'page_name' => __('Demandes de confirmation'),
 	'breadcrumbs' => [
 		__('Demandes de confirmation'),
@@ -23,7 +23,7 @@
 					</thead>
 					<tbody>
 					@foreach($users as $key => $user)
-						<tr> 
+						<tr>
 							<td class="text-wrap">{{ ++$key }}</td>
 							<td class="text-wrap">{{ $user->getFullName() }}</td>
 							<td class="text-wrap">{{ $user->updated_at->translatedFormat('d F Y') }}</td>
