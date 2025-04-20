@@ -3,9 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Enums\UserValidationStatutEnum;
+use App\Models\Scopes\UserChurchDataOnly;
 use App\Models\User;
 use App\Notifications\Validations\Users\AccountVerificationSuspendedNotification;
 use App\Notifications\Validations\Users\AccountVerifiedNotification;
+use Illuminate\Database\Query\Builder;
 use Illuminate\Http\{RedirectResponse, Request};
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
@@ -21,8 +23,13 @@ class UserController extends Controller
 	public function unverified(): View
 	{
 		return view('users.unverified')->with('users', User::query()
+//			->withoutGlobalScope(UserChurchDataOnly::class)
+			->with('images','department', 'impactFamily') // Charge les images associées à ces utilisateurs.
 			->whereNull('validated_at') // Sélectionne uniquement les utilisateurs non validés.
-			->with('images') // Charge les images associées à ces utilisateurs.
+			->where(fn($builder) => $builder
+				->orWhere('impact_family_id', auth()->user()->impact_family_id)
+				->orWhere('department_id', auth()->user()->department_id))
+			->latest()
 			->get());
 	}
 
