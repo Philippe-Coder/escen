@@ -2,7 +2,7 @@
 	'title' => __('Demandes de confirmation'),
 	'page_name' => __('Demandes de confirmation'),
 	'breadcrumbs' => [
-		__('Demandes de confirmationssss'),
+		__('Demandes de confirmation'),
 		__('Liste')
 	]
 ])
