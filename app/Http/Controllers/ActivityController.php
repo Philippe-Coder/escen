@@ -6,7 +6,15 @@ use App\Enums\{ActivityStatusEnum, LogActionTypeEnum, ProgramTypeEnum, TypeImage
 use App\Http\Requests\{ActivityRequest, SearchInDateIntervalRequest};
 use App\Jobs\CancelTrajetBasedOnItActivityJob;
 use App\Jobs\NotifyConcernedPeopleJob;
-use App\Models\{Activity, Activityable, Department, ImpactFamily, Location, Log, Program, Room};
+use App\Models\{Activity,
+	Activityable,
+	Department,
+	ImpactFamily,
+	Location,
+	Log,
+	Program,
+	Room,
+	Scopes\UserChurchDataOnly};
 use App\Traits\File\FileManagementTrait;
 use Illuminate\Database\Eloquent\{Builder, Collection as EloquentCollection};
 use Illuminate\Http\{RedirectResponse, Request, Response};

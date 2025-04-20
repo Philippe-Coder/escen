@@ -18,7 +18,11 @@ class ProgramApiController extends Controller
 
 	public function index(): AnonymousResourceCollection
 	{
-		return ProgramResource::collection(Program::query()->with('room')->get());
+		return ProgramResource::collection(Program::query()
+			->with('room')
+			->where('church_id', auth()->user()->church_id)
+			->get()
+		);
 	}
 
 	public function get(string $slug): ProgramResource|Response
