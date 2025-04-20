@@ -349,4 +349,28 @@ class ActivityController extends Controller
 		Log::create(LogActionTypeEnum::UPDATE, "Mise à jour d'une activité", $request->input('name'));
 		return to_route('activities.index')->with('success', __('Activité mise à jour avec succès'));
 	}
+
+	public function unValidated(): View
+	{
+		return view('activities.un-validated')->with('activities', Activity::query()
+			->whereNull('published_at')
+			->whereNull('published_by')
+			->get()
+		)->with('start', 0)
+			->with('end', 0)
+			->with('type', '*')
+			->with('status', ActivityStatusEnum::all())
+			->with('defaultStatus', '*')
+			->with('direction', 'asc');
+	}
+
+	public function performValidation(Activity $activity): RedirectResponse
+	{
+		$activity->update([
+			'published_by' => auth()->id(),
+			'published_at' => now(),
+		]);
+
+		return back()->with('success', __("Activité publiée avec succès"));
+	}
 }

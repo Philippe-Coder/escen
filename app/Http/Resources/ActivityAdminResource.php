@@ -29,10 +29,12 @@ class ActivityAdminResource extends JsonResource
 			'instagramLink' => $this->whenNotNull($this->resource->instagram, ""),
 			'facebookLink' => $this->whenNotNull($this->resource->facebook, ""),
 			'online' => $this->resource->is_online,
-			'inPerson' => $this->resource->is_in_person,
+			'in_person' => $this->resource->is_in_person,
 			'room' => new RoomResource($this->resource->room),
 			'image' => new ImageResource($this->whenLoaded('image')),
 			'trajetCount' => $this->resource->activeTrajets_count ?? $this->resource->activeTrajets()->count(),
+			'start_datetime' => formatDateForApi($this->resource->date),
+			'end_datetime' => formatDateForApi($this->resource->end_datetime),
 		];
 	}
 }

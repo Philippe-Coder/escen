@@ -45,6 +45,8 @@ class ActivityApiController extends Controller
 			->whereDate('date', '<=', today()->addMonth())
 			->where('status', ActivityStatusEnum::COMING)
 			->orderBy('date')
+			->whereNotNull('published_at')
+			->whereNotNull('published_by')
 			->get()
 		);
 	}
@@ -142,6 +144,8 @@ class ActivityApiController extends Controller
 				return $builder->where('status', DemandeStatutEnum::PENDING);
 			})
 			->where('status', ActivityStatusEnum::COMING)
+			->whereNotNull('published_at')
+			->whereNotNull('published_by')
 			->get();
 
 		return ActivityResource::collection($activities);

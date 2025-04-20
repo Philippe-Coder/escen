@@ -48,27 +48,21 @@ class Activity extends Model
 		'slug',
 		'updated_at',
 		'created_at',
-//		'activity_scopes',
-//		'churches',
-//		'coordinates',
-//		'departments',
-//		'impactFamilies',
-//		'program',
-//		'room',
-//		'types',
+		'published_by',
+		'published_at'
 	];
-
 
 	protected $casts = [
 		'date' => 'datetime',
 		'end_datetime' => 'datetime',
+		'published_at' => 'datetime',
 		'is_online' => "boolean",
 		'is_in_person' => "boolean",
 		'status' => ActivityStatusEnum::class
 	];
 
 	protected $attributes = [
-		'status' => ActivityStatusEnum::COMING
+		'status' => ActivityStatusEnum::COMING,
 	];
 
 	public function program(): BelongsTo
@@ -143,5 +137,10 @@ class Activity extends Model
 	public function trajets(): HasMany
 	{
 		return $this->hasMany(Trajet::class);
+	}
+
+	public function publishedBy(): BelongsTo
+	{
+		return $this->belongsTo(Admin::class, 'published_by');
 	}
 }

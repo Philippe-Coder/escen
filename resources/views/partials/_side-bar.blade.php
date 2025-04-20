@@ -135,8 +135,12 @@
 					<ul class="pc-submenu">
 						<li class="pc-item"><a class="pc-link" href="{{ route('activities.index') }}">{{ __('Lister') }}</a></li>
 						<li class="pc-item"><a class="pc-link" href="{{ route('activities.create') }}">{{ __('Ajouter') }}</a></li>
-						<li class="pc-item"><a class="pc-link"
-																	 href="{{ route('activities.reprogrammation') }}">{{ __('Reprogrammation') }}</a></li>
+						<li class="pc-item">
+							<a class="pc-link" href="{{ route('activities.reprogrammation') }}">{{ __('Reprogrammation') }}</a>
+						</li>
+						<li class="pc-item">
+							<a class="pc-link" href="{{ route('activities.un-validated') }}">@lang('À valider')</a>
+						</li>
 					</ul>
 				</li>
 
