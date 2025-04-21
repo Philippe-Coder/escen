@@ -1,5 +1,7 @@
 <?php
 
+use App\Enums\ActivityStatusEnum;
+use App\Enums\LocaleEnum;
 use App\Enums\TypeRoleEnum;
 use App\Models\{Activity, User, Vehicle};
 use Illuminate\Database\Eloquent\Builder;
@@ -22,11 +24,21 @@ if (!function_exists('getUserFormatedNotifications')) {
 			)
 			->get()
 			->each(
-				fn(Vehicle $vehicle) => $vehicle->setAttribute('url', route('vehicles.show-verification', $vehicle))
-					->setAttribute('title', __('Nouveau véhicule à valider'))
-					->setAttribute('date', $vehicle->getAttribute('created_at')->format('Y-m-d'))
-					->setAttribute('content', $vehicle->getAttribute('type')->value . ' ' . $vehicle->getAttribute('brand') . ' ' . $vehicle->getAttribute('model'))
-					->setAttribute('icon', 'fa-car-side')
+				function (Vehicle $vehicle) {
+
+					if(app()->getLocale() === LocaleEnum::FR->camelLowerName()) {
+						$content = "$vehicle->fullInformations de {$vehicle->user->getFullName()}";
+					} else {
+						$content = "{$vehicle->user->getFullName()}'s $vehicle->fullInformations";
+					}
+
+					$vehicle->setAttribute('url', route('vehicles.show-verification', $vehicle))
+						->setAttribute('title', __('Nouveau véhicule à valider'))
+						->setAttribute('date', $vehicle->getAttribute('created_at')->format('Y-m-d'))
+						->setAttribute('content', $content)
+						->setAttribute('imagePath', $vehicle->image?->image_path)
+						->setAttribute('icon', 'fa-car-side');
+		}
 			);
 
 		$users = User::query()
@@ -57,6 +69,7 @@ if (!function_exists('getUserFormatedNotifications')) {
 				->with('image')
 				->whereNull('published_by')
 				->whereNull('published_at')
+				->where('status', ActivityStatusEnum::COMING)
 				->get()
 				->each(function (Activity $activity) {
 					$activity->setAttribute('imagePath', $activity->image?->image_path)

@@ -5,7 +5,7 @@ namespace App\Models;
 use App\Enums\{PaperEnum, TypeVehicleEnum, VehicleValidationStatutEnum};
 use App\Traits\CountsRelationships;
 use App\Traits\Routing\{FillDeletedModelColumnsTrait, GenerateUniqueSlugTrait};
-use Illuminate\Database\Eloquent\{Collection};
+use Illuminate\Database\Eloquent\{Casts\Attribute, Collection};
 use Illuminate\Database\Eloquent\Relations\{BelongsTo, HasMany, MorphMany, MorphOne};
 use MongoDB\Laravel\Eloquent\Model;
 
@@ -18,6 +18,7 @@ use MongoDB\Laravel\Eloquent\Model;
  * @property Paper $visiteTechnique
  * @property Paper $carteGrise
  * @property TypeVehicleEnum $type
+ * @property string $fullInformations
  * @property InsuranceCompany $insuranceCompany
  */
 class Vehicle extends Model
@@ -143,5 +144,13 @@ class Vehicle extends Model
 		}
 
 		return $color;
+	}
+
+	public function fullInformations(): Attribute
+	{
+		return Attribute::get(fn() =>
+			$this->getAttribute('brand') . ' ' .
+			$this->getAttribute('model')
+		);
 	}
 }
