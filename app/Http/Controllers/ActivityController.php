@@ -173,13 +173,13 @@ class ActivityController extends Controller
 			return back()->with('warning', getSentence('non-deletable-resource', request()->user()->locale));
 		}
 
-		if ($image = $activity->image) {
-			$this->deleteFile($image->image_path);
-			$image->delete();
-		}
+		// TODO Notifier les utilisateur si l'activité n'a pas été annulée
+
+		$activity->image()->delete();
 
 		Log::create(LogActionTypeEnum::DELETE, "Suppression d'une activité", details: $activity->name);
 		$activity->delete();
+
 		return to_route('activities.index')->with('success', __('Activité supprimée avec succès'));
 	}
 

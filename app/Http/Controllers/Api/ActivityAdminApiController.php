@@ -21,7 +21,6 @@ use App\Traits\File\FileManagementTrait;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Http\Response;
-use function App\Http\Controllers\null;
 
 class ActivityAdminApiController extends Controller
 {
@@ -197,9 +196,34 @@ class ActivityAdminApiController extends Controller
 		return (new ActivityController)->getParentables();
 	}
 
-	public function get()
+	public function destroy(string $slug): Response
 	{
+		/**
+		 * @var Activity $activity
+		 */
+		if (!$activity = Activity::query()->find($slug)) {
+			return __404();
+		}
 
+		if ($activity->trajets->isNotEmpty()) {
+			return __422(getSentence('non-deletable-resource', request()->user()->locale));
+		}
+
+		// TODO Notifier les utilisateur si l'activité n'a pas été annulée
+
+		$activity->image->delete();
+
+		Log::create(
+			LogActionTypeEnum::DELETE,
+			"Suppression d'une activité",
+			$activity->name,
+			request()->user()
+		);
+
+		$activity->delete();
+
+		return __200(__('Activité supprimée avec succès'));
 	}
+
 
 }
