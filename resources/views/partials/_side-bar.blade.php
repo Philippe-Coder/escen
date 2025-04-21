@@ -332,24 +332,35 @@
 
 
 					{{--	Compagnies d'assurance	--}}
-					<li class="pc-item pc-hasmenu">
-						<a href="javascript:void(0)" class="pc-link">
+					{{--					<li class="pc-item pc-hasmenu">--}}
+					{{--						<a href="javascript:void(0)" class="pc-link">--}}
+					{{--						<span class="pc-micon">--}}
+					{{--							<svg class="pc-icon">--}}
+					{{--								<use xlink:href="#custom-document"></use>--}}
+					{{--							</svg>--}}
+					{{--						</span>--}}
+					{{--							<span class="pc-mtext">@lang("Assurances")</span>--}}
+					{{--							<span class="pc-arrow"><i data-feather="chevron-right"></i></span>--}}
+					{{--						</a>--}}
+					{{--						<ul class="pc-submenu">--}}
+					{{--							<li class="pc-item">--}}
+					{{--								<a class="pc-link" href="{{ route('insurance-companies.index') }}">{{ __('Lister') }}</a>--}}
+					{{--							</li>--}}
+					{{--							<li class="pc-item">--}}
+					{{--								<a class="pc-link" href="{{ route('stars.create') }}">{{ __('Ajouter') }}</a>--}}
+					{{--							</li>--}}
+					{{--						</ul>--}}
+					{{--					</li>--}}
+
+					<li class="pc-item">
+						<a href="{{ route('insurance-companies.index') }}" class="pc-link">
 						<span class="pc-micon">
-							<svg class="pc-icon">
-								<use xlink:href="#custom-document"></use>
-							</svg>
+														<svg class="pc-icon">
+															<use xlink:href="#custom-document"></use>
+														</svg>
 						</span>
 							<span class="pc-mtext">@lang("Assurances")</span>
-							<span class="pc-arrow"><i data-feather="chevron-right"></i></span>
 						</a>
-					<ul class="pc-submenu">
-							<li class="pc-item">
-								<a class="pc-link" href="{{ route('insurance-companies.index') }}">{{ __('Lister') }}</a>
-							</li>
-							<li class="pc-item">
-								<a class="pc-link" href="{{ route('stars.create') }}">{{ __('Ajouter') }}</a>
-							</li>
-						</ul>
 					</li>
 
 					<li class="pc-item">
