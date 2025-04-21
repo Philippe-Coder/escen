@@ -28,28 +28,56 @@
 		<div class="card-body row">
 			<div class="form-group col-md-6">
 				<x-forms.label :content="__('Nom de l\'église')" for="name" required="0"/>
-				<input class="form-control" name="name" id="name" placeholder="ICC LOMÉ"
-							 value="{{ ($church->name) }}" readonly>
-				<x-forms.error key="name"/>
+				<input class="form-control" id="name" placeholder="ICC LOMÉ"
+							 value="{{ $church->name }}" readonly>
 			</div>
 
 			<div class="form-group col-md-6">
 				<x-forms.label :content="__('Nom du Responsable')" for="name" required="0"/>
-				<input class="form-control" name="name" id="name"
-							 value="{{ ($church->responsable?->getFullName()) }}" readonly>
+				<input class="form-control" id="name"
+							 value="{{ $church->responsable?->getFullName() ?? "--" }}" readonly>
 				<x-forms.error key="name"/>
 			</div>
 
 			<div class="form-group col-md-6">
-				<x-forms.label :content="__('Nombre de STAR.E.s')" for="stars_count" required="0"/>
-				<input class="form-control" id="stars_count"
-							 value="{{ ($church->stars_count) }}" readonly>
+				<x-forms.label :content="__('Adresse mail de l\'église')" for="email" required="0"/>
+				<input class="form-control" id="email"
+							 value="{{ $church->email }}" readonly>
 			</div>
 
 			<div class="form-group col-md-6">
+				<x-forms.label :content="__('Numéro de téléphone l\'église')" for="phone" required="0"/>
+				<input class="form-control" id="phone"
+							 value="{{ $church->phone }}" readonly>
+			</div>
+
+			<div class="form-group col-md-6">
+				<x-forms.label :content="__('Adresse l\'église')" for="address" required="0"/>
+				<input class="form-control" id="address"
+							 value="{{ $church->address }}" readonly>
+			</div>
+
+			<div class="form-group col-md-6">
+				<x-forms.label :content="__('Nombre de STARs')" for="stars_count" required="0"/>
+				<input class="form-control" id="stars_count"
+							 value="{{ $church->stars_count }}" readonly>
+			</div>
+
+			<div class="form-group col-md-4">
 				<x-forms.label :content="__('Nombre d\'utilisateurs')" for="members_count" required="0"/>
 				<input class="form-control" id="members_count"
-							 value="{{ ($church->members_count) }}" readonly>
+							 value="{{ $church->members_count }}" readonly>
+			</div>
+			<div class="form-group col-md-4">
+				<x-forms.label :content="__('Nombre de familles d\'impact')" for="impact_families_count" required="0"/>
+				<input class="form-control" id="members_count"
+							 value="{{ $church->impactFamilies_count }}" readonly>
+			</div>
+
+			<div class="form-group col-md-4">
+				<x-forms.label :content="__('Nombre de départements')" for="departments_count" required="0"/>
+				<input class="form-control" id="departments_count"
+							 value="{{ $church->departments_count }}" readonly>
 			</div>
 
 			<div class="accordion accordion-flush mt-3" id="activities-accordion">

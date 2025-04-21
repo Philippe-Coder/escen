@@ -17,10 +17,11 @@ class ChurchRequest extends FormRequest
 	public function rules(): array
 	{
 		return [
-			'name' => ['required', Rule::unique('churches')->ignore($this->route()->parameter('church')?->name, 'name')],
+			'name' => ['required', Rule::unique('churches')->ignore(($church = $this->route()->parameter('church'))?->name, 'name')],
 			'responsable' => ['required', 'exists:admins,id'],
-			'email' => ['required', 'email', 'unique:' . Church::class],
-			'phone' => ['required', 'email', 'unique:' . Church::class]
+			'email' => ['required', 'email', Rule::unique(Church::class)->ignore($church?->email, 'email')],
+			'phone' => ['required', Rule::unique(Church::class)->ignore($church?->phone, 'phone')],
+			'address' => ['required', 'min:5']
 		];
 	}
 
@@ -30,7 +31,8 @@ class ChurchRequest extends FormRequest
 			'name' => __("Le nom de l'église"),
 			'responsable' => __("Le responsable de l'église"),
 			'email' => __("Le mail de l'église"),
-			'phone' => __("Le numéro de téléphone de l'église")
+			'phone' => __("Le numéro de téléphone de l'église"),
+			'address' => __("L'adresse de l'église")
 		];
 	}
 

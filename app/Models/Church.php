@@ -21,7 +21,7 @@ class Church extends Model
 {
 	use GenerateUniqueSlugTrait, CountsRelationships;
 
-	protected $fillable = ['admin_id', 'name', 'email', 'phone'];
+	protected $fillable = ['admin_id', 'name', 'email', 'phone', 'address'];
 
 	public function responsable(): BelongsTo
 	{

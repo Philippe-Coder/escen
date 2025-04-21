@@ -137,8 +137,8 @@ class ChurchController extends Controller
 			$oldAdmin = Admin::query()->find($church->getOriginal('admin_id'));
 			$newAdmin = Admin::query()->find($request->input('responsable'));
 
-			$oldAdmin->administeredDepartment()->update(['admin_id', null]);
-			$oldAdmin->administeredImpactFamily()->update(['admin_id', null]);
+			$oldAdmin->administeredDepartment()->update(['admin_id' => null]);
+			$oldAdmin->administeredImpactFamily()->update(['admin_id' => null]);
 
 			$newAdmin->update(['church_id' => $church->id]);
 			Mail::to($newAdmin)->send(new NewAdminAccess($newAdmin));
