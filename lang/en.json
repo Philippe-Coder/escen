@@ -651,5 +651,9 @@
 	"Changement de campus": "Change of campus for STAR: :data",
 	"Changement des informations de STAR": "Change of STAR information: :data",
 	"Informations modifiée avec succès": "Information successfully modified",
-	"Inscription validée avec succès !": "Registration successfully validated!"
+	"Inscription validée avec succès !": "Registration successfully validated!",
+	"Numéro de téléphone l'église": "Church phone number",
+	"Adresse mail de téléphone l'église": "Church phone and email address",
+	"Adresse de l'église": "Address of the church",
+	"L'adresse de l'église": "The address of the church"
 }

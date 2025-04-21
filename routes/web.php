@@ -24,12 +24,15 @@ use App\Http\Controllers\{ActivityController,
 	TrajetController,
 	UserController,
 	VehicleController};
+use App\Mail\STARChurchChangedMail;
+use App\Models\Admin;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Route;
 
 
 Route::get('test', function () {
-//	$user = User::query()->first();
-//	Mail::to($user)->send(new UserAccountSuccessfullyCertifiedMail($user->getFullName(), $user->locale));
+	$user = Admin::query()->latest()->first();
+	Mail::to($user)->send(new STARChurchChangedMail($user->getFullName(), $user->locale, $user->church));
 });
 
 
