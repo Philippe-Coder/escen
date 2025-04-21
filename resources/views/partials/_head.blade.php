@@ -7,7 +7,7 @@
 <meta name="author" content="Phoenixcoded">
 
 <!-- [Favicon] icon -->
-<link rel="icon" href="{{ asset('assets/images/favicon.svg') }}" type="image/x-icon"> <!-- [Font] Family -->
+<link rel="icon" href="{{ asset('assets/images/logo-icc.png') }}" type="image/x-icon"> <!-- [Font] Family -->
 <link rel="stylesheet" href="{{asset('assets/fonts/inter/inter.css') }}" id="main-font-link">
 <!-- [Tabler Icons] https://tablericons.com -->
 <link rel="stylesheet" href="{{asset ('assets/fonts/tabler-icons.min.css')}}">
