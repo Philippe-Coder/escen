@@ -1,4 +1,4 @@
-@php use App\Enums\ActivityStatusEnum;use App\Enums\ProgramTypeEnum;use Illuminate\Support\Str; @endphp
+@php use App\Enums\ActivityStatusEnum;use App\Enums\ProgramTypeEnum;use App\Enums\TypeRoleEnum;use Illuminate\Support\Str; @endphp
 @extends('base', [
     'title' => __('Liste des activités'),
     'page_name' => __('Liste des activités'),
@@ -41,7 +41,8 @@
 							<select class="form-select" name="direction" id="direction">
 								<option value="*" @selected($defaultStatus ==="*")>@lang('Tout')</option>
 								@foreach($status as $_status)
-									<option value="{{ $_status->value }}" @selected($defaultStatus === $_status->value )>{{ $_status->value }}</option>
+									<option
+										value="{{ $_status->value }}" @selected($defaultStatus === $_status->value )>{{ $_status->value }}</option>
 								@endforeach
 							</select>
 						</li>
@@ -99,14 +100,18 @@
 							<td class="text-wrap">{{ ++$key }}</td>
 							<td class="text-wrap">
 								<b>{{ __('Nom') }}</b>: {{ $activity->name }} <br>
-								<b>{{ __('Programme') }}</b>: {{ $activity->program->name }}
+								<b>{{ __('Programme') }}</b>: {{ $activity->program->name }} <br>
+								<b>{{ __('Date de publication') }}</b>: {{ formatDatetimeBasedOnLocale($activity->published_at) }} <br>
+								@if(auth()->user()->role->isAbove(TypeRoleEnum::ADMIN))
+									<b>{{ __('Publié par') }}</b>: {{ $activity->publishedBy->getFullName() ?? "--" }}
+								@endif
 							</td>
 							<td class="text-wrap col-auto">
 								<b>{{ __('Lieu') }}</b>: {{ $activity->location->name }} <br>
 								<b>{{ __('Début') }}</b>: {{ formatDatetimeBasedOnLocale($activity->date) }}<br>
 								<b>{{ __('Fin') }}</b>: {{ $activity->end_datetime ? formatDatetimeBasedOnLocale($activity->end_datetime) : '-' }}
 								<br>
-								<b>{{ __('Salle') }}</b>: {{ ($activity->room?->name  ?? '-') }}
+								<b>{{ __('Salle') }}</b>: {{ ($activity->room?->name  ?? '--') }}
 							</td>
 							<td class="text-wrap">{!! Str::limit($activity->content, 75) !!}</td>
 							<td class="text-center">
