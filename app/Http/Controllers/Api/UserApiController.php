@@ -14,6 +14,7 @@ use App\Http\Requests\Api\User\{PapersRegisterApiRequest,
 use App\Http\Resources\ImageResource;
 use App\Http\Resources\PaperResource;
 use App\Http\Resources\UserResource;
+use App\Mail\UserAccountSuccessfullyCreatedMail;
 use App\Models\{Admin, Log, Paper, User};
 use App\Notifications\Accounts\AccountDeletingCanceledNotification;
 use App\Notifications\Accounts\AccountDeletingInitNotification;
@@ -21,7 +22,7 @@ use App\Notifications\Accounts\PaperSubmittedNotification;
 use App\OpenApi\{Parameter\RequiredParameter, Response\Response200, Response\Response422, Response\Response500};
 use App\Traits\File\FileManagementTrait;
 use Illuminate\Http\{Request, Resources\Json\AnonymousResourceCollection, Response};
-use Illuminate\Support\Facades\{Hash};
+use Illuminate\Support\Facades\{Hash, Mail};
 use Illuminate\Support\Str;
 use OpenApi\Attributes as OA;
 use Throwable;
@@ -91,26 +92,28 @@ class UserApiController extends Controller
 		}
 
 //		try {
-			/**
-			 * @var User $user
-			 */
-			$user = User::query()->create([
-				'locale' => getApiUserLocale(),
-				'firstname' => $request->input('firstName'),
-				'lastname' => $request->input('lastName'),
-				'phone' => $request->input('phone'),
-				'email' => $request->input('email'),
-				'password' => Hash::make($request->input('password')),
-				'department_id' => $request->get('department')?->id,
-				'impact_family_id' => $request->get('impactFamily')?->id,
-				'church_id' => $request->get('church')->id,
-				'device_token' => $request->input('deviceToken'),
-				'status' => UserValidationStatutEnum::PENDING,
-				'gender' => $gender = $request->enum('gender', GenderEnum::class),
-				'can_update_profile' => false,
-			]);
+		/**
+		 * @var User $user
+		 */
+		$user = User::query()->create([
+			'locale' => getApiUserLocale(),
+			'firstname' => $request->input('firstName'),
+			'lastname' => $request->input('lastName'),
+			'phone' => $request->input('phone'),
+			'email' => $request->input('email'),
+			'password' => Hash::make($request->input('password')),
+			'department_id' => $request->get('department')?->id,
+			'impact_family_id' => $request->get('impactFamily')?->id,
+			'church_id' => $request->get('church')->id,
+			'device_token' => $request->input('deviceToken'),
+			'status' => UserValidationStatutEnum::PENDING,
+			'gender' => $gender = $request->enum('gender', GenderEnum::class),
+			'can_update_profile' => false,
+		]);
 
-			$this->storeProfilPicAndDeviceToken($request, $user);
+		$this->storeProfilPicAndDeviceToken($request, $user);
+
+		Mail::to($user)->send(new UserAccountSuccessfullyCreatedMail($user));
 //		} catch (Throwable $exception) {
 //			return __500($exception->getMessage());
 //		}
@@ -181,6 +184,8 @@ class UserApiController extends Controller
 		$admin->update(['linked_user_account_id' => $user->id]);
 
 		$this->storeProfilPicAndDeviceToken($request, $user);
+
+		Mail::to($user)->send(new UserAccountSuccessfullyCreatedMail($user));
 
 		return new UserResource($user->load(self::RELATIONS));
 	}

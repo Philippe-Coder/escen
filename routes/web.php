@@ -24,21 +24,20 @@ use App\Http\Controllers\{ActivityController,
 	TrajetController,
 	UserController,
 	VehicleController};
-use App\Mail\{AdminCreateMail, NewRespoDepartementMail};
+use App\Mail\{AdminCreateMail, NewRespoDepartementMail, UserAccountSuccessfullyCreatedMail};
 use App\Models\Admin;
 use App\Models\Department;
+use App\Models\User;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Route;
 
 
 Route::get('test', function () {
-
-//	/**
-//	 * @var Admin $impactFamily
-//	 */
-//	$impactFamily = Admin::query()->first();
-//	Mail::to($impactFamily)->send(new NewRespoDepartementMail(Department::first()));
+	$user = User::query()->first();
+	Mail::to($user)->send(new UserAccountSuccessfullyCreatedMail($user));
 });
+
+
 
 Route::get('', fn() => to_route('login'));
 
