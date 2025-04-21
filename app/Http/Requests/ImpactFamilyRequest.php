@@ -20,7 +20,6 @@ class ImpactFamilyRequest extends FormRequest
 
 	public function rules(): array
 	{
-//		dd($this->all());
 		return [
 			'name' => 'required',
 			'code' => ['required'],

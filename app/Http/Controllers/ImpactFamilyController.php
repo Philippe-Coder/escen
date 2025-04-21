@@ -57,7 +57,8 @@ class ImpactFamilyController extends Controller
 			'church_id' => $request->user()->church_id, // Récupère l'ID de l'église de l'utilisateur,
 		]);
 
-		$impactFamily->coLeaderAdmins()->sync($request->collect('co_pilots'));
+		if ($request->collect('co_pilots')->isNotEmpty())
+			$impactFamily->coLeaderAdmins()->sync($request->collect('co_pilots'));
 
 		if ($request->input('leader')) {
 			Admin::query()->find($request->input('leader'))->update(["impact_family_id" => $impactFamily->id]);
@@ -91,6 +92,16 @@ class ImpactFamilyController extends Controller
 					->orderBy('lastname')
 					->orderBy('firstname')
 					->get(['id', 'lastname', 'firstname'])
+			)->with(
+				'coPilots',
+				Admin::query()
+					->where('church_id', request()->user()->church_id)
+					->where(
+						fn($builder) => $builder->orWhere('coLeaders', [])->orWhereNull('coLeaders')
+					)
+					->orderBy('lastname')
+					->orderBy('firstname')
+					->get(['id', 'lastname', 'firstname'])
 			)
 			->with('locations', Location::query()->orderBy('name')->pluck('name'));
 	}
@@ -111,12 +122,16 @@ class ImpactFamilyController extends Controller
 		$impactFamily->update([
 			...$request->only(['name', 'host_name', 'host_phone', 'host_email', 'code']),
 			'admin_id' => $request->input('leader'),
-			// Crée ou récupère une localisation
 			'location' => $locationId,
 			'church_id' => $request->user()->church_id,
 		]);
 
-		$impactFamily->coLeaderAdmins()->sync($request->collect('co_pilots'));
+//		if ($request->collect('co_pilots')->isEmpty()) {
+//			$impactFamily->update(["admin_ids" => null]);
+//			$impactFamily->coLeaderAdmins()->update(["coLeaders" => null]);
+//		} else {
+		$impactFamily->coLeaderAdmins()->sync($request->collect('co_pilots')->toArray());
+//		}
 
 		if ($impactFamily->wasChanged("admin_id")) {
 			Admin::query()->find($request->input('leader'))->update(['impact_family_id' => $impactFamily->id]);
@@ -146,7 +161,6 @@ class ImpactFamilyController extends Controller
 	 */
 	public function edit(ImpactFamily $impactFamily): View
 	{
-
 		try {
 			$this->authorize('create', ImpactFamily::class);
 		} catch (AuthorizationException) {
@@ -161,6 +175,18 @@ class ImpactFamilyController extends Controller
 					->orderBy('lastname')
 					->orderBy('firstname')
 					->get(['id', 'lastname', 'firstname'])
+			)->with(
+				'coPilots',
+				Admin::query()
+					->where('church_id', request()->user()->church_id)
+					->where(
+						fn($builder) => $builder->orWhere('coLeaders', [])->orWhereNull('coLeaders')
+					)
+					->orderBy('lastname')
+					->orderBy('firstname')
+					->get(['id', 'lastname', 'firstname'])
+					->push(...$impactFamily->coLeaderAdmins)
+					->whereNotNull()
 			)
 			->with('locations', Location::query()->orderBy('name')->pluck('name'))
 			->with('impactFamily', $impactFamily);

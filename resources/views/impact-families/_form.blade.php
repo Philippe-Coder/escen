@@ -74,11 +74,13 @@
       </div>
 
       <div class="form-group col-lg-8">
-        <x-forms.label :content="__('Co-pilote')" for="leader" required="0" />
-
-        <select class="form-control" data-trigger name="co_pilots" id="co_pilots" multiple>
-          @forelse($leaders as $leader)
-            <option value="{{ $leader->id }}" @selected(old('leader', $impactFamily->admin_id) === $leader->id)>
+				@php($oldCoPilots = collect(old('co_pilots', $impactFamily->coLeaderAdmins()->pluck('id'))))
+        <x-forms.label :content="__('Co-pilote')" for="co_pilots" required="0" />
+        <select class="form-control" data-trigger name="co_pilots[]" id="co_pilots" multiple>
+          @forelse($coPilots as $leader)
+            <option value="{{ $leader->id }}"
+							@selected($oldCoPilots->contains($leader->id))
+						>
               {{ $leader->getFullName() }}
             </option>
           @empty

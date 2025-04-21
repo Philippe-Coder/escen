@@ -645,5 +645,7 @@
 	"Connexion au compte d'administrateur": "Login to the administrator account with the :data account",
 	"Publier": "Publish",
 	"Activité publiée avec succès": "Activité publiée avec succès",
-	"Publication d'activité": "Publication of activity: :data"
+	"Publication d'activité": "Publication of activity: :data",
+	"Impact Family mis à jour avec succès": "Impact Family updated successfully",
+	"List of co-pilots": "List of co-pilots"
 }

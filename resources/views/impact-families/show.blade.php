@@ -12,21 +12,21 @@
 ])
 
 @section('content')
-  <div class="card">
-    <div class="card-header text-end">
-      <a href="{{ route('impact-families.edit', $impactFamily) }}" class="btn btn-primary">
-        @lang("Modifier")
-      </a>
+	<div class="card">
+		<div class="card-header text-end">
+			<a href="{{ route('impact-families.edit', $impactFamily) }}" class="btn btn-primary">
+				@lang("Modifier")
+			</a>
 
-      <button class="btn btn-danger" onclick="showDeleteModal('{{ route('impact-families.destroy', $impactFamily) }}')">
-        @lang("Supprimer")
-      </button>
-    </div>
-    <div class="card-body row">
-      <div class="form-group col-md-4">
-        <x-forms.label :content="__('Nom de la famille d\'impact')" for="name" required="0"/>
-        <input class="form-control" id="name" value="{{ $impactFamily->name }}" readonly>
-      </div>
+			<button class="btn btn-danger" onclick="showDeleteModal('{{ route('impact-families.destroy', $impactFamily) }}')">
+				@lang("Supprimer")
+			</button>
+		</div>
+		<div class="card-body row">
+			<div class="form-group col-md-4">
+				<x-forms.label :content="__('Nom de la famille d\'impact')" for="name" required="0"/>
+				<input class="form-control" id="name" value="{{ $impactFamily->name }}" readonly>
+			</div>
 
 			<div class="form-group col-md-4">
 				<x-forms.label :content="__('Code de la famille d\'impact')" for="code" required="0"/>
@@ -38,10 +38,10 @@
 				<input class="form-control" id="mail" value="{{ $impactFamily->leader->getFullName() }}" readonly>
 			</div>
 
-      <div class="form-group col-md-4">
-        <x-forms.label :content="__('Nom de l\'hôte de la famille d\'impact')" for="responsable" required="0"/>
-        <input class="form-control" id="responsable" value="{{ ($impactFamily->host_name) }}" readonly>
-      </div>
+			<div class="form-group col-md-4">
+				<x-forms.label :content="__('Nom de l\'hôte de la famille d\'impact')" for="responsable" required="0"/>
+				<input class="form-control" id="responsable" value="{{ ($impactFamily->host_name) }}" readonly>
+			</div>
 
 			<div class="form-group col-md-4">
 				<x-forms.label :content="__('Contact de l\'hôte de la famille d\'impact')" for="phone" required="0"/>
@@ -53,140 +53,134 @@
 				<input class="form-control" id="mail" value="{{ $impactFamily->host_email ?? "--" }}" readonly>
 			</div>
 
-			@if($impactFamily->)
-
+			<h4>Liste des co-pilots</h4>
 			<div class="table-responsive">
 				<table class="table">
 					<thead>
 					<tr>
 						<th>#</th>
-						<th>First Name</th>
-						<th>Last Name</th>
-						<th>Username</th>
+						<th>@lang("Nom é prénoms")</th>
+						<th class="col-auto"></th>
 					</tr>
 					</thead>
 					<tbody>
-					<tr>
-						<td>1</td>
-						<td>Mark</td>
-						<td>Otto</td>
-						<td>@mdo</td>
-					</tr>
-					<tr>
-						<td>2</td>
-						<td>Jacob</td>
-						<td>Thornton</td>
-						<td>@fat</td>
-					</tr>
-					<tr>
-						<td>3</td>
-						<td>Larry</td>
-						<td>the Bird</td>
-						<td>@twitter</td>
-					</tr>
+					@forelse($impactFamily->coLeaderAdmins as $key => $admin)
+						<tr>
+							<td>{{ ++$key }}</td>
+							<td>{{ $admin->getFullName() }}</td>
+							<td>
+								<a href="{{ route("stars.show", $admin) }}" class="btn btn-primary">@lang("Détails")</a>
+							</td>
+						</tr>
+					@empty
+						<tr>
+							<td colspan="3" class="text-center">@lang("Aucune donnée n'a été trouvée")</td>
+						</tr>
+					@endforelse
 					</tbody>
 				</table>
 			</div>
 
-      <h5>@lang("Liste des membres")</h5>
-      <hr>
-      <div class="accordion accordion-flush mt-3" id="activities-accordion">
-        <div class="accordion-item">
-          <h2 class="accordion-header" id="flush-heading--admins">
-            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                    data-bs-target="#flush-collapse--admins" aria-expanded="false"
-                    aria-controls="flush-collapse--admins">
-              {{__("Stars")}}
-            </button>
-          </h2>
-          <div id="flush-collapse--admins" class="accordion-collapse collapse"
-               aria-labelledby="flush-heading---admins"
-               data-bs-parent="#activities-accordion">
-            <div class="table-responsive table-hover">
-              <table class="table mb-0">
-                <thead hidden="">
-                <tr>
-                  <th>MEMBER</th>
-                  <th class="text-end">STATUS</th>
-                  <th></th>
-                </tr>
-                </thead>
-                <tbody>
-                @forelse($impactFamily->adminMembers as $member)
-                  <tr>
-                    <td>
-                      <div class="row">
-                        <div class="col">
-                          <h5 class="mb-0">{{$member->getFullName()}}</h5>
-                          <p class="text-muted f-12 mb-0">{{ $member->email }}</p>
-                        </div>
-                      </div>
-                    </td>
-                    <td class="text-end">
-                      <a href="{{ route('stars.show', $member) }}" class="avtar avtar-s btn-link-secondary">
-                        <i class="ti ti-external-link f-18"></i>
-                      </a>
-                    </td>
-                  </tr>
-                @empty
-                  <div class="mt-3">
+			<h4>@lang("Liste des membres")</h4>
+			<hr>
+			<div class="accordion accordion-flush mt-3" id="activities-accordion">
+				<div class="accordion-item">
+					<h2 class="accordion-header" id="flush-heading--admins">
+						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+										data-bs-target="#flush-collapse--admins" aria-expanded="false"
+										aria-controls="flush-collapse--admins">
+							{{__("Stars")}}
+						</button>
+					</h2>
+					<div id="flush-collapse--admins" class="accordion-collapse collapse"
+							 aria-labelledby="flush-heading---admins"
+							 data-bs-parent="#activities-accordion">
+						<div class="table-responsive table-hover">
+							<table class="table mb-0">
+								<thead hidden="">
+								<tr>
+									<th>MEMBER</th>
+									<th class="text-end">STATUS</th>
+									<th></th>
+								</tr>
+								</thead>
+								<tbody>
+								@forelse($impactFamily->adminMembers as $member)
+									<tr>
+										<td>
+											<div class="row">
+												<div class="col">
+													<h5 class="mb-0">{{$member->getFullName()}}</h5>
+													<p class="text-muted f-12 mb-0">{{ $member->email }}</p>
+												</div>
+											</div>
+										</td>
+										<td class="text-end">
+											<a href="{{ route('stars.show', $member) }}" class="avtar avtar-s btn-link-secondary">
+												<i class="ti ti-external-link f-18"></i>
+											</a>
+										</td>
+									</tr>
+								@empty
+									<div class="mt-3">
 										<x-empty-list :content="__('Aucun STAR(e) ne se revendique de cette famille d\'impact')"/>
 									</div>
-                @endforelse
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-        <div class="accordion-item">
-          <h2 class="accordion-header" id="flush-heading-app-users">
-            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                    data-bs-target="#flush-collapse-app-users" aria-expanded="false"
-                    aria-controls="flush-collapse-app-users">
-              {{__("Utilisateurs de l'application mobile")}}
-            </button>
-          </h2>
-          <div id="flush-collapse-app-users" class="accordion-collapse collapse"
-               aria-labelledby="flush-heading--app-users"
-               data-bs-parent="#activities-accordion">
-            <div class="table-responsive table-hover">
-              <table class="table mb-0">
-                <thead hidden="">
-                <tr>
-                  <th>MEMBER</th>
-                  <th class="text-end">STATUS</th>
-                  <th></th>
-                </tr>
-                </thead>
-                <tbody>
-                @forelse($impactFamily->userMembers as $member)
-                  <tr>
-                    <td>
-                      <div class="row">
-                        <div class="col">
-                          <h5 class="mb-0">{{$member->getFullName()}}</h5>
-                          <p class="text-muted f-12 mb-0">{{ $member->email }}</p>
-                        </div>
-                      </div>
-                    </td>
-                    <td class="text-end">
-                      <a href="{{ route('app-users.show', $member) }}" class="avtar avtar-s btn-link-secondary">
-                        <i class="ti ti-external-link f-18"></i>
-                      </a>
-                    </td>
-                  </tr>
-                @empty
-                  <div class="mt-3">
+								@endforelse
+								</tbody>
+							</table>
+						</div>
+					</div>
+				</div>
+				<div class="accordion-item">
+					<h2 class="accordion-header" id="flush-heading-app-users">
+						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+										data-bs-target="#flush-collapse-app-users" aria-expanded="false"
+										aria-controls="flush-collapse-app-users">
+							{{__("Utilisateurs de l'application mobile")}}
+						</button>
+					</h2>
+					<div id="flush-collapse-app-users" class="accordion-collapse collapse"
+							 aria-labelledby="flush-heading--app-users"
+							 data-bs-parent="#activities-accordion">
+						<div class="table-responsive table-hover">
+							<table class="table mb-0">
+								<thead hidden="">
+								<tr>
+									<th>MEMBER</th>
+									<th class="text-end">STATUS</th>
+									<th></th>
+								</tr>
+								</thead>
+								<tbody>
+								@forelse($impactFamily->userMembers as $member)
+									<tr>
+										<td>
+											<div class="row">
+												<div class="col">
+													<h5 class="mb-0">{{$member->getFullName()}}</h5>
+													<p class="text-muted f-12 mb-0">{{ $member->email }}</p>
+												</div>
+											</div>
+										</td>
+										<td class="text-end">
+											<a href="{{ route('app-users.show', $member) }}" class="avtar avtar-s btn-link-secondary">
+												<i class="ti ti-external-link f-18"></i>
+											</a>
+										</td>
+									</tr>
+								@empty
+									<div class="mt-3">
 										<x-empty-list :content="__('Aucun utilisateur ne se revendique de cette famille d\'impact')"/>
 									</div>
-                @endforelse
+								@endforelse
 								</tbody>
 							</table>
 						</div>
 					</div>
 				</div>
 			</div>
-			<label class="form-label mt-3">@lang("Lieu de rencontre de la Famille d'Impact"): {{ $impactFamily->location?->name }}</label>
+			<label class="form-label mt-3">@lang("Lieu de rencontre de la Famille d'Impact")
+				: {{ $impactFamily->location?->name }}</label>
 			<div id="map" style="height: 300px;" class="rounded mt-3"></div>
 
 		</div>
