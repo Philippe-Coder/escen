@@ -47,10 +47,7 @@ class ChurchController extends Controller
 	public function store(ChurchRequest $request): RedirectResponse
 	{
 		// Crée une nouvelle église avec les données du formulaire
-		Church::query()->create([
-			...$request->only('name'), // Récupère le nom de l'église
-			'admin_id' => $request->input('responsable') // Récupère l'ID du responsable
-		]);
+		Church::query()->create($request->all());
 
 		if ($request->input('responsable')) {
 			Mail::to($admin = Admin::query()->find($request->input("responsable")))->send(new NewAdminAccess($admin));
@@ -134,10 +131,7 @@ class ChurchController extends Controller
 		 * @var Admin $newAdmin
 		 * @var Admin $oldAdmin
 		 */
-		$church->update([
-			$request->except('responsable'),
-			'admin_id' => $request->input('responsable')
-		]); // Met à jour l'église avec les nouvelles données
+		$church->update($request->all()); // Met à jour l'église avec les nouvelles données
 
 		if ($church->wasChanged('admin_id')) {
 			$oldAdmin = Admin::query()->find($church->getOriginal('admin_id'));
