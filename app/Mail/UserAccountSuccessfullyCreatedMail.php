@@ -5,12 +5,13 @@ namespace App\Mail;
 use App\Enums\LocaleEnum;
 use App\Models\User;
 use Illuminate\Bus\Queueable;
+use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
 
-class UserAccountSuccessfullyCreatedMail extends Mailable
+class UserAccountSuccessfullyCreatedMail extends Mailable implements ShouldQueue
 {
 	use Queueable, SerializesModels;
 
