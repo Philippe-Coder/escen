@@ -3,11 +3,13 @@
 namespace App\Http\Controllers;
 
 use App\Enums\UserValidationStatutEnum;
+use App\Mail\UserAccountSuccessfullyCertifiedMail;
 use App\Models\Scopes\UserChurchDataOnly;
 use App\Models\User;
 use App\Notifications\Validations\Users\AccountVerificationSuspendedNotification;
 use App\Notifications\Validations\Users\AccountVerifiedNotification;
 use Illuminate\Database\Query\Builder;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Http\{RedirectResponse, Request};
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
@@ -134,10 +136,11 @@ class UserController extends Controller
 
 		// Notifie l'utilisateur en fonction de la décision.
 		if ($decision === UserValidationStatutEnum::ACCEPTED) {
-			$user->notify(new AccountVerifiedNotification(Str::lower($user->locale->name)));
+			$user->notify(new AccountVerifiedNotification($user->locale->camelLowerName()));
+			Mail::to($user)->send(new UserAccountSuccessfullyCertifiedMail($user->getFullName(), $user->locale));
 			$user->papers()->update(['is_valide' => true]);
 		} elseif ($decision === UserValidationStatutEnum::TEMPORALLY_REFUSED) {
-			$user->notify(new AccountVerificationSuspendedNotification(Str::lower($user->locale->name)));
+			$user->notify(new AccountVerificationSuspendedNotification($user->locale->camelLowerName()));
 		}
 
 		// Redirige vers la page des utilisateurs non validés avec un message de succès.

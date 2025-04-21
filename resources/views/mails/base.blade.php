@@ -98,7 +98,7 @@
 		<div class="mail-details">
 			<h4><b>{{ $title ?? "Mail title" }}</b></h4>
 			@isset($fullName)
-				<h5 class="mt-4 mb-3">{{__("Cher(e)")}} {{ $fullName }},</h5>
+				<h5 class="mt-4 mb-3">{{__("Cher(e)", locale: $locale?->value)}} {{ $fullName }},</h5>
 			@endisset
 			@isset($content)
 				<p class="text-muted indent-text">
