@@ -78,7 +78,7 @@
 	"Nom & prénoms": "Name & surname",
 	"Département": "Department",
 	"Nombre de confirmations": "Number of confirmations",
-	"Ajouter une STAR(e)": "Add a STAR(e)",
+	"Ajouter une STAR": "Add a STAR",
 	"Liste des Stars": "Stars list",
 	"Non assigné": "Unassigned",
 	"Confirmations": "Confirmations",
@@ -300,7 +300,7 @@
 	"Aucune nouvelle notification à afficher": "No new notifications to display",
 	"Liste des Familles d'Impact": "List of Impact Families",
 	"Aucun utilisateur ne se revendique de cette famille d'impact": "No user claims to belong to this impact family",
-	"Aucun STAR(e) ne se revendique de cette famille d'impact": "No STAR(e) claims to belong to this impact family",
+	"Aucun STAR ne se revendique de cette famille d'impact": "No STAR claims to belong to this impact family",
 	"Demandes de réservation": "Booking requests",
 	"Propositions de trajet": "Trip proposals",
 	"Score moyen": "Average score",
@@ -508,7 +508,7 @@
 	"L'acronyme du département": "Department acronym",
 	"Acronyme du département": "Department acronym",
 	"Acronyme": "Acronym",
-	"Rôle de la STAR(e)": "Role of the STAR(e)",
+	"Rôle de la STAR": "Role of the STAR",
 	"Nouveau compte d'utilisateur à valider": "New user account to validate",
 	"Nouveau véhicule à valider": "New vehicle to validate",
 	"Tentative de création d'un programme": "Attempt to create a program",
@@ -647,5 +647,8 @@
 	"Activité publiée avec succès": "Activité publiée avec succès",
 	"Publication d'activité": "Publication of activity: :data",
 	"Impact Family mis à jour avec succès": "Impact Family updated successfully",
-	"List of co-pilots": "List of co-pilots"
+	"List of co-pilots": "List of co-pilots",
+	"Changement de campus": "Change of campus for STAR: :data",
+	"Changement des informations de STAR": "Change of STAR information: :data",
+	"Informations modifiée avec succès": "Information successfully modified"
 }

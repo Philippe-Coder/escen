@@ -16,13 +16,13 @@ class AdminRequest extends FormRequest
 			if ($star = $this->route('star')) {
 				Log::create(
 					LogActionTypeEnum::UNAUTHORIZED_ACTION,
-					'Tentative non-autorisée de modification du STAR(e)',
+					'Tentative non-autorisée de modification du STAR',
 					$star->getFullName()
 				);
 			} else {
 				Log::create(
 					LogActionTypeEnum::UNAUTHORIZED_ACTION,
-					"Tentative non-autorisée d'enregistrement d'un STAR(e)"
+					"Tentative non-autorisée d'enregistrement d'un STAR"
 				);
 			}
 		}
@@ -58,5 +58,9 @@ class AdminRequest extends FormRequest
 			'titles' => __("Les titres de l'utilisateur"),
 			'gender' => __('Le gender du STAR'),
 		];
+	}
+
+	protected function passedValidation()
+	{
 	}
 }

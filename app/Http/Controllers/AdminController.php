@@ -114,7 +114,7 @@ class AdminController extends Controller
 		} catch (AuthorizationException) {
 			Log::create(
 				LogActionTypeEnum::UNAUTHORIZED_ACTION,
-				'Tentative non-autorisée de modification du STAR(e)',
+				'Tentative non-autorisée de modification du STAR',
 				$star->getFullName()
 			);
 			abort(403);
@@ -141,7 +141,20 @@ class AdminController extends Controller
 		$star->titles()->sync($request->collect('titles')->toArray());
 		$star->update($request->except('_token', 'titles'));
 
-		return to_route('stars.index')->with('success', 'STAR modifiée avec succès');
+		if ($star->wasChanged('church_id')) {
+			$star->administeredDepartment()->update(['admin_id' => null]);
+			$star->administeredImpactFamily()->update(['admin_id' => null]);
+
+			$star->update([
+				'department_id' => null,
+				'impact_family_id' => null,
+			]);
+
+			Log::create(LogActionTypeEnum::UPDATE, "Changement de campus", $star->getFullName());
+		}
+
+		Log::create(LogActionTypeEnum::UPDATE, "Changement des informations de STAR", $star->getFullName());
+		return to_route('stars.index')->with('success', __('Informations modifiée avec succès'));
 	}
 
 	/**
@@ -157,7 +170,7 @@ class AdminController extends Controller
 		} catch (AuthorizationException) {
 			Log::create(
 				LogActionTypeEnum::UNAUTHORIZED_ACTION,
-				'Tentative non-autorisée de suppression du STAR(e)',
+				'Tentative non-autorisée de suppression du STAR',
 				$star->getFullName()
 			);
 		}

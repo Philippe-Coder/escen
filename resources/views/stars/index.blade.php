@@ -13,7 +13,7 @@
 		@can('create', Admin::class)
 			<div class="card-header text-end">
 				<a href="{{ route('stars.create') }}" class="btn btn-primary">
-					{{ __('Ajouter une STAR(e)') }}
+					{{ __('Ajouter une STAR') }}
 				</a>
 			</div>
 		@endcan

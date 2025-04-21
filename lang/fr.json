@@ -78,7 +78,7 @@
 	"Nom & prénoms": "Nom & prénoms",
 	"Département": "Département",
 	"Nombre de confirmations": "Nombre de confirmations",
-	"Ajouter une STAR(e)": "Ajouter une STAR(e)",
+	"Ajouter une STAR": "Ajouter une STAR",
 	"Liste des Stars": "Liste des Stars",
 	"Non assigné": "Non assigné",
 	"Confirmations": "Confirmations",
@@ -301,7 +301,7 @@
 	"Liste des Familles d'Impact": "Liste des Familles d'Impact",
 	"Détails d'une Familles d'Impact": "Détails d'une Familles d'Impact",
 	"Aucun utilisateur ne se revendique de cette famille d'impact": "Aucun utilisateur ne se revendique de cette famille d'impact",
-	"Aucun STAR(e) ne se revendique de cette famille d'impact": "Aucun STAR(e) ne se revendique de cette famille d'impact",
+	"Aucun STAR ne se revendique de cette famille d'impact": "Aucun STAR ne se revendique de cette famille d'impact",
 	"Demandes de réservation": "Demandes de réservation",
 	"Propositions de trajet": "Propositions de trajet",
 	"Score moyen": "Score moyen",
@@ -504,7 +504,7 @@
 	"L'acronyme du département": "L'acronyme du département",
 	"Acronyme du département": "Acronyme du département",
 	"Acronyme": "Acronyme",
-	"Rôle de la STAR(e)": "Rôle de la STAR(e)",
+	"Rôle de la STAR": "Rôle de la STAR",
 	"Nouveau compte d'utilisateur à valider": "Nouveau compte d'utilisateur à valider",
 	"Nouveau véhicule à valider": "Nouveau véhicule à valider",
 	"Tentative de création d'un programme": "Tentative de création d'un programme",
@@ -649,5 +649,8 @@
 	"Activité publiée avec succès": "Activity successfully published",
 	"Publication d'activité": "Publication de l'activité: :data",
 	"Impact Family mis à jour avec succès": "Impact Family mis à jour avec succès",
-	"Liste des co-pilots": "Liste des co-pilots"
+	"Liste des co-pilots": "Liste des co-pilots",
+	"Changement de campus": "Changement de campus pour le STAR: :data",
+	"Changement des informations de STAR": "Changement des informations du STAR: :data",
+	"Informations modifiée avec succès": "Informations modifiée avec succès"
 }
