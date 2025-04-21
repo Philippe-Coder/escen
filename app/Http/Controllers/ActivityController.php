@@ -6,15 +6,7 @@ use App\Enums\{ActivityStatusEnum, LogActionTypeEnum, ProgramTypeEnum, TypeImage
 use App\Http\Requests\{ActivityRequest, SearchInDateIntervalRequest};
 use App\Jobs\CancelTrajetBasedOnItActivityJob;
 use App\Jobs\NotifyConcernedPeopleJob;
-use App\Models\{Activity,
-	Activityable,
-	Department,
-	ImpactFamily,
-	Location,
-	Log,
-	Program,
-	Room,
-	Scopes\UserChurchDataOnly};
+use App\Models\{Activity, Activityable, Department, ImpactFamily, Location, Log, Program, Room};
 use App\Traits\File\FileManagementTrait;
 use Illuminate\Database\Eloquent\{Builder, Collection as EloquentCollection};
 use Illuminate\Http\{RedirectResponse, Request, Response};
@@ -71,13 +63,9 @@ class ActivityController extends Controller
 			]);
 		}
 
-		$departments = $request->collect('departments');
-		$impactFamilies = $request->collect('impactFamilies');
-
-		$this->saveActivityables($departments, $impactFamilies, $activity);
-
-		NotifyConcernedPeopleJob::dispatch(
-			$request->collect(['departments', 'impactFamilies']), // Les publics cibles,
+		$this->saveActivityables(
+			$request->collect('departments'),
+			$request->collect('impactFamilies'),
 			$activity
 		);
 
@@ -145,20 +133,9 @@ class ActivityController extends Controller
 			}));
 		}
 
-		/*$activityables->add(...$request->collect('churches')->map(function ($item) use ($churchId) {
-			if (!is_null($item)) {
-				return new Activityable([
-					'church_id' => $churchId,
-					'activityable_type' => Church::class,
-					'activityable_id' => $item,
-				]);
-			}
-			return null;
-		}));*/
-
 		$data = [];
-		if ($activityables->where(fn($collection) => $collection->whereNotNull()->isNotEmpty())->isNotEmpty()) {
-			$data = [...$activityables->where(fn($collection) => $collection->whereNotNull()->isNotEmpty())];
+		if (($notNullData = $activityables->where(fn($collection) => $collection->whereNotNull()->isNotEmpty()))->isNotEmpty()) {
+			$data = [...$notNullData];
 		}
 
 		$activity->activityables()->delete();
@@ -370,6 +347,8 @@ class ActivityController extends Controller
 			'published_by' => auth()->id(),
 			'published_at' => now(),
 		]);
+
+		NotifyConcernedPeopleJob::dispatch($activity);
 
 		Log::create(LogActionTypeEnum::UPDATE, "Publication d'activité", $activity->name);
 		return back()->with('success', __("Activité publiée avec succès"));
