@@ -103,7 +103,7 @@
 								<b>{{ __('Programme') }}</b>: {{ $activity->program->name }} <br>
 								<b>{{ __('Date de publication') }}</b>: {{ formatDatetimeBasedOnLocale($activity->published_at) }} <br>
 								@if(auth()->user()->role->isAbove(TypeRoleEnum::ADMIN))
-									<b>{{ __('Publié par') }}</b>: {{ $activity->publishedBy->getFullName() ?? "--" }}
+									<b>{{ __('Publié par') }}</b>: {{ $activity->publishedBy?->getFullName() ?? "--" }}
 								@endif
 							</td>
 							<td class="text-wrap col-auto">
