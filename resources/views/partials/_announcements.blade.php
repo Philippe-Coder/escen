@@ -58,7 +58,7 @@
 						$item->imagePath ?
 						Storage::url($item->imagePath) :
 						asset("assets/images/empty-image.png")
-					}}" alt="img" class="img-fluid mb-3" onerror="this.src = '{{asset("assets/images/empty-image.png")}}'"/>
+					}}" alt="img" class="img-fluid mb-3 rounded-3" onerror="this.src = '{{asset("assets/images/empty-image.png")}}'"/>
 					<div class="row">
 						<div class="col-12">
 							<div class="d-grid">
