@@ -88,7 +88,6 @@ class NotifyConcernedPeopleJob implements ShouldQueue
 			->get(static::COLUMNS);
 	}
 
-
 	public function getUserFromImpactFamilies(): EloquentCollection
 	{
 		return User::query()
