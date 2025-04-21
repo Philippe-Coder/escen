@@ -24,6 +24,7 @@ class NewActivityPlannedNotification extends FcmNotification
 
 	private function getContent(): string
 	{
+		app()->setLocale($this->locale);
 		return getApiSentence('new-activity-scheduled', $this->user->locale)
 			->replace(':fullName', $this->user->getFullName())
 			->replace(':source', $this->getSource())
@@ -35,9 +36,9 @@ class NewActivityPlannedNotification extends FcmNotification
 	{
 		$source = $this->user->getAttribute('source');
 		return match ($source) {
-			NotifyConcernedPeopleJob::DEPARTMENT => __("département"),
-			NotifyConcernedPeopleJob::CHURCH => __("église"),
-			NotifyConcernedPeopleJob::IMPACT_FAMILY => __("famille d'impact"),
+			NotifyConcernedPeopleJob::DEPARTMENT => __("département", locale:  $this->locale),
+			NotifyConcernedPeopleJob::CHURCH => __("église", locale:  $this->locale),
+			NotifyConcernedPeopleJob::IMPACT_FAMILY => __("famille d'impact", locale:  $this->locale),
 		};
 	}
 }
