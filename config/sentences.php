@@ -239,8 +239,8 @@ return [
 	 * ---------------------------------------------------------Notification de création d'une nouvelle activité---------------------------------------------------------
 	 */
 
-	"fr-new-activity-scheduled" => "<p style='text-align: justify'>Bonjour :fullName, l'activité <b>:activity</b> concernant particulièrement votre :source vient d'être programmée à la date du <b>:date</b>.</p>",
-	"en-new-activity-scheduled" => "<p style='text-align: justify'>Hello :fullName, the activity <b>:activity</b> specifically concerning your :source has just been scheduled for the date of <b>:date</b>.</p>",
+	"fr-new-activity-scheduled" => "<p style='text-align: justify'>Bonjour :fullName, l'activité <strong>:activity</strong> concernant particulièrement votre :source vient d'être programmée à la date du <b>:date</b>.</p>",
+	"en-new-activity-scheduled" => "<p style='text-align: justify'>Hello :fullName, the activity <strong>:activity</strong> specifically concerning your :source has just been scheduled for the date of <b>:date</b>.</p>",
 
 
 	/**
