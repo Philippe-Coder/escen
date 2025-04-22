@@ -657,5 +657,6 @@
 	"Adresse de l'église": "Address of the church",
 	"L'adresse de l'église": "The address of the church",
 	"Tentative de changement d'église": "Attempt to change the church",
-	"Changement d'église": "Switch to: :data"
+	"Changement d'église": "Switch to: :data",
+	"Accès non autorisé": "Unauthorized access"
 }

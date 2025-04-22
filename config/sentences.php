@@ -411,11 +411,11 @@ return [
 	/**
 	 * --------------------------------------------------------- Aucune église n'est liée à l'utilisateur ---------------------------------------------------------
 	 */
-	'fr-admin-doesnt-have-church' => "Vous semblez n'être lié à aucun campus. Veuillez contacter notre
-			<a href='mailto::support-mail'>service support</a> ou nous joindre sur le : <a href='tel::support-phone'>:support-phone
+	'fr-admin-doesnt-have-church' => "Vous semblez n'être lié à aucun campus.  <br> Veuillez contacter notre
+			<a href='mailto::support-mail'><strong>service support</strong></a> ou nous joindre sur le <a href='tel::support-phone'><strong>:support-phone</strong>
 			</a> dans les plus brefs délais afin de résoudre ce désagrément. <br> Merci pour votre compréhension.",
-	'en-admin-doesnt-have-church' => "You don't appear to be affiliated with any campus. Please contact our
-			<a href='mailto::support-mail'>support service</a> or reach us at: <a href='tel::support-phone'>:support-phone
+	'en-admin-doesnt-have-church' => "You don't appear to be affiliated with any campus.  <br> Please contact our
+			<a href='mailto::support-mail'><strong>support service</strong></a> or reach us at <a href='tel::support-phone'><strong>:support-phone</strong>
 			</a> as soon as possible to resolve this inconvenience. <br> Thank you for your understanding.",
 
 ];
