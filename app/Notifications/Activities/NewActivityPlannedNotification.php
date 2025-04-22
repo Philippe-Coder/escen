@@ -8,11 +8,11 @@ use App\Notifications\FcmNotification;
 
 class NewActivityPlannedNotification extends FcmNotification
 {
-	private string $contentText = "";
 
+	public string $content = "";
 	public function setContentText(): void
 	{
-		$this->contentText = $this->getContent();
+		$this->content = $this->getContent();
 	}
 
 	public function __construct(
@@ -25,7 +25,7 @@ class NewActivityPlannedNotification extends FcmNotification
 		parent::__construct(
 			__("Programmation d'activité", locale: $this->locale),
 			__("Une nouvelle activité vient d'être programmée", locale: $this->locale),
-			$this->contentText
+			$this->content
 		);
 	}
 

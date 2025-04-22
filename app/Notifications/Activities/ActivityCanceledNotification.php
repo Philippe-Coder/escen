@@ -8,11 +8,11 @@ use App\Notifications\FcmNotification;
 
 class ActivityCanceledNotification extends FcmNotification
 {
-	private string $contentText = '';
 
+	public string $content = "";
 	public function setContentText(): void
 	{
-		$this->contentText = $this->getContent();
+		$this->content = $this->getContent();
 	}
 
 	public function __construct(
@@ -25,7 +25,7 @@ class ActivityCanceledNotification extends FcmNotification
 		parent::__construct(
 			__("Annulation d'activité", locale: $this->locale),
 			__("Annulation de l'activité", ['data' => $this->activity->name], $this->locale),
-			$this->contentText
+			$this->content
 		);
 	}
 
