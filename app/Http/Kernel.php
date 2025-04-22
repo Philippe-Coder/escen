@@ -2,6 +2,7 @@
 
 	namespace App\Http;
 
+	use App\Http\Middleware\AdminHasChurchMiddleWare;
 	use App\Http\Middleware\ApiKeyMiddleware;
 	use App\Http\Middleware\EnsureUserHasSuperAdminRoleMiddleware;
 	use App\Http\Middleware\EnsureUserHasVerifiedAccount;
@@ -74,6 +75,7 @@
 			'admin' => EnsureUserHasSuperAdminRoleMiddleware::class,
 			'verified-user' => EnsureUserHasVerifiedAccount::class,
 			'api.key' => ApiKeyMiddleware::class,
-			'has-admin-access' => HasUserAdminAccountMiddleware::class
+			'has-admin-access' => HasUserAdminAccountMiddleware::class,
+			'admin-has-church' => AdminHasChurchMiddleWare::class
 		];
 	}

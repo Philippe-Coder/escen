@@ -407,4 +407,15 @@ return [
 	'fr-update-role-assign' => "Mise à jour de votre rôle – Vous avez été assigné(e) en tant que ",
 	'en-update-role-assign' => "Role Update – You have been assigned as ",
 
+
+	/**
+	 * --------------------------------------------------------- Aucune église n'est liée à l'utilisateur ---------------------------------------------------------
+	 */
+	'fr-admin-doesnt-have-church' => "Vous semblez n'être lié à aucun campus. Veuillez contacter notre
+			<a href='mailto::support-mail'>service support</a> ou nous joindre sur le : <a href='tel::support-phone'>:support-phone
+			</a> dans les plus brefs délais afin de résoudre ce désagrément. <br> Merci pour votre compréhension.",
+	'en-admin-doesnt-have-church' => "You don't appear to be affiliated with any campus. Please contact our
+			<a href='mailto::support-mail'>support service</a> or reach us at: <a href='tel::support-phone'>:support-phone
+			</a> as soon as possible to resolve this inconvenience. <br> Thank you for your understanding.",
+
 ];

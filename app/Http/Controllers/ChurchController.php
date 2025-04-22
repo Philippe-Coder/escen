@@ -3,9 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Enums\LogActionTypeEnum;
+use App\Enums\TypeRoleEnum;
 use App\Http\Requests\ChurchRequest;
 use App\Mail\NewAdminAccess;
-use App\Models\{Admin, Church, Log};
+use App\Models\{Admin, Church, Log, Scopes\UserChurchDataOnly};
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\View\View;
@@ -146,5 +147,33 @@ class ChurchController extends Controller
 
 		Log::create(LogActionTypeEnum::UPDATE, "Mise à jour du campus", $church->name);
 		return to_route('churches.show', $church)->with('success', __('Église modifiée avec succès'));
+	}
+
+	public function change(Church $church): RedirectResponse
+	{
+		if (!auth()->user()->role->isAbove(TypeRoleEnum::SUPER_ADMIN)) {
+			Log::create(LogActionTypeEnum::UNAUTHORIZED_ACTION, "Tentative de changement d'église");
+			abort(403);
+		}
+
+		auth()->user()->update(['current_church' => $church->id]);
+
+		Log::create(LogActionTypeEnum::OTHERS, "Changement d'église", $church->name);
+
+		return back()->with("success", __("Switch effectué avec succès"));
+	}
+
+	public function select(): View
+	{
+		if (!auth()->user()->role->isAbove(TypeRoleEnum::SUPER_ADMIN)) {
+			Log::create(LogActionTypeEnum::UNAUTHORIZED_ACTION, "Tentative de changement d'église");
+			abort(403);
+		}
+
+		return view('churches.change')->with('churches', Church::query()
+			->withoutGlobalScope(UserChurchDataOnly::class)
+			->with(['responsable'])
+			->get()
+		);
 	}
 }

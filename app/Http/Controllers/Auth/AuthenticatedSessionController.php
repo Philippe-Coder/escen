@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\LoginRequest;
 use App\Models\Admin;
 use App\Models\Log;
+use App\Models\Setting;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -30,6 +31,18 @@ class AuthenticatedSessionController extends Controller
 		 * @var Admin $user
 		 */
 		$user = $request->user();
+
+		if (!$user->church_id) {
+
+			Auth::guard('web')->logout();
+
+			abort(403, transformStringBasedOnTokens(
+				getSentence('admin-doesnt-have-church', $user->locale), [
+					'support-mail' => Setting::findByName(Setting::SUPPORT_MAIL)->value,
+					'support-phone' => Setting::findByName(Setting::CONTACT_PHONE)->value,
+				]
+			));
+		}
 
 		Log::create(LogActionTypeEnum::OTHERS, "Connexion à l'application");
 
