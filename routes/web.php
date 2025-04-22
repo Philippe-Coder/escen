@@ -1,6 +1,5 @@
 <?php
 
-use App\Enums\LocaleEnum;
 use App\Http\Controllers\{ActivityController,
 	AdminController,
 	CalendarController,
@@ -25,21 +24,34 @@ use App\Http\Controllers\{ActivityController,
 	TrajetController,
 	UserController,
 	VehicleController};
-use App\Jobs\NotifyConcernedPeopleJob;
-use App\Models\Activity;
-use App\Models\User;
-use App\Notifications\Activities\ActivityCanceledNotification;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Route;
 
 
 Route::get('test', function () {
 
-	$activity = Activity::query()->latest()->first();
-	$notification = new ActivityCanceledNotification(
-		new User(['locale' => LocaleEnum::FR, 'source' => NotifyConcernedPeopleJob::CHURCH]),
-		$activity
-	);
-	(new NotifyConcernedPeopleJob($activity, $notification))->handle();
+//	$activity = Activity::query()->latest()->first();
+//	$notification = new ActivityCanceledNotification(
+//		new User(['locale' => LocaleEnum::FR, 'source' => NotifyConcernedPeopleJob::CHURCH]),
+//		$activity
+//	);
+//	(new NotifyConcernedPeopleJob($activity, $notification))->handle();
+
+	$logPath = storage_path('logs/laravel.log');
+
+	if (!File::exists($logPath)) {
+		return view('logs.show', ['logContent' => 'Fichier de log introuvable.']);
+	}
+
+	$logContent = File::get($logPath);
+
+	return "
+
+	<div class='container'>
+    <h1>Contenu du fichier de log</h1>
+    <pre style='white-space: pre-wrap; word-wrap: break-word;'>{{ $logContent }}</pre>
+</div>";
+
 
 });
 
