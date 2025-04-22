@@ -69,10 +69,9 @@ class NotifyConcernedPeopleJob implements ShouldQueue
 
 		$notifiable->unique('id')->each(function ($user) {
 			$this->notification->user = $user;
-//			dd($user);
 			$this->notification->setContentText();
 			Notification::send(
-				$user,
+				$this->notification->user,
 				$this->notification
 			);
 		});

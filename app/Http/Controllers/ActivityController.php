@@ -7,6 +7,7 @@ use App\Http\Requests\{ActivityRequest, SearchInDateIntervalRequest};
 use App\Jobs\CancelTrajetBasedOnItActivityJob;
 use App\Jobs\NotifyConcernedPeopleJob;
 use App\Models\{Activity, Activityable, Department, ImpactFamily, Location, Log, Program, Room, User};
+use App\Notifications\Activities\ActivityCanceledNotification;
 use App\Notifications\Activities\NewActivityPlannedNotification;
 use App\Traits\File\FileManagementTrait;
 use Illuminate\Database\Eloquent\{Builder, Collection as EloquentCollection};
@@ -175,7 +176,15 @@ class ActivityController extends Controller
 			return back()->with('warning', getSentence('non-deletable-resource', request()->user()->locale));
 		}
 
-		// TODO Notifier les utilisateur si l'activité n'a pas été annulée
+		if($activity->status === ActivityStatusEnum::COMING) {
+			NotifyConcernedPeopleJob::dispatch(
+				$activity->load('activityables'),
+				new ActivityCanceledNotification(
+					User::query()->first(), // Juste pour simuler un objet de type User. Il est écrasé dans le job
+					$activity
+				)
+			);
+		}
 
 		$activity->image()->delete();
 		$activity->activityables()->delete();
@@ -296,17 +305,13 @@ class ActivityController extends Controller
 
 		CancelTrajetBasedOnItActivityJob::dispatch($activity);
 
-		$callback = function ($user, $activity) {
-			Notification::send(
-				$user,
-				new NewActivityPlannedNotification(
-					$user,
-					$activity
-				)
-			);
-		};
-
-		NotifyConcernedPeopleJob::dispatch($activity, $callback);
+		NotifyConcernedPeopleJob::dispatch(
+			$activity->load('activityables'),
+			new ActivityCanceledNotification(
+				User::query()->first(), // Juste pour simuler un objet de type User. Il est écrasé dans le job
+				$activity
+			)
+		);
 
 		return back()->with('success', __('Activité annulée avec succès'));
 	}
@@ -358,15 +363,15 @@ class ActivityController extends Controller
 
 	public function performValidation(Activity $activity): RedirectResponse
 	{
-//		$activity->update([
-//			'published_by' => auth()->id(),
-//			'published_at' => now(),
-//		]);
+		$activity->update([
+			'published_by' => auth()->id(),
+			'published_at' => now(),
+		]);
 
 		NotifyConcernedPeopleJob::dispatch(
 			$activity->load("activityables"),
 			new NewActivityPlannedNotification(
-				new User(['locale' => LocaleEnum::FR, 'source' => NotifyConcernedPeopleJob::CHURCH]),
+				User::query()->first(), // Juste pour simuler un objet de type User. Il est écrasé dans le job
 				$activity
 			)
 		);
