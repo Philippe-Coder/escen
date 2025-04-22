@@ -363,10 +363,13 @@ class ActivityController extends Controller
 //			'published_at' => now(),
 //		]);
 
-		NotifyConcernedPeopleJob::dispatch($activity->load("activityables"), new NewActivityPlannedNotification(
-			new User(['locale' => LocaleEnum::FR, 'source' => NotifyConcernedPeopleJob::CHURCH]),
-			$activity
-		));
+		NotifyConcernedPeopleJob::dispatch(
+			$activity->load("activityables"),
+			new NewActivityPlannedNotification(
+				new User(['locale' => LocaleEnum::FR, 'source' => NotifyConcernedPeopleJob::CHURCH]),
+				$activity
+			)
+		);
 
 		Log::create(LogActionTypeEnum::UPDATE, "Publication d'activité", $activity->name);
 		return back()->with('success', __("Activité publiée avec succès"));
