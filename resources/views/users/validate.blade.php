@@ -33,25 +33,34 @@
 			</div>
 
 			<div class="form-group col-md-6">
-				<x-forms.label :content="__('Adresse email')" for="name" required="0"/>
-				<input type="text" id="name" class="form-control" value="{{ $user->email }}" readonly>
+				<x-forms.label :content="__('Adresse email')" for="email" required="0"/>
+				<input type="text" id="email" class="form-control" value="{{ $user->email }}" readonly>
 			</div>
 
 			<div class="form-group col-md-6">
-				<x-forms.label :content="__('Téléphone')" for="name" required="0"/>
-				<input type="text" id="name" class="form-control" value="{{ $user->phone }}" readonly>
+				<x-forms.label :content="__('Téléphone')" for="phone" required="0"/>
+				<input type="text" id="phone" class="form-control" value="{{ $user->phone }}" readonly>
 			</div>
 
 			<div class="form-group col-md-6">
-				<x-forms.label :content="__('Département')" for="name" required="0"/>
-				<input type="text" id="name" class="form-control" value="{{ $user->department?->name ?? __('Non assigné') }}"
+				<x-forms.label :content="__('Département')" for="department" required="0"/>
+				<input type="text" id="department" class="form-control" value="{{ $user->department?->name ?? "--" }}"
 							 readonly>
 			</div>
 
 			<div class="form-group col-md-6">
-				<x-forms.label :content="__('Genre')" for="name" required="0"/>
-				<input type="text" id="name" class="form-control" value="{{ __($user->gender->value)  }}" readonly>
+				<x-forms.label :content="__('Famille d\'impact')" for="impactFamily" required="0"/>
+				<input type="text" id="impactFamily" class="form-control" value="{{ $user->impactFamily?->name ?? "--" }}" readonly>
 			</div>
+
+			<div class="form-group col-md-6">
+				<x-forms.label :content="__('Genre')" for="gender" required="0"/>
+				<input type="text" id="gender" class="form-control" value="{{ __($user->gender->value)  }}" readonly>
+			</div>
+
+			@if($user->linkedAdminAccount)
+				<a href="{{ route("stars.show", $user->linkedAdminAccount) }}" class="btn btn-primary mb-3">Voir le compte d'administrateur</a>
+			@endif
 
 			@if(!is_null($user->idCardImages()?->get()->isNotEmpty()))
 				<div class="card overflow-hidden">
