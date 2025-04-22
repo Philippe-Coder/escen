@@ -154,7 +154,7 @@ class ActivityController extends Controller
 		$defaultProgram = $activity->program;
 		return view('activities.edit')
 			->with('defaultProgram', $defaultProgram?->getAttribute('id'))
-			->with('defaultRoom', $defaultProgram?->room?->name)
+			->with('defaultRoom', $activity->room?->name ?? $defaultProgram?->room?->name)
 			->with('defaultStartHour', $defaultProgram?->nextPlanning()->startDateTime)
 			->with('defaultEndHour', $defaultProgram?->nextPlanning()->endDateTime)
 			->with('defaultInPerson', in_array('in_person', $defaultProgram?->types ?? []))

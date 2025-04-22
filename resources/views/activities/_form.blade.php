@@ -116,7 +116,7 @@
 			<x-forms.label :content="__('Coordonnées géographiques')" for="coordinates"/>
 			<input class="form-control" name="coordinates" id="coordinates"
 						 placeholder="{{ __('6.171598808800354, 1.2422105821721958') }}"
-						 value="{{ old('coordinates') }}">
+						 value="{{ old('coordinates', $activity->location?->coordinates) }}">
 			<x-forms.error key="coordinates"/>
 		</div>
 
@@ -159,6 +159,7 @@
 				@endif
 			</div>
 		</div>
+{{--		@dump(Storage::url($activity->image?->image_path ?? ''))--}}
 		<div class="form-group col-md-12">
 			<x-forms.label :content="__('Image')" for="image" required="0"/>
 			<div class="input-group">
@@ -167,7 +168,7 @@
 					<span class="input-group-text" id="image-preview-button"
 								data-lightbox="{{ Storage::url($activity->image?->image_path ?? '') }}"
 					>
-						<i class="fa fa-eye" data-lightbox="{{ Storage::url($activity->image?->image_path ?? '') }}"></i>
+						<i class="fa fa-eye" id="light-box-icon" data-lightbox="{{ Storage::url($activity->image?->image_path ?? '') }}"></i>
 					</span>
 				</div>
 			</div>
@@ -203,16 +204,16 @@
 					images_path = images_path.parentNode;
 				}
 				if (images_path.tagName == 'I') {
-					images_path = images_path.parentNode.parentNode;
+					images_path.parentNode.parentNode;
 				}
-				var recipient = images_path.getAttribute('data-lightbox');
+				var recipient = document.getElementById("light-box-icon");
 
-				var image = document.querySelector('.modal-image');
+				var image = document.getElementById('light-box-displayer');
 				if (recipient === null) {
 					notify('Oups', '{{__("Aucune image n'a été trouvée")}}', 'warning', '{{asset("assets/images/notification/warning.png")}}');
 					return;
 				}
-				image.setAttribute('src', recipient);
+				image.setAttribute('src', recipient.getAttribute("data-lightbox"));
 				lightboxModal.show();
 			});
 		}
