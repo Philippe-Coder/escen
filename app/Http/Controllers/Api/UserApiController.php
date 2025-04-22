@@ -494,9 +494,7 @@ class UserApiController extends Controller
 
 	public function checkAccountStatus(): Response
 	{
-		return __200(data: [
-			"data" => ['status' => request()->user()->status === UserValidationStatutEnum::ACCEPTED]
-		]);
+		return __200(data: ['status' => request()->user()->status === UserValidationStatutEnum::ACCEPTED], spread: false);
 	}
 
 	public function updateLocale(): Response

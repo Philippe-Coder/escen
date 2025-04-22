@@ -72,6 +72,7 @@ Route::middleware('set-api-locale')->group(function () {
 			Route::get('check-account-status', 'checkAccountStatus');
 			Route::post("update-papers", "updatePapers");
 			Route::post("update-account-informations", "updateAccountInformations");
+			Route::post("update-profile-pic", "updateProfilePic");
 		});
 
 		Route::get("retrieve-user-papers", PaperApiController::class);
