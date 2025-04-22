@@ -21,7 +21,7 @@
 							<div class="chat-avtar d-inline-flex mx-auto">
 								<img class="rounded-circle img-fluid wid-70"
 										 src="{{ Storage::url($vehicle->user->getProfilePicture()) }}"
-										 alt="{{$vehicle->user->getProfilePicture()}} image">
+										 alt="{{$vehicle->user->getProfilePicture()}} image" onerror="this.src = '{{ Storage::url("user_profiles/default.png") }}'">
 							</div>
 							<h5 class="mb-0">
 								{{ $vehicle->user->getFullName() }}
