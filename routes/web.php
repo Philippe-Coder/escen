@@ -39,25 +39,18 @@ Route::get('test', function () {
 
 	$logPath = storage_path('logs/laravel.log');
 
-	if (File::exists($logPath)) {
-		File::put($logPath, ''); // Vide le fichier
-		return 'Fichier de log vidé avec succès.';
+	if (!File::exists($logPath)) {
+		return view('logs.show', ['logContent' => 'Fichier de log introuvable.']);
 	}
 
-//	$logPath = storage_path('logs/laravel.log');
-//
-//	if (!File::exists($logPath)) {
-//		return view('logs.show', ['logContent' => 'Fichier de log introuvable.']);
-//	}
-//
-//	$logContent = File::get($logPath);
-//
-//	return "
-//
-//	<div class='container'>
-//    <h1>Contenu du fichier de log</h1>
-//    <pre style='white-space: pre-wrap; word-wrap: break-word;'>{{ $logContent }}</pre>
-//</div>";
+	$logContent = File::get($logPath);
+
+	return "
+
+	<div class='container'>
+    <h1>Contenu du fichier de log</h1>
+    <pre style='white-space: pre-wrap; word-wrap: break-word;'>{{ $logContent }}</pre>
+</div>";
 
 
 });
