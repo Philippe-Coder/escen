@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\LocaleEnum;
 use App\Http\Controllers\{ActivityController,
 	AdminController,
 	CalendarController,
@@ -24,28 +25,21 @@ use App\Http\Controllers\{ActivityController,
 	TrajetController,
 	UserController,
 	VehicleController};
-use App\Mail\STARChurchChangedMail;
-use App\Models\Admin;
-use Illuminate\Support\Facades\Artisan;
-use Illuminate\Support\Facades\Mail;
+use App\Jobs\NotifyConcernedPeopleJob;
+use App\Models\Activity;
+use App\Models\User;
+use App\Notifications\Activities\ActivityCanceledNotification;
 use Illuminate\Support\Facades\Route;
-use Symfony\Component\Console\Output\BufferedOutput;
 
 
 Route::get('test', function () {
-//	$user = Admin::query()->latest()->first();
-//	Mail::to($user)->send(new STARChurchChangedMail($user->getFullName(), $user->locale, $user->church));
 
-	$output = new BufferedOutput();
-
-	Artisan::call('schedule:list', [], $output);
-
-	$result = $output->fetch();
-
-	return "<div class='container'>
-    <h1>Liste des tâches planifiées</h1>
-    <pre>$result</pre>
-</div>";
+	$activity = Activity::query()->latest()->first();
+	$notification = new ActivityCanceledNotification(
+		new User(['locale' => LocaleEnum::FR, 'source' => NotifyConcernedPeopleJob::CHURCH]),
+		$activity
+	);
+	(new NotifyConcernedPeopleJob($activity, $notification))->handle();
 
 });
 
