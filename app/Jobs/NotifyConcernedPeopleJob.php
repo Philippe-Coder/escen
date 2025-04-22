@@ -23,7 +23,7 @@ class NotifyConcernedPeopleJob implements ShouldQueue
 	public final const IMPACT_FAMILY = 'impact_family';
 	public final const CHURCH = 'church';
 
-	public final const COLUMNS = ['locale', 'firstname', 'lastname', 'id', 'impact_family_id', 'department_id', 'church_id'];
+	public final const COLUMNS = ['locale', 'firstname', 'lastname', 'id', 'impact_family_id', 'department_id', 'church_id', 'slug'];
 	private Collection $departments;
 	private Collection $impactFamilies;
 	private Church $church;
