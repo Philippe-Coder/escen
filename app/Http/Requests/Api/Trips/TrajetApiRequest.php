@@ -26,7 +26,7 @@ class TrajetApiRequest extends ApiRequestDecorator
 	{
 		return [
 			'coordinates' => __("Le lieu de départ"),
-			'departureDate' => __("La date de départ"),
+			'departureDate' => __("La date et l'heure de départ"),
 			'places' => __("Le nombre de place"),
 			'type' => __("Le type de trajet"),
 			'activityId' => __("L'activité concernée par le trajet"),
@@ -39,7 +39,7 @@ class TrajetApiRequest extends ApiRequestDecorator
 	{
 		return [
 			'departureDate.required' => __("La date et l'heure de départ sont obligatoires"),
-			'departureDate.date_format' => __("La date ou l'heure de départ sont mal formatées"),
+			'departureDate.date_format' => __("La date et/ou l'heure de départ sont mal formatées"),
 			'places.min' => __("Le nombre de place doit être supérieur ou égale à 1"),
 		];
 	}
