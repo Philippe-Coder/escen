@@ -201,7 +201,7 @@ class ActivityAdminApiController extends Controller
 		/**
 		 * @var Activity $activity
 		 */
-		if (!$activity = Activity::query()->find($slug)) {
+		if (!$activity = Activity::query()->firstWhere('slug', $slug)) {
 			return __404();
 		}
 
@@ -211,7 +211,7 @@ class ActivityAdminApiController extends Controller
 
 		// TODO Notifier les utilisateur si l'activité n'a pas été annulée
 
-		$activity->image->delete();
+		$activity->image()->delete();
 
 		Log::create(
 			LogActionTypeEnum::DELETE,
