@@ -44,20 +44,23 @@ Route::middleware('set-locale')->group(function () {
 
 	Route::view('politique-de-suppression-de-compte', 'others.account-deleting-policies');
 
-	Route::controller(DashboardController::class)->prefix('dashboard')->name('dashboard')->group(function () {
-		Route::get('', 'index');
-		Route::name(".")->group(function () {
-			Route::get('trajets/{type?}', 'trajets')->name('trajets');
+	Route::middleware(['auth', 'admin-has-church'])->group(function () {
+
+		Route::controller(DashboardController::class)->prefix('dashboard')->name('dashboard')->group(function () {
+			Route::get('', 'index');
+			Route::name(".")->group(function () {
+				Route::get('trajets/{type?}', 'trajets')->name('trajets');
+			});
 		});
-	});
 
-	Route::middleware('auth')->group(function () {
-		Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
-		Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
-		Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
-	});
+		Route::controller(ProfileController::class)->prefix("profile")->name("profile.")->group(function () {
+			Route::middleware('auth')->group(function () {
+				Route::get('profile', 'edit')->name('edit');
+				Route::patch('profile', 'update')->name('update');
+				Route::delete('profile', 'destroy')->name('destroy');
+			});
+		});
 
-	Route::middleware('auth')->group(function () {
 
 		Route::controller(ContactMessageController::class)->prefix("messages")->name("messages.")->group(function () {
 			Route::get('contacts', 'index')->name('index');
@@ -89,6 +92,12 @@ Route::middleware('set-locale')->group(function () {
 			->names('programs');
 
 		Route::middleware(['admin'])->group(function () {
+
+			Route::controller(ChurchController::class)->prefix("eglises")->name("churches.")->group(function () {
+				Route::get("change/{church}", "change")->name("change");
+				Route::get("select", "select")->name("select");
+			});
+
 			Route::resource('eglises', ChurchController::class)
 				->parameter('eglises', 'church')
 				->names('churches');

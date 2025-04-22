@@ -137,4 +137,9 @@ class Admin extends Authenticatable implements CanResetPassword
 	{
 		return $this->belongsToMany(ImpactFamily::class, null, null, 'coLeaders');
 	}
+
+	public function currentChurch(): BelongsTo
+	{
+		return $this->belongsTo(Church::class, 'current_church');
+	}
 }

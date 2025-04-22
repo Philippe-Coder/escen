@@ -1,4 +1,4 @@
-@php use App\Models\{Admin,Church,Department,ImpactFamily,Program,Title}; @endphp
+@php use App\Models\{Admin,Church,Department,ImpactFamily,Program,Title};use App\Enums\TypeRoleEnum; @endphp
 <nav class="pc-sidebar">
 	<div class="navbar-wrapper">
 		<div class="m-header mt-3">
@@ -18,7 +18,9 @@
 						</div>
 						<div class="flex-grow-1 ms-3 me-2">
 							<h6 class="mb-0">{{ $fullName }}</h6>
-							<small>{{ $authenticatedUser->church?->name ?? 'Aucune église associé' }}</small>
+							<small>
+								{{ $authenticatedUser->currentChurch?->name ?? $authenticatedUser->church?->name ?? 'Aucune église associé' }}
+							</small>
 						</div>
 						<a class="btn btn-icon btn-link-secondary avtar" data-bs-toggle="collapse"
 							 href="#pc_sidebar_userlink">
@@ -37,6 +39,12 @@
 								<i class="ti ti-power"></i>
 								<span>{{ __('Me déconnecter') }}</span>
 							</a>
+							@if($authenticatedUser->role->isAbove(TypeRoleEnum::SUPER_ADMIN))
+								<a href="{{route("churches.select")}}">
+									<i class="ti ti-refresh"></i>
+									<span>@lang("Changer d'église")</span>
+								</a>
+							@endif
 						</div>
 					</div>
 				</div>
@@ -363,68 +371,72 @@
 						</a>
 					</li>
 
-					<li class="pc-item">
-						<a href="{{ route('logs.index') }}" class="pc-link">
+					@if($authenticatedUser->role->isAbove(TypeRoleEnum::ADMIN))
+						<li class="pc-item">
+							<a href="{{ route('logs.index') }}" class="pc-link">
 						<span class="pc-micon">
 							<i class="ti ti-history"></i>
 						</span>
-							<span class="pc-mtext">{{__("Journaux")}}</span>
-						</a>
-					</li>
+								<span class="pc-mtext">{{__("Journaux")}}</span>
+							</a>
+						</li>
+					@endif
 
-					<li class="pc-item">
-						<a href="{{ route('faqs.index') }}" class="pc-link">
+					@if($authenticatedUser->role->isAbove(TypeRoleEnum::SUPER_ADMIN))
+						<li class="pc-item">
+							<a href="{{ route('faqs.index') }}" class="pc-link">
 						<span class="pc-micon">
 							<i class="ph-duotone ph-circle-wavy-question"></i>
 						</span>
-							<span class="pc-mtext">{{__("FAQs")}}</span>
-						</a>
-					</li>
+								<span class="pc-mtext">{{__("FAQs")}}</span>
+							</a>
+						</li>
 
-					<li class="pc-item">
-						<a href="{{ route('messages.index') }}" class="pc-link">
+						<li class="pc-item">
+							<a href="{{ route('messages.index') }}" class="pc-link">
 						<span class="pc-micon">
 							<i class="ph-duotone ph-messenger-logo"></i>
 						</span>
-							<span class="pc-mtext">{{__("Messages")}}</span>
-						</a>
-					</li>
+								<span class="pc-mtext">{{__("Messages")}}</span>
+							</a>
+						</li>
 
-					<li class="pc-item">
-						<a href="{{ route('cgu.show') }}" class="pc-link">
+						<li class="pc-item">
+							<a href="{{ route('cgu.show') }}" class="pc-link">
 						<span class="pc-micon">
 							<i class="ph-duotone ph-newspaper-clipping"></i>
 						</span>
-							<span class="pc-mtext">{{__("CGU")}}</span>
-						</a>
-					</li>
+								<span class="pc-mtext">{{__("CGU")}}</span>
+							</a>
+						</li>
 
-					<li class="pc-item">
-						<a href="{{ route('psc.show') }}" class="pc-link">
+						<li class="pc-item">
+							<a href="{{ route('psc.show') }}" class="pc-link">
 						<span class="pc-micon">
 							<i class="ph-duotone ph-newspaper-clipping"></i>
 						</span>
-							<span class="pc-mtext">{{__("PSC")}}</span>
-						</a>
-					</li>
+								<span class="pc-mtext">{{__("PSC")}}</span>
+							</a>
+						</li>
 
-					<li class="pc-item">
-						<a href="{{ route('legal_notices.show') }}" class="pc-link">
+						<li class="pc-item">
+							<a href="{{ route('legal_notices.show') }}" class="pc-link">
 						<span class="pc-micon">
 							<i class="ph-duotone ph-newspaper-clipping"></i>
 						</span>
-							<span class="pc-mtext">{{__("Mentions légales")}}</span>
-						</a>
-					</li>
+								<span class="pc-mtext">{{__("Mentions légales")}}</span>
+							</a>
+						</li>
 
-					<li class="pc-item">
-						<a href="{{ route('settings.index') }}" class="pc-link">
+						<li class="pc-item">
+							<a href="{{ route('settings.index') }}" class="pc-link">
 						<span class="pc-micon">
 							<i class="ph-duotone ph-gear"></i>
 						</span>
-							<span class="pc-mtext">{{__("Paramètres")}}</span>
-						</a>
-					</li>
+								<span class="pc-mtext">{{__("Paramètres")}}</span>
+							</a>
+						</li>
+					@endif
 				</ul>
 
 				{{-- <li class="pc-item pc-caption">
