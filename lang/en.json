@@ -580,7 +580,7 @@
 	"Activité annulée": "Activity canceled",
 	"Date et lieu": "Date and location",
 	"Annuler": "Cancel",
-	"Annulation de l'activité": "Cancellation of the activity",
+	"Annulation de l'activité": "Cancellation of the activity :data",
 	"Cette action est irréversible.": "This action is irreversible.",
 	"Tentative d'annulation d'une activité": "Attempt to cancel an activity: :data",
 	"Impossible d'annuler une activité qui n'est plus à venir": "Unable to cancel an activity that is no longer upcoming.",
@@ -658,5 +658,9 @@
 	"L'adresse de l'église": "The address of the church",
 	"Tentative de changement d'église": "Attempt to change the church",
 	"Changement d'église": "Switch to: :data",
-	"Accès non autorisé": "Unauthorized access"
+	"Accès non autorisé": "Unauthorized access",
+	"Annulation d'activité": "Cancellation of activity",
+	"du département": "of the department",
+	"de l'église": "of the church",
+	"de la famille d'impact": "of the impact family"
 }

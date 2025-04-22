@@ -578,7 +578,7 @@
 	"Activité annulée": "Activité annulée",
 	"Date et lieu": "Date et lieu",
 	"Annuler": "Annuler",
-	"Annulation de l'activité": "Annulation de l'activité",
+	"Annulation de l'activité": "Annulation de l'activité :data",
 	"Cette action est irréversible.": "Cette action est irréversible.",
 	"Tentative d'annulation d'une activité": "Tentative d'annulation d'une activité: :data",
 	"Impossible d'annuler une activité qui n'est plus à venir.": "Impossible d'annuler une activité qui n'est plus à venir.",
@@ -660,5 +660,9 @@
 	"L'adresse de l'église": "L'adresse de l'église",
 	"Tentative de changement d'église": "Tentative de changement d'église",
 	"Changement d'église": "Switch sur: :data",
-	"Accès non autorisé": "Accès non autorisé"
+	"Accès non autorisé": "Accès non autorisé",
+	"Annulation d'activité": "Annulation d'activité",
+	"du département": "du département",
+	"de l'église": "de l'église",
+	"de la famille d'impact": "de la famille d'impact"
 }

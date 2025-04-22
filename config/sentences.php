@@ -244,6 +244,24 @@ return [
 
 
 	/**
+	 * ---------------------------------------------------------Notification d'annulation d'une activité---------------------------------------------------------
+	 */
+
+	'fr-activity-canceled' => "<p style='text-align: justify'>
+		Chers membres :source <strong>:name</strong>, <br> Nous vous informons avec regret que l’activité <strong>:activity</strong> prévue dans le cadre du programme <strong>:program</strong> pour le :date a été annulée.</p>
+		<p>Nous comprenons que cette annulation puisse causer des désagréments, et nous vous remercions pour votre compréhension.</p>
+		<p>En cas de questions ou si vous avez besoin de plus de précisions, n’hésitez pas à nous contacter.</p>
+		<strong>Fraternellement</strong>",
+	'en-activity-canceled' => "
+		<p style='text-align: justify'>
+		Dear members :source <strong>:name</strong>, <br> We regret to inform you that the <strong>:activity</strong> activity planned as part of the <strong>:program</strong> program for :date has been canceled.</p>
+		<p>We understand that this cancellation may cause inconvenience, and we thank you for your understanding.</p>
+		<p>If you have any questions or require further information, please do not hesitate to contact us.</p>
+		<strong>Brotherly</strong>
+	",
+
+
+	/**
 	 * ---------------------------------------------------------SUPPRESSION OU ANNULATION D'UN TRAJET---------------------------------------------------------
 	 */
 

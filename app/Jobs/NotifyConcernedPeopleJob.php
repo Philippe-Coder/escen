@@ -3,6 +3,7 @@
 namespace App\Jobs;
 
 use App\Models\{Activity, Church, Department, ImpactFamily, User};
+use App\Notifications\Activities\ActivityCanceledNotification;
 use App\Notifications\Activities\NewActivityPlannedNotification;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -22,12 +23,12 @@ class NotifyConcernedPeopleJob implements ShouldQueue
 	public final const IMPACT_FAMILY = 'impact_family';
 	public final const CHURCH = 'church';
 
-	public final const COLUMNS = ['locale', 'firstname', 'lastname', 'id'];
+	public final const COLUMNS = ['locale', 'firstname', 'lastname', 'id', 'impact_family_id', 'department_id', 'church_id'];
 	private Collection $departments;
 	private Collection $impactFamilies;
 	private Church $church;
 
-	public function __construct(private readonly Activity $activity)
+	public function __construct(private readonly Activity $activity, private NewActivityPlannedNotification|ActivityCanceledNotification $notification)
 	{
 		$this->departments = collect($this->activity->activityables->where('activityable_type', Department::class));
 		$this->impactFamilies = collect($this->activity->activityables->where('activityable_type', ImpactFamily::class));
@@ -60,19 +61,19 @@ class NotifyConcernedPeopleJob implements ShouldQueue
 		) {
 
 			$notifiable = User::query()
-				->with('deviceTokens')
+				->with(['deviceTokens', 'church'])
 				->where('church_id', $this->activity->church_id)
 				->get(static::COLUMNS)
 				->each(fn($user) => $applySource($user, self::CHURCH));
 		}
 
 		$notifiable->unique('id')->each(function ($user) {
+			$this->notification->user = $user;
+			$this->notification->setContentText();
+
 			Notification::send(
 				$user,
-				new NewActivityPlannedNotification(
-					$user,
-					$this->activity
-				)
+				$this->notification
 			);
 		});
 	}
@@ -80,10 +81,11 @@ class NotifyConcernedPeopleJob implements ShouldQueue
 	public function getUserFromDepartments(): EloquentCollection
 	{
 		return User::query()
+			->with("department")
 			->when(
 				$this->departments->contains($this->departments->contains("activityable_id", "*")),
 				fn(Builder $builder) => $builder->whereIn('department_id', $this->church->departments()->pluck('id')),
-				fn(Builder $builder) => $builder->whereIn('department_id', $this->departments->pluck('id')),
+				fn(Builder $builder) => $builder->whereIn('department_id', $this->departments->pluck('activityable_id')),
 			)
 			->get(static::COLUMNS);
 	}
@@ -91,10 +93,11 @@ class NotifyConcernedPeopleJob implements ShouldQueue
 	public function getUserFromImpactFamilies(): EloquentCollection
 	{
 		return User::query()
+			->with("impactFamily")
 			->when(
 				$this->impactFamilies->contains("activityable_id", "*"),
 				fn(Builder $builder) => $builder->whereIn('impact_family_id', $this->church->impactFamilies()->pluck('id')),
-				fn(Builder $builder) => $builder->whereIn('impact_family_id', $this->impactFamilies->pluck('id')),
+				fn(Builder $builder) => $builder->whereIn('impact_family_id', $this->impactFamilies->pluck('activityable_id')),
 			)
 			->get(static::COLUMNS);
 	}

@@ -2,15 +2,17 @@
 
 namespace App\Http\Controllers;
 
-use App\Enums\{ActivityStatusEnum, LogActionTypeEnum, ProgramTypeEnum, TypeImageEnum};
+use App\Enums\{ActivityStatusEnum, LocaleEnum, LogActionTypeEnum, ProgramTypeEnum, TypeImageEnum};
 use App\Http\Requests\{ActivityRequest, SearchInDateIntervalRequest};
 use App\Jobs\CancelTrajetBasedOnItActivityJob;
 use App\Jobs\NotifyConcernedPeopleJob;
-use App\Models\{Activity, Activityable, Department, ImpactFamily, Location, Log, Program, Room};
+use App\Models\{Activity, Activityable, Department, ImpactFamily, Location, Log, Program, Room, User};
+use App\Notifications\Activities\NewActivityPlannedNotification;
 use App\Traits\File\FileManagementTrait;
 use Illuminate\Database\Eloquent\{Builder, Collection as EloquentCollection};
 use Illuminate\Http\{RedirectResponse, Request, Response};
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Notification;
 use Illuminate\View\View;
 use stdClass;
 
@@ -176,6 +178,7 @@ class ActivityController extends Controller
 		// TODO Notifier les utilisateur si l'activité n'a pas été annulée
 
 		$activity->image()->delete();
+		$activity->activityables()->delete();
 
 		Log::create(LogActionTypeEnum::DELETE, "Suppression d'une activité", details: $activity->name);
 		$activity->delete();
@@ -293,6 +296,18 @@ class ActivityController extends Controller
 
 		CancelTrajetBasedOnItActivityJob::dispatch($activity);
 
+		$callback = function ($user, $activity) {
+			Notification::send(
+				$user,
+				new NewActivityPlannedNotification(
+					$user,
+					$activity
+				)
+			);
+		};
+
+		NotifyConcernedPeopleJob::dispatch($activity, $callback);
+
 		return back()->with('success', __('Activité annulée avec succès'));
 	}
 
@@ -343,12 +358,15 @@ class ActivityController extends Controller
 
 	public function performValidation(Activity $activity): RedirectResponse
 	{
-		$activity->update([
-			'published_by' => auth()->id(),
-			'published_at' => now(),
-		]);
+//		$activity->update([
+//			'published_by' => auth()->id(),
+//			'published_at' => now(),
+//		]);
 
-		NotifyConcernedPeopleJob::dispatch($activity);
+		NotifyConcernedPeopleJob::dispatch($activity->load("activityables"), new NewActivityPlannedNotification(
+			new User(['locale' => LocaleEnum::FR, 'source' => NotifyConcernedPeopleJob::CHURCH]),
+			$activity
+		));
 
 		Log::create(LogActionTypeEnum::UPDATE, "Publication d'activité", $activity->name);
 		return back()->with('success', __("Activité publiée avec succès"));
