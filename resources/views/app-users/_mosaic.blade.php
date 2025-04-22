@@ -9,7 +9,7 @@
 						<div class="card-img-top">
 							<a href="{{ route('app-users.show', $user) }}">
 								<img src="{{ Storage::url($user->getProfilePicture()) }}" alt="image"
-										 class="img-prod img-fluid" style="object-fit: cover; width:100%"/>
+										 class="img-prod img-fluid" style="object-fit: cover; width:100%" onerror="this.src = '{{ Storage::url("user_profiles/default.png") }}'"/>
 							</a>
 							{{--	TODO À restaure pour la certification des comptes	--}}
 							<div class="card-body position-absolute end-0 top-0">

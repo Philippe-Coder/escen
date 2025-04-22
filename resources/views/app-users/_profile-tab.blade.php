@@ -8,9 +8,11 @@
 						{{--								<span class="badge bg-primary">Pro</span>--}}
 					</div>
 					<div class="text-center mt-3">
-						<div class="chat-avtar d-inline-flex mx-auto" data-lightbox="{{Storage::url($user->getProfilePicture())}}">
+						<div class="chat-avtar d-inline-flex mx-auto"  data-lightbox="{{Storage::url($user->getProfilePicture())}}">
 							<img class="rounded-circle img-fluid wid-70" src="{{Storage::url($user->getProfilePicture())}}"
-									 alt="{{ $user->getFullName() }}-profile-image">
+									 alt="{{ $user->getFullName() }}-profile-image" onerror="this.src = '{{ Storage::url("user_profiles/default.png") }}';
+									 this.parent.setAttribute('data-lightbox', '{{ Storage::url("user_profiles/default.png") }}');
+									 ">
 						</div>
 						<h5 class="mb-0">{{ $user->getFullName() }}</h5>
 						<p class="text-muted text-sm">{{ $user->church->name }}</p>

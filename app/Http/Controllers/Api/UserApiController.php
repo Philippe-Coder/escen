@@ -34,6 +34,8 @@ class UserApiController extends Controller
 
 	private const FOLDER = 'users_id_cards';
 
+	private const PROFILE_PICS_FOLDER = 'user_profiles';
+
 	private const RELATIONS = ['department', 'church', 'impactFamily', 'papers.images', 'images'];
 
 	/** @noinspection DuplicatedCode */
@@ -123,10 +125,11 @@ class UserApiController extends Controller
 
 	public function storeProfilPicAndDeviceToken(Request $request, User $user): void
 	{
-		$imagePath = "user_profiles/default-{$user->gender->camelLowerName()}.jpg";
+		$imagePath = "user_profiles/default.png";
+//		$imagePath = "user_profiles/default-{$user->gender->camelLowerName()}.jpg";
 
 		if ($request->hasFile('profil'))
-			$imagePath = $this->storeFile($request, 'profil', self::FOLDER, $user->getFullName() . '_');
+			$imagePath = $this->storeFile($request, 'profil', self::PROFILE_PICS_FOLDER, $user->getFullName() . '_');
 
 		$user->images()->create([
 			'image_path' => $imagePath,

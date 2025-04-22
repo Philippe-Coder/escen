@@ -153,7 +153,7 @@ class User extends Authenticatable implements CanResetPassword
 	public function getHasDefaultProfilePicture(): bool
 	{
 		$profilePic = $this->getProfilePicture();
-		return $profilePic === 'user_profiles/default-male.jpg' or $profilePic === 'user_profiles/default-female.jpg';
+		return $profilePic === 'user_profiles/default.png';
 	}
 
 	public function getProfilePicture(): null|string
@@ -176,7 +176,7 @@ class User extends Authenticatable implements CanResetPassword
 		return tap($this, function () {
 			$this->getProfilePictureInstance()
 				->update([
-					'image_path' => "user_profiles/default-{$this->gender->camelLowerName()}.jpg",
+					'image_path' => "user_profiles/default.png",
 					'type' => TypeImageEnum::IMAGE
 				]);
 		});
