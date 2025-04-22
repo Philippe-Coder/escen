@@ -26,13 +26,27 @@ use App\Http\Controllers\{ActivityController,
 	VehicleController};
 use App\Mail\STARChurchChangedMail;
 use App\Models\Admin;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Route;
+use Symfony\Component\Console\Output\BufferedOutput;
 
 
 Route::get('test', function () {
-	$user = Admin::query()->latest()->first();
-	Mail::to($user)->send(new STARChurchChangedMail($user->getFullName(), $user->locale, $user->church));
+//	$user = Admin::query()->latest()->first();
+//	Mail::to($user)->send(new STARChurchChangedMail($user->getFullName(), $user->locale, $user->church));
+
+	$output = new BufferedOutput();
+
+	Artisan::call('schedule:list', [], $output);
+
+	$result = $output->fetch();
+
+	return "<div class='container'>
+    <h1>Liste des tâches planifiées</h1>
+    <pre>$result</pre>
+</div>";
+
 });
 
 
