@@ -24,7 +24,6 @@ use App\Http\Controllers\{ActivityController,
 	TrajetController,
 	UserController,
 	VehicleController};
-use App\Enums\LocaleEnum;
 use App\Models\User;
 use App\Notifications\Accounts\AccountSuccessfullyCreatedNotification;
 use Illuminate\Support\Facades\Route;
@@ -33,6 +32,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('test', function () {
 //	return view("mails.users.account-successfully-created", ["user" => User::first(), "locale" => LocaleEnum::EN]);
 	$user = User::first();
+//	 echo __("et à la famille d'impact",	["data" => "<strong>{$user->impactFamily->name}</strong>"], $user->locale->name);
 	$user->notify(new AccountSuccessfullyCreatedNotification($user->load(['department', 'impactFamily', 'church'])));
 });
 

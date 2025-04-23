@@ -11,8 +11,8 @@ class AccountSuccessfullyCreatedNotification extends FcmNotification
 	public function __construct(private readonly User $user)
 	{
 		parent::__construct(
-			__("Création de compte", locale: $this->user->locale->value),
-			__("Compte créé avec succès", locale: $this->user->locale->value),
+			__("Création de compte", locale: $this->user->locale->name),
+			__("Compte créé avec succès", locale: $this->user->locale->name),
 			$this->getContent()
 		);
 	}
@@ -24,14 +24,14 @@ class AccountSuccessfullyCreatedNotification extends FcmNotification
 			if ($this->user->impactFamily) {
 				$departmentSection = ', ' . __(
 					'au département',
-					['data' => "<strong>{$this->user->department->name}</strong>"],
-					$this->user->locale->value
+					["data" => "<strong>{$this->user->department->name}</strong>"],
+					$this->user->locale->name
 				);
 			} else {
 				$departmentSection = __(
 					'et au département',
-					['data' => "<strong>{$this->user->department->name}</strong>"],
-					$this->user->locale->value
+					["data" => "<strong>{$this->user->department->name}</strong>"],
+					$this->user->locale->name
 				);
 			}
 		}
@@ -39,8 +39,8 @@ class AccountSuccessfullyCreatedNotification extends FcmNotification
 		if ($this->user->impactFamily) {
 			$impactFamilySection = __(
 			"et à la famille d'impact",
-			['data' => "<strong>{$this->user->impactFamily->name}</strong>"],
-			$this->user->locale->value
+			["data" => "<strong>{$this->user->impactFamily->name}</strong>"],
+			$this->user->locale->name
 			);
 		}
 
