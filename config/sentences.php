@@ -436,4 +436,17 @@ return [
 			<a href='mailto::support-mail'><strong>support service</strong></a> or reach us at <a href='tel::support-phone'><strong>:support-phone</strong>
 			</a> as soon as possible to resolve this inconvenience. <br> Thank you for your understanding.",
 
+
+	/**
+	 * --------------------------------------------------------- Compte utilisateur créé avec succès ---------------------------------------------------------
+	 */
+	'fr-account-created-successfully' => "
+			Bienvenue sur l’application ICC Covoiturage ! Votre inscription a bien été prise en compte. Vous êtes rattaché(e) à l’église locale <strong>:church</strong> :department_section :impact_family_section.
+			Pour profiter pleinement de l'application, complétez votre profil, activez les notifications et suivez les étapes de certification pour accéder à toutes les fonctionnalités.
+		",
+	'en-account-created-successfully' => "
+			Welcome to the ICC Carpooling app! Your registration has been successfully processed. You are now linked to the local church <strong>:church</strong> :department_section :impact_family_section.
+			To get the most out of the app, please complete your profile, enable notifications, and follow the certification steps to access all features.
+	",
+
 ];

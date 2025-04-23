@@ -662,5 +662,8 @@
 	"Annulation d'activité": "Cancellation of activity",
 	"du département": "of the department",
 	"de l'église": "of the church",
-	"de la famille d'impact": "of the impact family"
+	"de la famille d'impact": "from the Impact Family",
+	"au département": "in the department :data",
+	"et au département": "and in the department :data",
+	"et à la famille d'impact": "and in the Impact Family :data"
 }

@@ -22,14 +22,26 @@ class AccountSuccessfullyCreatedNotification extends FcmNotification
 		$impactFamilySection = $departmentSection = "";
 		if ($this->user->department) {
 			if ($this->user->impactFamily) {
-				$departmentSection = ', ' . __('au département', ['data' => $this->user->department->name]);
+				$departmentSection = ', ' . __(
+					'au département',
+					['data' => "<strong>{$this->user->department->name}</strong>"],
+					$this->user->locale->value
+				);
 			} else {
-				$departmentSection = __('et au département', ['data' => $this->user->department->name]);
+				$departmentSection = __(
+					'et au département',
+					['data' => "<strong>{$this->user->department->name}</strong>"],
+					$this->user->locale->value
+				);
 			}
 		}
 
 		if ($this->user->impactFamily) {
-			$impactFamilySection = __(" et à la famille d'impact", ['data' => $this->user->impactFamily->name]);
+			$impactFamilySection = __(
+			"et à la famille d'impact",
+			['data' => "<strong>{$this->user->impactFamily->name}</strong>"],
+			$this->user->locale->value
+			);
 		}
 
 		return transformStringBasedOnTokens(

@@ -664,5 +664,8 @@
 	"Annulation d'activité": "Annulation d'activité",
 	"du département": "du département",
 	"de l'église": "de l'église",
-	"de la famille d'impact": "de la famille d'impact"
+	"de la famille d'impact": "de la famille d'impact",
+	"au département" : "au département :data",
+	"et au département": "et au département :data",
+	"et à la famille d'impact": "et à la famille d'impact :data"
 }
