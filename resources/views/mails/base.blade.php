@@ -117,7 +117,7 @@
 
 				</p>
 				@yield("content")
-				<p class="mt-3 mb-0">{{__("Chaleureusement en Christ", locale:  $locale?->value ?? null)}},</p>
+				<p class="mt-3 mb-0">{{__("Chaleureusement en Christ", locale:  $locale?->camelLowerName())}},</p>
 				<h5 class="mb-4">{{ $church ?? env("CHURCH_NAME") }}.</h5>
 				<span class="text-sm">{!! $more ?? "" !!}</span>
 				@if(false)
