@@ -24,11 +24,16 @@ use App\Http\Controllers\{ActivityController,
 	TrajetController,
 	UserController,
 	VehicleController};
+use App\Enums\LocaleEnum;
+use App\Models\User;
+use App\Notifications\Accounts\AccountSuccessfullyCreatedNotification;
 use Illuminate\Support\Facades\Route;
 
 
 Route::get('test', function () {
-
+//	return view("mails.users.account-successfully-created", ["user" => User::first(), "locale" => LocaleEnum::EN]);
+	$user = User::first();
+	$user->notify(new AccountSuccessfullyCreatedNotification($user->load(['department', 'impactFamily', 'church'])));
 });
 
 
@@ -41,6 +46,8 @@ Route::middleware('set-locale')->group(function () {
 	Route::view('politique-de-suppression-de-compte', 'others.account-deleting-policies');
 
 	Route::middleware(['auth', 'admin-has-church'])->group(function () {
+
+//		Route::view("test", "test");
 
 		Route::controller(DashboardController::class)->prefix('dashboard')->name('dashboard')->group(function () {
 			Route::get('', 'index');

@@ -18,6 +18,7 @@ use App\Mail\UserAccountSuccessfullyCreatedMail;
 use App\Models\{Admin, Log, Paper, User};
 use App\Notifications\Accounts\AccountDeletingCanceledNotification;
 use App\Notifications\Accounts\AccountDeletingInitNotification;
+use App\Notifications\Accounts\AccountSuccessfullyCreatedNotification;
 use App\Notifications\Accounts\PaperSubmittedNotification;
 use App\OpenApi\{Parameter\RequiredParameter, Response\Response200, Response\Response422, Response\Response500};
 use App\Traits\File\FileManagementTrait;
@@ -116,6 +117,8 @@ class UserApiController extends Controller
 		$this->storeProfilPicAndDeviceToken($request, $user);
 
 		Mail::to($user)->send(new UserAccountSuccessfullyCreatedMail($user));
+		$user->notify(new AccountSuccessfullyCreatedNotification($user->load(["department", "impactFamily", "church"])));
+
 //		} catch (Throwable $exception) {
 //			return __500($exception->getMessage());
 //		}
