@@ -22,7 +22,7 @@ class UserAccountSuccessfullyCreatedMail extends Mailable implements ShouldQueue
 	public function envelope(): Envelope
 	{
 		return new Envelope(
-			subject: __('Inscription validée avec succès !', locale: $this->user->locale->value),
+			subject: __("Bienvenue sur l'application", ["data" => env("APP_NAME")], locale: $this->user->locale->value),
 		);
 	}
 
