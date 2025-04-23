@@ -24,13 +24,14 @@ class Log extends Model
 
 	public static function create(LogActionTypeEnum $action, string $description, ?string $details = null, $user = null): Model|Builder
 	{
+		$user = $user ?? request()->user();
 		return static::query()->create([
-			'admin_id' => $user->id ?? request()->user()->id,
+			'admin_id' => $user->id,
 			'action' => $action,
 			'description' => $description,
 			'details' => $details,
 			'date' => now(),
-			'church_id' => $user->church_id ?? request()->user()->church_id
+			'church_id' => $user->current_church ?? $user->church_id
 		]);
 	}
 
