@@ -72,13 +72,11 @@ return [
 	// Langue Française
 	"fr-reservation-asking-message" => "<p style='text-align: justify'>
 			Bonjour :giver, vous avez une nouvelle réservation pour <b>:places places</b> de la part de <b>:appliquant</b> pour le trajet <b>:type</b> pour l'activité <b>:activity</b> du <b>:date</b>.
-			<a href=':url' style='text-decoration: underline'>Cliquer ici pour voir les détails de la demande</a>.
 			</p>",
 
 	// Langue Anglaise
 	"en-reservation-asking-message" => "<p>
 		Hello :giver, you have a new reservation for <b>:places places</b> from <b>:appliquant</b> for the trip <b>:type</b> for the activity <b>:activity</b> on <b>:date</b>.
-		<a href=':url'>Click here to view the details of the request.</a>
 		</p>",
 
 

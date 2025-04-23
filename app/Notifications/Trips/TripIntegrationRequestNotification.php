@@ -34,13 +34,16 @@ class TripIntegrationRequestNotification extends FcmNotification
 
 	private function getContent(LocaleEnum $giverLocale): string
 	{
-		return getApiSentence("reservation-asking-message", $giverLocale)
-			->replace(':giver', $this->giver)
-			->replace(':places', $this->places)
-			->replace(':appliquant', $this->appliquant)
-			->replace(':type', $this->type->translated())
-			->replace(':activity', $this->activity->getAttribute('name'))
-			->replace(':date', formatDatetimeBasedOnLocale($this->activity->getAttribute('date'), join: true))
-			->replace(':url', route('activities.show', $this->activity));
+		return transformStringBasedOnTokens(
+			getApiSentence('reservation-asking-message', $giverLocale),
+			[
+				'giver' => $this->giver,
+				'places' => $this->places,
+				'appliquant' => $this->appliquant,
+				'type' => $this->type->translated(),
+				'activity' => $this->activity->getAttribute('name'),
+				'date' => formatDatetimeBasedOnLocale($this->activity->getAttribute('date'), join: true),
+			]
+		);
 	}
 }
