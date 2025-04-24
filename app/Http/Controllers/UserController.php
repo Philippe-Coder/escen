@@ -4,14 +4,11 @@ namespace App\Http\Controllers;
 
 use App\Enums\UserValidationStatutEnum;
 use App\Mail\UserAccountSuccessfullyCertifiedMail;
-use App\Models\Scopes\UserChurchDataOnly;
 use App\Models\User;
 use App\Notifications\Validations\Users\AccountVerificationSuspendedNotification;
 use App\Notifications\Validations\Users\AccountVerifiedNotification;
-use Illuminate\Database\Query\Builder;
-use Illuminate\Support\Facades\Mail;
 use Illuminate\Http\{RedirectResponse, Request};
-use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
@@ -26,7 +23,7 @@ class UserController extends Controller
 	{
 		return view('users.unverified')->with('users', User::query()
 //			->withoutGlobalScope(UserChurchDataOnly::class)
-			->with('images','department', 'impactFamily') // Charge les images associées à ces utilisateurs.
+			->with('images', 'department', 'impactFamily') // Charge les images associées à ces utilisateurs.
 			->whereNull('validated_at') // Sélectionne uniquement les utilisateurs non validés.
 			->where(fn($builder) => $builder
 				->orWhere('impact_family_id', auth()->user()->impact_family_id)
@@ -131,7 +128,7 @@ class UserController extends Controller
 			'admin_id' => $request->user()->id,
 			'status' => $decision,
 			'motif' => $request->input('motif'),
-			'can_update_profile' => $request->enum('type', UserValidationStatutEnum::class) === UserValidationStatutEnum::TEMPORALLY_REFUSED
+			'can_update_profile' => $request->enum('type', UserValidationStatutEnum::class) !== UserValidationStatutEnum::TEMPORALLY_REFUSED
 		]);
 
 		// Notifie l'utilisateur en fonction de la décision.

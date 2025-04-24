@@ -7,7 +7,7 @@ use App\Enums\LogActionTypeEnum;
 use App\Enums\TypeRoleEnum;
 use App\Http\Requests\AdminRequest;
 use App\Mail\AdminCreateMail;
-use App\Models\{Admin, Church, Department, ImpactFamily, Log, Title};
+use App\Models\{Admin, Church, Department, Historical, ImpactFamily, Log, Title};
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\{Hash, Mail};
@@ -60,6 +60,13 @@ class AdminController extends Controller
 		]);
 
 		$admin->titles()->sync($request->collect('titles')->toArray());
+		if ($admin->department_id) {
+			Historical::performDepartmentChanging(null, $admin->department_id, $admin->id);
+		}
+
+		if ($admin->impactFamily_id) {
+			Historical::performImpactFamilyChanging(null, $admin->impactFamily_id, $admin->id);
+		}
 
 		Mail::to($admin)->send(new AdminCreateMail(
 			$admin->getAttribute('locale'),
@@ -153,6 +160,22 @@ class AdminController extends Controller
 			Log::create(LogActionTypeEnum::UPDATE, "Changement de campus", $star->getFullName());
 		}
 
+		if ($star->wasChanged('department_id')) {
+			Historical::performDepartmentChanging(
+				$star->getOriginal('department_id'),
+				$star->department_id,
+				$star->id
+			);
+		}
+
+		if ($star->wasChanged('impact_family_id')) {
+			Historical::performImpactFamilyChanging(
+				$star->getOriginal('impact_family_id'),
+				$star->impactFamily_id,
+				$star->id
+			);
+		}
+
 		Log::create(LogActionTypeEnum::UPDATE, "Changement des informations de STAR", $star->getFullName());
 		return to_route('stars.index')->with('success', __('Informations modifiée avec succès'));
 	}
@@ -187,6 +210,6 @@ class AdminController extends Controller
 
 	public function timeline(Admin $star): View
 	{
-		return  view("stars.timeline", compact('star'));
+		return view("stars.timeline", compact('star'));
 	}
 }
