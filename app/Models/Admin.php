@@ -16,6 +16,7 @@ use MongoDB\Laravel\Auth\User as Authenticatable;
 /**
  * @property Collection<array-key, User> $validated
  * @property Collection<array-key, Title> $titles
+ * @property Collection<array-key, Historical> $historicals
  * @property Department $department
  * @property Department $administeredDepartment
  * @property Church $church
@@ -141,5 +142,10 @@ class Admin extends Authenticatable implements CanResetPassword
 	public function currentChurch(): BelongsTo
 	{
 		return $this->belongsTo(Church::class, 'current_church');
+	}
+
+	public function historicals(): HasMany
+	{
+		return $this->hasMany(Historical::class, 'user_id');
 	}
 }

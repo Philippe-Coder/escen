@@ -24,17 +24,18 @@ use App\Http\Controllers\{ActivityController,
 	TrajetController,
 	UserController,
 	VehicleController};
+use App\Models\Admin;
 use App\Models\User;
 use App\Notifications\Accounts\AccountSuccessfullyCreatedNotification;
 use Illuminate\Support\Facades\Route;
 
 
-//Route::get('test', function () {
-////	return view("mails.users.account-successfully-created", ["user" => User::first(), "locale" => LocaleEnum::EN]);
-//	$user = User::first();
-////	 echo __("et à la famille d'impact",	["data" => "<strong>{$user->impactFamily->name}</strong>"], $user->locale->name);
-//	$user->notify(new AccountSuccessfullyCreatedNotification($user->load(['department', 'impactFamily', 'church'])));
-//});
+Route::get('test', function () {
+//	for ($i = 0; $i <= 100; $i++) {
+//		$badge = ($i % 3) + 1;
+//		echo "Numéro : $i => Badge : $badge <br>";
+//	}
+});
 
 
 Route::get('', fn() => to_route('login'));
@@ -47,7 +48,9 @@ Route::middleware('set-locale')->group(function () {
 
 	Route::middleware(['auth', 'admin-has-church'])->group(function () {
 
-		Route::view("test", "test");
+		Route::view("test", "test", [
+			'star' => Admin::query()->first()->load("historicals")
+		]);
 
 		Route::controller(DashboardController::class)->prefix('dashboard')->name('dashboard')->group(function () {
 			Route::get('', 'index');

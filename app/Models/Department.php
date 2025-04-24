@@ -16,6 +16,7 @@ use MongoDB\Laravel\Eloquent\Model;
  * @property string $name
  * @property Collection<array-key, User> $stars
  * @property User $leader
+ * @property Church $church
  */
 #[ScopedBy(UserChurchDataOnly::class)]
 class Department extends Model
@@ -38,5 +39,10 @@ class Department extends Model
 	public function activities(): MorphToMany
 	{
 		return $this->morphedByMany(Activity::class, 'activityable', 'activityable')->using(Activityable::class);
+	}
+
+	public function church(): BelongsTo
+	{
+		return $this->belongsTo(Church::class);
 	}
 }
