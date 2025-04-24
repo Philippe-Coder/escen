@@ -487,7 +487,7 @@
 	"Journaux": "Journaux",
 	"Toutes les actions": "Toutes les actions",
 	"Réinitialiser": "Réinitialiser",
-	"Mon compte": "My account",
+	"Mon compte": "Mon compte",
 	"Connexion à l'application": "Connexion à l'application",
 	"Déconnexion de l'application": "Déconnexion de l'application",
 	"Situation géographique du domicile": "Situation géographique du domicile",
@@ -671,5 +671,6 @@
 	"Bienvenue sur l'application": "Bienvenue sur l'application :data",
 	"À ce jour": "À ce jour",
 	"Affectation": "Affectation",
-	"du campus": "du campus"
+	"du campus": "du campus",
+	"Aucune données à afficher": "Aucune données à afficher"
 }

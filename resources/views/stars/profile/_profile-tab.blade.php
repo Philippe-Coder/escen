@@ -70,6 +70,9 @@
 						</li>
 					</ul>
 				</div>
+				<div class="card-footer text-center">
+					<a href="{{ route("stars.timeline", $user) }}" class="btn btn-primary">@lang("Voir mon parcours")</a>
+				</div>
 			</div>
 		</div>
 	</div>

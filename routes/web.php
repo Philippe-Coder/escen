@@ -31,10 +31,7 @@ use Illuminate\Support\Facades\Route;
 
 
 Route::get('test', function () {
-//	for ($i = 0; $i <= 100; $i++) {
-//		$badge = ($i % 3) + 1;
-//		echo "Numéro : $i => Badge : $badge <br>";
-//	}
+
 });
 
 
@@ -47,10 +44,6 @@ Route::middleware('set-locale')->group(function () {
 	Route::view('politique-de-suppression-de-compte', 'others.account-deleting-policies');
 
 	Route::middleware(['auth', 'admin-has-church'])->group(function () {
-
-		Route::view("test", "test", [
-			'star' => Admin::query()->first()->load("historicals")
-		]);
 
 		Route::controller(DashboardController::class)->prefix('dashboard')->name('dashboard')->group(function () {
 			Route::get('', 'index');
@@ -132,6 +125,7 @@ Route::middleware('set-locale')->group(function () {
 
 		Route::resource('titles', TitleController::class)->except(['edit', 'create']);
 
+		Route::get("stars/{star}/parcours", [AdminController::class, 'timeline'])->name("stars.timeline");
 		Route::resource('stars', AdminController::class);
 
 		Route::controller(UserController::class)->prefix('utilisateurs')->name('users.')->group(function () {

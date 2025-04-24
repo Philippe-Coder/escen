@@ -184,4 +184,9 @@ class AdminController extends Controller
 
 		return to_route('stars.index')->with('success', __('Compte supprimé avec succès'));
 	}
+
+	public function timeline(Admin $star): View
+	{
+		return  view("stars.timeline", compact('star'));
+	}
 }

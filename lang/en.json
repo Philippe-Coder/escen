@@ -493,6 +493,7 @@
 	"Journaux": "Logs",
 	"Toutes les actions": "All actions",
 	"Réinitialiser": "Reset",
+	"Mon compte": "My account",
 	"Connexion à l'application": "Login to the application",
 	"Déconnexion de l'application": "Disconnecting from the application",
 	"Nom de l'hôte": "Host Name",
@@ -669,5 +670,6 @@
 	"Bienvenue sur l'application": "Welcome to the app :data",
 	"À ce jour": "To date",
 	"Affectation": "Assignment",
-	"du campus": "from campus"
+	"du campus": "from campus",
+	"Aucune données à afficher": "No data to display"
 }
