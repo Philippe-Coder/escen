@@ -31,7 +31,9 @@ use Illuminate\Support\Facades\Route;
 
 
 Route::get('test', function () {
-
+	$test = "true";
+	request()->merge(["test" => $test]);
+	return request()->boolean("test");
 });
 
 
