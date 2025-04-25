@@ -227,7 +227,7 @@
         "/api/users/register": {
             "post": {
                 "tags": [
-                    "Authentification"
+                    "Authentication"
                 ],
                 "summary": "Enregistrer un nouvel utilisateur",
                 "description": "Permet d'enregistrer un nouvel utilisateur avec les informations fournies.",
@@ -260,11 +260,11 @@
                                     },
                                     "departmentId": {
                                         "type": "integer",
-                                        "example": 1
+                                        "example": "department_id_262484"
                                     },
                                     "impactFamilyId": {
                                         "type": "integer",
-                                        "example": 1
+                                        "example": "impact_family_id_262484"
                                     },
                                     "deviceToken": {
                                         "type": "string",
@@ -272,7 +272,7 @@
                                     },
                                     "gender": {
                                         "type": "string",
-                                        "example": "MALE"
+                                        "example": "Masculin/Féminin"
                                     }
                                 },
                                 "type": "object"
@@ -326,79 +326,66 @@
                 }
             }
         },
-        "/api/users/login": {
+        "/api/users/register-as-admin": {
             "post": {
                 "tags": [
-                    "Authentification"
+                    "Authentication"
                 ],
-                "summary": "Connecter un utilisateur",
-                "description": "Permet à un utilisateur de se connecter avec un numéro de téléphone et un mot de passe.",
-                "operationId": "ef12dfb1320bb2704d20a4000d0eaaf1",
-                "parameters": [
-                    {
-                        "name": "phone",
-                        "in": "query",
-                        "description": "Numéro de téléphone de l'utilisateur",
-                        "required": true,
-                        "example": "+228 12345678"
-                    },
-                    {
-                        "name": "password",
-                        "in": "query",
-                        "description": "Mot de passe de l'utilisateur",
-                        "required": true,
-                        "example": "password"
-                    },
-                    {
-                        "name": "deviceToken",
-                        "in": "query",
-                        "description": "Le token FCM du téléphone de connexion",
-                        "required": true,
-                        "example": "dgDSQFfg...SD6458"
+                "summary": "User login",
+                "description": "Authenticates a user with his admin's email and password, returns new user data",
+                "operationId": "98b3f8fd011b0a32173d59e67c81e6d6",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "email",
+                                    "password"
+                                ],
+                                "properties": {
+                                    "email": {
+                                        "description": "User email",
+                                        "type": "string",
+                                        "example": "user.admin@example.com"
+                                    },
+                                    "password": {
+                                        "description": "User password",
+                                        "type": "string",
+                                        "example": "secret123"
+                                    },
+                                    "deviceToken": {
+                                        "description": "Device token for notifications",
+                                        "type": "string",
+                                        "example": "device-token-123",
+                                        "nullable": true
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
                     }
-                ],
+                },
                 "responses": {
                     "200": {
-                        "description": "La requête s'est bien exécutée",
+                        "description": "Register successful",
                         "content": {
                             "application/json": {
                                 "schema": {
-                                    "properties": {
-                                        "status": {
-                                            "type": "string",
-                                            "example": "ok"
-                                        },
-                                        "code": {
-                                            "type": "integer",
-                                            "example": 200
-                                        },
-                                        "message": {
-                                            "type": "string",
-                                            "example": "No special message for this response"
-                                        }
-                                    },
-                                    "type": "object"
+                                    "$ref": "#/components/schemas/UserResource"
                                 }
                             }
                         }
                     },
                     "422": {
-                        "description": "Le mot de passe est obligatoire",
+                        "description": "Invalid credentials or validation error",
                         "content": {
                             "application/json": {
                                 "schema": {
                                     "properties": {
                                         "message": {
                                             "type": "string",
-                                            "example": "Le mot de passe est obligatoire"
-                                        },
-                                        "status": {
-                                            "type": "string",
-                                            "example": "Validation failed"
-                                        },
-                                        "code": {
-                                            "type": "integer",
-                                            "example": 422
+                                            "example": "Les identifiants fournis sont incorrects"
                                         }
                                     },
                                     "type": "object"
@@ -407,22 +394,181 @@
                         }
                     },
                     "500": {
-                        "description": "Une erreur est survenue lors du traitement",
+                        "description": "Server error",
                         "content": {
                             "application/json": {
                                 "schema": {
                                     "properties": {
-                                        "status": {
-                                            "type": "string",
-                                            "example": "failed"
-                                        },
-                                        "code": {
-                                            "type": "integer",
-                                            "example": 500
-                                        },
                                         "message": {
                                             "type": "string",
-                                            "example": "Une erreur inattendue est survenue"
+                                            "example": "Une erreur est survenue"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/users/login": {
+            "post": {
+                "tags": [
+                    "Authentication"
+                ],
+                "summary": "User login",
+                "description": "Authenticates a user with phone and password, returns user data with auth token",
+                "operationId": "ef12dfb1320bb2704d20a4000d0eaaf1",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "phone",
+                                    "password"
+                                ],
+                                "properties": {
+                                    "phone": {
+                                        "description": "User phone number",
+                                        "type": "string",
+                                        "example": "1234567890"
+                                    },
+                                    "password": {
+                                        "description": "User password",
+                                        "type": "string",
+                                        "example": "secret123"
+                                    },
+                                    "deviceToken": {
+                                        "description": "Device token for notifications",
+                                        "type": "string",
+                                        "example": "device-token-123",
+                                        "nullable": true
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Login successful",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UserResource"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Invalid credentials or validation error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Les identifiants fournis sont incorrects"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Server error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Une erreur est survenue"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/login-as-admin": {
+            "post": {
+                "tags": [
+                    "Authentication"
+                ],
+                "summary": "Admin login",
+                "description": "Authenticates an admin with email and password, links to a user account, and returns user data",
+                "operationId": "5ea1b4a472e1cf27f1e352a59bf7cfa5",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "email",
+                                    "password"
+                                ],
+                                "properties": {
+                                    "email": {
+                                        "description": "Admin email",
+                                        "type": "string",
+                                        "format": "email",
+                                        "example": "admin@example.com"
+                                    },
+                                    "password": {
+                                        "description": "Admin password",
+                                        "type": "string",
+                                        "example": "secret123"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Login successful",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UserResource"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Invalid credentials or validation error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Les identifiants fournis sont incorrects"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Server error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Une erreur est survenue"
                                         }
                                     },
                                     "type": "object"
@@ -436,7 +582,7 @@
         "/api/users/update-device-token": {
             "post": {
                 "tags": [
-                    "Authentification"
+                    "Authentication"
                 ],
                 "summary": "Mettre à jour le token FCM de l'appareil",
                 "description": "Permet de mettre à jour le token de l'appareil de l'utilisateur.",
@@ -526,10 +672,74 @@
                 }
             }
         },
+        "/api/check-phone-number": {
+            "post": {
+                "tags": [
+                    "Authentication"
+                ],
+                "summary": "Check phone number availability",
+                "description": "Validates if a phone number is available or already exists",
+                "operationId": "a1bf1b80e9a097063aaa3f083350c50d",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "phone"
+                                ],
+                                "properties": {
+                                    "phone": {
+                                        "description": "Phone number to check",
+                                        "type": "string",
+                                        "example": "1234567890"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Phone number is available",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Numéro de téléphone disponible"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Phone number already exists",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Ce numéro de téléphone existe déjà"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/api/users/update-password": {
             "post": {
                 "tags": [
-                    "Authentification"
+                    "Authentication"
                 ],
                 "summary": "Changer le mot de passe de l'utilisateur",
                 "operationId": "a3fb72222af285113a0827f1ba837915",
@@ -611,7 +821,7 @@
         "/api/users/logout": {
             "post": {
                 "tags": [
-                    "Authentification"
+                    "Authentication"
                 ],
                 "summary": "Déconnecter l'utilisateur",
                 "description": "Permet à l'utilisateur de se déconnecter en supprimant tous les tokens.",
@@ -926,35 +1136,41 @@
                 "type": "object"
             },
             "ChurchResource": {
-                "title": "Modèle d'une église",
+                "title": "Modèle d'église",
+                "description": "Modèle représentant une église dans l'application",
                 "properties": {
-                    "id": {
-                        "type": "integer",
-                        "example": "1"
+                    "slug": {
+                        "description": "Church ID",
+                        "type": "string",
+                        "example": "645diff46"
                     },
                     "name": {
+                        "description": "Church name",
                         "type": "string",
-                        "example": "ICC hountigomé"
+                        "example": "Église Centrale"
                     },
                     "departments": {
-                        "type": "array",
-                        "items": {
-                            "$ref": "#/components/schemas/DepartmentResource"
-                        }
+                        "$ref": "#/components/schemas/DepartmentResource"
+                    },
+                    "impactFamilies": {
+                        "$ref": "#/components/schemas/ImpactFamilyResource"
                     }
                 },
                 "type": "object"
             },
             "DepartmentResource": {
-                "title": "Modèle d'un département",
+                "title": "Modèle de département",
+                "description": "Modèle représentant un département dans l'application",
                 "properties": {
-                    "id": {
+                    "slug": {
+                        "description": "Department ID",
                         "type": "integer",
-                        "example": "1"
+                        "example": "gfdhfvdfdf"
                     },
                     "name": {
+                        "description": "Department name",
                         "type": "string",
-                        "example": "Impact Sans Frontière"
+                        "example": "Département Nord"
                     }
                 },
                 "type": "object"
@@ -974,23 +1190,77 @@
                 },
                 "type": "object"
             },
-            "ImpactFamily": {
-                "title": "Famille d'impact",
-                "description": "Modèle représentant une famille d'impact",
+            "ImpactFamilyResource": {
+                "title": "Modèle de famille d'impact",
+                "description": "Modèle représentant une famille d'impact dans l'application",
                 "properties": {
-                    "name": {
-                        "type": "string",
-                        "example": "Famille d'impact de Lomé"
-                    },
                     "slug": {
+                        "description": "Impact family ID",
+                        "type": "integer",
+                        "example": "625ddfvr68"
+                    },
+                    "name": {
+                        "description": "Impact family name",
                         "type": "string",
-                        "example": "66d586b1c36f7"
+                        "example": "Famille Alpha"
+                    },
+                    "church": {
+                        "$ref": "#/components/schemas/ChurchResource"
                     }
                 },
                 "type": "object"
             },
             "Location": {
                 "$ref": "Location"
+            },
+            "PaperResource": {
+                "title": "Modèle de document",
+                "description": "Modèle représentant un document associé à un utilisateur",
+                "properties": {
+                    "slug": {
+                        "description": "Unique slug for the paper",
+                        "type": "string",
+                        "example": "paper-123456"
+                    },
+                    "type": {
+                        "description": "Translated type of the document",
+                        "type": "string",
+                        "example": "Carte d'identité"
+                    },
+                    "issueDate": {
+                        "description": "Issue date of the document, formatted for API, empty if not set",
+                        "type": "string",
+                        "example": "2023-01-01"
+                    },
+                    "expirationDate": {
+                        "description": "Expiration date of the document, formatted for API, empty if not set",
+                        "type": "string",
+                        "example": "2028-01-01"
+                    },
+                    "reference": {
+                        "description": "Reference number of the document, empty if not set",
+                        "type": "string",
+                        "example": "REF123456"
+                    },
+                    "isValide": {
+                        "description": "Whether the document is valid",
+                        "type": "boolean",
+                        "example": true
+                    },
+                    "images": {
+                        "description": "Collection of images associated with the document",
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/ImageResource"
+                        }
+                    },
+                    "remainingDays": {
+                        "description": "Number of days remaining until document expiration",
+                        "type": "integer",
+                        "example": 365
+                    }
+                },
+                "type": "object"
             },
             "ProgramResource": {
                 "title": "Modèle d'un programme",
@@ -1162,30 +1432,48 @@
                 "description": "Modèle représentant un utilisateur dans l'application",
                 "properties": {
                     "slug": {
+                        "description": "Unique slug for the user",
                         "type": "string",
                         "example": "66d226221d1e1"
                     },
                     "lastName": {
+                        "description": "User's last name",
                         "type": "string",
                         "example": "Dupont"
                     },
                     "firstName": {
+                        "description": "User's first name",
                         "type": "string",
                         "example": "Jean"
                     },
                     "email": {
+                        "description": "User's email",
                         "type": "string",
+                        "format": "email",
                         "example": "jean.dupont@example.com"
                     },
                     "phone": {
+                        "description": "User's phone number",
                         "type": "string",
                         "example": "1234567890"
                     },
                     "locale": {
+                        "description": "User's locale",
                         "type": "string",
                         "example": "Français"
                     },
+                    "gender": {
+                        "description": "User's gender",
+                        "type": "string",
+                        "example": "Masculin/Féminin"
+                    },
+                    "status": {
+                        "description": "User's validation status",
+                        "type": "string",
+                        "example": "PENDING"
+                    },
                     "deviceToken": {
+                        "description": "Device token for notifications",
                         "type": "string",
                         "example": "some-device-token"
                     },
@@ -1196,24 +1484,62 @@
                         "$ref": "#/components/schemas/DepartmentResource"
                     },
                     "impactFamily": {
-                        "$ref": "#/components/schemas/ImpactFamily"
+                        "$ref": "#/components/schemas/ImpactFamilyResource"
                     },
-                    "idCard": {
+                    "papers": {
+                        "description": "User's associated papers",
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/PaperResource"
+                        }
+                    },
+                    "profil": {
+                        "description": "URL of the user's profile picture",
                         "type": "string",
                         "format": "url",
-                        "example": "https://example.com/path/to/idcard.jpg"
+                        "example": "https://example.com/path/to/profile.jpg"
                     },
                     "token": {
+                        "description": "Authentication token",
                         "type": "string",
                         "example": "auth-token"
                     },
-                    "notifications": {
+                    "notificationsCount": {
+                        "description": "Number of unread notifications",
                         "type": "integer",
-                        "example": "36"
+                        "example": 0
                     },
                     "canUpdateProfile": {
+                        "description": "Whether the user can update their profile",
                         "type": "boolean",
                         "example": true
+                    },
+                    "role": {
+                        "description": "Translated role of the linked admin account",
+                        "type": "string",
+                        "example": "Administrateur",
+                        "nullable": true
+                    },
+                    "impactFamilyLeaded": {
+                        "description": "Name of the impact family administered by the user",
+                        "type": "string",
+                        "example": "Family Alpha",
+                        "nullable": true
+                    },
+                    "departmentLeaded": {
+                        "description": "Name of the department administered by the user",
+                        "type": "string",
+                        "example": "Department Beta",
+                        "nullable": true
+                    },
+                    "titles": {
+                        "description": "List of titles associated with the linked admin account",
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "example": "Manager"
+                        },
+                        "nullable": true
                     }
                 },
                 "type": "object"
@@ -1285,8 +1611,8 @@
             "description": "Réservations"
         },
         {
-            "name": "Authentification",
-            "description": "Authentification"
+            "name": "Authentication",
+            "description": "Authentication"
         },
         {
             "name": "Notifications",

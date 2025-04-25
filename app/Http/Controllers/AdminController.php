@@ -157,6 +157,12 @@ class AdminController extends Controller
 				'impact_family_id' => null,
 			]);
 
+			Historical::performChurchChanging(
+				$star->getOriginal('church_id'),
+				$star->church_id,
+				$star->id
+			);
+
 			Log::create(LogActionTypeEnum::UPDATE, "Changement de campus", $star->getFullName());
 		}
 

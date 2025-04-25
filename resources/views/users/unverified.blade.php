@@ -22,7 +22,6 @@
 					</tr>
 					</thead>
 					<tbody>
-					{{--					@dd($users->pluck('department_id'))--}}
 					@php($authenticatedUser = auth()->user())
 					@foreach($users as $key => $user)
 						<tr>

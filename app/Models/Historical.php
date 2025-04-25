@@ -49,9 +49,9 @@ class Historical extends Model
 		self::changeHistorical($impactFamily?->id, ImpactFamily::class, $userId);
 	}
 
-	public static function leaveChurch(Church $church, string $userId): void
+	public static function leaveChurch(?Church $church, string $userId): void
 	{
-		self::changeHistorical($church->id, Church::class, $userId);
+		self::changeHistorical($church?->id, Church::class, $userId);
 	}
 
 	public static function joinDepartment(Department $department, string $userId): void
@@ -116,7 +116,7 @@ class Historical extends Model
 	}
 
 	public static function performChurchChanging(
-		string $oldChurchId,
+		?string $oldChurchId,
 		string $newChurchId,
 		string $userId
 	): void

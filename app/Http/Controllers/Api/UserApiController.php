@@ -47,21 +47,21 @@ class UserApiController extends Controller
 		requestBody: new OA\RequestBody(
 			required: true,
 			content: new OA\JsonContent(
-				properties: [
+				properties: array(
 					new OA\Property(property: "firstName", type: "string", example: "Jean"),
 					new OA\Property(property: "lastName", type: "string", example: "Dupont"),
 					new OA\Property(property: "phone", type: "string", example: "1234567890"),
 					new OA\Property(property: "email", type: "string", example: "jean.dupont@example.com"),
 					new OA\Property(property: "password", type: "string", example: "password123"),
-					new OA\Property(property: "departmentId", type: "integer", example: 1),
-					new OA\Property(property: "impactFamilyId", type: "integer", example: 1),
+					new OA\Property(property: "departmentId", type: "integer", example: "department_id_262484"),
+					new OA\Property(property: "impactFamilyId", type: "integer", example: "impact_family_id_262484"),
 					new OA\Property(property: "deviceToken", type: "string", example: "some-device-token"),
-					new OA\Property(property: "gender", type: "string", example: "MALE")
-				],
+					new OA\Property(property: "gender", type: "string", example: "Masculin/Féminin")
+				),
 				type: "object"
 			)
 		),
-		tags: ["Authentification"],
+		tags: ["Authentication"],
 		responses: [
 			new OA\Response(
 				response: 200,
@@ -148,21 +148,63 @@ class UserApiController extends Controller
 		]);
 	}
 
+	#[OA\Post(
+		path: '/api/users/register-as-admin',
+		description: 'Authenticates a user with his admin\'s email and password, returns new user data',
+		summary: 'User login',
+		requestBody: new OA\RequestBody(
+			required: true,
+			content: new OA\JsonContent(
+				required: ['email', 'password'],
+				properties: [
+					new OA\Property(property: 'email', description: 'User email', type: 'string', example: 'user.admin@example.com'),
+					new OA\Property(property: 'password', description: 'User password', type: 'string', example: 'secret123'),
+					new OA\Property(property: 'deviceToken', description: 'Device token for notifications', type: 'string', example: 'device-token-123', nullable: true)
+				]
+			)
+		),
+		tags: ['Authentication'],
+		responses: [
+			new OA\Response(
+				response: 200,
+				description: 'Register successful',
+				content: new OA\JsonContent(ref: '#/components/schemas/UserResource')
+			),
+			new OA\Response(
+				response: 422,
+				description: 'Invalid credentials or validation error',
+				content: new OA\JsonContent(
+					properties: [
+						new OA\Property(property: 'message', type: 'string', example: 'Les identifiants fournis sont incorrects')
+					]
+				)
+			),
+			new OA\Response(
+				response: 500,
+				description: 'Server error',
+				content: new OA\JsonContent(
+					properties: [
+						new OA\Property(property: 'message', type: 'string', example: 'Une erreur est survenue')
+					]
+				)
+			)
+		]
+	)]
 	public function registerAsAdmin(Request $request): Response|UserResource
 	{
 		if (($validator = UserAsAdminRegisterApiRequest::validate())->fails()) {
 			return __422($validator->errors()->first());
 		}
 
-		if (!$admin = Admin::query()->firstWhere("email", $request->input("email"))) {
+		if (!$admin = Admin::query()->firstWhere('email', $request->input('email'))) {
 			return __404(__("Aucun compte n'a été trouvé avec ces informations d'identification"));
 		}
 
-		if (!Hash::check($request->input("password"), $admin->getAttribute("password"))) {
+		if (!Hash::check($request->input('password'), $admin->getAttribute('password'))) {
 			return __404(__("Aucun compte n'a été trouvé avec ces informations d'identification"));
 		}
 
-		if (User::query()->where("admin_account_id", $admin->id)->exists()) {
+		if (User::query()->where('admin_account_id', $admin->id)->exists()) {
 			return __403(__("Un compte utilisateur avec ces informations d'identification existe déjà"));
 		}
 
@@ -171,7 +213,7 @@ class UserApiController extends Controller
 		 * @var Admin $admin
 		 */
 		$user = User::query()->create([
-			'locale' => $admin->getAttribute("locale"),
+			'locale' => $admin->getAttribute('locale'),
 			'firstname' => $admin->getAttribute('firstname'),
 			'lastname' => $admin->getAttribute('lastname'),
 			'phone' => $admin->getAttribute('phone'),
@@ -197,19 +239,45 @@ class UserApiController extends Controller
 	}
 
 	#[OA\Post(
-		path: "/api/users/login",
-		description: "Permet à un utilisateur de se connecter avec un numéro de téléphone et un mot de passe.",
-		summary: "Connecter un utilisateur",
-		tags: ["Authentification"],
-		parameters: [
-			new RequiredParameter("phone", "Numéro de téléphone de l'utilisateur", "+228 12345678"),
-			new RequiredParameter("password", "Mot de passe de l'utilisateur", "password"),
-			new RequiredParameter("deviceToken", "Le token FCM du téléphone de connexion", "dgDSQFfg...SD6458"),
-		],
+		path: '/api/users/login',
+		description: 'Authenticates a user with phone and password, returns user data with auth token',
+		summary: 'User login',
+		requestBody: new OA\RequestBody(
+			required: true,
+			content: new OA\JsonContent(
+				required: ['phone', 'password'],
+				properties: [
+					new OA\Property(property: 'phone', description: 'User phone number', type: 'string', example: '1234567890'),
+					new OA\Property(property: 'password', description: 'User password', type: 'string', example: 'secret123'),
+					new OA\Property(property: 'deviceToken', description: 'Device token for notifications', type: 'string', example: 'device-token-123', nullable: true)
+				]
+			)
+		),
+		tags: ['Authentication'],
 		responses: [
-			new Response200(),
-			new Response422("Le mot de passe est obligatoire"),
-			new Response500(),
+			new OA\Response(
+				response: 200,
+				description: 'Login successful',
+				content: new OA\JsonContent(ref: '#/components/schemas/UserResource')
+			),
+			new OA\Response(
+				response: 422,
+				description: 'Invalid credentials or validation error',
+				content: new OA\JsonContent(
+					properties: [
+						new OA\Property(property: 'message', type: 'string', example: 'Les identifiants fournis sont incorrects')
+					]
+				)
+			),
+			new OA\Response(
+				response: 500,
+				description: 'Server error',
+				content: new OA\JsonContent(
+					properties: [
+						new OA\Property(property: 'message', type: 'string', example: 'Une erreur est survenue')
+					]
+				)
+			)
 		]
 	)]
 	public function login(Request $request): Response|UserResource
@@ -246,7 +314,47 @@ class UserApiController extends Controller
 		return new UserResource($user->load('department', 'church', 'impactFamily', 'papers.images', 'images'));
 	}
 
-
+	#[OA\Post(
+		path: '/api/login-as-admin',
+		description: 'Authenticates an admin with email and password, links to a user account, and returns user data',
+		summary: 'Admin login',
+		requestBody: new OA\RequestBody(
+			required: true,
+			content: new OA\JsonContent(
+				required: ['email', 'password'],
+				properties: [
+					new OA\Property(property: 'email', description: 'Admin email', type: 'string', format: 'email', example: 'admin@example.com'),
+					new OA\Property(property: 'password', description: 'Admin password', type: 'string', example: 'secret123')
+				]
+			)
+		),
+		tags: ['Authentication'],
+		responses: [
+			new OA\Response(
+				response: 200,
+				description: 'Login successful',
+				content: new OA\JsonContent(ref: '#/components/schemas/UserResource')
+			),
+			new OA\Response(
+				response: 422,
+				description: 'Invalid credentials or validation error',
+				content: new OA\JsonContent(
+					properties: [
+						new OA\Property(property: 'message', type: 'string', example: 'Les identifiants fournis sont incorrects')
+					]
+				)
+			),
+			new OA\Response(
+				response: 500,
+				description: 'Server error',
+				content: new OA\JsonContent(
+					properties: [
+						new OA\Property(property: 'message', type: 'string', example: 'Une erreur est survenue')
+					]
+				)
+			)
+		]
+	)]
 	public function loginAsAdmin(Request $request): Response|UserResource
 	{
 		$validator = validator($request->all(), [
@@ -295,7 +403,7 @@ class UserApiController extends Controller
 		path: "/api/users/update-device-token",
 		description: "Permet de mettre à jour le token de l'appareil de l'utilisateur.",
 		summary: "Mettre à jour le token FCM de l'appareil",
-		tags: ['Authentification'],
+		tags: ['Authentication'],
 		parameters: [
 			new RequiredParameter("deviceToken", "Le token FCM du téléphone", "dgDSQFfg...SD6458")
 		],
@@ -315,18 +423,53 @@ class UserApiController extends Controller
 		return __200();
 	}
 
+	#[OA\Post(
+		path: '/api/check-phone-number',
+		description: 'Validates if a phone number is available or already exists',
+		summary: 'Check phone number availability',
+		requestBody: new OA\RequestBody(
+			required: true,
+			content: new OA\JsonContent(
+				required: ['phone'],
+				properties: [
+					new OA\Property(property: 'phone', description: 'Phone number to check', type: 'string', example: '1234567890')
+				]
+			)
+		),
+		tags: ['Authentication'],
+		responses: [
+			new OA\Response(
+				response: 200,
+				description: 'Phone number is available',
+				content: new OA\JsonContent(
+					properties: [
+						new OA\Property(property: 'message', type: 'string', example: 'Numéro de téléphone disponible')
+					]
+				)
+			),
+			new OA\Response(
+				response: 422,
+				description: 'Phone number already exists',
+				content: new OA\JsonContent(
+					properties: [
+						new OA\Property(property: 'message', type: 'string', example: 'Ce numéro de téléphone existe déjà')
+					]
+				)
+			)
+		]
+	)]
 	public function checkPhoneNumber(): Response
 	{
 		if (UserPhoneCheckApiRequest::validate()->fails()) {
 			return __200();
 		}
-		return __422("Ce numéro de téléphone existe déjà");
+		return __422('Ce numéro de téléphone existe déjà');
 	}
 
 	#[OA\Post(
 		path: "/api/users/update-password",
 		summary: "Changer le mot de passe de l'utilisateur",
-		tags: ["Authentification"],
+		tags: ["Authentication"],
 		parameters: [
 			new RequiredParameter("oldPassword", "L'ancien mot de passe", "#old_pass-word"),
 			new RequiredParameter("newPassword", 'Le nouveau mot de passe', '#new_pass-word'),
@@ -577,7 +720,7 @@ class UserApiController extends Controller
 		path: '/api/users/logout',
 		description: "Permet à l'utilisateur de se déconnecter en supprimant tous les tokens.",
 		summary: "Déconnecter l'utilisateur",
-		tags: ['Authentification'],
+		tags: ['Authentication'],
 		responses: [
 			new OA\Response(
 				response: 200,

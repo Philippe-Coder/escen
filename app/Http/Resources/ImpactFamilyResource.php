@@ -7,14 +7,15 @@ use Illuminate\Http\Resources\Json\JsonResource;
 use OpenApi\Attributes as OA;
 
 #[OA\Schema(
-	schema: "ImpactFamily",
-	title: "Famille d'impact",
-	description: "Modèle représentant une famille d'impact",
+	schema: 'ImpactFamilyResource',
+	title: "Modèle de famille d'impact",
+	description: "Modèle représentant une famille d'impact dans l'application",
 	properties: [
-		new OA\Property(property: "name", type: "string", example: "Famille d'impact de Lomé"),
-		new OA\Property(property: "slug", type: "string", example: "66d586b1c36f7"),
-//		new OA\Property(property: "church", ref: ChurchResource::class, type: "object"),
-	]
+		new OA\Property(property: 'slug', description: 'Impact family ID', type: 'integer', example: "625ddfvr68"),
+		new OA\Property(property: 'name', description: 'Impact family name', type: 'string', example: 'Famille Alpha'),
+		new OA\Property(property: 'church', ref: '#/components/schemas/ChurchResource', description: 'Associated church', example: 'Famille Alpha')
+	],
+	type: 'object'
 )]
 class ImpactFamilyResource extends JsonResource
 {
