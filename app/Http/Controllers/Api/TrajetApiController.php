@@ -397,6 +397,12 @@ class TrajetApiController extends Controller
 		], spread: false);
 	}
 
+	/**
+	 * Enregistrement des notes données par l'initiateur aux passagers
+	 * @param Request $request
+	 * @param string $slug
+	 * @return Response
+	 */
 	public function initiatorRate(Request $request, string $slug): Response
 	{
 		/**
@@ -420,14 +426,22 @@ class TrajetApiController extends Controller
 			$item = $item->first();
 
 			$reservation->update([
-				'appliquant_rate' => $item['rate'],
-				'appliquant_comment' => $item['comment']
+				'initiator_rate' => $item['rate'],
+				'initiator_comment' => $item['comment']
 			]);
 		});
+
+		$trajet->update(["rated" => true]);
 
 		return __200("Note attribuée avec succès");
 	}
 
+	/**
+	 * Enregistrement de la note donnée par le passager à l'initiateur
+	 * @param Request $request
+	 * @param string $slug
+	 * @return Response
+	 */
 	public function appliquantRate(Request $request, string $slug): Response
 	{
 		/**
@@ -442,8 +456,8 @@ class TrajetApiController extends Controller
 		}
 
 		$trajet->reservations()->firstWhere('user_id', auth()->id())->update([
-			'initiator_rate' => ($evaluation = $request->collect('evaluations')->first())['rate'],
-			'initiator_comment' => $evaluation['comment'],
+			'appliquant_rate' => ($evaluation = $request->collect('evaluations')->first())['rate'],
+			'appliquant_comment' => $evaluation['comment'],
 		]);
 
 		return __200();
@@ -476,8 +490,8 @@ class TrajetApiController extends Controller
 
 		$tripInProgress->push(...$user->tripParticipations()
 			->with('reservations')
-			->with( 'initiator')
-			->where('status', TripStatutEnum::STARTED)
+			->with('initiator')
+			->where('status', TripStatutEnum::ENDED)
 			->whereRelation('reservations', function (Builder $builder) {
 				$builder->where('status', DemandeStatutEnum::ACCEPTED);
 				$builder->whereNull('appliquant_rate');
