@@ -52,6 +52,7 @@ class VehicleStoreApiRequest extends ApiRequestDecorator
 			'assurance' => __("La photo de l'assurance de votre véhicule"),
 			'carteGrise' => __("L'image de la carte grise du véhicule"),
 			'tvm' => __("L'image de la pièce de la Taxe sur Véhicule Motorisé du véhicule"),
+			'visiteTechnique' => __("La photo de la visite technique du véhicule"),
 
 			'tvmYear' => __("L'année de validité de la Taxe sur Véhicule Motorisé"),
 			'tvmReference' => __("La référence de la Taxe sur Véhicule Motorisé"),
@@ -63,7 +64,6 @@ class VehicleStoreApiRequest extends ApiRequestDecorator
 
 			'carteGriseReference' => __("La référence de la carte grise"),
 
-			'visiteTechnique' => __("La photo de la visite technique du véhicule"),
 			'visiteTechniqueReference' => __("La référence de la visite technique du véhicule"),
 			'visiteTechniqueIssueDate' => __("La date d'émission de la visite technique du véhicule"),
 			'visiteTechniqueExpirationDate' => __("La d'expiration de la visite technique du véhicule"),

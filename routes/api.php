@@ -117,7 +117,7 @@ Route::middleware('set-api-locale')->group(function () {
 				Route::get('{slug}', 'get');
 				Route::get('{slug}/trajets', 'getTrajets');
 				Route::delete('{slug}', 'destroy');
-				Route::patch('{slug}', 'update');
+				Route::post('{slug}', 'update');
 			});
 
 			Route::controller(TrajetApiController::class)->prefix('trajets')->group(function () {

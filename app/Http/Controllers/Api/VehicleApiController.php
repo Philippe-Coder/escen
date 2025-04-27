@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Http\Resources\PaperResource;
 use App\Enums\{PaperEnum, TypeImageEnum, TypeVehicleEnum, VehicleValidationStatutEnum};
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\VehicleStoreApiRequest;
@@ -108,7 +109,7 @@ class VehicleApiController extends Controller
 			'model' => $request->input('model'),
 			'immatriculation' => $request->input('immatriculation'),
 			'color' => $request->input('color'),
-			'user_id' => ($user = $request->user())->id,
+			'user_id' => $request->user()->id,
 			'type' => $request->enum('type', TypeVehicleEnum::class),
 			'places' => $request->input('places'),
 			'status' => VehicleValidationStatutEnum::PENDING,
@@ -174,6 +175,9 @@ class VehicleApiController extends Controller
 
 		PaperEnum::only([0, 1, 5])->each(function (PaperEnum $paperType) use ($vehicle, $request, $fullName) {
 			if (($paper = $this->storePaper($vehicle, $paperType, $request)) !== false) {
+				if(!$paper->type) {
+					dd($paper);
+				}
 				$this->storePaperImage($paper, $request, $fullName);
 			}
 		});
@@ -185,7 +189,7 @@ class VehicleApiController extends Controller
 		return false;
 	}
 
-	public function update(Request $request, $slug): Response
+	public function update(Request $request, $slug): Response|VehicleResource
 	{
 		if (($validator = VehicleStoreApiRequest::validate())->fails()) {
 			return __422($validator->errors()->first());
@@ -207,16 +211,16 @@ class VehicleApiController extends Controller
 			'model' => $request->input('brand', $vehicle->getAttribute('brand')),
 			'immatriculation' => $request->input('immatriculation', $vehicle->getAttribute('immatriculation')),
 			'color' => $request->input('color', $vehicle->getAttribute('color')),
-			'user_id' => ($user = $request->user())->id,
+			'user_id' => auth()->id(),
 			'type' => $request->enum('type', TypeVehicleEnum::class) ?? $vehicle->type,
 			'places' => $request->input('places', $vehicle->getAttribute('places')),
 			'status' => VehicleValidationStatutEnum::PENDING,
-			'company' => InsuranceCompany::firstOrCreate($request->input('assuranceCompany', $vehicle->insuranceCompany->name))->id,
+			'insurance_company_id' => InsuranceCompany::firstOrCreate($request->input('assuranceCompany', $vehicle->insuranceCompany->name))->id,
 			'validated_at' => null,
 			'admin_id' => null,
 		]);
 
-		return __200();
+		return new VehicleResource($vehicle->load('image', 'papers.images'));
 	}
 
 	/**
@@ -227,13 +231,13 @@ class VehicleApiController extends Controller
 	 */
 	private function storePaperImage(Paper $paper, Request $request, string $fullName): void
 	{
-			if ($request->hasFile($fileName = $paper->type->camelLowerName())) {
+			if ($request->hasFile($fileName = $paper->type?->camelLowerName())) {
 				$paper->images()->create([
 					'image_path' => $this->storeFile(
 						request: $request,
 						fileKey: $fileName,
 						folderName: self::FOLDER,
-						fileName: $fullName . '_' . $paper->type->slugged()
+						fileName: $fullName . '_' . $paper->type?->slugged()
 					),
 					'type' => TypeImageEnum::IMAGE,
 				]);

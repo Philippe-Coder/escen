@@ -462,11 +462,12 @@ class TrajetApiController extends Controller
 		 */
 		$user = auth()->user();
 
-		$tripInProgress = collect();
+//		$tripInProgress = collect();
 
+		// Point de vue initiateur
 		$tripInProgress = $user->trajets()
-			->with("reservations.appliquant")
-			->with("activity")
+			->with(["reservations.appliquant", 'initiator'])
+//			->with("activity")
 			->orWhere('status', TripStatutEnum::STARTED)
 			->orWhere(fn(Builder $builder) => $builder->whereNotNull('ended_at')->where('rated', false))
 			->get();
@@ -475,6 +476,7 @@ class TrajetApiController extends Controller
 
 		$tripInProgress->push(...$user->tripParticipations()
 			->with('reservations')
+			->with( 'initiator')
 			->where('status', TripStatutEnum::STARTED)
 			->whereRelation('reservations', function (Builder $builder) {
 				$builder->where('status', DemandeStatutEnum::ACCEPTED);
