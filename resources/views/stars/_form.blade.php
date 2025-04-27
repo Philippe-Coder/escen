@@ -46,11 +46,11 @@
 						<option value="{{ $gender->value }}"
 							@selected(old('gender', $star->gender?->value) === $gender->value)>{{ $gender->value }}</option>
 					@empty
-						<option value>{{ __("Aucun rôle n'a encore été sélectionné") }}</option>
+						<option value>{{ __("Aucun genre n'a encore été sélectionné") }}</option>
 					@endforelse
 				</select>
 
-				<x-forms.error key="phone"/>
+				<x-forms.error key="gender"/>
 			</div>
 
 			@php($pivots = collect($star->title_uuids))

@@ -82,7 +82,8 @@ if (!function_exists('getUserFormatedNotifications')) {
 		}
 
 		$collection->push(... $vehicles)->push(... $users)->push(... $activities);
-		$collection->sortBy('date')->groupBy('date');
-		return $collection;
+//		dd($collection->sortBy('date', descending: true)->groupBy('date'));
+
+		return $collection->sortBy('date', descending: true)->groupBy('date');
 	}
 }
