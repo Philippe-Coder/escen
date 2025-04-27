@@ -28,7 +28,8 @@
 							<td class="text-wrap">{{ ++$key }}</td>
 							<td class="text-wrap">
 								<b>{{__('Nom & prénoms')}}</b>: {{ $user->getFullName() }} <br>
-								<b>{{__('Département')}}</b>: {{ $user->department->name }} <br>
+								<b>{{__('Département')}}</b>: {{ $user->department?->name ?? "--" }} <br>
+								<b>{{__("Famille d'impact")}}</b>: {{ $user->impactFamily?->name ?? "--" }} <br>
 							</td>
 							<td class="text-wrap">
 								<b>{{ __('Date de soumission') }}</b>: {{ $user->created_at->translatedFormat('d-m-Y H:i') }} <br>
