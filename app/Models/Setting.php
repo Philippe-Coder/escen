@@ -17,6 +17,7 @@ class Setting extends Model
 	public const CGU = "CGU";
 	public const PSC = "PSC";
 	const LEGAL_NOTICES = "MENTIONS LÉGALES";
+	const PRIVACY_POLICY = "POLITIQUE DE CONFIDENTIALITÉ";
 
 
 	const FACEBOOK_LINK = "Lien Facebook";
@@ -52,6 +53,7 @@ class Setting extends Model
 		self::CGU,
 		self::PSC,
 		self::LEGAL_NOTICES,
+		self::PRIVACY_POLICY,
 	];
 
 	protected $fillable = [

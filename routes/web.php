@@ -15,6 +15,7 @@ use App\Http\Controllers\{ActivityController,
 	LogController,
 	MobileAppUserController,
 	NotificationController,
+	PrivacyPolicyController,
 	ProfileController,
 	ProgramController,
 	PSCController,
@@ -202,8 +203,13 @@ Route::middleware('set-locale')->group(function () {
 			Route::post('enregistrer', 'update')->name('update');
 		});
 
-
 		Route::controller(LegalNoticesController::class)->prefix("mentions-legales")->name("legal_notices.")->group(function () {
+			Route::get('', 'show')->name('show');
+			Route::get('modifier', 'edit')->name('edit');
+			Route::post('enregistrer', 'update')->name('update');
+		});
+
+		Route::controller(PrivacyPolicyController::class)->prefix("politique-de-confidentialite")->name("privacy_policy.")->group(function () {
 			Route::get('', 'show')->name('show');
 			Route::get('modifier', 'edit')->name('edit');
 			Route::post('enregistrer', 'update')->name('update');

@@ -673,5 +673,9 @@
 	"du campus": "from campus",
 	"Aucune données à afficher": "No data to display",
 	"Parcours": "Course",
-	"Autres informations": "Other information"
+	"Autres informations": "Other information",
+	"Politique de confidentialité": "Privacy Policy",
+	"Politique de confidentialité mise à jour avec succès": "Privacy Policy successfully updated",
+	"La politique de confidentialité": "Privacy policy",
+	"Tentative d'édition de la politique de confidentialité": "Attempt to edit the privacy policy"
 }
