@@ -41,7 +41,8 @@
 							<select class="form-select" name="direction" id="direction">
 								<option value="*" @selected($defaultStatus ==="*")>@lang('Tout')</option>
 								@foreach($status as $_status)
-									<option value="{{ $_status->value }}" @selected($defaultStatus === $_status->value )>{{ $_status->value }}</option>
+									<option
+										value="{{ $_status->value }}" @selected($defaultStatus === $_status->value )>{{ $_status->value }}</option>
 								@endforeach
 							</select>
 						</li>
@@ -148,6 +149,12 @@
 	@include('partials._dt-scripts')
 
 	<script>
+
+		$(document).ready(function () {
+			document.getElementsByClassName("form-control form-control-sm")[0].value = document.location.href.split("#")[1].replace("_", " ");
+			$("#data-table")?.DataTable()?.search(document.location.href.split("#")[1]?.replace("_", " "))?.draw();
+		});
+
 		var animateModal = document.getElementById('animateModal');
 		animateModal.addEventListener('show.bs.modal', function (event) {
 			var button = event.relatedTarget;
@@ -157,7 +164,7 @@
 				document.body.classList.add('anim-' + recipient);
 			}
 		});
-		animateModal.addEventListener('hidden.bs.modal', function (event) {
+		animateModal.addEventListener('hidden.bs.modal', function () {
 			removeClassByPrefix(animateModal, 'anim-');
 			removeClassByPrefix(document.body, 'anim-');
 		});

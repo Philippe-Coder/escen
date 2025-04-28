@@ -45,11 +45,14 @@ if (!function_exists('getUserFormatedNotifications')) {
 			->with('profilePictureInstance')
 			->whereNull('validated_at')
 			->where(fn($builder) => $builder
-				->where('department_id', request()->user()->administeredDepartment?->id)
-				->orWhere('impact_family_id', request()->user()->administeredImpactFamily?->id)
+				->orWhere('department_id', request()->user()->administeredDepartment?->id ?? uniqid())
+				->orWhere('impact_family_id', request()->user()->administeredImpactFamily?->id ?? uniqid())
 				->when(
 					auth()->user()->role->isAbove(TypeRoleEnum::ADMIN),
-					fn($builder) => $builder->where("church_id", auth()->user()->church_id)
+					fn($builder) => $builder->where(
+						'church_id',
+						auth()->user()->current_church ?? auth()->user()->church_id ?? uniqid()
+					)
 				)
 			)
 			->get()
@@ -73,7 +76,7 @@ if (!function_exists('getUserFormatedNotifications')) {
 				->get()
 				->each(function (Activity $activity) {
 					$activity->setAttribute('imagePath', $activity->image?->image_path)
-						->setAttribute('url', route('activities.show', $activity))
+						->setAttribute('url', route('activities.un-validated') .  "#" . str($activity->name)->slug("_"))
 						->setAttribute('title', __('Nouvelle activité à publier'))
 						->setAttribute('date', $activity->getAttribute('created_at')->format('Y-m-d'))
 						->setAttribute('content', $activity->name)

@@ -28,7 +28,7 @@
 					<div class="card-body">
 						<div class="align-items-center d-flex flex-wrap gap-2 mb-3">
 							<div class="badge bg-light-success f-12">
-								<p class="mb-0 text-muted">{{ formatTimeBasedOnLocale($date) }}</p>
+								<p class="mb-0 text-muted">{{ formatTimeBasedOnLocale($item->updated_at) }}</p>
 							</div>
 						</div>
 						<h5 class="mb-3">{{$item->title}}</h5>
@@ -37,12 +37,12 @@
 						$item->imagePath ?
 						Storage::url($item->imagePath) :
 						asset("assets/images/empty-image.png")
-					}}" alt="img" class="img-fluid mb-3 rounded-3"
+					}}" alt="img" class="img-fluid mb-3 rounded-3 img-post" onclick="document.location.href = '{{ $item->url }}'"
 								 onerror="this.src = '{{asset("assets/images/empty-image.png")}}'"/>
 						<div class="row">
 							<div class="col-12">
 								<div class="d-grid">
-									<a href="{{ $item->url }}" class="btn btn-primary col-12">@lang('Voir')</a>
+									<a href="{{ $item->url }}" class="btn btn-outline-primary col-12">@lang('Voir')</a>
 								</div>
 							</div>
 						</div>
