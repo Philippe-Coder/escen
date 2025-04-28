@@ -412,7 +412,7 @@ class TrajetApiController extends Controller
 			return __404();
 		}
 
-		if (is_null($trajet->getAttribute('ended_at'))) {
+		if ($trajet->getAttribute('ended_at')) {
 			return __422("Vous ne pouvez noter un trajet qui n'est pas encore terminé");
 		}
 
@@ -451,7 +451,7 @@ class TrajetApiController extends Controller
 			return __404();
 		}
 
-		if (!$trajet->getAttribute('is_ended')) {
+		if (!$trajet->getAttribute('ended_at')) {
 			return __422("Vous ne pouvez noter un trajet qui n'est pas encore terminé");
 		}
 
