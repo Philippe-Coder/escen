@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\TypeRoleEnum;
 use App\Enums\UserValidationStatutEnum;
 use App\Mail\UserAccountSuccessfullyCertifiedMail;
+use App\Models\Scopes\UserChurchDataOnly;
 use App\Models\User;
 use App\Notifications\Validations\Users\AccountVerificationSuspendedNotification;
 use App\Notifications\Validations\Users\AccountVerifiedNotification;
@@ -22,14 +24,23 @@ class UserController extends Controller
 	public function unverified(): View
 	{
 		return view('users.unverified')->with('users', User::query()
-//			->withoutGlobalScope(UserChurchDataOnly::class)
+			->withoutGlobalScope(UserChurchDataOnly::class)
 			->with('images', 'department', 'impactFamily') // Charge les images associées à ces utilisateurs.
 			->whereNull('validated_at') // Sélectionne uniquement les utilisateurs non validés.
 			->where(fn($builder) => $builder
-				->orWhere('impact_family_id', auth()->user()->impact_family_id)
-				->orWhere('department_id', auth()->user()->department_id))
+				->orWhere('impact_family_id', auth()->user()->impact_family_id ?? uniqid())
+				->orWhere('department_id', auth()->user()->department_id ?? uniqid())
+				->when(
+					auth()->user()->role->isAbove(TypeRoleEnum::ADMIN),
+					fn($builder) => $builder->where(
+						'church_id',
+						auth()->user()->current_church ?? auth()->user()->church_id ?? uniqid()
+					)
+				)
+			)
 			->latest()
-			->get());
+			->get()
+		);
 	}
 
 	/**
