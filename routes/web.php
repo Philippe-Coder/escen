@@ -25,9 +25,6 @@ use App\Http\Controllers\{ActivityController,
 	TrajetController,
 	UserController,
 	VehicleController};
-use App\Models\Admin;
-use App\Models\User;
-use App\Notifications\Accounts\AccountSuccessfullyCreatedNotification;
 use Illuminate\Support\Facades\Route;
 
 
@@ -131,14 +128,15 @@ Route::middleware('set-locale')->group(function () {
 		Route::get("stars/{star}/parcours", [AdminController::class, 'timeline'])->name("stars.timeline");
 		Route::resource('stars', AdminController::class);
 
+		Route::resource('faqs', FaqController::class)->only(['index', 'destroy', 'show']);
+
 		Route::controller(UserController::class)->prefix('utilisateurs')->name('users.')->group(function () {
-			Route::resource('faqs', FaqController::class)->only(['index', 'destroy', 'show']);
 			Route::get('nouvelles-demandes', 'unverified')->name('unverified');
 			Route::get('', 'verified')->name('verified');
 			Route::get('{user}/valider', 'showValidation')->name('show-verification');
 			Route::patch('{user}/valider', 'storeValidation')->name('store-verification');
 			Route::get('{user}/details', 'show')->name('show');
-			Route::get('mes-validation', 'myValidations')->name('my-verifications');
+			Route::get('mes-validations', 'myValidations')->name('my-verifications');
 			Route::get('en-attente-de-correction', 'temporallyRejected')->name('temporally-rejected');
 			Route::get('categoriquement-rejette', 'categoricallyRejected')->name('categorically-rejected');
 		});
