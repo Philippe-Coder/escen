@@ -6,7 +6,7 @@ use App\Enums\LogActionTypeEnum;
 use App\Enums\TypeRoleEnum;
 use App\Http\Requests\ChurchRequest;
 use App\Mail\NewAdminAccess;
-use App\Models\{Admin, Church, Log, Scopes\UserChurchDataOnly};
+use App\Models\{Admin, Church, Historical, Log, Scopes\UserChurchDataOnly};
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\View\View;
@@ -107,7 +107,7 @@ class ChurchController extends Controller
 	{
 		// Todo revoir les contrôles
 		// Vérifie si l'église a des programmes ou si c'est l'église par défaut
-		if ($church->programs->isNotEmpty() || $church->getAttribute('id') == 1) {
+		if ($church->programs()->exists() || $church->users()->exists()) {
 			return back()->with('warning', getSentence('non-deletable-resource'));
 		}
 
@@ -132,7 +132,7 @@ class ChurchController extends Controller
 		 * @var Admin $newAdmin
 		 * @var Admin $oldAdmin
 		 */
-		$church->update($request->all()); // Met à jour l'église avec les nouvelles données
+		$church->update($request->only(['name', 'admin_id', 'email', 'phone', 'address'])); // Met à jour l'église avec les nouvelles données
 
 		if ($church->wasChanged('admin_id')) {
 			$oldAdmin = Admin::query()->find($church->getOriginal('admin_id'));
@@ -140,6 +140,7 @@ class ChurchController extends Controller
 
 			$oldAdmin->administeredDepartment()->update(['admin_id' => null]);
 			$oldAdmin->administeredImpactFamily()->update(['admin_id' => null]);
+//			Historical::performChurchChanging($church->id, $church->id, $oldAdmin->id);
 
 			$newAdmin->update(['church_id' => $church->id]);
 			Mail::to($newAdmin)->send(new NewAdminAccess($newAdmin));

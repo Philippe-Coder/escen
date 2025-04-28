@@ -42,6 +42,7 @@ Route::middleware('api.key')->group(function () {
 		Route::get('mentions-legales', 'legalNotices');
 		Route::get('politique-de-suppression-de-compte', 'psc');
 		Route::get('conditions-generales-d-utilisation', 'cgu');
+		Route::get('politique-de-confidentialite', 'privacyPolicy');
 	});
 });
 

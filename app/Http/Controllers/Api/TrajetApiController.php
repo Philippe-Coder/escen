@@ -412,7 +412,7 @@ class TrajetApiController extends Controller
 			return __404();
 		}
 
-		if ($trajet->getAttribute('ended_at')) {
+		if (!$trajet->getAttribute('ended_at')) {
 			return __422("Vous ne pouvez noter un trajet qui n'est pas encore terminé");
 		}
 
@@ -491,7 +491,7 @@ class TrajetApiController extends Controller
 		$tripInProgress->push(...$user->tripParticipations()
 			->with('reservations')
 			->with('initiator')
-			->where('status', TripStatutEnum::ENDED)
+			->whereIn('status', TripStatutEnum::only([1, 2]))
 			->whereRelation('reservations', function (Builder $builder) {
 				$builder->where('status', DemandeStatutEnum::ACCEPTED);
 				$builder->whereNull('appliquant_rate');
