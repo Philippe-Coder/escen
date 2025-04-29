@@ -232,6 +232,7 @@ class VehicleApiController extends Controller
 	private function storePaperImage(Paper $paper, Request $request, string $fullName): void
 	{
 		if ($request->hasFile($fileName = $paper->type->camelLowerName())) {
+			$paper->images()->delete();
 			$paper->images()->create([
 				'image_path' => $this->storeFile(
 					request: $request,
