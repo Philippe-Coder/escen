@@ -18,9 +18,9 @@ class SendFcmNotificationJob implements ShouldQueue
 	protected string $title;
 	protected string $body;
 	protected ?array $data;
-	protected array $deviceTokens;
+	protected iterable $deviceTokens;
 
-	public function __construct(string $title, string $body, ?array $data, array $deviceTokens)
+	public function __construct(string $title, string $body, ?array $data, iterable $deviceTokens)
 	{
 		$this->title = $title;
 		$this->body = $body;
