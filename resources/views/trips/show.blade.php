@@ -68,11 +68,10 @@
 											{{ formatDateTimeBasedOnLocale($reservation->updated_at, join: true) }}
 										</li>
 									@endif
-									<li><b>@lang('Note reçue')</b> : <x-star-component :count="$trajet->appliquant_rate"/>
-									</li>
-									<li><b>@lang('Commentaire reçu')</b> : {{ $trajet->appliquant_comment ?? '-' }}</li>
-									<li><b>@lang('Note donnée')</b> : <x-star-component :count="$trajet->initiator_rate"/></li>
-									<li><b>@lang('Commentaire laissé')</b> : {{ $trajet->initiator_comment ?? '-' }}</li>
+									<li><div class="row"><b>@lang('Note reçue')</b> : <x-star-component :count="$reservation->appliquant_rate"/></div></li>
+									<li><b>@lang('Commentaire reçu')</b> : {{ $reservation->appliquant_comment ?? '-' }}</li>
+									<li><b>@lang('Note donnée')</b> : <x-star-component :count="$reservation->initiator_rate"/></li>
+									<li><b>@lang('Commentaire laissé')</b> : {{ $reservation->initiator_comment ?? '-' }}</li>
 								</ul>
 							</div>
 						@empty

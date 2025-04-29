@@ -267,7 +267,7 @@ class TrajetApiController extends Controller
 		 * @var Trajet $trip
 		 */
 
-		if (!$trip = Trajet::query()->firstWhere("slug", $slug)) {
+		if (!$trip = $request->user()->trajets()->firstWhere("slug", $slug)) {
 			return __404();
 		}
 
@@ -297,7 +297,6 @@ class TrajetApiController extends Controller
 		if ($request->input('vehicle')->status !== VehicleValidationStatutEnum::ACCEPTED)
 			return __422(__('Vous ne pouvez mettre à disposition un véhicule non validé'));
 
-
 		/**
 		 * @var User $user
 		 */
@@ -315,11 +314,12 @@ class TrajetApiController extends Controller
 			return __422(__("Vous ne pouvez mettre à jour un trajet qui n'est plus d'actualité'"));
 		}
 
-		if ($user->reservations()->whereRelation('trajet', fn($builder) => $builder->where('activity_id', $request->input('activity')->id))->exists()) {
+		if (
+			$user->reservations()->whereRelation('trajet', fn($builder) => $builder->where('activity_id', $request->input('activity')->id))->exists()) {
 			return __422(__('Vous ne pouvez faire de proposition sur un trajet où avez déjà fait des demandes de réservations'));
 		}
 
-		try {
+//		try {
 
 			$locationId = Location::firstOrCreate($request->input('address'), $request->input('coordinates'))->id;
 
@@ -334,12 +334,12 @@ class TrajetApiController extends Controller
 
 			NotifyParticipantsAboutTripUpdateJob::dispatch(
 				$trip->initiator->getFullName(),
-				$trip->load("participants.deviceTokens")->participants->pluck("deviceTokens.device_token")
+				$trip->load('participants.user.deviceTokens')->participants->pluck('user.deviceTokens')->flatten()->pluck('device_token')
 			);
 
-		} catch (Throwable $exception) {
+		/*} catch (Throwable $exception) {
 			return __500($exception->getMessage());
-		}
+		}*/
 
 		return new TrajetResource($trip->load('activity', 'vehicle'));
 	}
@@ -361,7 +361,7 @@ class TrajetApiController extends Controller
 		}
 
 		$trajet->delete();
-		return __200(__("Tr•ajet supprimé avec succès"));
+		return __200(__("Trajet supprimé avec succès"));
 	}
 
 	public function cancel(string $slug): Response|TrajetResource
