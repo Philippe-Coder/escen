@@ -453,11 +453,19 @@ return [
 	 */
 	'fr-new-connection-detected' => "
 			<p>Une connexion vient d’être établie depuis l’appareil <strong>:brand</strong> <strong>:model</strong>. <br>
-Si vous ne reconnaissez pas cet appareil, veuillez sécuriser votre compte immédiatement.</p>
-		",
+			Si vous ne reconnaissez pas cet appareil, veuillez sécuriser votre compte immédiatement.</p>",
 	'en-new-connection-detected' => "
 			<p>A connection has just been established from the device <strong>:brand</strong> <strong>:model</strong>. <br>
-If you do not recognize this device, please secure your account immediately. </p>
-	",
+			If you do not recognize this device, please secure your account immediately. </p>",
+
+	/**
+	 * --------------------------------------------------------- Nouvelle connexion détectée ---------------------------------------------------------
+	 */
+	'fr-vehicle-updated-notification' => "
+			<p>Votre véhicule <strong>:data</strong> vient d’être mis à jour avec de nouveaux documents. Il ne sera à nouveau disponible pour le covoiturage
+			qu’après validation par notre équipe. Vous recevrez un retour dans les plus brefs délais.</p>",
+	'en-vehicle-updated-notification' => "
+			<p>Your vehicle <strong>:data</strong> has just been updated with new documents. It will only be available again for carpooling
+			after validation by our team. You will receive feedback as soon as possible.</p>",
 
 ];
