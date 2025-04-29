@@ -13,6 +13,9 @@ use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Collection;
 
+/**
+ * Invitation à noter l'initiateur du trajet
+ */
 class RateTripInitiatorNotificationNotificationJob implements ShouldQueue
 {
 	use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
@@ -21,16 +24,13 @@ class RateTripInitiatorNotificationNotificationJob implements ShouldQueue
 	{
 	}
 
-	/**
-	 * @throws Exception
-	 */
 	public function handle(): void
 	{
 		$this->appliquants->each(function (User $appliquant) {
 			(new FcmDirectNotification(
 				title: __("Fin de trajet"),
 				body: $this->getContent($appliquant->locale, $appliquant->getFullName()),
-				deviceTokens: $appliquant->getDeviceTokens()
+				deviceTokens: $appliquant->getDeviceTokens()->toArray()
 			))->send();
 		});
 	}
