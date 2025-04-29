@@ -109,7 +109,7 @@ class UserApiController extends Controller
 			'department_id' => $request->get('department')?->id,
 			'impact_family_id' => $request->get('impactFamily')?->id,
 			'church_id' => $request->get('church')->id,
-			'device_token' => $request->input('deviceToken'),
+//			'device_token' => $request->input('deviceToken'),
 			'status' => UserValidationStatutEnum::PENDING,
 			'gender' => $gender = $request->enum('gender', GenderEnum::class),
 			'can_update_profile' => false,
@@ -301,7 +301,7 @@ class UserApiController extends Controller
 				return __422(trans('auth.failed'));
 			}
 
-			$user->update(['device_token' => $request->input('deviceToken')]);
+//			$user->update(['device_token' => $request->input('deviceToken')]);
 			$user->setAttribute('token', $authToken = $user->createToken('auth-token')->plainTextToken);
 
 			$user->deviceTokens()->create([
