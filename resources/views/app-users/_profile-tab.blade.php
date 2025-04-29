@@ -1,4 +1,5 @@
 @php use App\Enums\GenderEnum;use Illuminate\Support\Facades\Storage; @endphp
+{{--@dd($user)--}}
 <div class="tab-pane show active" id="profile-1" role="tabpanel" aria-labelledby="profile-tab-1">
 	<div class="row">
 		<div class="col-lg-4 col-xxl-3">
@@ -30,7 +31,7 @@
 							<div class="col-4">
 								<h5 class="mb-0">
 									{{
-											$receivedAvgRate = (!$user->appliquant_rates_count ? 0 : $user->appliquant_rates_sum/$user->appliquant_rates_count)
+											$receivedAvgRate = (!$user->initiator_score_count ? 0 : $user->initiator_score_sum/$user->initiator_score_count)
 									}} / 5
 								</h5>
 								<small class="text-muted">{{__("Score moyen")}}</small>
@@ -65,12 +66,12 @@
 							<div class="d-flex align-items-center">
 								<div class="flex-grow-1 me-3">
 									<x-star-component
-										:count="$receivedAvgRate"
-										showCount="0"
+										:count="!$user->appliquant_score_sum ? 0 : $user->appliquant_score_sum/$user->appliquant_score_count"
+										:showCount="!$user->appliquant_score_sum ? 0 : $user->appliquant_score_sum/$user->appliquant_score_count"
 									/>
 								</div>
 								<div class="ml-auto flex-shrink-0 text-end">
-									<p class="mb-0 text-muted">{{$user->appliquant_rates_count}} votes</p>
+									<p class="mb-0 text-muted">{{$user->appliquant_score_count}} votes</p>
 								</div>
 							</div>
 						</div>
@@ -83,12 +84,12 @@
 							<div class="d-flex align-items-center">
 								<div class="flex-grow-1 me-3">
 									<x-star-component
-										:count="!$user->initiator_rates_count ? 0 : $user->initiator_rates_sum/$user->initiator_rates_count"
-										showCount="0"
+										:count="$receivedAvgRate"
+										:showCount="$receivedAvgRate"
 									/>
 								</div>
 								<div class="ml-auto flex-shrink-0 text-end">
-									<p class="mb-0 text-muted">{{$user->initiator_rates_count}} votes</p>
+									<p class="mb-0 text-muted">{{$user->initiator_score_count}} votes</p>
 								</div>
 							</div>
 						</div>

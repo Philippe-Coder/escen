@@ -34,7 +34,7 @@ trait CountsRelationships
 		$methodName = str($name)->replace('_count', '')->camel()->toString();
 		if (method_exists($this, $methodName))
 			return $this->{$methodName}()->count();
-		return null;
+		return parent::__get($name);
 	}
 
 	/**
