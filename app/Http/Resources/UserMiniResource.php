@@ -40,7 +40,11 @@ class UserMiniResource extends JsonResource
 			'gender' => $this->resource->gender,
 			'church' => $this->resource->church->name,
 			'profile' => $this->getFileUrl($this->resource->getProfilePicture()),
-			'reservations' => TrajetUserResource::collection($this->whenLoaded('reservations'))
+			'reservations' => TrajetUserResource::collection($this->whenLoaded('reservations')),
+			'rateSumAsInitiator' => $this->resource->initiator_score_sum,
+			'rateCountAsInitiator' => $this->resource->initiator_score_count,
+			'rateSumAsAppliquant' => $this->resource->appliquant_score_sum,
+			'rateCountAsAppliquant' => $this->resource->appliquant_score_count,
 		];
 	}
 }

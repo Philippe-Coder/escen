@@ -68,6 +68,10 @@ class UserResource extends JsonResource
 			'titles' => $this->resource->linkedAdminAccount?->title_uuids ?
 				Title::query()->whereIn('id', $this->resource->linkedAdminAccount?->title_uuids)->pluck('name') :
 				null,
+			'rateSumAsInitiator' => $this->resource->initiator_score_sum,
+			'rateCountAsInitiator' => $this->resource->initiator_score_count,
+			'rateSumAsAppliquant' => $this->resource->appliquant_score_sum,
+			'rateCountAsAppliquant' => $this->resource->appliquant_score_count,
 		];
 	}
 }
