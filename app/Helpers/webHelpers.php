@@ -23,9 +23,7 @@ if (!function_exists('getUserFormatedNotifications')) {
 				)
 			)
 			->get()
-			->each(
-				function (Vehicle $vehicle) {
-
+			->each( function (Vehicle $vehicle) {
 					if(app()->getLocale() === LocaleEnum::FR->camelLowerName()) {
 						$content = "$vehicle->fullInformations de {$vehicle->user->getFullName()}";
 					} else {
@@ -49,7 +47,7 @@ if (!function_exists('getUserFormatedNotifications')) {
 				->orWhere('impact_family_id', request()->user()->administeredImpactFamily?->id ?? uniqid())
 				->when(
 					auth()->user()->role->isAbove(TypeRoleEnum::ADMIN),
-					fn($builder) => $builder->where(
+					fn($builder) => $builder->orWhere(
 						'church_id',
 						auth()->user()->current_church ?? auth()->user()->church_id ?? uniqid()
 					)
