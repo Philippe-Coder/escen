@@ -447,4 +447,17 @@ return [
 			<p>To get the most out of the app, please complete your profile, enable notifications, and follow the certification steps to access all features.</p>
 	",
 
+
+	/**
+	 * --------------------------------------------------------- Nouvelle connexion détectée ---------------------------------------------------------
+	 */
+	'fr-new-connection-detected' => "
+			<p>Une connexion vient d’être établie depuis l’appareil <strong>:brand</strong> <strong>:model</strong>. <br>
+Si vous ne reconnaissez pas cet appareil, veuillez sécuriser votre compte immédiatement.</p>
+		",
+	'en-new-connection-detected' => "
+			<p>A connection has just been established from the device <strong>:brand</strong> <strong>:model</strong>. <br>
+If you do not recognize this device, please secure your account immediately. </p>
+	",
+
 ];

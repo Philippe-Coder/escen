@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Jobs\NewConnectionDetectedNotificationJob;
 use App\Enums\{GenderEnum, LogActionTypeEnum, PaperEnum, TypeImageEnum, UserValidationStatutEnum};
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\User\{PapersRegisterApiRequest,
@@ -307,6 +308,12 @@ class UserApiController extends Controller
 				'device_token' => $request->input('deviceToken'),
 				'auth_token' => str($authToken)->before('|')->toString()
 			]);
+
+			NewConnectionDetectedNotificationJob::dispatch(
+				$user->load("deviceTokens"),
+				$request->only(["deviceBrand", "deviceModel"])
+			);
+
 		} catch (Throwable $exception) {
 			return __500($exception->getMessage());
 		}

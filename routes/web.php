@@ -25,13 +25,24 @@ use App\Http\Controllers\{ActivityController,
 	TrajetController,
 	UserController,
 	VehicleController};
+use App\Jobs\NewConnectionDetectedNotificationJob;
+use App\Models\User;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 
-Route::get('test', function () {
-	$test = "yes";
-	request()->merge(["test" => $test]);
-	dd(request()->boolean("test"));
+Route::get('test', function (Request $request) {
+//	return ((new NewConnectionDetectedNotification(LocaleEnum::FR, "Google", "Pixel 3"))->getContent(LocaleEnum::EN));
+
+//	$request->merge([
+//		"deviceBrand" => "Google",
+//		"deviceModel" => "Pixel 3",
+//	]);
+//	$user = User::query()->firstWhere("phone", "+228 99999999");
+//	NewConnectionDetectedNotificationJob::dispatch(
+//		$user->load('deviceTokens'),
+//		$request->only(['deviceBrand', 'deviceModel'])
+//	);
 });
 
 
