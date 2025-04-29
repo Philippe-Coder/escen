@@ -86,4 +86,42 @@
 	}
 </script>
 
+<script>
+	document.addEventListener("DOMContentLoaded", function () {
+		const searchInput = document.getElementById("notification-search");
+		const clearBtn = document.getElementById("clear-search");
+		const cards = document.querySelectorAll(".notification-card");
+		const groups = document.querySelectorAll(".group-notification");
+
+		function filterCards(query) {
+			cards.forEach(card => {
+				const title = card.querySelector(".notification-title").textContent.toLowerCase();
+				const content = card.querySelector(".notification-content").textContent.toLowerCase();
+				const match = title.includes(query) || content.includes(query);
+				card.style.display = match ? "" : "none";
+			});
+
+			// Ensuite, on masque les groupes qui n'ont aucune carte visible
+			groups.forEach(group => {
+				const visibleCards = group.querySelectorAll(".notification-card:not([style*='display: none'])");
+				group.style.display = visibleCards.length > 0 ? "" : "none";
+			});
+		}
+
+		searchInput.addEventListener("input", function () {
+			const query = this.value.toLowerCase();
+			filterCards(query);
+			clearBtn.style.display = query.length > 0 ? "block" : "none";
+		});
+
+		clearBtn.addEventListener("click", function () {
+			searchInput.value = "";
+			searchInput.focus();
+			filterCards("");
+			clearBtn.style.display = "none";
+		});
+	});
+</script>
+
+
 @yield('script')
