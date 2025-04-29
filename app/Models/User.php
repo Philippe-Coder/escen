@@ -61,7 +61,10 @@ class User extends Authenticatable implements CanResetPassword
 		'locale' => LocaleEnum::class,
 		'gender' => GenderEnum::class,
 		'status' => UserValidationStatutEnum::class,
-		'initiator_rates_count' => "double",
+		'initiator_score_sum' => "double",
+		'initiator_score_count' => "double",
+		'appliquant_score_sum' => "double",
+		'appliquant_score_count' => "double",
 	];
 
 	public function vehicles(): HasMany
