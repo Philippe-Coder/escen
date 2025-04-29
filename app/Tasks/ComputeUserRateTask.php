@@ -70,7 +70,7 @@ class ComputeUserRateTask
 
 		return $user->trajets()
 			->with("reservations", $query)
-//			->whereDate('ended_at', today()->subDay())
+			->whereDate('ended_at', today()->subDay())
 			->where('rated', true)
 			->get()
 			->pluck("reservations")
@@ -98,7 +98,7 @@ class ComputeUserRateTask
 			->whereRelation(
 				'trajet',
 				fn($builder) => $builder
-//					->whereDate('ended_at', today()->subDay())
+					->whereDate('ended_at', today()->subDay())
 					->where('rated', true)
 			)
 			->where($query)
