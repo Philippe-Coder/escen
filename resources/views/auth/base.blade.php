@@ -1,4 +1,5 @@
-<!DOCTYPE html>
+@php use App\Enums\LocaleEnum; @endphp
+	<!DOCTYPE html>
 <html lang="{{ app()->getLocale() }}">
 <head>
 	<meta charset="UTF-8">
@@ -27,8 +28,6 @@
 				content="Application administrative de l'application de covoiturage de l'Église ICC au Togo">
 	<meta name="twitter:image" content="{{ asset('assets/images/logo-icc.png') }}">
 
-	@include('auth._style')
-
 	<!-- icofont-css-link -->
 	<link rel="stylesheet" href="{{ asset("assets/auth/css/icofont.min.css") }}">
 	<!-- Bootstrap-Style-link -->
@@ -39,21 +38,48 @@
 	<link rel="stylesheet" href="{{ asset("assets/auth/css/style.css") }}">
 	<!-- Responsive-Style-link -->
 	<link rel="stylesheet" href="{{ asset("assets/auth/css/responsive.css") }}">
+	<link rel="stylesheet" href="{{ asset("assets/auth/css/responsive.css") }}">
 	<!-- Favicon -->
 	<link rel="shortcut icon" href="{{ asset('assets/images/logo-icc.png') }}" type="image/x-icon">
 </head>
 <body>
-
-@include('auth._locale-select')
 
 <!-- Page-wrapper-Start -->
 <div class="page_wrapper">
 
 	@include("partials._loader")
 
-
-	{{--	@include('auth._locale-select')--}}
 	<div class="full_bg">
+		<div class="dropdown-container" style="position: fixed; top: 20px; right: 20px; z-index: 1000;">
+			<div class="dropdown">
+        <span class="dropdown-toggle"
+							style="cursor: pointer; padding: 10px; background: #6a49f2; color: white; border-radius: 5px; display: inline-flex; align-items: center;"
+							onclick="toggleDropdown()">
+            <img src="{{ app()->getLocale() === 'fr' ? LocaleEnum::FR->flag() : LocaleEnum::EN->flag() }}"
+								 alt="Selected language flag"
+								 style="width: 20px; height: 20px; margin-right: 8px;">
+            <span>{{ app()->getLocale() === 'fr' ? 'Français' : 'English' }}</span>
+        </span>
+				<div class="dropdown-menu" id="dropdownMenu"
+						 style="display: none; position: absolute; right: 0; margin-top: 5px; border-radius: 5px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); overflow: hidden; width: 100%;">
+					<ul style="list-style: none; padding: 0; margin: 0;">
+						@foreach(LocaleEnum::cases() as $locale)
+							<li>
+								<a href="#" class="dropdown-item" data-locale="{{ $locale->camelLowerName() }}"
+									 onclick="changeLocale(this)"
+									 style="display: flex; align-items: center; padding: 10px 15px; text-decoration: none; color: #333; background: white; @if(app()->getLocale() === $locale->camelLowerName()) background: #d1e3ff; @endif">
+									<img src="{{ $locale->flag() }}" alt="{{$locale->value}}-flag"
+											 style="width: 20px; height: 20px; margin-right: 8px;">
+									<span>{{ $locale->value }}</span>
+								</a>
+							</li>
+						@endforeach
+					</ul>
+				</div>
+			</div>
+		</div>
+
+		@include("auth._script")
 
 		<div class="container">
 			<section class="signup_section">
@@ -63,6 +89,7 @@
 						<img src="{{ asset('assets/images/logo-icc.png') }}" alt="logo">
 					</a>
 				</div>
+				@include('auth._locale-select')
 
 				<div class="signup_form">
 					@yield("title_content")
