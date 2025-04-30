@@ -25,7 +25,7 @@
 		let localeInput = document.getElementById('locale-hidden-input');
 		localeInput.value = target.getAttribute('data-locale');
 		localeInput.form.submit();
-		// console.log('form: ', localeInput.form)
+		console.log('form: ', localeInput.form)
 	}
 </script>
 

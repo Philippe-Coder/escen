@@ -30,8 +30,10 @@ use App\Tasks\ComputeUserRateTask;
 use Illuminate\Support\Facades\Route;
 
 
-Route::get('test', function () {
-});
+//Route::get('test', function () {
+//});
+
+Route::view("test", "test");
 
 
 Route::get('', fn() => to_route('login'));

@@ -1,56 +1,79 @@
-@php use App\Models\{Church,Department,ImpactFamily}@endphp
-@extends("base", [
-	'breadcrumbs' => [],
-	"page_name" => ""
-])
+<!DOCTYPE html>
+<html lang="en">
 
-@section("content")
-	<h2>{{ $star->getFullName() }}</h2>
-	<h1>Historique de parcours en tant que STAR</h1>
+<head>
 
-	<div class="timeline">
-		@forelse($star->historicals as $key => $historical)
-			<!--first-->
-			<div class="timeline__event  animated fadeInUp delay-3s timeline__event--type{{($key % 3)+1}}">
-				<div class="timeline__event__icon ">
+	<meta charset="UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>{{$title ?? ""}} | {{ config("app.name") }}</title>
 
+	<!-- icofont-css-link -->
+	<link rel="stylesheet" href="{{ asset("assets/auth/css/icofont.min.css") }}">
+	<!-- Bootstrap-Style-link -->
+	<link rel="stylesheet" href="{{ asset("assets/auth/css/bootstrap.min.css") }}">
+	<!-- Aos-Style-link -->
+	<link rel="stylesheet" href="{{ asset("assets/auth/css/aos.css") }}">
+	<!-- Coustome-Style-link -->
+	<link rel="stylesheet" href="{{ asset("assets/auth/css/style.css") }}">
+	<!-- Responsive-Style-link -->
+	<link rel="stylesheet" href="{{ asset("assets/auth/css/responsive.css") }}">
+	<!-- Favicon -->
+	<link rel="shortcut icon" href="{{ asset('assets/images/logo-icc.png') }}" type="image/x-icon">
+
+</head>
+
+<body>
+
+<!-- Page-wrapper-Start -->
+<div class="page_wrapper">
+	<!-- Preloader -->
+	<div id="preloader">
+		<div id="loader"></div>
+	</div>
+
+	@include('auth._locale-select')
+	<div class="full_bg">
+
+		<div class="container">
+			<section class="signup_section">
+
+				<div class="top_part">
+					<a class="navbar-brand" href="#">
+						<img src="{{ asset('assets/images/logo-icc.png') }}" alt="logo">
+					</a>
 				</div>
-				<div class="timeline__event__date text-center">
-					{{ formatDateBasedOnLocale($historical->created_at) }}
-					<br> - <br>
-					{{ $historical->updated_at ? formatDateBasedOnLocale($historical->updated_at) : __("À ce jour")  }}
-				</div>
-				<div class="timeline__event__content ">
-					<div class="timeline__event__title">
-						{{ $historical->historical_code ?? $historical->historical_name }}
+
+				<div class="signup_form">
+					@yield("title_content")
+
+					@yield("content")
+
+					<p class="or_block">
+						<span>@lang("OU")</span>
+					</p>
+					<div class="or_option">
+						<p><a href="{{$secondLinkUrl ?? "#"}}">{{ $secondLinkText ?? "Second link" }}</a></p>
 					</div>
-					<div class="timeline__event__description">
-						<p>
-							Affectation
-							<strong>
-								@switch($historical->historical_type)
-									@case(Department::class)
-										{{ __("au département", ['data' => $historical->historical_name]) }}
-										@break
-									@case(ImpactFamily::class)
-										{{__("à la famille d'impact", ['data' => $historical->historical_name])}}
-										@break
-									@default
-										{{__("au campus", ['data' => $historical->historical_name])}}
-								@endswitch
-							</strong>
-							@unless($historical->historical_type === Church::class)
-								@lang("du campus") <strong>{{ $historical->church_name }}</strong>
-							@endunless
-						</p>
-					</div>
 				</div>
-			</div>
-		@empty
-		@endforelse
+			</section>
+		</div>
 
 	</div>
-@endsection
 
-<link rel="stylesheet" href="{{ asset("assets/css/timeline/style.css") }}">
-<link rel="stylesheet" href="{{ asset("assets/css/timeline/animate.min.css") }}">
+
+</div>
+<!-- Page-wrapper-End -->
+
+<!-- Jquery-js-Link -->
+<script src="{{ asset("assets/auth/js/jquery.js") }}"></script>
+<!-- bootstrap-js-Link -->
+<script src="{{ asset("assets/auth/js/bootstrap.min.js") }}"></script>
+<!-- aos-js-Link -->
+<script src="{{ asset("assets/auth/js/aos.js") }}"></script>
+<!-- main-js-Link -->
+<script src="{{ asset("assets/auth/js/main.js") }}"></script>
+
+</body>
+
+</html>
