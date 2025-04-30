@@ -16,6 +16,28 @@
 		<div class="row">
 			<div class="col-lg-4 col-xxl-4">
 				<div class="card">
+					@unless($vehicle->validated_at)
+						<div class="card-header">
+							<div class="row">
+								<div class="col-6">
+									<div class="d-grid">
+										<button type="button" class="btn btn-primary" onclick="validate();"
+														data-bs-toggle="modal" data-bs-target="#decision-modal">
+											<i class="ph-duotone ph-circle-wavy-check"></i> &nbsp;{{ __('Valider') }}</button>
+									</div>
+								</div>
+								<div class="col-6">
+									<div class="d-grid">
+										<button type="button" class="btn btn-outline-secondary" onclick="unValidate();"
+														data-bs-toggle="modal" data-bs-target="#decision-modal">
+											<i
+												class="ph-duotone ph-circle-wavy-warning"></i>&nbsp;{{ __('Invalider') }}</button>
+									</div>
+								</div>
+
+							</div>
+						</div>
+					@endunless
 					<div class="card-body position-relative">
 						<div class="text-center mt-3">
 							<div class="chat-avtar d-inline-flex mx-auto">
@@ -73,14 +95,6 @@
 												<img src="{{ Storage::url($vehicle->image->image_path) }}" class="d-block w-100"
 														 alt="{{ $vehicle->type->name }}"/>
 											</div>
-											@foreach ($vehicle->papers as $key => $paper)
-												@foreach($paper->images as $image)
-													<div class="carousel-item">
-														<img src="{{ Storage::url($image->image_path) }}"
-																 class="d-block w-100" alt="{{ $paper->type }}"/>
-													</div>
-												@endforeach
-											@endforeach
 										</div>
 										<ol
 											class="carousel-indicators position-relative product-carousel-indicators my-sm-3 mx-0">
@@ -179,7 +193,7 @@
 						</div>
 					</div>
 
-					@if(session('ShowButton') === true)
+					@unless($vehicle->validated_at)
 						<div class="card-footer">
 							<div class="row">
 								<div class="col-6">
@@ -200,7 +214,7 @@
 
 							</div>
 						</div>
-					@endif
+					@endunless
 				</div>
 			</div>
 		</div>
