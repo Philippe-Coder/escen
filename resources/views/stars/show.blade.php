@@ -14,6 +14,11 @@
 	<div class="card">
 		@can('edit', $star)
 			<div class="card-header text-end">
+
+				<a href="{{ route('stars.profile.show', $star) }}" class="btn btn-info">
+					{{ __('Plus de détails') }}
+				</a>
+
 				<a href="{{ route('stars.edit', $star) }}" class="btn btn-primary">
 					{{ __('Modifier') }}
 				</a>
@@ -68,6 +73,9 @@
 		</div>
 		@can('edit', $star)
 			<div class="card-footer text-end">
+				<a href="{{ route('stars.profile.show', $star) }}" class="btn btn-info">
+					{{ __('Plus de détails') }}
+				</a>
 				<a href="{{ route('stars.edit', $star) }}" class="btn btn-primary">
 					{{ __('Modifier') }}
 				</a>

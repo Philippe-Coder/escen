@@ -1,9 +1,9 @@
 @extends('base', [
-	'title' => __("Mon compte"),
-	'page_name' => $user->getFullName(),
+	'title' => __("Détail du compte"),
+	'page_name' => $star->getFullName(),
 	'breadcrumbs' => [
-		'text' => __('Mon compte'),
-		$user->getFullName(),
+		'text' => __('Détail du compte'),
+		$star->getFullName(),
 		__('Profil')
 	]
 ])

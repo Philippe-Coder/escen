@@ -81,8 +81,8 @@ Route::middleware('set-locale')->group(function () {
 			Route::get('{insuranceCompany}/details', 'show')->name("show");
 		});
 
-		Route::controller(ProfileController::class)->prefix('mon-compte')->name('stars.profile.')->group(function () {
-			Route::get('', 'show')->name('show');
+		Route::controller(ProfileController::class)->prefix('compte-de-star')->name('stars.profile.')->group(function () {
+			Route::get('{star?}', 'show')->name('show');
 		});
 
 		Route::resource('programmes', ProgramController::class)

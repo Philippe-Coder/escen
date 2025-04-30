@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\ProfileUpdateRequest;
+use App\Models\Admin;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
@@ -16,11 +17,12 @@ class ProfileController extends Controller
 	 *
 	 * @return View La vue du profil de l'utilisateur.
 	 */
-	public function show(): View
+	public function show(?Admin $star): View
 	{
+		$star = $star ?? auth()->user();
 		return view('stars.profile.index', [
-			'user' => $user = request()->user(), // Récupère l'utilisateur connecté
-			'validated' => $user->validated()->with('images')->orderByDesc('validated_at')->paginate(20) // Récupère les validations de l'utilisateur
+			'star' => $star, // Récupère l'utilisateur connecté
+			'validated' => $star->validated()->with('images')->orderByDesc('validated_at')->paginate(20) // Récupère les validations de l'utilisateur
 		]);
 	}
 
