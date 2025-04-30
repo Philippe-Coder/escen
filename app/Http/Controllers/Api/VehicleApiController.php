@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Enums\{PaperEnum, TypeImageEnum, TypeVehicleEnum, VehicleValidationStatutEnum};
+use App\Enums\{PaperEnum, PaperValidationStatutEnum, TypeImageEnum, TypeVehicleEnum, VehicleValidationStatutEnum};
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\VehicleStoreApiRequest;
 use App\Http\Resources\VehicleResource;
@@ -269,7 +269,9 @@ class VehicleApiController extends Controller
 					'issue_date' => $request->date($relationName . 'IssueDate'),
 					'expiration_date' => $request->date($relationName . 'ExpirationDate'),
 					'reference' => $request->input($relationName . 'Reference'),
-					'is_valide' => false // On invalide le document après mise à jour
+					'is_valide' => false, // On invalide le document après mise à jour,
+					'is_fresh' => true,
+					'status' => PaperValidationStatutEnum::PENDING
 				]);
 
 				// Retourne le document mis à jour

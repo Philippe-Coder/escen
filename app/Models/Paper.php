@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\PaperEnum;
+use App\Enums\PaperValidationStatutEnum;
 use App\Traits\Routing\GenerateUniqueSlugTrait;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Collection;
@@ -24,12 +25,19 @@ class Paper extends Model
 	protected $casts = [
 		'type' => PaperEnum::class,
 		'is_valide' => 'bool',
+		'is_fresh' => 'bool',
 		'expiration_date' => 'datetime',
 		'issue_date' => 'datetime',
+		'status' => PaperValidationStatutEnum::class
 	];
 
 	protected $guarded = [
 		'id', 'created_at', 'updated_at'
+	];
+
+	protected $attributes = [
+		'status' => PaperValidationStatutEnum::PENDING,
+		'is_fresh' => true
 	];
 
 	/**
