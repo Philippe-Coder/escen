@@ -468,4 +468,11 @@ return [
 			<p>Your vehicle <strong>:data</strong> has just been updated with new documents. It will only be available again for carpooling
 			after validation by our team. You will receive feedback as soon as possible.</p>",
 
+
+	/**
+	 * --------------------------------------------------------- Password confirm ---------------------------------------------------------
+	 */
+	'fr-password-confirm' => "Ceci est une zone sécurisée de l'application. <br> Veuillez confirmer votre mot de passe avant de continuer.",
+	'en-password-confirm' => "This is a secure area of the app. <br> Please confirm your password before continuing.",
+
 ];

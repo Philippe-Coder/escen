@@ -1,27 +1,32 @@
-<x-guest-layout>
-    <div class="mb-4 text-sm text-gray-600">
-        {{ __('This is a secure area of the application. Please confirm your password before continuing.') }}
-    </div>
+@extends('auth.base', [
+	'title' => __('Confirmation de mot de passe'),
+	'secondLinkUrl' => url()->previous(),
+	'secondLinkText' => __('Revenir en arreière')
+])
 
-    <form method="POST" action="{{ route('password.confirm') }}">
-        @csrf
+@section('content')
+	<form action="{{route('password.confirm')}}" method="post">
+		@csrf
 
-        <!-- Password -->
-        <div>
-            <x-input-label for="password" :value="__('Password')" />
+		<div class="form-group mb-3">
+			<input type="password" class="form-control" id="password" name="password"
+						 placeholder="{{ __('Entrez votre mot de passe') }}">
+			<x-forms.error key="password"/>
+		</div>
 
-            <x-text-input id="password" class="block mt-1 w-full"
-                            type="password"
-                            name="password"
-                            required autocomplete="current-password" />
+		<div class="d-grid" style="margin-top: 10px">
+			<div class="form-group">
+				<button class="btn puprple_btn" type="submit">@lang('Confirmer')</button>
+			</div>
+		</div>
+	</form>
+@endsection
 
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
-        </div>
+@section("title_content")
+	<div class="section_title">
+		<h2> @lang('Confirmation de mot de passe')</h2>
+		<p>{!! getSentence("password-confirm") !!}</p>
+		<x-success-alert/>
+	</div>
+@endsection
 
-        <div class="flex justify-end mt-4">
-            <x-primary-button>
-                {{ __('Confirm') }}
-            </x-primary-button>
-        </div>
-    </form>
-</x-guest-layout>
