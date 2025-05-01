@@ -52,6 +52,8 @@ return [
 		La validation de vos pièces automobiles a été suspendue pour le motif suivant : <p><strong>:motif</strong></p>
 		Nous vous invitons à nous contacter pour toute aide ou information supplémentaire. Merci pour votre compréhension.
 		</p>",
+	"fr-vehicle-partial-validation-confirm-message" => "Voulez-vous vraiment valider la <strong>:paper</strong> de ce véhicule ?",
+	"fr-vehicle-partial-unValidation-confirm-message" => "Voulez-vous vraiment invalider la <strong>:paper</strong> de ce véhicule ?",
 
 	// Langue Anglaise
 	"en-vehicle-validation-confirm-message" => "This vehicle will be automatically added to the fleet of vehicles able to perform their routes.",
@@ -63,6 +65,8 @@ return [
 			<p><strong>:motif</strong></p>
 			We invite you to contact us for any assistance or additional information. Thank you for understanding.
 		</p>",
+	"en-vehicle-partial-validation-confirm-message" => "Do you really want to validate the <strong>:paper</strong> of this vehicle?",
+	"en-vehicle-partial-unValidation-confirm-message" => "Do you really want to invalidate the <strong>:paper</strong> of this vehicle?",
 
 
 	/**

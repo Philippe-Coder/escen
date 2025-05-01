@@ -70,10 +70,11 @@
 										<a href="{{ route('vehicles.show-verification', $vehicle) }}">
 											<img src="{{ Storage::url($vehicle->getImage()?->image_path) }}"
 													 alt="{{ $vehicle->brand . ' ' . $vehicle->immatriculation }}"
+													 onerror="this.src = '{{asset('assets/images/empty-image.png')}}'"
 													 class="img-prod img-fluid lazyload"
 													 style="width: 100%; height: 280px; object-fit: cover"/>
 										</a>
-{{--										@dd($vehicle->getImage()?->image_path)--}}
+
 									</div>
 									<div class="card-body">
 										<a href="javascript:void(0);">
