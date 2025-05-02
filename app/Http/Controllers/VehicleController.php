@@ -196,6 +196,12 @@ class VehicleController extends Controller
 				$user->locale,
 				$request->input("motif")
 			));
+
+			$vehicle->update([
+				'validated_at' => null,
+				'admin_id' => null,
+				'status' => VehicleValidationStatutEnum::REFUSED
+			]);
 		}
 
 		// Si tous les documents du véhicule ont le statut ACCEPTED
