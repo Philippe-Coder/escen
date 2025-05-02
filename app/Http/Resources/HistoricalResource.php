@@ -3,7 +3,6 @@
 namespace App\Http\Resources;
 
 use App\Models\User;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -61,10 +60,13 @@ class HistoricalResource extends JsonResource
 
 		$trajets = $user
 			->tripParticipations()
-			->with("reservations", fn($builder) => $builder->where("user_id", $user->id)->with(['trajet']))
-
+			->with("reservations", fn($builder) => $builder
+				->where("user_id", $user->id)
+				->with(['trajet'])
+				->with('appliquant')
+			)
 			->orderByDesc("created_at")
-		->get();
+			->get();
 
 		return TrajetResource::collection($trajets);
 	}
