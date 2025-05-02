@@ -65,6 +65,7 @@ class HistoricalResource extends JsonResource
 				->with(['trajet'])
 				->with('appliquant')
 			)
+			->with(['activity', 'vehicle', 'initiator'])
 			->orderByDesc("created_at")
 			->get();
 
