@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Enums\DemandeStatutEnum;
+use App\Enums\TripStatutEnum;
 use App\Enums\TypeTrajetEnum;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\Trips\{TrajetUserApiRequest, TrajetUserApiUpdateRequest};
@@ -14,7 +15,6 @@ use App\Notifications\Trips\{ReservationCanceledNotification,
 	TripIntegrationValidationNotification};
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\{Request, Response};
-use Illuminate\Support\Str;
 use Throwable;
 
 class TrajetUserApiController extends Controller
@@ -155,21 +155,21 @@ class TrajetUserApiController extends Controller
 			return __404();
 		}
 
+		$trajet = $reservation->trajet;
+
+		if ($reservation->status === DemandeStatutEnum::CANCELED or $trajet->status === TripStatutEnum::CANCELED) {
+			return __422(__("Vous ne pouvez plus annuler ce trajet"));
+		}
+
 		try {
-			$trajet = $reservation->trajet;
 
 			// if (now()->isAfter($trajet->activity->getAttribute('date'))) {
 			// 	return __422(__("Cette action n'est plus disponible"));
 			// }
 
-			$newData = [
-				'status' => DemandeStatutEnum::CANCELED,
-				'updated_at' => now()
-			];
-
 			// Augmenter le nombre de places disponibles avec le nombre de places demandées
-			if ($reservation->getAttribute("status") === DemandeStatutEnum::ACCEPTED) {
-				$trajet->update(['given_places' => $trajet->getAttribute('given_places') + $reservation->getAttribute('asked_places')]);
+			if ($reservation->status === DemandeStatutEnum::ACCEPTED) {
+				$trajet->update(['given_places' => $trajet->getAttribute('given_places') - $reservation->getAttribute('asked_places')]);
 			}
 
 			// Notification de l'initiateur du trajet
@@ -183,13 +183,16 @@ class TrajetUserApiController extends Controller
 			));
 
 			// Annuler la demande
-			$reservation->update($newData);
+			$reservation->update([
+				'status' => DemandeStatutEnum::CANCELED,
+				'updated_at' => now()
+			]);
 		} catch (Throwable $exception) {
 			return __500($exception->getMessage());
 		}
 
 		return __200(data: [
-			'endedAt' => $trajet->getAttribute('ended_at') ? formatDatetimeBasedOnLocale($trajet->getAttribute('ended_at'), join: true) : '',
+			'endedAt' => formatDatetimeBasedOnLocale($trajet->getAttribute('ended_at'), join: true),
 			'canceledAt' => formatDatetimeBasedOnLocale(now())
 		], spread: false);
 	}

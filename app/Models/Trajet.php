@@ -19,6 +19,7 @@ use MongoDB\Laravel\Eloquent\Model;
  * @property TypeTrajetEnum $type
  * @property Location $location
  * @property Box $box
+ * @property TripStatutEnum $status
  * @property Collection<array-key, Message> $messages
  * @property Collection<array-key, User> $participants
  * @property Collection<array-key, User> $users
