@@ -33,7 +33,7 @@ class PaperUnValidatedNotification extends FcmNotification
 
 		parent::__construct(
 			__('Invalidation de pièces de véhicule', locale: $this->locale), // Le titre de la notification, localisé.
-			__("Papier de véhicule validé avec succès", ['paper' => $translatedPaper], $this->locale),   // Corps de la notification généré dynamiquement.
+			__("Papier de véhicule rejetté", ['paper' => $translatedPaper], $this->locale),   // Corps de la notification généré dynamiquement.
 			$this->getContent()  // Contenu additionnel généré dynamiquement.
 		);
 	}

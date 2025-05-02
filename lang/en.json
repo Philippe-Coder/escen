@@ -687,5 +687,6 @@
 	"Revenir en arreière": "Go back",
 	"Bienvenue sur": "Welcome to",
 	"Papier de véhicule validé avec succès": "Your vehicle's :paper document has just been successfully validated",
-	"Motif": "Reason"
+	"Motif": "Reason",
+	"Papier de véhicule rejetté": "Your vehicle's :paper document has not been validated"
 }

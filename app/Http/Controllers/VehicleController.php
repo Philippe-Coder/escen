@@ -189,7 +189,7 @@ class VehicleController extends Controller
 		// Notifie l'utilisateur en fonction de la décision.
 		if ($paperStatus === PaperValidationStatutEnum::ACCEPTED) {
 			($user = $vehicle->user)->notify(new PaperValidatedNotification($paper->type, $vehicle->fullInformations, $user->locale));
-		} elseif ($decision === PaperValidationStatutEnum::REFUSED) {
+		} else {
 			($user = $vehicle->user)->notify(new PaperUnValidatedNotification(
 				$paper->type,
 				$vehicle->fullInformations,
@@ -197,6 +197,8 @@ class VehicleController extends Controller
 				$request->input("motif")
 			));
 		}
+
+		//TODO Modifier l'état du véhicule si tout est ok
 
 		// Redirige vers la page des véhicules non vérifiés avec un message de succès.
 		return back()->with('success', __('Les informations du véhicule ont été ' . $decision->value));
