@@ -61,7 +61,8 @@ class HistoricalResource extends JsonResource
 
 		$trajets = $user
 			->tripParticipations()
-			->with("reservations", fn($builder) => $builder->where("user_id", $user->id))
+			->with("reservations", fn($builder) => $builder->where("user_id", $user->id)->with(['trajet']))
+
 			->orderByDesc("created_at")
 		->get();
 
