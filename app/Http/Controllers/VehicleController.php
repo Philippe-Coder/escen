@@ -3,9 +3,14 @@
 namespace App\Http\Controllers;
 
 use App\Enums\PaperEnum;
+use App\Enums\PaperValidationStatutEnum;
 use App\Enums\TypeVehicleEnum;
 use App\Enums\VehicleValidationStatutEnum;
+use App\Http\Requests\VehicleValidationRequest;
+use App\Models\Paper;
 use App\Models\Vehicle;
+use App\Notifications\Validations\Vehicles\PaperUnValidatedNotification;
+use App\Notifications\Validations\Vehicles\PaperValidatedNotification;
 use App\Notifications\Validations\Vehicles\VehicleVerificationSuspendedNotification;
 use App\Notifications\Validations\Vehicles\VehicleVerifiedNotification;
 use Illuminate\Database\Eloquent\Builder;
@@ -123,7 +128,7 @@ class VehicleController extends Controller
 	 * @param Vehicle $vehicle
 	 * @return RedirectResponse
 	 */
-	public function storeValidation(Request $request, Vehicle $vehicle): RedirectResponse
+	public function storeAllPapersValidation(Request $request, Vehicle $vehicle): RedirectResponse
 	{
 		// Valide les données de la requête.
 		$request->validate([
@@ -155,6 +160,46 @@ class VehicleController extends Controller
 
 		// Redirige vers la page des véhicules non vérifiés avec un message de succès.
 		return to_route('vehicles.unverified')->with('success', __('Les informations du véhicule ont été ' . $decision->value));
+	}
+
+
+	/**
+	 * Enregistre la validation ou l'invalidation d'un papier de véhicule.
+	 *
+	 * @param VehicleValidationRequest $request
+	 * @param Vehicle $vehicle
+	 * @param Paper $paper
+	 * @return RedirectResponse
+	 */
+	public function storeOnePaperValidation(VehicleValidationRequest $request, Vehicle $vehicle, Paper $paper): RedirectResponse
+	{
+		// Détermine la décision prise (accepté ou temporairement refusé).
+		$decision = $request->boolean('decision') === true ? VehicleValidationStatutEnum::ACCEPTED : $request->enum('type', VehicleValidationStatutEnum::class);
+
+//		dd($request->all());
+
+		$paper->update([
+			'validated_at' => now(),
+			'admin_id' => auth()->id(),
+			'status' => $paperStatus = $request->boolean("decision") ? PaperValidationStatutEnum::ACCEPTED : PaperValidationStatutEnum::REFUSED,
+			'is_fresh' => false,
+			'motif' => $request->input('motif')
+		]);
+
+		// Notifie l'utilisateur en fonction de la décision.
+		if ($paperStatus === PaperValidationStatutEnum::ACCEPTED) {
+			($user = $vehicle->user)->notify(new PaperValidatedNotification($paper->type, $vehicle->fullInformations, $user->locale));
+		} elseif ($decision === PaperValidationStatutEnum::REFUSED) {
+			($user = $vehicle->user)->notify(new PaperUnValidatedNotification(
+				$paper->type,
+				$vehicle->fullInformations,
+				$user->locale,
+				$request->input("motif")
+			));
+		}
+
+		// Redirige vers la page des véhicules non vérifiés avec un message de succès.
+		return back()->with('success', __('Les informations du véhicule ont été ' . $decision->value));
 	}
 
 	/**

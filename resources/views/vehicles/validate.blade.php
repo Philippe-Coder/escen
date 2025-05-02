@@ -9,7 +9,7 @@
 ])
 
 @section('content')
-	<form action="{{ route('vehicles.store-verification', $vehicle) }}" method="post">
+	<form action="{{ route('vehicles.store-all-papers-validation', $vehicle) }}" method="post" id="decision-form">
 		@csrf @method('patch')
 		<input type="hidden" name="decision" id="decision">
 
@@ -193,9 +193,16 @@
 		let decisionGroup = document.getElementById('decision-group');
 		let decisionType = document.getElementById('decision-type');
 		let decisionMotif = document.getElementById('decision-motif');
+		let decisionForm = document.getElementById('decision-form');
 		let TitleModal = document.getElementById('title-modal');
 
-		function validate(validationText) {
+		let partialValidationUrl = '{{ route("vehicles.store-one-paper-validation", ["vehicle" => $vehicle, "paper" => "the_paper"]) }}'
+
+		function validate(validationText, paperId = null) {
+			if (paperId) {
+				decisionForm.action = partialValidationUrl.replace("the_paper", paperId)
+			}
+			console.log("decisionForm: ", decisionForm.action);
 			decisionInput.value = "1";
 			decisionText.innerHTML = validationText;
 			TitleModal.innerText = '{{ __('Validation des pièces du véhicule') }}';
@@ -204,7 +211,11 @@
 			decisionMotif.value = null;
 		}
 
-		function unValidate(unValidationText) {
+		function unValidate(unValidationText, paperId = null) {
+			if (paperId) {
+				decisionForm.action = partialValidationUrl.replace("the_paper", paperId)
+			}
+			console.log("decisionForm un: ", decisionForm.action);
 			decisionInput.value = "0";
 			decisionText.innerHTML = unValidationText;
 			TitleModal.innerText = '{{ __('Rejeter la validation des pièces du véhicule') }}';

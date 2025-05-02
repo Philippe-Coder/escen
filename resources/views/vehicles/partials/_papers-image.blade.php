@@ -51,19 +51,19 @@
 															getSentence("vehicle-partial-validation-confirm-message"), [
 																'paper' => $paper->type->translated()
 															])
-													 !!}');"
+													 !!}', '{{ $paper->slug }}')"
 											 data-bs-toggle="modal" data-bs-target="#decision-modal"
 									>
 										<i class="ph-duotone ph-circle-wavy-check"></i>
 									</div>
 
 									<div class="btn btn-danger"
-											 onclick="unValidate('{{
+											 onclick="unValidate('{!!
 														transformStringBasedOnTokens(
 															getSentence("vehicle-partial-unValidation-confirm-message"), [
 																'paper' => $paper->type->translated()
 															])
-													 }}');"
+													 !!}', '{{ $paper->slug }}')"
 											 data-bs-toggle="modal" data-bs-target="#decision-modal"
 									>
 										<i class="ph-duotone ph-circle-wavy-warning"></i>
@@ -85,6 +85,12 @@
 										@endif
 									</div>
 
+									@if($paper->motif)
+										<p>
+											<b>@lang("Motif")</b>: <small>{!! $paper->motif !!}
+											</small>
+										</p>
+									@endif
 								</div>
 							</div>
 						</div>

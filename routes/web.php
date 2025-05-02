@@ -146,7 +146,8 @@ Route::middleware('set-locale')->group(function () {
 			Route::get('nouvelles-demandes', 'unverified')->name('unverified');
 			Route::get('', 'verified')->name('verified');
 			Route::get('{vehicle}/valider', 'showValidation')->name('show-verification');
-			Route::patch('{vehicle}/valider', 'storeValidation')->name('store-verification');
+			Route::patch('{vehicle}/valider', 'storeAllPapersValidation')->name('store-all-papers-validation');
+			Route::patch('{vehicle}/{paper}/valider', 'storeOnePaperValidation')->name('store-one-paper-validation');
 			Route::get('{vehicle}/details', 'show')->name('show');
 			Route::get('mes-validation', 'myValidations')->name('my-verifications');
 			Route::get('en-attente-de-correction', 'temporallyRejected')->name('temporally-rejected');

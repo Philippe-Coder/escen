@@ -479,4 +479,20 @@ return [
 	'fr-password-confirm' => "Ceci est une zone sécurisée de l'application. <br> Veuillez confirmer votre mot de passe avant de continuer.",
 	'en-password-confirm' => "This is a secure area of the app. <br> Please confirm your password before continuing.",
 
+
+	/**
+	 * --------------------------------------------------------- Password confirm ---------------------------------------------------------
+	 */
+	'fr-vehicle-paper-verified-notification-content' => "La <strong>:paper</strong> de votre véhicule <strong>:vehicle</strong> vient d'être validée avec succès.",
+	'en-vehicle-paper-verified-notification-content' => "The <strong>:paper</strong> of your <strong>:vehicle</strong> vehicle has just been successfully validated.",
+
+	 /**
+	 * --------------------------------------------------------- Password confirm ---------------------------------------------------------
+	 */
+	'fr-vehicle-paper-unverified-notification-content' => "La <strong>:paper</strong> de votre véhicule <strong>:vehicle</strong> n'a pas passé la validation. <br>
+		Voici le motif énoncé <strong>:motif</strong>. <br> Nous vous invitons à corriger cette situation en soumettant une nouvelle version conforme dès que possible. <br>
+		Pour toute question ou assistance, n’hésitez pas à nous contacter.",
+	'en-vehicle-paper-unverified-notification-content' => "The <strong>:paper</strong> of your <strong>:vehicle</strong> vehicle has not passed validation. <br>
+		The reason given is <strong>:reason</strong>. <br> We encourage you to correct this situation by submitting a new, compliant version as soon as possible. <br>
+		For any questions or assistance, please do not hesitate to contact us.",
 ];

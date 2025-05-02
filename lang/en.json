@@ -685,5 +685,7 @@
 	"Validation en cours pour votre véhicule": "Validation in progress for your vehicle",
 	"OU": "OR",
 	"Revenir en arreière": "Go back",
-	"Bienvenue sur": "Welcome to"
+	"Bienvenue sur": "Welcome to",
+	"Papier de véhicule validé avec succès": "Your vehicle's :paper document has just been successfully validated",
+	"Motif": "Reason"
 }
