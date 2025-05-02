@@ -198,9 +198,18 @@ class VehicleController extends Controller
 			));
 		}
 
-		//TODO Modifier l'état du véhicule si tout est ok
+		// Si tous les documents du véhicule ont le statut ACCEPTED
+		if ($vehicle->papers()->whereNot("status", PaperValidationStatutEnum::ACCEPTED)->doesntExist()) {
+			$vehicle->update([
+				'validated_at' => now(),
+				'admin_id' => $request->user()->id,
+				'status' => VehicleValidationStatutEnum::ACCEPTED
+			]);
 
-		// Redirige vers la page des véhicules non vérifiés avec un message de succès.
+			$user->notify(new VehicleVerifiedNotification(Str::lower($user->locale->name)));
+			return to_route('vehicles.unverified')->with('success', __('Les informations du véhicule ont été ' . $decision->value));
+		}
+
 		return back()->with('success', __('Les informations du véhicule ont été ' . $decision->value));
 	}
 

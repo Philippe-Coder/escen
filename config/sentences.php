@@ -490,9 +490,9 @@ return [
 	 * --------------------------------------------------------- Password confirm ---------------------------------------------------------
 	 */
 	'fr-vehicle-paper-unverified-notification-content' => "La <strong>:paper</strong> de votre véhicule <strong>:vehicle</strong> n'a pas passé la validation. <br>
-		Voici le motif énoncé <strong>:reason</strong>. <br> Nous vous invitons à corriger cette situation en soumettant une nouvelle version conforme dès que possible. <br>
+		Voici le motif énoncé : <strong>:reason</strong>. <br> Nous vous invitons à corriger cette situation en soumettant une nouvelle version conforme dès que possible. <br>
 		Pour toute question ou assistance, n’hésitez pas à nous contacter.",
 	'en-vehicle-paper-unverified-notification-content' => "The <strong>:paper</strong> of your <strong>:vehicle</strong> vehicle has not passed validation. <br>
-		The reason given is <strong>:reason</strong>. <br> We encourage you to correct this situation by submitting a new, compliant version as soon as possible. <br>
+		The reason given is: <strong>:reason</strong>. <br> We encourage you to correct this situation by submitting a new, compliant version as soon as possible. <br>
 		For any questions or assistance, please do not hesitate to contact us.",
 ];
