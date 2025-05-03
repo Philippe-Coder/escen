@@ -8,11 +8,11 @@ enum TripStatutEnum: string
 {
 	use EnumToolsTrait;
 
-	case PENDING = 'En attente';
+	case PENDING = 'En attente'; //0
 
-	case STARTED = 'En cours';
+	case STARTED = 'En cours'; //1
 
-	case ENDED = 'Terminé';
+	case ENDED = 'Terminé'; //2
 
-	case CANCELED = "Annulé";
+	case CANCELED = "Annulé"; //3
 }

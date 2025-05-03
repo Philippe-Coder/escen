@@ -26,7 +26,7 @@ class AutoLaunchTripTask
 
 	private static function launchTrips(Collection $trips): void
 	{
-		// Lancement manuel des trajets
+		// Lancement automatique des trajets
 		$trips->map(fn(Trajet $trip) => $trip->update(['status' => TripStatutEnum::STARTED]));
 	}
 }

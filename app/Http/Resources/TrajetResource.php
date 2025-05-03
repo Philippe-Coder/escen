@@ -66,7 +66,7 @@ class TrajetResource extends JsonResource
 			'departureTime' => formatDateForApi($this->resource->departure_time),
 			'places' => $this->resource->places - $this->resource->given_places,
 			'type' => $this->resource->type->translated(),
-			'endedAt' => !is_null($this->resource->ended_at) ? formatDatetimeBasedOnLocale($this->resource->ended_at) : "",
+			'endedAt' => formatDatetimeBasedOnLocale($this->resource->ended_at),
 			'isRated' => (bool)$this->resource->rated,
 			'status' => $this->resource->status->camelLowerName(),
 			'boxSlug' => $this->resource->box?->id,
