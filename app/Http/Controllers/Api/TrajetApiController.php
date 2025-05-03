@@ -240,8 +240,8 @@ class TrajetApiController extends Controller
 				return __404();
 			}
 
-			if ($trajet->getAttribute('is_ended')) {
-				return __422("Ce trajet est déjà marqué comme terminé");
+			if ($trajet->status !== TripStatutEnum::STARTED) {
+				return __422(__("Cette action n'est pas autorisée"));
 			}
 
 			$trajet->update([
@@ -321,21 +321,21 @@ class TrajetApiController extends Controller
 
 //		try {
 
-			$locationId = Location::firstOrCreate($request->input('address'), $request->input('coordinates'))->id;
+		$locationId = Location::firstOrCreate($request->input('address'), $request->input('coordinates'))->id;
 
-			$trip->location_id = $locationId;
-			$trip->departure_time = $time;
-			$trip->places = $request->integer('places');
-			$trip->type = $request->enum('type', TypeTrajetEnum::class);
-			$trip->vehicle_id = $request->input('vehicle')->id;
-			$trip->save();
+		$trip->location_id = $locationId;
+		$trip->departure_time = $time;
+		$trip->places = $request->integer('places');
+		$trip->type = $request->enum('type', TypeTrajetEnum::class);
+		$trip->vehicle_id = $request->input('vehicle')->id;
+		$trip->save();
 
-			$trip = Trajet::query()->find($trip->id);
+		$trip = Trajet::query()->find($trip->id);
 
-			NotifyParticipantsAboutTripUpdateJob::dispatch(
-				$trip->initiator->getFullName(),
-				$trip->load('participants.user.deviceTokens')->participants->pluck('user.deviceTokens')->flatten()->pluck('device_token')
-			);
+		NotifyParticipantsAboutTripUpdateJob::dispatch(
+			$trip->initiator->getFullName(),
+			$trip->load('participants.user.deviceTokens')->participants->pluck('user.deviceTokens')->flatten()->pluck('device_token')
+		);
 
 		/*} catch (Throwable $exception) {
 			return __500($exception->getMessage());
@@ -455,10 +455,12 @@ class TrajetApiController extends Controller
 			return __422("Vous ne pouvez noter un trajet qui n'est pas encore terminé");
 		}
 
-		$trajet->reservations()->firstWhere('user_id', auth()->id())->update([
-			'appliquant_rate' => ($evaluation = $request->collect('evaluations')->first())['rate'],
-			'appliquant_comment' => $evaluation['comment'],
-		]);
+		$trajet->reservations()
+			->where("status", DemandeStatutEnum::ACCEPTED)
+			->firstWhere('user_id', auth()->id())->update([
+				'appliquant_rate' => ($evaluation = $request->collect('evaluations')->first())['rate'],
+				'appliquant_comment' => $evaluation['comment'],
+			]);
 
 		return __200();
 	}
@@ -476,29 +478,23 @@ class TrajetApiController extends Controller
 		 */
 		$user = auth()->user();
 
-//		$tripInProgress = collect();
-
 		// Point de vue initiateur
 		$tripInProgress = $user->trajets()
+			->with("reservations", fn($builder) => $builder->where("status", DemandeStatutEnum::ACCEPTED))
 			->with(["reservations.appliquant", 'initiator'])
-//			->with("activity")
 			->orWhere('status', TripStatutEnum::STARTED)
 			->orWhere(fn(Builder $builder) => $builder->whereNotNull('ended_at')->where('rated', false))
 			->get();
 
-//		dd($user->tripParticipations);
-
 		$tripInProgress->push(...$user->tripParticipations()
-			->with('reservations')
 			->with('initiator')
 			->whereIn('status', TripStatutEnum::only([1, 2]))
-			->whereRelation('reservations', function (Builder $builder) {
-				$builder->where('status', DemandeStatutEnum::ACCEPTED);
-				$builder->whereNull('appliquant_rate');
+			->whereHas('reservations', function (Builder $builder) {
+				$builder->where("user_id", auth()->id())
+					->where('status', DemandeStatutEnum::ACCEPTED)
+					->whereNull('appliquant_rate');
 			})
 			->get());
-
-//		dd($tripInProgress->whereNotNull());
 
 		return TrajetResource::collection($tripInProgress);
 	}
