@@ -480,8 +480,10 @@ class TrajetApiController extends Controller
 
 		// Point de vue initiateur
 		$tripInProgress = $user->trajets()
-			->with("reservations", fn($builder) => $builder->where("status", DemandeStatutEnum::ACCEPTED))
-			->with(["reservations.appliquant", 'initiator'])
+			->with([
+				'initiator',
+				'reservations' => fn($query) => $query->where('status', DemandeStatutEnum::ACCEPTED)->with('appliquant'),
+			])
 			->orWhere('status', TripStatutEnum::STARTED)
 			->orWhere(fn(Builder $builder) => $builder->whereNotNull('ended_at')->where('rated', false))
 			->get();
