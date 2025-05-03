@@ -106,7 +106,7 @@ Route::middleware('set-locale')->group(function () {
 
 		Route::controller(ActivityController::class)->prefix('activities')->name('activities.')->group(function () {
 			Route::get('parentables', 'getParentables')->name('get-parentables');
-			Route::post('search', 'search')->name('search');
+			Route::get('search', 'search')->name('search');
 			Route::get('reprogrammation', 'reprogrammation')->name('reprogrammation');
 			Route::get('non-valide', 'unValidated')->name('un-validated');
 			Route::get('{activity}/valider', 'performValidation')->name('validate');

@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Enums\{ActivityStatusEnum, LocaleEnum, LogActionTypeEnum, ProgramTypeEnum, TypeImageEnum};
+use App\Enums\{ActivityStatusEnum, LogActionTypeEnum, ProgramTypeEnum, TypeImageEnum};
 use App\Http\Requests\{ActivityRequest, SearchInDateIntervalRequest};
 use App\Jobs\CancelTrajetBasedOnItActivityJob;
 use App\Jobs\NotifyConcernedPeopleJob;
@@ -13,7 +13,6 @@ use App\Traits\File\FileManagementTrait;
 use Illuminate\Database\Eloquent\{Builder, Collection as EloquentCollection};
 use Illuminate\Http\{RedirectResponse, Request, Response};
 use Illuminate\Support\Collection;
-use Illuminate\Support\Facades\Notification;
 use Illuminate\View\View;
 use stdClass;
 
@@ -176,7 +175,7 @@ class ActivityController extends Controller
 			return back()->with('warning', getSentence('non-deletable-resource', request()->user()->locale));
 		}
 
-		if($activity->status === ActivityStatusEnum::COMING) {
+		if ($activity->status === ActivityStatusEnum::COMING) {
 			NotifyConcernedPeopleJob::dispatch(
 				$activity->load('activityables'),
 				new ActivityCanceledNotification(
@@ -247,9 +246,15 @@ class ActivityController extends Controller
 
 		$query->when($request->input('direction') === 'asc', fn(Builder $builder) => $builder->orderBy('date'));
 		$query->when($request->input('direction') === 'desc', fn(Builder $builder) => $builder->orderByDesc('date'));
-		$query->when($request->input('type') !== '*', fn(Builder $builder) => $builder->whereRelation('program', 'type', $request->enum('type', ProgramTypeEnum::class)));
 		$query->when(
-			$request->enum('status', ActivityStatusEnum::class) !== '*',
+			$request->input('type') !== '*',
+			fn(Builder $builder) => $builder->whereRelation(
+				'program', 'type', $request->enum('type', ProgramTypeEnum::class)
+			)
+		);
+		
+		$query->when(
+			$request->input('status') !== '*',
 			fn(Builder $builder) => $builder->where('status', $request->enum("status", ActivityStatusEnum::class)),
 		);
 
@@ -257,7 +262,7 @@ class ActivityController extends Controller
 			->with('start', $request->date('start'))
 			->with('end', $request->date('end'))
 			->with('type', $request->input('type'))
-			->with('defaultStatus', $request->enum('status', ActivityStatusEnum::class) ?? "*")
+			->with('defaultStatus', $request->enum('status', ActivityStatusEnum::class)?->value ?? "*")
 			->with('status', ActivityStatusEnum::all())
 			->with('direction', $request->input('direction'));
 	}

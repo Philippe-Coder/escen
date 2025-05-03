@@ -9,8 +9,7 @@
 
 	<div class="card">
 		<div class="card-body p-3">
-			<form action="{{ route('activities.search') }}" method="POST">
-				@csrf
+			<form action="{{ route('activities.search') }}" method="GET">
 				<div class="d-sm-flex align-items-center">
 					<ul class="list-inline me-auto my-1">
 						<li class="list-inline-item col-12 col-md-auto">
@@ -37,8 +36,8 @@
 							</select>
 						</li>
 						<li class="list-inline-item col-12 col-md-auto mt-3">
-							<x-forms.label :content="__('Direction')" for="direction" required="0"/>
-							<select class="form-select" name="direction" id="direction">
+							<x-forms.label :content="__('Statut')" for="direction" required="0"/>
+							<select class="form-select" name="status" id="status">
 								<option value="*" @selected($defaultStatus ==="*")>@lang('Tout')</option>
 								@foreach($status as $_status)
 									<option
