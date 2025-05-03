@@ -17,7 +17,7 @@ class MessageEncryptedContentCast implements CastsAttributes
 		} catch (Throwable) {
 			return "";
 		}
-		return $decryptedValue;
+		return $decryptedValue ?? "";
 	}
 
 	public function set(Model $model, string $key, mixed $value, array $attributes): string
