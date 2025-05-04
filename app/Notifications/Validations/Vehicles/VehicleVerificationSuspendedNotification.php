@@ -18,7 +18,7 @@ class VehicleVerificationSuspendedNotification extends FcmNotification
 	{
 		// Appelle le constructeur parent de FcmNotification avec des données localisées.
 		parent::__construct(
-			__('pièce automobile suspendue', locale: $userLocale->camelLowerName()), // Titre de la notification, localisé.
+			__('Invalidation des papiers de véhicule', ['data' => $vehicleData], $userLocale->camelLowerName()), // Titre de la notification, localisé.
 			getSentence('vehicle-suspended-notification-title', $userLocale), // Corps de la notification, localisé.
 			transformStringBasedOnTokens(
 				getApiSentence('vehicle-suspended-notification-content', $userLocale), [

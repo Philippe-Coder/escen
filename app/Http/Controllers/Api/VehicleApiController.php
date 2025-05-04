@@ -95,8 +95,6 @@ class VehicleApiController extends Controller
 			return __422($validator->errors()->first());
 		}
 
-		// return __200(data: PaperEnum::getRules(PaperEnum::only([0, 1, 2, 5]), "required"), spread: false);
-
 		/**
 		 * @var Vehicle $vehicle
 		 */
@@ -110,7 +108,7 @@ class VehicleApiController extends Controller
 			'type' => $request->enum('type', TypeVehicleEnum::class),
 			'places' => $request->input('places'),
 			'status' => VehicleValidationStatutEnum::PENDING,
-			'insurance_company_id' => $request->input('assuranceCompany') ? InsuranceCompany::firstOrCreate($request->input('assuranceCompany'))->id : "",
+			'insurance_company_id' => $request->input('assuranceCompany') ? InsuranceCompany::firstOrCreate($request->input('assuranceCompany'))->id : null,
 		]);
 
 		if (($processResult = $this->handleDataStorage($vehicle, $request)) !== false) {
@@ -195,6 +193,12 @@ class VehicleApiController extends Controller
 			return $processResult;
 		}
 
+		$insuranceCompanyId = null;
+
+		if ($request->input('assuranceCompany', $vehicle->insuranceCompany?->name)) {
+			$insuranceCompanyId = InsuranceCompany::firstOrCreate($request->input('assuranceCompany', $vehicle->insuranceCompany->name))->id;
+		}
+
 		$vehicle->update([
 			'brand' => $request->input('brand', $vehicle->getAttribute('brand')),
 			'model' => $request->input('brand', $vehicle->getAttribute('brand')),
@@ -204,7 +208,7 @@ class VehicleApiController extends Controller
 			'type' => $request->enum('type', TypeVehicleEnum::class) ?? $vehicle->type,
 			'places' => $request->input('places', $vehicle->getAttribute('places')),
 			'status' => VehicleValidationStatutEnum::PENDING,
-			'insurance_company_id' => InsuranceCompany::firstOrCreate($request->input('assuranceCompany', $vehicle->insuranceCompany->name))->id,
+			'insurance_company_id' => $insuranceCompanyId,
 			'validated_at' => null,
 			'admin_id' => null,
 		]);

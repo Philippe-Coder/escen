@@ -25,7 +25,6 @@ class VehicleValidationRequest extends FormRequest
 	{
 		return [
 			'decision' => ['required', 'in:1,0'],
-			'type' => ['nullable', 'required_if:decision,0', Rule::enum(VehicleValidationStatutEnum::class)],
 			'motif' => ['nullable', 'required_if:decision,0', 'string']
 		];
 	}

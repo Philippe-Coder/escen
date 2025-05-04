@@ -17,7 +17,6 @@ use App\Notifications\Validations\Vehicles\VehicleVerificationSuspendedNotificat
 use App\Notifications\Validations\Vehicles\VehicleVerifiedNotification;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\{RedirectResponse, Request};
-use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class VehicleController extends Controller
@@ -36,7 +35,7 @@ class VehicleController extends Controller
 				Vehicle::query()
 					->with('image') // Charge l'image associée à chaque véhicule.
 					->with('user') // Charge l'utilisateur associé au véhicule.
-					->whereNot('status', VehicleValidationStatutEnum::ACCEPTED) // Filtre les véhicules non validés.
+					->where('status', VehicleValidationStatutEnum::PENDING) // Filtre les véhicules non validés.
 					->orderByDesc('created_at') // Trie par date de création.
 					->paginate(20) // Paginate les résultats.
 			)->with('meta',
@@ -83,7 +82,7 @@ class VehicleController extends Controller
 			->with(
 				'vehicles',
 				Vehicle::query()
-					->with('images') // Charge les images des véhicules.
+					->with('image') // Charge les images des véhicules.
 					->where('status', VehicleValidationStatutEnum::TEMPORALLY_REFUSED) // Filtre les véhicules temporairement refusés.
 					->orderBy('validated_at') // Trie par date de validation.
 					->get()
@@ -101,8 +100,8 @@ class VehicleController extends Controller
 			->with(
 				'vehicles',
 				Vehicle::query()
-					->with('images') // Charge les images des véhicules.
-					->where('status', VehicleValidationStatutEnum::REFUSED) // Filtre les véhicules catégoriquement refusés.
+					->with('image') // Charge les images des véhicules.
+					->where('status', VehicleValidationStatutEnum::TEMPORALLY_REFUSED) // Filtre les véhicules catégoriquement refusés.
 					->orderBy('validated_at') // Trie par date de validation.
 					->get()
 			);
@@ -125,24 +124,14 @@ class VehicleController extends Controller
 	/**
 	 * Enregistre la validation ou l'invalidation d'un véhicule.
 	 *
-	 * @param Request $request
+	 * @param VehicleValidationRequest $request
 	 * @param Vehicle $vehicle
 	 * @return RedirectResponse
 	 */
-	public function storeAllPapersValidation(Request $request, Vehicle $vehicle): RedirectResponse
+	public function storeAllPapersValidation(VehicleValidationRequest $request, Vehicle $vehicle): RedirectResponse
 	{
-		// Valide les données de la requête.
-		$request->validate([
-			'decision' => ['required', 'in:1,0'],
-			'type' => ['nullable', 'required_if:decision,0', Rule::enum(VehicleValidationStatutEnum::class)],
-			'motif' => ['nullable', 'required_if:decision,0', 'string']
-		], [
-			'decision.in' => __("Une erreur s'est produite. Veuillez rafraîchir la page et réessayez"),
-			'required_if' => __("Le motif et le type de décision sont obligatoires dans le cas d'une invalidation")
-		]);
-
 		// Détermine la décision prise (accepté ou temporairement refusé).
-		$decision = $request->boolean('decision') === true ? VehicleValidationStatutEnum::ACCEPTED : $request->enum('type', VehicleValidationStatutEnum::class);
+		$decision = $request->boolean('decision') === true ? VehicleValidationStatutEnum::ACCEPTED : VehicleValidationStatutEnum::TEMPORALLY_REFUSED;
 
 		// Met à jour les informations du véhicule en fonction de la décision.
 		$vehicle->update([
@@ -206,9 +195,7 @@ class VehicleController extends Controller
 	public function storeOnePaperValidation(VehicleValidationRequest $request, Vehicle $vehicle, Paper $paper): RedirectResponse
 	{
 		// Détermine la décision prise (accepté ou temporairement refusé).
-		$decision = $request->boolean('decision') === true ? VehicleValidationStatutEnum::ACCEPTED : $request->enum('type', VehicleValidationStatutEnum::class);
-
-//		dd($request->all());
+		$decision = $request->boolean('decision') === true ? VehicleValidationStatutEnum::ACCEPTED : VehicleValidationStatutEnum::TEMPORALLY_REFUSED;
 
 		$paper->update([
 			'validated_at' => now(),
@@ -237,7 +224,7 @@ class VehicleController extends Controller
 			$vehicle->update([
 				'validated_at' => null,
 				'admin_id' => null,
-				'status' => VehicleValidationStatutEnum::REFUSED
+				'status' => VehicleValidationStatutEnum::TEMPORALLY_REFUSED
 			]);
 
 			Log::create(

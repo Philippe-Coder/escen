@@ -5,7 +5,7 @@ namespace App\Models;
 use App\Enums\{PaperEnum, PaperValidationStatutEnum, TypeVehicleEnum, VehicleValidationStatutEnum};
 use App\Traits\CountsRelationships;
 use App\Traits\Routing\{FillDeletedModelColumnsTrait, GenerateUniqueSlugTrait};
-use Illuminate\Database\Eloquent\{Casts\Attribute, Collection};
+use Illuminate\Database\Eloquent\{Casts\Attribute, Collection, SoftDeletes};
 use Illuminate\Database\Eloquent\Relations\{BelongsTo, HasMany, MorphMany, MorphOne};
 use MongoDB\Laravel\Eloquent\Model;
 
