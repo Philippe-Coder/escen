@@ -46,11 +46,14 @@ return [
 	// Langue Française
 	"fr-vehicle-validation-confirm-message" => "Ce véhicule sera automatique ajouter à la flotte de véhicules pouvant effectuer leurs trajets.",
 	"fr-vehicle-verified-notification-title" => "Certification des pièces automobiles validé avec succès",
-	"fr-vehicle-verified-notification-content" => "Les informations concernant les pièces votre engin ont été validées, vous pouvez désormais effectuer des courses au sein de cette application !",
+	"fr-vehicle-verified-notification-content" => "Votre véhicule <strong>:vehicleData</strong> dispose désormais de toutes les
+ pièces valides requises. <br> Vous pouvez commencer à proposer des trajets en toute tranquillité.
+  <br> Que Dieu vous bénisse.",
 	"fr-vehicle-suspended-notification-title" => "Validation de véhicule suspendue",
 	"fr-vehicle-suspended-notification-content" => "<p>
-		La validation de vos pièces automobiles a été suspendue pour le motif suivant : <p><strong>:motif</strong></p>
-		Nous vous invitons à nous contacter pour toute aide ou information supplémentaire. Merci pour votre compréhension.
+		La validation des pièces de votre véhicule <strong>:vehicleData</strong> a été suspendue pour le motif suivant : <br><strong>:motif</strong></br>
+		Nous vous invitons à mettre à jour les papiers que vous avez fournis ou nous contacter pour toute aide ou information
+		supplémentaire. Merci pour votre compréhension.
 		</p>",
 	"fr-vehicle-partial-validation-confirm-message" => "Voulez-vous vraiment valider la <strong>:paper</strong> de ce véhicule ?",
 	"fr-vehicle-partial-unValidation-confirm-message" => "Voulez-vous vraiment invalider la <strong>:paper</strong> de ce véhicule ?",
@@ -58,12 +61,15 @@ return [
 	// Langue Anglaise
 	"en-vehicle-validation-confirm-message" => "This vehicle will be automatically added to the fleet of vehicles able to perform their routes.",
 	"en-vehicle-verified-notification-title" => "Vehicle parts certification successfully validated",
-	"en-vehicle-verified-notification-content" => "Information concerning the parts of your auto has been validated, you can now carry out races",
+	"en-vehicle-verified-notification-content" => "Your vehicle <strong>:vehicleData</strong> now has all the required valid parts. <br>
+You can start offering rides with peace of mind. <br>
+May God bless you.",
 	"en-vehicle-suspended-notification-title" => "The validation of your vehicle has been suspended",
 	"en-vehicle-suspended-notification-content" => "<p>
-		The validation of your automobile parts has been suspended for the following reason:
-			<p><strong>:motif</strong></p>
-			We invite you to contact us for any assistance or additional information. Thank you for understanding.
+		The validation of the documents for your vehicle <strong>:vehicleData</strong> has been suspended for the following reason:
+		<br><strong>:motif</strong></br>
+		We invite you to update the documents you have provided or contact us for any help or further information.
+		Thank you for your understanding.
 		</p>",
 	"en-vehicle-partial-validation-confirm-message" => "Do you really want to validate the <strong>:paper</strong> of this vehicle?",
 	"en-vehicle-partial-unValidation-confirm-message" => "Do you really want to invalidate the <strong>:paper</strong> of this vehicle?",

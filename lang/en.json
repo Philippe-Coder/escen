@@ -688,5 +688,9 @@
 	"Bienvenue sur": "Welcome to",
 	"Papier de véhicule validé avec succès": "Your vehicle's :paper document has just been successfully validated",
 	"Motif": "Reason",
-	"Papier de véhicule rejetté": "Your vehicle's :paper document has not been validated"
+	"Papier de véhicule rejetté": "Your vehicle's :paper document has not been validated",
+	"Validation d'un papier de véhicule": ":data",
+	"Autorisation du véhicule :data à rejoindre la flotte": "Vehicle authorization: data to join the fleet",
+	"Validation des papiers de véhicule": "Validation of vehicle documents: data",
+	"Invalidation des papiers de véhicule": "Invalidation of vehicle documents: data"
 }
