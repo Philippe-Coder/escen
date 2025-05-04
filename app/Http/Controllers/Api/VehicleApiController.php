@@ -113,7 +113,7 @@ class VehicleApiController extends Controller
 			'insurance_company_id' => $request->input('assuranceCompany') ? InsuranceCompany::firstOrCreate($request->input('assuranceCompany'))->id : "",
 		]);
 
-		if (($processResult = $this->handleDataStorage($vehicle, $request)) !== false) {
+		if (!$processResult = $this->handleDataStorage($vehicle, $request)) {
 			return $processResult;
 		}
 
@@ -130,7 +130,6 @@ class VehicleApiController extends Controller
 		$user = $request->user();
 		$fullName = Str::slug($user->getFullName(), '_');
 
-//		try {
 		if ($request->hasFile('image')) {
 			$vehicle->image()->create([
 				'image_path' => $this->storeFile(
@@ -176,10 +175,6 @@ class VehicleApiController extends Controller
 			}
 		});
 
-//		} catch (Throwable $exception) {
-		// En cas d'exception, retourne une réponse d'erreur 500.
-//			return __500($exception->getMessage());
-//		}
 		return false;
 	}
 

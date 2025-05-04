@@ -117,8 +117,10 @@ if (!function_exists('getFirstCharacters')) {
 }
 
 if (!function_exists("diffForHumans")) {
-	function diffInDays(Carbon $endDate, Carbon $startDate = null, bool $asInt = true, bool $absolute = true): int
+	function diffInDays(Carbon $endDate = null, Carbon $startDate = null, bool $asInt = true, bool $absolute = true): int
 	{
+		$endDate = $endDate ?? Carbon::now();
+
 		$diff = ($startDate ?? now())->diffInDays($endDate);
 		if ($absolute) $diff = abs($diff);
 		return $asInt ? (int)$diff : $diff;

@@ -97,12 +97,6 @@ class Vehicle extends Model
 			->where('type', PaperEnum::CARTE_GRISE);
 	}
 
-	public function visiteTechnique(): MorphOne
-	{
-		return $this->morphOne(...self::PAPERS_POLYMORPHIC_RELATION_DATA)
-			->where('type', PaperEnum::VISITE_TECHNIQUE);
-	}
-
 	public function company(): BelongsTo
 	{
 		return $this->insuranceCompany();
@@ -120,6 +114,10 @@ class Vehicle extends Model
 
 	public function getVisiteTechniqueColor(): string
 	{
+		if ($this->visiteTechnique()->doesntExist()) {
+			return "";
+		}
+
 		if (!today()->isBefore($this->visiteTechnique->expiration_date)) {
 			$color = "text-danger";
 		} // Is la pièce est valide, mais qu'il lui reste moins de 2 semaines
@@ -132,8 +130,18 @@ class Vehicle extends Model
 		return $color;
 	}
 
+	public function visiteTechnique(): MorphOne
+	{
+		return $this->morphOne(...self::PAPERS_POLYMORPHIC_RELATION_DATA)
+			->where('type', PaperEnum::VISITE_TECHNIQUE);
+	}
+
 	public function getAssuranceColor(): string
 	{
+		if ($this->assurance()->doesntExist()) {
+			return '';
+		}
+
 		if (!today()->isBefore($this->assurance->expiration_date)) {
 			$color = "text-danger";
 		} // Si l'assurance est valide, mais qu'il lui reste moins de 2 semaines
@@ -148,8 +156,7 @@ class Vehicle extends Model
 
 	public function fullInformations(): Attribute
 	{
-		return Attribute::get(fn() =>
-			$this->getAttribute('brand') . ' ' .
+		return Attribute::get(fn() => $this->getAttribute('brand') . ' ' .
 			$this->getAttribute('model')
 		);
 	}

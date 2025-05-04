@@ -17,7 +17,7 @@
 			<div class="col-lg-4 col-xxl-4">
 				<div class="card">
 					<div class="card-body position-relative">
-						<div class="text-center mt-3">
+						<div class="text-center">
 							<div class="chat-avtar d-inline-flex mx-auto">
 								<img class="rounded-circle img-fluid wid-70"
 										 src="{{ Storage::url($vehicle->user->getProfilePicture()) }}"
@@ -51,6 +51,20 @@
 					</div>
 				</div>
 
+				<div class="card">
+					<div class="crad-body position-relative p-5">
+						<h5 class="my-3 f-w-500">@lang('Informations du véhicule')</h5>
+
+						<ul>
+							<li class="mb-2">{{ __('Marque') }}&nbsp;: {{ $vehicle->brand }} </li>
+							<li class="mb-2">{{ __('Model') }}&nbsp;: {{ $vehicle->model }}</li>
+							<li class="mb-2">{{ __('Immatriculation') }}&nbsp;:
+								{{ $vehicle->immatriculation }}</li>
+							<li class="mb-2">{{ __('Couleur') }}&nbsp;: {{ $vehicle->color }}</li>
+						</ul>
+					</div>
+				</div>
+
 				<div class="card product-card">
 					<div class="card-img-top">
 						<a href="#">
@@ -70,21 +84,22 @@
 
 							<div class="col-md-6">
 
-								<h5 class="mt-4 mb-3 f-w-500">{{ __('Assurance') }}</h5>
-								<ul>
-									<li class="mb-2">{{ __('Reference') }}&nbsp;: {{ $vehicle->assurance->reference }} </li>
-									<li class="mb-2">{{ __('Date délivrance') }}
-										&nbsp;: {{ formatDateBasedOnLocale($vehicle->assurance->issue_date) }}</li>
-									<li class="mb-2">{{ __("Date d'expiration") }}&nbsp;:
-										{{ formatDateBasedOnLocale($vehicle->assurance->expiration_date) }}</li>
-									<li class="mb-2 {{ $vehicle->getAssuranceColor()}}">
-										{{ __('Jours restants') }}&nbsp;:
-										{{ $vehicle->assurance->expiration_date->isPast() ? __("Expirée") : diffInDays($vehicle->assurance->expiration_date) }}
-									</li>
-									<li class="mb-2">{{ __("Compagnie d'assurance") }}&nbsp;: {{ $vehicle->company?->name ?? '-' }}</li>
-								</ul>
-								<hr>
-
+								@if($vehicle->assurance)
+									<h5 class="mt-4 mb-3 f-w-500">{{ __('Assurance') }}</h5>
+									<ul>
+										<li class="mb-2">{{ __('Reference') }}&nbsp;: {{ $vehicle->assurance?->reference }} </li>
+										<li class="mb-2">{{ __('Date délivrance') }}
+											&nbsp;: {{ formatDateBasedOnLocale($vehicle->assurance?->issue_date) }}</li>
+										<li class="mb-2">{{ __("Date d'expiration") }}&nbsp;:
+											{{ formatDateBasedOnLocale($vehicle->assurance?->expiration_date) }}</li>
+										<li class="mb-2 {{ $vehicle->getAssuranceColor()}}">
+											{{ __('Jours restants') }}&nbsp;:
+											{{ $vehicle->assurance?->expiration_date->isPast() ? __("Expirée") : diffInDays($vehicle->assurance?->expiration_date) }}
+										</li>
+										<li class="mb-2">{{ __("Compagnie d'assurance") }}&nbsp;: {{ $vehicle->company?->name ?? '-' }}</li>
+									</ul>
+									<hr>
+								@endif
 								<h5 class="mt-4 mb-3 f-w-500">{{ __('Visite Technique') }}</h5>
 								<ul>
 
@@ -105,39 +120,28 @@
 							</div>
 
 							<div class="col-md-6">
-								<h5 class="my-3">{{ $vehicle->brand . ' ' . $vehicle->immatriculation }}</h5>
 
-								<h5 class="mt-4 mb-3 f-w-500">{{ __('Informations supplémentaires') }}</h5>
-								<ul>
-									<li class="mb-2">{{ __('Marque') }}&nbsp;: {{ $vehicle->brand }} </li>
-									<li class="mb-2">{{ __('Model') }}&nbsp;: {{ $vehicle->model }}</li>
-									<li class="mb-2">{{ __('Immatriculation') }}&nbsp;:
-										{{ $vehicle->immatriculation }}</li>
-									<li class="mb-2">{{ __('Couleur') }}&nbsp;: {{ $vehicle->color }}</li>
-								</ul>
+								@if($vehicle->tvm)
+									<hr>
+									<h5 class="mt-4 mb-3 f-w-500">{{ __('Taxe sur Véhicule Motorisé') }}</h5>
+									<ul>
+										<li class="mb-2">{{ __('Reference') }}&nbsp;: {{ $vehicle->tvm?->reference }} </li>
+										{{--									<li class="mb-2">{{ __('Date délivrance') }}&nbsp;: -</li>--}}
+										<li class="mb-2">{{ __("Année de validité") }}&nbsp;:
+											{{ $vehicle->tvm?->expiration_date->year }}</li>
+										<li class="mb-2">{{ __('Jours restants') }}&nbsp;:
+											{{ ($diff = diffInDays($vehicle->tvm?->expiration_date)) > 0 ? $diff : '--' }}
+										</li>
+									</ul>
+								@endif
 
-								<hr>
-
-								<h5 class="mt-4 mb-3 f-w-500">{{ __('Taxe sur Véhicule Motorisé') }}</h5>
-								<ul>
-									<li class="mb-2">{{ __('Reference') }}&nbsp;: {{ $vehicle->tvm->reference }} </li>
-									{{--									<li class="mb-2">{{ __('Date délivrance') }}&nbsp;: -</li>--}}
-									<li class="mb-2">{{ __("Année de validité") }}&nbsp;:
-										{{ $vehicle->tvm->expiration_date->year }}</li>
-									<li class="mb-2">{{ __('Jours restants') }}&nbsp;:
-										{{ ($diff = diffInDays($vehicle->tvm->expiration_date)) > 0 ? $diff : '--' }}
-									</li>
-								</ul>
-
-								<hr>
-
-								<h5 class="mt-4 mb-3 f-w-500">{{ __('Carte grise') }}</h5>
-								<ul>
-									<li class="mb-2">{{ __('Reference') }}&nbsp;: {{ $vehicle->carteGrise->reference }} </li>
-									{{--									<li class="mb-2">{{ __('Date délivrance') }}&nbsp;: {{ formatDateBasedOnLocale($vehicle->carteGrise->issue_date) }}</li>--}}
-									{{--									<li class="mb-2">{{ __("Date d'expiration") }}&nbsp;:--}}
-									{{--										{{ formatDateBasedOnLocale($vehicle->carteGrise->expiration_date) }}</li>--}}
-								</ul>
+								@if($vehicle->carteGrise)
+									<hr>
+									<h5 class="mt-4 mb-3 f-w-500">{{ __('Carte grise') }}</h5>
+									<ul>
+										<li class="mb-2">{{ __('Reference') }}&nbsp;: {{ $vehicle->carteGrise?->reference }} </li>
+									</ul>
+								@endif
 
 							</div>
 						</div>
