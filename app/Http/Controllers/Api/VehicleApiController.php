@@ -358,9 +358,6 @@ class VehicleApiController extends Controller
 			return __404();
 		}
 
-//		if ($vehicle->trajets->isNotEmpty())
-//			return __422(getSentence('non-deletable-resource'));
-
 		$vehicle->papers->each(function (Paper $paper) {
 			$paper->images->each(function (Image $image) {
 				$this->deleteFile($image->getAttribute('image_path'));
