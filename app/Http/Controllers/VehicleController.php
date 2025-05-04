@@ -2,11 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\LogActionTypeEnum;
 use App\Enums\PaperEnum;
 use App\Enums\PaperValidationStatutEnum;
 use App\Enums\TypeVehicleEnum;
 use App\Enums\VehicleValidationStatutEnum;
 use App\Http\Requests\VehicleValidationRequest;
+use App\Models\Log;
 use App\Models\Paper;
 use App\Models\Vehicle;
 use App\Notifications\Validations\Vehicles\PaperUnValidatedNotification;
@@ -15,7 +17,6 @@ use App\Notifications\Validations\Vehicles\VehicleVerificationSuspendedNotificat
 use App\Notifications\Validations\Vehicles\VehicleVerifiedNotification;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\{RedirectResponse, Request};
-use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
@@ -35,9 +36,9 @@ class VehicleController extends Controller
 				Vehicle::query()
 					->with('image') // Charge l'image associée à chaque véhicule.
 					->with('user') // Charge l'utilisateur associé au véhicule.
-					->whereNull('validated_at') // Filtre les véhicules non validés.
+					->whereNot('status', VehicleValidationStatutEnum::ACCEPTED) // Filtre les véhicules non validés.
 					->orderByDesc('created_at') // Trie par date de création.
-					->paginate(6) // Paginate les résultats.
+					->paginate(20) // Paginate les résultats.
 			)->with('meta',
 				[
 					'title' => __('Demandes de confirmation'),
@@ -65,7 +66,7 @@ class VehicleController extends Controller
 			->with(
 				'vehicle',
 				Vehicle::query()
-					->whereNotNull('validated_at') // Filtre les véhicules validés.
+					->where('status', VehicleValidationStatutEnum::ACCEPTED) // Filtre les véhicules validés.
 					->with('image', 'user') // Charge les images et l'utilisateur associé.
 					->get()
 			);
@@ -151,11 +152,42 @@ class VehicleController extends Controller
 			'motif' => $request->input('motif')
 		]);
 
+		$user = $vehicle->user;
 		// Notifie l'utilisateur en fonction de la décision.
 		if ($decision === VehicleValidationStatutEnum::ACCEPTED) {
-			($user = $vehicle->user)->notify(new VehicleVerifiedNotification(Str::lower($user->locale->name)));
-		} elseif ($decision === VehicleValidationStatutEnum::TEMPORALLY_REFUSED) {
-			($user = $vehicle->user)->notify(new VehicleVerificationSuspendedNotification(Str::lower($user->locale->name)));
+			$user->notify(new VehicleVerifiedNotification($vehicle->fullInformations, $user->locale->camelLowerName()));
+			Log::create(
+				LogActionTypeEnum::UPDATE,
+				"Validation des papiers de véhicule",
+				"$vehicle->fullInformations"
+			);
+
+			$vehicle->papers()->update([
+				'validated_at' => now(),
+				'admin_id' => auth()->id(),
+				'status' => PaperValidationStatutEnum::ACCEPTED,
+				'is_fresh' => false,
+			]);
+
+		} else {
+			$vehicle->papers()->update([
+				'validated_at' => now(),
+				'admin_id' => auth()->id(),
+				'status' => PaperValidationStatutEnum::REFUSED,
+				'is_fresh' => false,
+			]);
+
+			$user->notify(new VehicleVerificationSuspendedNotification(
+				$vehicle->fullInformations,
+				$request->input('motif'),
+				$user->locale
+			));
+
+			Log::create(
+				LogActionTypeEnum::UPDATE,
+				'Invalidation des papiers de véhicule',
+				"$vehicle->fullInformations"
+			);
 		}
 
 		// Redirige vers la page des véhicules non vérifiés avec un message de succès.
@@ -189,6 +221,11 @@ class VehicleController extends Controller
 		// Notifie l'utilisateur en fonction de la décision.
 		if ($paperStatus === PaperValidationStatutEnum::ACCEPTED) {
 			($user = $vehicle->user)->notify(new PaperValidatedNotification($paper->type, $vehicle->fullInformations, $user->locale));
+			Log::create(
+				LogActionTypeEnum::UPDATE,
+				"Validation d'un papier de véhicule",
+				"{$paper->type->translated()} du véhicule $vehicle->fullInformations"
+			);
 		} else {
 			($user = $vehicle->user)->notify(new PaperUnValidatedNotification(
 				$paper->type,
@@ -202,19 +239,25 @@ class VehicleController extends Controller
 				'admin_id' => null,
 				'status' => VehicleValidationStatutEnum::REFUSED
 			]);
+
+			Log::create(
+				LogActionTypeEnum::UPDATE,
+				"Invalidation d'un papier de véhicule",
+				"{$paper->type->translated()} du véhicule $vehicle->fullInformations"
+			);
 		}
 
-		// Si tous les documents du véhicule ont le statut ACCEPTED
-		if ($vehicle->papers()->whereNot("status", PaperValidationStatutEnum::ACCEPTED)->doesntExist()) {
+		if ($vehicle->hasAllRequiredValidPapers()) {
 			$vehicle->update([
 				'validated_at' => now(),
-				'admin_id' => $request->user()->id,
+				'admin_id' => auth()->id(),
 				'status' => VehicleValidationStatutEnum::ACCEPTED
 			]);
 
-			$user->notify(new VehicleVerifiedNotification(Str::lower($user->locale->name)));
-			return to_route('vehicles.unverified')->with('success', __('Les informations du véhicule ont été ' . $decision->value));
+			$user->notify(new VehicleVerifiedNotification($vehicle->fullInformations, $user->locale->camelLowerName()));
+			Log::create(LogActionTypeEnum::UPDATE, "Autorisation à rejoindre la flotte", $vehicle->fullInformations);
 		}
+
 
 		return back()->with('success', __('Les informations du véhicule ont été ' . $decision->value));
 	}

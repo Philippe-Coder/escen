@@ -79,7 +79,6 @@
                 <td class="text-wrap">{{ formatDatetimeBasedOnLocale($log->date) }}</td>
                 <td class="text-wrap">{{ $log->admin->getFullName() }}</td>
                 <td>{{ $log->action->translated() }} </td>
-								{{-- @dump(['data' => $log->details ?? ''], $log->description) --}}
                 <td class="">{{ __($log->description, ['data' => $log->details ?? '']) }}</td>
               </tr>
             @endforeach

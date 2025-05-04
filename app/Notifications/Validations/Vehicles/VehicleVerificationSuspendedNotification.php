@@ -10,15 +10,22 @@ class VehicleVerificationSuspendedNotification extends FcmNotification
 	/**
 	 * Initialise une notification indiquant qu'une vérification de véhicule a été suspendue.
 	 *
-	 * @param string $locale La langue locale à utiliser pour la notification.
+	 * @param string $vehicleData
+	 * @param string $motif
+	 * @param LocaleEnum $userLocale
 	 */
-	public function __construct(string $locale)
+	public function __construct(string $vehicleData, string $motif, LocaleEnum $userLocale)
 	{
 		// Appelle le constructeur parent de FcmNotification avec des données localisées.
 		parent::__construct(
-			__('pièce automobile suspendue', locale: $locale), // Titre de la notification, localisé.
-			getApiSentence('vehicle-suspended-notification-content', LocaleEnum::tryFromAppLocale($locale)), // Contenu dynamique de la notification.
-			getApiSentence('vehicle-suspended-notification-title', LocaleEnum::tryFromAppLocale($locale)), // Corps de la notification, localisé.
+			__('pièce automobile suspendue', locale: $userLocale->camelLowerName()), // Titre de la notification, localisé.
+			getSentence('vehicle-suspended-notification-title', $userLocale), // Corps de la notification, localisé.
+			transformStringBasedOnTokens(
+				getApiSentence('vehicle-suspended-notification-content', $userLocale), [
+					'motif' => $motif,
+					'vehicleData' => $vehicleData,
+				]
+			), // Contenu dynamique de la notification.
 		);
 	}
 }

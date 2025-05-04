@@ -2,7 +2,7 @@
 
 namespace App\Models;
 
-use App\Enums\{PaperEnum, TypeVehicleEnum, VehicleValidationStatutEnum};
+use App\Enums\{PaperEnum, PaperValidationStatutEnum, TypeVehicleEnum, VehicleValidationStatutEnum};
 use App\Traits\CountsRelationships;
 use App\Traits\Routing\{FillDeletedModelColumnsTrait, GenerateUniqueSlugTrait};
 use Illuminate\Database\Eloquent\{Casts\Attribute, Collection};
@@ -85,12 +85,6 @@ class Vehicle extends Model
 			->where('type', PaperEnum::TVM);
 	}
 
-	public function assurance(): MorphOne
-	{
-		return $this->morphOne(...self::PAPERS_POLYMORPHIC_RELATION_DATA)
-			->where('type', PaperEnum::ASSURANCE);
-	}
-
 	public function carteGrise(): MorphOne
 	{
 		return $this->morphOne(...self::PAPERS_POLYMORPHIC_RELATION_DATA)
@@ -105,11 +99,6 @@ class Vehicle extends Model
 	public function insuranceCompany(): BelongsTo
 	{
 		return $this->belongsTo(InsuranceCompany::class);
-	}
-
-	public function papers(): MorphMany
-	{
-		return $this->morphMany(...self::PAPERS_POLYMORPHIC_RELATION_DATA);
 	}
 
 	public function getVisiteTechniqueColor(): string
@@ -154,10 +143,48 @@ class Vehicle extends Model
 		return $color;
 	}
 
+	public function assurance(): MorphOne
+	{
+		return $this->morphOne(...self::PAPERS_POLYMORPHIC_RELATION_DATA)
+			->where('type', PaperEnum::ASSURANCE);
+	}
+
 	public function fullInformations(): Attribute
 	{
-		return Attribute::get(fn() => $this->getAttribute('brand') . ' ' .
-			$this->getAttribute('model')
+		return Attribute::get(fn() => "$this->brand $this->model ($this->immatriculation)"
 		);
 	}
+
+	/**
+	 * Vérifie suivant le type de véhicule, s'il dispose des pièces nécessaires à mise à disposition aux trajets
+	 * @return bool
+	 */
+	public function hasAllRequiredValidPapers(): bool
+	{
+		$requiredPapers = match ($this->type) {
+			TypeVehicleEnum::MOTO, TypeVehicleEnum::TRICYCLE => [
+				PaperEnum::VISITE_TECHNIQUE,
+			],
+			TypeVehicleEnum::VOITURE, TypeVehicleEnum::BUS => [
+				PaperEnum::VISITE_TECHNIQUE,
+				PaperEnum::ASSURANCE,
+				PaperEnum::TVM,
+				PaperEnum::CARTE_GRISE,
+			],
+			default => [],
+		};
+
+		return collect($requiredPapers)->every(function ($type) {
+			return $this->papers()
+				->where('type', $type)
+				->where('status', PaperValidationStatutEnum::ACCEPTED)
+				->exists();
+		});
+	}
+
+	public function papers(): MorphMany
+	{
+		return $this->morphMany(...self::PAPERS_POLYMORPHIC_RELATION_DATA);
+	}
+
 }
