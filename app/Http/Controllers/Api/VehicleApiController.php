@@ -113,7 +113,7 @@ class VehicleApiController extends Controller
 			'insurance_company_id' => $request->input('assuranceCompany') ? InsuranceCompany::firstOrCreate($request->input('assuranceCompany'))->id : "",
 		]);
 
-		if (!$processResult = $this->handleDataStorage($vehicle, $request)) {
+		if (($processResult = $this->handleDataStorage($vehicle, $request)) !== false) {
 			return $processResult;
 		}
 
