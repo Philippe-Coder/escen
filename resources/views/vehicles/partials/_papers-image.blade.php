@@ -1,6 +1,6 @@
 @php use App\Enums\PaperValidationStatutEnum; @endphp
 <div class="card">
-	@unless($vehicle->validated_at)
+	@unless($vehicle->status === PaperValidationStatutEnum::ACCEPTED)
 		<div class="card-header">
 			<div class="row">
 				<div class="col-6">
@@ -100,7 +100,7 @@
 		</div>
 	</div>
 
-	@unless($vehicle->validated_at)
+	@unless($vehicle->status === PaperValidationStatutEnum::ACCEPTED)
 		<div class="card-footer">
 			<div class="row">
 				<div class="col-6">

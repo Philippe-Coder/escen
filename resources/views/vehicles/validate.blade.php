@@ -1,4 +1,4 @@
-@php use App\Enums\PaperValidationStatutEnum;use Illuminate\Support\Facades\Storage; @endphp
+@php use Illuminate\Support\Facades\Storage; @endphp
 @extends('base', [
 	'title' => __('Validation des véhicules'),
 	'page_name' => __('Validation des véhicules'),
@@ -62,6 +62,14 @@
 								{{ $vehicle->immatriculation }}</li>
 							<li class="mb-2">{{ __('Couleur') }}&nbsp;: {{ $vehicle->color }}</li>
 						</ul>
+
+						@if($vehicle->motif)
+							<hr>
+
+							<h5>@lang("Motif général de suspension")</h5>
+
+							<p>{!! $vehicle->motif !!}</p>
+						@endif
 					</div>
 				</div>
 

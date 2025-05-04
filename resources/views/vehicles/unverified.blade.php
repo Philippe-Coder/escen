@@ -142,38 +142,38 @@
 										<b>{{ __('Email') }}</b>: {{ $vehicle->user->email }} <br>
 									</td>
 									<td>
-										<b>{{ __('Reference') }}</b>: {{ $vehicle->tvm->reference }} <br>
-										<b>{{ __('Année de validité') }}</b>: {{ $vehicle->tvm->expiration_date->year }}
+										<b>{{ __('Reference') }}</b>: {{ $vehicle->tvm?->reference }} <br>
+										<b>{{ __('Année de validité') }}</b>: {{ $vehicle->tvm?->expiration_date->year }}
 										<br>
 										<b class="">{{ __('Jours restants') }} &nbsp;:
 											{{ ($diff = now()->diffInDays(Carbon::create(today()->year, 12,31))) > 0 ? $diff : '-' }}
 										</b>
 									</td>
 									<td>
-										<b>{{ __('Reference') }}</b>: {{ $vehicle->visiteTechnique->reference }} <br>
+										<b>{{ __('Reference') }}</b>: {{ $vehicle->visiteTechnique?->reference }} <br>
 										<b>{{ __('Date délivrance') }}</b>:
-										{{ formatDateBasedOnLocale($vehicle->visiteTechnique->issue_date) }}<br>
+										{{ formatDateBasedOnLocale($vehicle->visiteTechnique?->issue_date) }}<br>
 										<b>{{ __('Date d\'expiration') }}</b>:
-										{{ formatDateBasedOnLocale($vehicle->visiteTechnique->expiration_date) }} <br>
+										{{ formatDateBasedOnLocale($vehicle->visiteTechnique?->expiration_date) }} <br>
 
 										<b class="mb-2 {{ $vehicle->getVisiteTechniqueColor()}}">
 											{{ __('Jours restants') }}&nbsp;:
-											{{ ($diff = now()->diffInDays($vehicle->visiteTechnique->expiration_date)) > 1 ? $diff : __("Expirée") }}
+											{{ ($diff = now()->diffInDays($vehicle->visiteTechnique?->expiration_date)) > 1 ? $diff : __("Expirée") }}
 										</b>
 									</td>
 									<td>
-										<b>{{ __('Reference') }}</b>: {{ $vehicle->assurance->reference }} <br>
+										<b>{{ __('Reference') }}</b>: {{ $vehicle->assurance?->reference }} <br>
 										<b>{{ __('Date délivrance') }}</b>:
-										{{ formatDateBasedOnLocale($vehicle->assurance->issue_date) }} <br>
+										{{ formatDateBasedOnLocale($vehicle->assurance?->issue_date) }} <br>
 										<b>{{ __('Date d\'expiration') }}</b>:
-										{{ formatDateBasedOnLocale($vehicle->assurance->expiration_date) }} <br>
+										{{ formatDateBasedOnLocale($vehicle->assurance?->expiration_date) }} <br>
 										<b class="mb-2 {{$vehicle->getAssuranceColor()}}">{{ __('Jours restants') }}&nbsp;:
-											{{ ($diff = now()->diffInDays($vehicle->assurance->expiration_date)) >= 1 ? $diff : __('Expirée') }}
+											{{ ($diff = now()->diffInDays($vehicle->assurance?->expiration_date)) >= 1 ? $diff : __('Expirée') }}
 										</b>
 									</td>
 									<td>
 										<b>{{ __('Reference') }}</b>&nbsp;:
-										{{ $vehicle->carteGrise->reference }}<br>
+										{{ $vehicle->carteGrise?->reference }}<br>
 									</td>
 									<td>
 										<x-blank-link :route="route('vehicles.show-verification', $vehicle)"
