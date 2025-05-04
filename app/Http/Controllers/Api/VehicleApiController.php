@@ -91,7 +91,6 @@ class VehicleApiController extends Controller
 	{
 		// Valide les données de la requête en utilisant VehicleApiRequest
 		// Si la validation échoue, retourne une réponse d'erreur 422.
-//		return __500($request->hasFile("visiteTechnique"));
 		if (($validator = VehicleStoreApiRequest::validate())->fails()) {
 			return __422($validator->errors()->first());
 		}
@@ -111,7 +110,7 @@ class VehicleApiController extends Controller
 			'type' => $request->enum('type', TypeVehicleEnum::class),
 			'places' => $request->input('places'),
 			'status' => VehicleValidationStatutEnum::PENDING,
-			'insurance_company_id' => InsuranceCompany::firstOrCreate($request->input('assuranceCompany'))->id,
+			'insurance_company_id' => $request->input('assuranceCompany') ? InsuranceCompany::firstOrCreate($request->input('assuranceCompany'))->id : "",
 		]);
 
 		if (($processResult = $this->handleDataStorage($vehicle, $request)) !== false) {

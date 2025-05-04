@@ -11,6 +11,7 @@ class VehicleStoreApiRequest extends ApiRequestDecorator
 {
 	public static function rules(): array
 	{
+//		dd(request()->all());
 		$isRequired = request()->routeIs('api.vehicles.store') ? 'required' : 'nullable';
 
 		$alwaysRequiredFields = [
