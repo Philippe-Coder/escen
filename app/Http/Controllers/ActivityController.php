@@ -252,7 +252,7 @@ class ActivityController extends Controller
 				'program', 'type', $request->enum('type', ProgramTypeEnum::class)
 			)
 		);
-		
+
 		$query->when(
 			$request->input('status') !== '*',
 			fn(Builder $builder) => $builder->where('status', $request->enum("status", ActivityStatusEnum::class)),
