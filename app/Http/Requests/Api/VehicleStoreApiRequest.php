@@ -11,7 +11,6 @@ class VehicleStoreApiRequest extends ApiRequestDecorator
 {
 	public static function rules(): array
 	{
-//		dd(request()->all());
 		$isRequired = request()->routeIs('api.vehicles.store') ? 'required' : 'nullable';
 
 		$alwaysRequiredFields = [
@@ -47,31 +46,6 @@ class VehicleStoreApiRequest extends ApiRequestDecorator
 			... $alwaysRequiredFields,
 			...$sometimesRequiredFields
 		];
-
-		/*return [
-			'brand' => [$isRequired],
-			'model' => [$isRequired],
-			'immatriculation' => [$isRequired],
-			'color' => [$isRequired],
-			'places' => [$isRequired],
-			'image' => [$isRequired, 'image', 'mimes:jpeg,png,jpg', 'max:5120'],
-			...PaperEnum::getRules(PaperEnum::only([0, 1, 2, 5]), $isRequired),
-			'type' => [$isRequired, Rule::enum(TypeVehicleEnum::class)],
-
-			'visiteTechniqueIssueDate' => [$isRequired, 'date_format:Y-m-d', 'before_or_equal:' . today()->format('Y-m-d')],
-			'visiteTechniqueExpirationDate' => [$isRequired, 'date_format:Y-m-d', 'after:' . request()->date('visiteTechniqueIssueDate', 'Y-m-d')],
-			'visiteTechniqueReference' => [$isRequired],
-
-			'tvmYear' => [$isRequired, 'size:4'],
-			'tvmReference' => [$isRequired],
-
-			'carteGriseReference' => [$isRequired],
-
-			'assuranceIssueDate' => [$isRequired, 'date_format:Y-m-d', 'before_or_equal:' . today()->format('Y-m-d')],
-			'assuranceExpirationDate' => [$isRequired, 'date_format:Y-m-d', 'after:' . request()->date('assuranceIssueDate', 'Y-m-d')],
-			'assuranceReference' => [$isRequired],
-			'assuranceCompany' => [$isRequired],
-		];*/
 	}
 
 	public static function attributes(): array

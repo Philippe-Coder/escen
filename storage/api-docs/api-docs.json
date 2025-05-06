@@ -1078,6 +1078,151 @@
                 }
             }
         },
+        "api/vehicles/{slug}": {
+            "post": {
+                "tags": [
+                    "Véhicules"
+                ],
+                "summary": "Mette à jour un véhicule existant",
+                "operationId": "459ef85afb69683b0b1dfc78a3472f4d",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "multipart/form-data": {
+                            "schema": {
+                                "required": [
+                                    "brand",
+                                    "model",
+                                    "immatriculation",
+                                    "color",
+                                    "places",
+                                    "image",
+                                    "type",
+                                    "visiteTechniqueIssueDate",
+                                    "visiteTechniqueExpirationDate",
+                                    "visiteTechniqueReference"
+                                ],
+                                "properties": {
+                                    "brand": {
+                                        "type": "string",
+                                        "example": "Toyota"
+                                    },
+                                    "model": {
+                                        "type": "string",
+                                        "example": "Corolla"
+                                    },
+                                    "immatriculation": {
+                                        "type": "string",
+                                        "example": "AB-123-CD"
+                                    },
+                                    "color": {
+                                        "type": "string",
+                                        "example": "Noir"
+                                    },
+                                    "places": {
+                                        "type": "integer",
+                                        "example": 5
+                                    },
+                                    "image": {
+                                        "type": "string",
+                                        "format": "binary"
+                                    },
+                                    "type": {
+                                        "type": "string",
+                                        "enum": [
+                                            "Voiture",
+                                            "Moto",
+                                            "Tricycle",
+                                            "Bus"
+                                        ],
+                                        "example": "Moto"
+                                    },
+                                    "visiteTechnique": {
+                                        "type": "string",
+                                        "format": "binary"
+                                    },
+                                    "visiteTechniqueReference": {
+                                        "type": "string",
+                                        "example": "VT-2024-001"
+                                    },
+                                    "visiteTechniqueIssueDate": {
+                                        "type": "string",
+                                        "format": "date",
+                                        "example": "2024-01-01"
+                                    },
+                                    "visiteTechniqueExpirationDate": {
+                                        "type": "string",
+                                        "format": "date",
+                                        "example": "2025-01-01"
+                                    },
+                                    "carteGrise": {
+                                        "type": "string",
+                                        "format": "binary"
+                                    },
+                                    "carteGriseReference": {
+                                        "type": "string",
+                                        "example": "CG-2024-XYZ"
+                                    },
+                                    "assurance": {
+                                        "type": "string",
+                                        "format": "binary"
+                                    },
+                                    "assuranceIssueDate": {
+                                        "type": "string",
+                                        "format": "date",
+                                        "example": "2024-02-01"
+                                    },
+                                    "assuranceExpirationDate": {
+                                        "type": "string",
+                                        "format": "date",
+                                        "example": "2025-02-01"
+                                    },
+                                    "assuranceReference": {
+                                        "type": "string",
+                                        "example": "ASSR-2024-789"
+                                    },
+                                    "assuranceCompany": {
+                                        "type": "string",
+                                        "example": "AXA"
+                                    },
+                                    "tvm": {
+                                        "type": "string",
+                                        "format": "binary"
+                                    },
+                                    "tvmYear": {
+                                        "type": "string",
+                                        "example": "2024"
+                                    },
+                                    "tvmReference": {
+                                        "type": "string",
+                                        "example": "TVM-2024-456"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Véhicule créé avec succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/VehicleResource"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Données de validation incorrectes"
+                    },
+                    "500": {
+                        "description": "Erreur du serveur"
+                    }
+                }
+            }
+        },
         "/api/vehicles/index": {
             "get": {
                 "tags": [
@@ -1143,8 +1288,42 @@
                 }
             }
         },
+        "/api/vehicles/{slug}/delete": {
+            "delete": {
+                "tags": [
+                    "Véhicules"
+                ],
+                "summary": "Supprimer un véhicule",
+                "operationId": "d53f9ccc3eede497f44db143efe5d570",
+                "parameters": [
+                    {
+                        "name": "slug",
+                        "in": "path",
+                        "description": "Slug du véhicule à supprimer",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Véhicule supprimé avec succès"
+                    },
+                    "404": {
+                        "description": "Véhicule non trouvé"
+                    },
+                    "500": {
+                        "description": "Erreur du serveur"
+                    }
+                }
+            }
+        },
         "/vehicles/{slug}/image": {
             "post": {
+                "tags": [
+                    "Véhicules"
+                ],
                 "summary": "Enregistrer une image pour un véhicule",
                 "operationId": "saveVehicleImage",
                 "parameters": [
@@ -1732,6 +1911,117 @@
                         "type": "string",
                         "format": "date-time",
                         "example": "2024-08-21T14:30:00Z"
+                    }
+                },
+                "type": "object"
+            },
+            "VehicleStoreRequest": {
+                "required": [
+                    "brand",
+                    "model",
+                    "immatriculation",
+                    "color",
+                    "places",
+                    "image",
+                    "type",
+                    "visiteTechniqueIssueDate",
+                    "visiteTechniqueExpirationDate",
+                    "visiteTechniqueReference"
+                ],
+                "properties": {
+                    "brand": {
+                        "type": "string",
+                        "example": "Toyota"
+                    },
+                    "model": {
+                        "type": "string",
+                        "example": "Corolla"
+                    },
+                    "immatriculation": {
+                        "type": "string",
+                        "example": "AB-123-CD"
+                    },
+                    "color": {
+                        "type": "string",
+                        "example": "Noir"
+                    },
+                    "places": {
+                        "type": "integer",
+                        "example": 5
+                    },
+                    "image": {
+                        "type": "string",
+                        "format": "binary"
+                    },
+                    "type": {
+                        "type": "string",
+                        "enum": [
+                            "Voiture",
+                            "Moto",
+                            "Tricycle",
+                            "Bus"
+                        ],
+                        "example": "SUV"
+                    },
+                    "visiteTechniqueReference": {
+                        "type": "string",
+                        "example": "VT-2024-001"
+                    },
+                    "visiteTechniqueIssueDate": {
+                        "type": "string",
+                        "format": "date",
+                        "example": "2024-01-01"
+                    },
+                    "visiteTechniqueExpirationDate": {
+                        "type": "string",
+                        "format": "date",
+                        "example": "2025-01-01"
+                    },
+                    "visiteTechnique": {
+                        "type": "string",
+                        "format": "binary"
+                    },
+                    "carteGrise": {
+                        "type": "string",
+                        "format": "binary"
+                    },
+                    "carteGriseReference": {
+                        "type": "string",
+                        "example": "CG-2024-XYZ"
+                    },
+                    "assurance": {
+                        "type": "string",
+                        "format": "binary"
+                    },
+                    "assuranceIssueDate": {
+                        "type": "string",
+                        "format": "date",
+                        "example": "2024-02-01"
+                    },
+                    "assuranceExpirationDate": {
+                        "type": "string",
+                        "format": "date",
+                        "example": "2025-02-01"
+                    },
+                    "assuranceReference": {
+                        "type": "string",
+                        "example": "ASSR-2024-789"
+                    },
+                    "assuranceCompany": {
+                        "type": "string",
+                        "example": "AXA"
+                    },
+                    "tvm": {
+                        "type": "string",
+                        "format": "binary"
+                    },
+                    "tvmYear": {
+                        "type": "string",
+                        "example": "2024"
+                    },
+                    "tvmReference": {
+                        "type": "string",
+                        "example": "TVM-2024-456"
                     }
                 },
                 "type": "object"
