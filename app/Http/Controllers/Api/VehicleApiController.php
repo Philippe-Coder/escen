@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Enums\{PaperEnum, PaperValidationStatutEnum, TypeImageEnum, TypeVehicleEnum, VehicleValidationStatutEnum};
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\VehicleStoreApiRequest;
+use App\Http\Resources\ImageResource;
 use App\Http\Resources\VehicleResource;
 use App\Models\{Image, InsuranceCompany, Paper, Vehicle};
 use App\Notifications\VehicleUpdatedNotification;
@@ -13,29 +14,7 @@ use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\{Request, Resources\Json\AnonymousResourceCollection, Response};
 use Illuminate\Support\Str;
-
-/**
- * @OA\Schema(
- *     schema="Vehicle",
- *     type="object",
- *     title="Véhicule",
- *     description="Schéma représentant un véhicule",
- *     @OA\Property(property="id", type="integer", description="Identifiant unique du véhicule", example=1),
- *     @OA\Property(property="brand", type="string", description="Marque du véhicule", example="Toyota"),
- *     @OA\Property(property="model", type="string", description="Modèle du véhicule", example="Corolla"),
- *     @OA\Property(property="immatriculation", type="string", description="Numéro d'immatriculation du véhicule", example="AB-123-CD"),
- *     @OA\Property(property="color", type="string", description="Couleur du véhicule", example="Noir"),
- *     @OA\Property(property="user_id", type="integer", description="Identifiant de l'utilisateur associé", example=2),
- *     @OA\Property(property="type", type="string", description="Type du véhicule", example="SUV"),
- *     @OA\Property(
- *         property="images",
- *         type="array",
- *         description="Liste des images associées au véhicule",
- *         @OA\Items(ref="#/components/schemas/Image")
- *     ),
- *     @OA\Property(property="created_at", type="string", format="date-time", description="Date de création du véhicule", example="2024-08-21T14:30:00Z")
- * )
- */
+use OpenApi\Attributes as OA;
 
 /**
  * Contrôleur pour la gestion des véhicules via l'API.
@@ -50,33 +29,33 @@ class VehicleApiController extends Controller
 
 	private const FOLDER = 'vehicle_papers';
 
-	/**
-	 * @OA\Post(
-	 *     path="/api/vehicles/store",
-	 *     tags={"Véhicules"},
-	 *     summary="Créer un nouveau véhicule",
-	 *     description="Cette méthode permet de créer un nouveau véhicule et d'associer des images.",
-	 *     @OA\RequestBody(
-	 *         required=true,
-	 *         @OA\JsonContent(ref="#/components/schemas/VehicleResource")
-	 *     ),
-	 *     @OA\Response(
-	 *         response=201,
-	 *         description="Véhicule créé avec succès",
-	 *         @OA\JsonContent(ref="#/components/schemas/VehicleResource")
-	 *     ),
-	 *     @OA\Response(
-	 *         response=422,
-	 *         description="Données de validation incorrectes"
-	 *     ),
-	 *     @OA\Response(
-	 *         response=500,
-	 *         description="Erreur du serveur"
-	 *     )
-	 * )
-	 */
+	private const IMAGE_FOLDER = 'vehicles_images';
 
-
+	#[OA\Post(
+		path: '/api/vehicles/store',
+		description: 'Cette méthode permet de créer un nouveau véhicule et d\'associer des images.',
+		summary: 'Créer un nouveau véhicule',
+		requestBody: new OA\RequestBody(
+			required: true,
+			content: new OA\JsonContent(ref: '#/components/schemas/VehicleResource')
+		),
+		tags: ['Véhicules'],
+		responses: [
+			new OA\Response(
+				response: 201,
+				description: 'Véhicule créé avec succès',
+				content: new OA\JsonContent(ref: '#/components/schemas/VehicleResource')
+			),
+			new OA\Response(
+				response: 422,
+				description: 'Données de validation incorrectes'
+			),
+			new OA\Response(
+				response: 500,
+				description: 'Erreur du serveur'
+			)
+		]
+	)]
 	/**
 	 * Stocke un nouveau véhicule et ses images associées.
 	 *
@@ -289,25 +268,22 @@ class VehicleApiController extends Controller
 		return false;
 	}
 
-
-	/**
-	 * @OA\Get(
-	 *     path="/api/vehicles/index",
-	 *     tags={"Véhicules"},
-	 *     summary="Obtenir la liste des véhicules de l'utilisateur",
-	 *     description="Retourne la liste des véhicules associés à l'utilisateur authentifié.",
-	 *     @OA\Response(
-	 *         response=200,
-	 *         description="Liste des véhicules récupérée avec succès",
-	 *         @OA\JsonContent(
-	 *             type="array",
-	 *             @OA\Items(ref="#/components/schemas/VehicleResource")
-	 *         )
-	 *     )
-	 * )
-	 */
-
-
+	#[OA\Get(
+		path: '/api/vehicles/index',
+		description: 'Retourne la liste des véhicules associés à l\'utilisateur authentifié.',
+		summary: 'Obtenir la liste des véhicules de l\'utilisateur',
+		tags: ['Véhicules'],
+		responses: [
+			new OA\Response(
+				response: 200,
+				description: 'Liste des véhicules récupérée avec succès',
+				content: new OA\JsonContent(
+					type: 'array',
+					items: new OA\Items(ref: '#/components/schemas/VehicleResource')
+				)
+			)
+		]
+	)]
 	public function index(): AnonymousResourceCollection|Response
 	{
 		return VehicleResource::collection(
@@ -317,31 +293,36 @@ class VehicleApiController extends Controller
 		);
 	}
 
-	/**
-	 * @OA\Get(
-	 *     path="/api/vehicles/{slug}",
-	 *     tags={"Véhicules"},
-	 *     summary="Obtenir un véhicule spécifique",
-	 *     description="Récupère un véhicule spécifique à partir de son slug.",
-	 *     @OA\Parameter(
-	 *         name="slug",
-	 *         in="path",
-	 *         required=true,
-	 *         description="Slug du véhicule",
-	 *         @OA\Schema(type="string")
-	 *     ),
-	 *     @OA\Response(
-	 *         response=200,
-	 *         description="Véhicule récupéré avec succès",
-	 *         @OA\JsonContent(ref="#/components/schemas/VehicleResource")
-	 *     ),
-	 *     @OA\Response(
-	 *         response=404,
-	 *         description="Véhicule non trouvé"
-	 *     )
-	 * )
-	 */
-
+	#[OA\Get(
+		path: '/api/vehicles/{slug}',
+		description: 'Récupère un véhicule spécifique à partir de son slug.',
+		summary: 'Obtenir un véhicule spécifique',
+		tags: ['Véhicules'],
+		parameters: [
+			new OA\Parameter(
+				name: 'slug',
+				description: 'Slug du véhicule',
+				in: 'path',
+				required: true,
+				schema: new OA\Schema(type: 'string', example: 'vehicule-abc123')
+			)
+		],
+		responses: [
+			new OA\Response(
+				response: 200,
+				description: 'Véhicule récupéré avec succès',
+				content: new OA\JsonContent(ref: '#/components/schemas/VehicleResource')
+			),
+			new OA\Response(
+				response: 404,
+				description: 'Véhicule non trouvé'
+			),
+			new OA\Response(
+				response: 500,
+				description: 'Erreur interne du serveur'
+			)
+		]
+	)]
 	public function get(string $slug): Response|VehicleResource
 	{
 		if (!$vehicle = Vehicle::query()->firstWhere('slug', $slug))
@@ -369,5 +350,80 @@ class VehicleApiController extends Controller
 		$this->deleteFile($vehicle->getImage()->getAttribute('image_path'));
 		$vehicle->delete();
 		return __200();
+	}
+
+	#[OA\Post(
+		path: '/vehicles/{slug}/image',
+		operationId: 'saveVehicleImage',
+		summary: 'Enregistrer une image pour un véhicule',
+		requestBody: new OA\RequestBody(
+			required: true,
+			content: new OA\MediaType(
+				mediaType: 'multipart/form-data',
+				schema: new OA\Schema(
+					required: ['image'],
+					properties: [
+						new OA\Property(
+							property: 'image',
+							type: 'string',
+							format: 'binary'
+						)
+					],
+					type: 'object'
+				)
+			)
+		),
+		parameters: [
+			new OA\Parameter(
+				name: 'slug',
+				in: 'path',
+				required: true,
+				schema: new OA\Schema(type: 'string')
+			)
+		],
+		responses: [
+			new OA\Response(
+				response: 200,
+				description: 'Image enregistrée avec succès',
+				content: new OA\JsonContent(ref: '#/components/schemas/ImageResource')
+			),
+			new OA\Response(
+				response: 404,
+				description: 'Véhicule introuvable'
+			),
+			new OA\Response(
+				response: 422,
+				description: 'Erreur de validation'
+			)
+		]
+	)]
+	public function saveImage(Request $request, string $slug): Response|ImageResource
+	{
+		$validator = validator($request->all(), [
+			'image' => ['nullable', 'image', 'max:5120']
+		]);
+
+		/**
+		 * @var Vehicle $vehicle
+		 */
+		if (!$vehicle = Vehicle::query()->firstWhere('slug', $slug)) {
+			return __404();
+		}
+
+		if ($validator->fails()) {
+			return __422($validator->errors()->first());
+		}
+
+		if ($vehicle->image()->exists()) {
+			$vehicle->image()->update([
+				'image_path' => $this->updateFile($request, 'image', self::IMAGE_FOLDER, $vehicle->image->image_path)
+			]);
+		} else {
+			$vehicle->image()->create([
+				'image_path' => $this->storeFile($request, "image", self::IMAGE_FOLDER)
+			]);
+		}
+
+		return new ImageResource($vehicle->image()->first());
 	}
 }

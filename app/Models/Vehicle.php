@@ -15,6 +15,7 @@ use MongoDB\Laravel\Eloquent\Model;
  * @property Collection<array-key, Paper> $papers
  * @property Paper $tvm
  * @property Paper $assurance
+ * @property Image $image
  * @property Paper $visiteTechnique
  * @property Paper $carteGrise
  * @property TypeVehicleEnum $type

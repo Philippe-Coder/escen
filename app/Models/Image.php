@@ -22,6 +22,10 @@ class Image extends Model
 		'type'
 	];
 
+	protected $attributes = [
+		'type' => TypeImageEnum::IMAGE,
+	];
+
 	protected $casts = [
 		'type' => TypeImageEnum::class
 	];

@@ -1040,6 +1040,44 @@
                 }
             }
         },
+        "/api/vehicles/store": {
+            "post": {
+                "tags": [
+                    "Véhicules"
+                ],
+                "summary": "Créer un nouveau véhicule",
+                "description": "Cette méthode permet de créer un nouveau véhicule et d'associer des images.",
+                "operationId": "053a6038faabae65d1de23792672bfda",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/VehicleResource"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Véhicule créé avec succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/VehicleResource"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Données de validation incorrectes"
+                    },
+                    "500": {
+                        "description": "Erreur du serveur"
+                    }
+                }
+            }
+        },
         "/api/vehicles/index": {
             "get": {
                 "tags": [
@@ -1080,7 +1118,8 @@
                         "description": "Slug du véhicule",
                         "required": true,
                         "schema": {
-                            "type": "string"
+                            "type": "string",
+                            "example": "vehicule-abc123"
                         }
                     }
                 ],
@@ -1097,6 +1136,62 @@
                     },
                     "404": {
                         "description": "Véhicule non trouvé"
+                    },
+                    "500": {
+                        "description": "Erreur interne du serveur"
+                    }
+                }
+            }
+        },
+        "/vehicles/{slug}/image": {
+            "post": {
+                "summary": "Enregistrer une image pour un véhicule",
+                "operationId": "saveVehicleImage",
+                "parameters": [
+                    {
+                        "name": "slug",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "multipart/form-data": {
+                            "schema": {
+                                "required": [
+                                    "image"
+                                ],
+                                "properties": {
+                                    "image": {
+                                        "type": "string",
+                                        "format": "binary"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Image enregistrée avec succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ImageResource"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Véhicule introuvable"
+                    },
+                    "422": {
+                        "description": "Erreur de validation"
                     }
                 }
             }
@@ -1210,6 +1305,23 @@
                 },
                 "type": "object"
             },
+            "InsuranceCompanyResource": {
+                "title": "Compagnie d'assurance",
+                "description": "Représentation d'une compagnie d'assurance partenaire",
+                "properties": {
+                    "slug": {
+                        "description": "Identifiant unique de la compagnie",
+                        "type": "string",
+                        "example": "assurix-123"
+                    },
+                    "name": {
+                        "description": "Nom de la compagnie d'assurance",
+                        "type": "string",
+                        "example": "Assurix"
+                    }
+                },
+                "type": "object"
+            },
             "Location": {
                 "$ref": "Location"
             },
@@ -1218,44 +1330,51 @@
                 "description": "Modèle représentant un document associé à un utilisateur",
                 "properties": {
                     "slug": {
-                        "description": "Unique slug for the paper",
+                        "description": "Slug unique du document",
                         "type": "string",
                         "example": "paper-123456"
                     },
                     "type": {
-                        "description": "Translated type of the document",
+                        "description": "Type traduit du document",
                         "type": "string",
                         "example": "Carte d'identité"
                     },
                     "issueDate": {
-                        "description": "Issue date of the document, formatted for API, empty if not set",
+                        "description": "Date de délivrance du document",
                         "type": "string",
+                        "format": "date",
                         "example": "2023-01-01"
                     },
                     "expirationDate": {
-                        "description": "Expiration date of the document, formatted for API, empty if not set",
+                        "description": "Date d’expiration du document",
                         "type": "string",
+                        "format": "date",
                         "example": "2028-01-01"
                     },
                     "reference": {
-                        "description": "Reference number of the document, empty if not set",
+                        "description": "Référence du document",
                         "type": "string",
                         "example": "REF123456"
                     },
                     "isValide": {
-                        "description": "Whether the document is valid",
+                        "description": "Document valide ou non",
                         "type": "boolean",
                         "example": true
                     },
+                    "status": {
+                        "description": "Statut du document (traduit)",
+                        "type": "string",
+                        "example": "Valide"
+                    },
                     "images": {
-                        "description": "Collection of images associated with the document",
+                        "description": "Images associées au document",
                         "type": "array",
                         "items": {
                             "$ref": "#/components/schemas/ImageResource"
                         }
                     },
                     "remainingDays": {
-                        "description": "Number of days remaining until document expiration",
+                        "description": "Jours restants avant l’expiration",
                         "type": "integer",
                         "example": 365
                     }
@@ -1573,14 +1692,40 @@
                         "type": "string",
                         "example": "Noir"
                     },
+                    "type": {
+                        "description": "Type du véhicule (ex. : CITADINE, SUV, etc.)",
+                        "type": "string",
+                        "example": "SUV"
+                    },
+                    "places": {
+                        "description": "Nombre de places disponibles",
+                        "type": "integer",
+                        "example": 5
+                    },
+                    "status": {
+                        "description": "Statut du véhicule",
+                        "type": "string",
+                        "example": "Actif"
+                    },
                     "user": {
                         "$ref": "#/components/schemas/UserResource"
                     },
-                    "images": {
+                    "image": {
+                        "$ref": "#/components/schemas/ImageResource"
+                    },
+                    "papers": {
                         "type": "array",
                         "items": {
-                            "$ref": "#/components/schemas/ImageResource"
+                            "$ref": "#/components/schemas/PaperResource"
                         }
+                    },
+                    "company": {
+                        "oneOf": [
+                            {
+                                "$ref": "#/components/schemas/InsuranceCompanyResource"
+                            }
+                        ],
+                        "nullable": true
                     },
                     "createdAt": {
                         "description": "Date de création du véhicule",

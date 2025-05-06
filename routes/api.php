@@ -119,6 +119,7 @@ Route::middleware('set-api-locale')->group(function () {
 				Route::get('{slug}/trajets', 'getTrajets');
 				Route::delete('{slug}', 'destroy');
 				Route::post('{slug}', 'update');
+				Route::post('{slug}/save-image', 'saveImage');
 			});
 
 			Route::controller(TrajetApiController::class)->prefix('trajets')->group(function () {
