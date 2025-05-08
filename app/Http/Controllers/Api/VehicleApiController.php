@@ -236,8 +236,8 @@ class VehicleApiController extends Controller
 
 		$insuranceCompanyId = null;
 
-		if ($request->input('assuranceCompany', $vehicle->insuranceCompany?->name)) {
-			$insuranceCompanyId = InsuranceCompany::firstOrCreate($request->input('assuranceCompany', $vehicle->insuranceCompany->name))->id;
+		if ($insuranceCompanyName = $request->input('assuranceCompany', $vehicle->insuranceCompany?->name)) {
+			$insuranceCompanyId = InsuranceCompany::firstOrCreate($insuranceCompanyName)->id;
 		}
 
 		$vehicle->update([

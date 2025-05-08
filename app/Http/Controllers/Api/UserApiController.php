@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Jobs\NewConnectionDetectedNotificationJob;
 use App\Enums\{GenderEnum, LogActionTypeEnum, PaperEnum, TypeImageEnum, UserValidationStatutEnum};
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\User\{PapersRegisterApiRequest,
@@ -15,6 +14,7 @@ use App\Http\Requests\Api\User\{PapersRegisterApiRequest,
 use App\Http\Resources\ImageResource;
 use App\Http\Resources\PaperResource;
 use App\Http\Resources\UserResource;
+use App\Jobs\NewConnectionDetectedNotificationJob;
 use App\Mail\UserAccountSuccessfullyCreatedMail;
 use App\Models\{Admin, Log, Paper, User};
 use App\Notifications\Accounts\AccountDeletingCanceledNotification;

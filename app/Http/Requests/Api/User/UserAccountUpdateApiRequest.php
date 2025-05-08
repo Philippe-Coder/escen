@@ -18,9 +18,7 @@ class UserAccountUpdateApiRequest extends UserRegisterApiRequest
 
 			'departmentId' => ['required_without:impactFamilyId', 'nullable', 'exists:' . Department::class . ',slug'],
 			'impactFamilyId' => ['required_without:departmentId', 'nullable', 'exists:' . ImpactFamily::class . ',slug'],
-			'churchId' => ['required', 'exists:' . Church::class . ',slug'],
-
-			'profil' => ['nullable', 'image', 'mimes:jpeg,png,jpg', 'max:5120'],
+			'churchId' => ['required', 'exists:' . Church::class . ',slug']
 		];
 	}
 }
