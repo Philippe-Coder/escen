@@ -72,7 +72,7 @@ Route::middleware('set-api-locale')->group(function () {
 			Route::get('refresh-user-data', 'refreshUserData');
 			Route::get('check-account-status', 'checkAccountStatus');
 			Route::post("update-papers", "updatePapers");
-			Route::post("update-account-informations", "updateAccountInformations");
+			Route::patch("update-account-informations", "updateAccountInformations");
 			Route::post("update-profile-pic", "updateProfilePic");
 		});
 
