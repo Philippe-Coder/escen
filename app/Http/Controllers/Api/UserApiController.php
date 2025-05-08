@@ -682,7 +682,6 @@ class UserApiController extends Controller
 			'impact_family_id' => $request->get('impactFamily')?->id,
 			'church_id' => $request->get('church')->id,
 			'status' => UserValidationStatutEnum::PENDING,
-			'gender' => $request->enum('gender', GenderEnum::class),
 			'can_update_profile' => false,
 		]);
 
