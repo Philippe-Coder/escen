@@ -66,6 +66,97 @@
                 }
             }
         },
+        "/api/my-boxes": {
+            "get": {
+                "tags": [
+                    "Boîtes"
+                ],
+                "summary": "Lister les boîtes de l'utilisateur connecté",
+                "operationId": "5e4978f572e6c62f33c5bb2fedd95942",
+                "responses": {
+                    "200": {
+                        "description": "Liste des boîtes récupérée avec succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/BoxResource"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Non authentifié"
+                    }
+                }
+            }
+        },
+        "/api/my-boxes/{slug}": {
+            "get": {
+                "tags": [
+                    "Boîtes"
+                ],
+                "summary": "Afficher les détails d'une boîte",
+                "operationId": "b7e958641eb8b2a10f9b94c41f518467",
+                "parameters": [
+                    {
+                        "name": "slug",
+                        "in": "path",
+                        "description": "Identifiant unique de la boîte",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Boîte récupérée avec succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/BoxResource"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Boîte introuvable"
+                    }
+                }
+            },
+            "patch": {
+                "tags": [
+                    "Boîtes"
+                ],
+                "summary": "Marquer tous les messages d’une boîte comme lus",
+                "operationId": "bc017ea2e56edb33d02d247e37401239",
+                "parameters": [
+                    {
+                        "name": "slug",
+                        "in": "path",
+                        "description": "Identifiant de la boîte",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Messages marqués comme lus avec succès"
+                    },
+                    "404": {
+                        "description": "Boîte non trouvée pour l’utilisateur"
+                    },
+                    "401": {
+                        "description": "Non authentifié"
+                    }
+                }
+            }
+        },
         "/api/churches": {
             "get": {
                 "tags": [
@@ -1409,6 +1500,53 @@
                 },
                 "type": "object"
             },
+            "BoxResource": {
+                "properties": {
+                    "slug": {
+                        "type": "string",
+                        "example": "box-uuid-1234"
+                    },
+                    "enabled": {
+                        "type": "boolean",
+                        "example": true
+                    },
+                    "trajet": {
+                        "$ref": "#/components/schemas/TrajetResource"
+                    },
+                    "activity": {
+                        "$ref": "#/components/schemas/ActivityResource"
+                    },
+                    "messages": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/MessageResource"
+                        }
+                    },
+                    "boxUser": {
+                        "$ref": "#/components/schemas/BoxUserResource"
+                    },
+                    "users": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/UserMiniResource"
+                        }
+                    }
+                },
+                "type": "object"
+            },
+            "BoxUserResource": {
+                "properties": {
+                    "slug": {
+                        "type": "string",
+                        "example": "busr-843750c1"
+                    },
+                    "unreadMessagesCount": {
+                        "type": "integer",
+                        "example": 3
+                    }
+                },
+                "type": "object"
+            },
             "ChurchResource": {
                 "title": "Modèle d'église",
                 "description": "Modèle représentant une église dans l'application",
@@ -1503,6 +1641,48 @@
             },
             "Location": {
                 "$ref": "Location"
+            },
+            "MessageResource": {
+                "properties": {
+                    "slug": {
+                        "type": "string",
+                        "example": "msg-123456"
+                    },
+                    "content": {
+                        "type": "string",
+                        "example": "Bonjour, est-ce que tu viens au trajet ?"
+                    },
+                    "createdAt": {
+                        "type": "string",
+                        "example": "Il y a 2 heures"
+                    },
+                    "date": {
+                        "type": "string",
+                        "format": "date-time",
+                        "example": "2025-05-06T13:20:00"
+                    },
+                    "author": {
+                        "$ref": "#/components/schemas/UserMiniResource"
+                    },
+                    "isMine": {
+                        "type": "boolean",
+                        "example": true
+                    },
+                    "isSent": {
+                        "type": "boolean",
+                        "example": true
+                    },
+                    "identifier": {
+                        "type": "string",
+                        "example": "local-abc123"
+                    },
+                    "target": {
+                        "type": "string",
+                        "example": "msg-789",
+                        "nullable": true
+                    }
+                },
+                "type": "object"
             },
             "PaperResource": {
                 "title": "Modèle de document",
@@ -2032,6 +2212,10 @@
         {
             "name": "Activities",
             "description": "Activities"
+        },
+        {
+            "name": "Boîtes",
+            "description": "Boîtes"
         },
         {
             "name": "Liste des églises",

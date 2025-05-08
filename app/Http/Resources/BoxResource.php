@@ -4,7 +4,29 @@ namespace App\Http\Resources;
 
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
+use OpenApi\Attributes as OA;
 
+#[OA\Schema(
+	schema: 'BoxResource',
+	properties: [
+		new OA\Property(property: 'slug', type: 'string', example: 'box-uuid-1234'),
+		new OA\Property(property: 'enabled', type: 'boolean', example: true),
+		new OA\Property(property: 'trajet', ref: '#/components/schemas/TrajetResource'),
+		new OA\Property(property: 'activity', ref: '#/components/schemas/ActivityResource'),
+		new OA\Property(
+			property: 'messages',
+			type: 'array',
+			items: new OA\Items(ref: '#/components/schemas/MessageResource')
+		),
+		new OA\Property(property: 'boxUser', ref: '#/components/schemas/BoxUserResource'),
+		new OA\Property(
+			property: 'users',
+			type: 'array',
+			items: new OA\Items(ref: '#/components/schemas/UserMiniResource')
+		),
+	],
+	type: 'object'
+)]
 class BoxResource extends JsonResource
 {
 
