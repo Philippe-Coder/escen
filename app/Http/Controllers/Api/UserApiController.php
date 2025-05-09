@@ -2,7 +2,12 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Enums\{GenderEnum, LogActionTypeEnum, PaperEnum, TypeImageEnum, UserValidationStatutEnum};
+use App\Enums\{GenderEnum,
+	LogActionTypeEnum,
+	PaperEnum,
+	PaperValidationStatutEnum,
+	TypeImageEnum,
+	UserValidationStatutEnum};
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\User\{PapersRegisterApiRequest,
 	PasswordUpdateApiRequest,
@@ -230,6 +235,8 @@ class UserApiController extends Controller
 			'admin_account_id' => $admin->id
 		]);
 
+		$admin->syncUserLinkedAccountData();
+
 		$admin->update(['linked_user_account_id' => $user->id]);
 
 		$this->storeProfilPicAndDeviceToken($request, $user);
@@ -393,6 +400,8 @@ class UserApiController extends Controller
 			]);
 
 			$admin->update(['linked_user_account_id' => $user->id]);
+
+			$admin->syncUserLinkedAccountData();
 
 		} catch (Throwable $exception) {
 			return __500($exception->getMessage());
@@ -569,6 +578,8 @@ class UserApiController extends Controller
 					'issue_date' => $request->input('cniIssueDate'),
 					'expiration_date' => $request->input('cniExpirationDate'),
 					'reference' => $request->input('cniReference'),
+					'status' => PaperValidationStatutEnum::PENDING,
+					'is_fresh' => true
 				]);
 			}
 
@@ -604,6 +615,8 @@ class UserApiController extends Controller
 					'issue_date' => $request->input('permisIssueDate'),
 					'expiration_date' => $request->input('permisExpirationDate'),
 					'reference' => $request->input('permisReference'),
+					'status' => PaperValidationStatutEnum::PENDING,
+					'is_fresh' => true
 				]);
 			}
 

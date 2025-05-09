@@ -12,6 +12,7 @@ use Illuminate\Database\Eloquent\Relations\{BelongsTo, BelongsToMany, HasMany, H
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\Mail;
 use MongoDB\Laravel\Auth\User as Authenticatable;
+use MongoDB\Laravel\Eloquent\Model;
 
 /**
  * @property Collection<array-key, User> $validated
@@ -129,11 +130,6 @@ class Admin extends Authenticatable implements CanResetPassword
 		return $this->belongsTo(ImpactFamily::class);
 	}
 
-	public function linkedUserAccount(): BelongsTo
-	{
-		return $this->belongsTo(User::class, 'linked_user_account_id');
-	}
-
 	public function leadingFamilies(): BelongsToMany
 	{
 		return $this->belongsToMany(ImpactFamily::class, null, null, 'coLeaders');
@@ -147,5 +143,25 @@ class Admin extends Authenticatable implements CanResetPassword
 	public function historicals(): HasMany
 	{
 		return $this->hasMany(Historical::class, 'user_id');
+	}
+
+	/**
+	 * Écraser certaines informations du compte utilisateur
+	 * @return void
+	 */
+	public function syncUserLinkedAccountData(): void
+	{
+		Model::withoutTimestamps(function () {
+			$this->linkedUserAccount()->update([
+				'impact_family_id' => $this->impact_family_id,
+				'department_id' => $this->department_id,
+				'church_id' => $this->church_id
+			]);
+		});
+	}
+
+	public function linkedUserAccount(): BelongsTo
+	{
+		return $this->belongsTo(User::class, 'linked_user_account_id');
 	}
 }
