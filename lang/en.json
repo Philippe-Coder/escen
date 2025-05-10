@@ -693,5 +693,10 @@
 	"Autorisation du véhicule :data à rejoindre la flotte": "Vehicle authorization: data to join the fleet",
 	"Validation des papiers de véhicule": "Validation of vehicle documents: data",
 	"Invalidation des papiers de véhicule": "Invalidation of vehicle documents: data",
-	"Taxe sur les Véhicules à moteur": "Motor Vehicle Tax"
+	"Taxe sur les Véhicules à moteur": "Motor Vehicle Tax",
+	"Clair": "Light",
+	"Sombre": "Dark",
+	"Système": "System",
+	"à": "at",
+	"Déposé à": "Filed at"
 }

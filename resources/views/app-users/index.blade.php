@@ -7,10 +7,9 @@
 @section('content')
 	<div class="col-12 file-manger-wrapper">
 		<div class="row my-2">
-			<form method="POST" action="{{ route('app-users.search') }}">
+			<form method="GET" action="">
 				<div class="row my-2">
 					<div class="col-12 col-lg-9">
-						@csrf
 						<div class="row mb-3">
 							<div class="col-12 col-md-6">
 								<div class="form-group">

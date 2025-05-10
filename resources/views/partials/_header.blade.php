@@ -56,19 +56,19 @@
 							<svg class="pc-icon">
 								<use xlink:href="#custom-moon"></use>
 							</svg>
-							<span>Dark</span>
+							<span>@lang("Sombre")</span>
 						</a>
 						<a href="#!" class="dropdown-item" onclick="layout_change('light')">
 							<svg class="pc-icon">
 								<use xlink:href="#custom-sun-1"></use>
 							</svg>
-							<span>Light</span>
+							<span>@lang("Clair")</span>
 						</a>
 						<a href="#!" class="dropdown-item" onclick="layout_change_default()">
 							<svg class="pc-icon">
 								<use xlink:href="#custom-setting-2"></use>
 							</svg>
-							<span>Default</span>
+							<span>@lang("Système")</span>
 						</a>
 					</div>
 				</li>

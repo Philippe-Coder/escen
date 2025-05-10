@@ -694,5 +694,10 @@
 	"Autorisation à rejoindre la flotte": "Autorisation du véhicule :data à rejoindre la flotte",
 	"Validation des papiers de véhicule": "Validation des papiers du véhicule :data",
 	"Invalidation des papiers de véhicule": "Invalidation des papiers du véhicule :data",
-	"Taxe sur les Véhicules à moteur": "Taxe sur les Véhicules à moteur"
+	"Taxe sur les Véhicules à moteur": "Taxe sur les Véhicules à moteur",
+	"Clair": "Clair",
+	"Sombre": "Sombre",
+	"Système": "Système",
+	"à": "à",
+	"Déposé à": "Déposé à"
 }
