@@ -12,7 +12,7 @@
 {{--<script src="{{ asset('assets/js/plugins/sweetalert2.all.min.js') }}"></script>--}}
 
 
-<script>layout_change_default();</script>
+{{-- <script>layout_change_default();</script> --}}
 
 
 <script>layout_theme_contrast_change('true');</script>

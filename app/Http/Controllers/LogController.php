@@ -10,21 +10,7 @@ use Illuminate\View\View;
 
 class LogController extends Controller
 {
-	public function index(): View
-	{
-		return view('logs.index')->with([
-			'logs' => Log::query()->paginate(20)
-		])->with('data', [
-			'action' => 'all',
-			'start_date' => null,
-			'end_date' => null,
-			'user_id' => null,
-		])->with(
-			'types', LogActionTypeEnum::values()
-		)->with('admins', Admin::all());
-	}
-
-	public function filter(Request $request): View
+	public function index(Request $request): View
 	{
 		$query = Log::query();
 
@@ -33,7 +19,7 @@ class LogController extends Controller
 			fn($query) => $query->where('action', $action)
 		)->when(
 			$request->input('user_id'),
-			fn($query) => $query->where('user_id', $request->input('user_id'))
+			fn($query) => $query->where('admin_id', $request->input('user_id'))
 		)->when(
 			$request->input('start'),
 			fn($query) => $query->whereDate('date', '>=', $request->input('start'))
@@ -43,12 +29,14 @@ class LogController extends Controller
 		);
 
 		return view('logs.index')->with([
-			'logs' => $query->paginate(20)
-		])->with(['query', [
-			'action' => $action,
-			'start_date' => $request->input('start_date'),
-			'end_date' => $request->input('end_date'),
+			'logs' => $query->paginate($request->integer('per_page', 20))
+		])->with([
+			'action' => $action?->value ?? 'all',
+			'start' => $request->input('start'),
+			'end' => $request->input('end'),
 			'user_id' => $request->input('user_id'),
-		]]);
+			'per_page' => $request->integer('per_page', 20),
+		])->with('admins', Admin::all())
+		->with('types', LogActionTypeEnum::values());
 	}
 }

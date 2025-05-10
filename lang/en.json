@@ -1,4 +1,5 @@
 {
+	"Tous": "All",
 	"Adresse Email": "Email Address",
 	"Mot de passe": "Password",
 	"Se souvenir de moi": "Remember me",
@@ -696,7 +697,10 @@
 	"Taxe sur les Véhicules à moteur": "Motor Vehicle Tax",
 	"Clair": "Light",
 	"Sombre": "Dark",
+	"Utilisateur": "User",
 	"Système": "System",
 	"à": "at",
-	"Déposé à": "Filed at"
+	"Déposé à": "Filed at",
+	"Nombre de lignes": "Number of lines",
+	"Tous": "All"
 }

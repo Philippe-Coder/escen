@@ -21,10 +21,10 @@ enum LogActionTypeEnum: string
 	public function color(): string
 	{
 		return match ($this) {
-			LogActionTypeEnum::CREATE => 'success',
-			LogActionTypeEnum::UPDATE => 'warning',
-			LogActionTypeEnum::DELETE, LogActionTypeEnum::UNAUTHORIZED_ACTION => 'danger',
-			LogActionTypeEnum::OTHERS => 'info',
+			LogActionTypeEnum::CREATE => 'bg-green-800',
+			LogActionTypeEnum::UPDATE => 'bg-yellow-800',
+			LogActionTypeEnum::DELETE, LogActionTypeEnum::UNAUTHORIZED_ACTION => 'bg-red-800',
+			LogActionTypeEnum::OTHERS => 'bg-blue-800',
 		};
 	}
 }
