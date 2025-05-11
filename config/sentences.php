@@ -247,7 +247,7 @@ May God bless you.",
 	 * ---------------------------------------------------------Notification de création d'une nouvelle activité---------------------------------------------------------
 	 */
 
-	"fr-new-activity-scheduled" => "<p style='text-align: justify'>Bonjour :fullName, l'activité <strong>:activity</strong> concernant particulièrement votre :source vient d'être programmée à la date du <b>:date</b>.</p>",
+	"fr-new-activity-scheduled" => "<p style='text-align: justify'>Bonjour :fullName, l'activité <strong>:activity</strong> concernant particulièrement votre :source vient d'être programmée pour la date du <b>:date</b>.</p>",
 	"en-new-activity-scheduled" => "<p style='text-align: justify'>Hello :fullName, the activity <strong>:activity</strong> specifically concerning your :source has just been scheduled for the date of <b>:date</b>.</p>",
 
 
@@ -492,7 +492,7 @@ May God bless you.",
 	'fr-vehicle-paper-verified-notification-content' => "La <strong>:paper</strong> de votre véhicule <strong>:vehicle</strong> vient d'être validée avec succès.",
 	'en-vehicle-paper-verified-notification-content' => "The <strong>:paper</strong> of your <strong>:vehicle</strong> vehicle has just been successfully validated.",
 
-	 /**
+	/**
 	 * --------------------------------------------------------- Password confirm ---------------------------------------------------------
 	 */
 	'fr-vehicle-paper-unverified-notification-content' => "La <strong>:paper</strong> de votre véhicule <strong>:vehicle</strong> n'a pas passé la validation. <br>
@@ -501,4 +501,14 @@ May God bless you.",
 	'en-vehicle-paper-unverified-notification-content' => "The <strong>:paper</strong> of your <strong>:vehicle</strong> vehicle has not passed validation. <br>
 		The reason given is: <strong>:reason</strong>. <br> We encourage you to correct this situation by submitting a new, compliant version as soon as possible. <br>
 		For any questions or assistance, please do not hesitate to contact us.",
+
+	/**
+	 * --------------------------------------------------------- Missing private and public key ---------------------------------------------------------
+	 */
+	'fr-missing-private-and-public-key' => "Oups ! Il manque quelques infos importantes pour sécuriser votre compte. On vous laisse compléter ça pour terminer votre inscription.",
+	'en-missing-private-and-public-key' => "Oops ! Some important information is missing to secure your account. We let you complete it to finish your registration.",
+
+
+
+
 ];

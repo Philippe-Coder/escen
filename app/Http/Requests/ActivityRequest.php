@@ -19,6 +19,7 @@ class ActivityRequest extends FormRequest
 			'program' => ['required', 'exists:programs,id'],
 			'content' => ['required'],
 			'location' => ['required'],
+			'coordinates' => ['required'],
 //			'maps_location' => ['required'],
 //			'images' => [$this->routeIs('activities.store') ? 'required' : 'nullable'],
 			'date' => ['required'],
