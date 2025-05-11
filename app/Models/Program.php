@@ -30,7 +30,7 @@ class Program extends Model
 
 	use GenerateUniqueSlugTrait, CountsRelationships;
 
-	protected $fillable = ['theme', 'name', 'day', 'start_hour', 'end_hour', 'room_id', 'type', 'types'];
+	protected $fillable = ['theme', 'name', 'day', 'start_hour', 'end_hour', 'room_id', 'type', 'types', 'church_id'];
 
 	protected $casts = [
 		'type' => ProgramTypeEnum::class,
