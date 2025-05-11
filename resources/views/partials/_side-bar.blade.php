@@ -31,7 +31,7 @@
 					</div>
 					<div class="collapse pc-user-links" id="pc_sidebar_userlink">
 						<div class="pt-3">
-							<a href="{{ route('stars.profile.show') }}">
+							<a href="{{ route('stars.profile.show', $authenticatedUser) }}">
 								<i class="ti ti-user"></i>
 								<span>@lang('Mon compte')</span>
 							</a>
