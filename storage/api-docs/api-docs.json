@@ -364,6 +364,14 @@
                                     "gender": {
                                         "type": "string",
                                         "example": "Masculin/Féminin"
+                                    },
+                                    "publicKey": {
+                                        "type": "string",
+                                        "example": "public-key-123"
+                                    },
+                                    "privateEncryptedKey": {
+                                        "type": "string",
+                                        "example": "private-encrypted-key-123"
                                     }
                                 },
                                 "type": "object"
@@ -450,6 +458,16 @@
                                         "type": "string",
                                         "example": "device-token-123",
                                         "nullable": true
+                                    },
+                                    "publicKey": {
+                                        "description": "User public key",
+                                        "type": "string",
+                                        "example": "public-key-123"
+                                    },
+                                    "privateEncryptedKey": {
+                                        "description": "User private encrypted key",
+                                        "type": "string",
+                                        "example": "private-encrypted-key-123"
                                     }
                                 },
                                 "type": "object"
@@ -1878,6 +1896,34 @@
                     "token": {
                         "type": "string",
                         "example": "auth-token"
+                    },
+                    "rateSumAsInitiator": {
+                        "type": "number",
+                        "format": "double",
+                        "example": 0
+                    },
+                    "rateCountAsInitiator": {
+                        "type": "number",
+                        "format": "double",
+                        "example": 0
+                    },
+                    "rateSumAsAppliquant": {
+                        "type": "number",
+                        "format": "double",
+                        "example": 0
+                    },
+                    "rateCountAsAppliquant": {
+                        "type": "number",
+                        "format": "double",
+                        "example": 0
+                    },
+                    "privateEncryptedKey": {
+                        "type": "string",
+                        "example": "encrypted-private-key"
+                    },
+                    "publicKey": {
+                        "type": "string",
+                        "example": "public-key"
                     }
                 },
                 "type": "object"
@@ -2018,6 +2064,40 @@
                             "example": "Manager"
                         },
                         "nullable": true
+                    },
+                    "rateSumAsInitiator": {
+                        "description": "Sum of initiator scores",
+                        "type": "number",
+                        "format": "double",
+                        "example": 0
+                    },
+                    "rateCountAsInitiator": {
+                        "description": "Count of initiator scores",
+                        "type": "number",
+                        "format": "double",
+                        "example": 0
+                    },
+                    "rateSumAsAppliquant": {
+                        "description": "Sum of appliquant scores",
+                        "type": "number",
+                        "format": "double",
+                        "example": 0
+                    },
+                    "rateCountAsAppliquant": {
+                        "description": "Count of appliquant scores",
+                        "type": "number",
+                        "format": "double",
+                        "example": 0
+                    },
+                    "privateEncryptedKey": {
+                        "description": "Encrypted private key for message encryption",
+                        "type": "string",
+                        "example": "encrypted-private-key"
+                    },
+                    "publicKey": {
+                        "description": "Public key for message encryption",
+                        "type": "string",
+                        "example": "public-key"
                     }
                 },
                 "type": "object"
