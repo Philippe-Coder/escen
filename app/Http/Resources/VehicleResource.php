@@ -100,7 +100,7 @@ class VehicleResource extends JsonResource
 			'color' => $this->resource->color,
 			'type' => $this->resource->type->value,
 			'places' => $this->resource->places,
-			'status' => $this->resource->status->translated(),
+			'status' => $this->resource->status->name,
 			'image' => new ImageResource($this->whenLoaded('image')),
 			'createdAt' => formatDateForApi($this->resource->created_at),
 			'papers' => PaperResource::collection($this->whenLoaded('papers')),
