@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources;
 
+use App\Enums\LocaleEnum;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use OpenApi\Attributes as OA;
@@ -38,7 +39,7 @@ class PaperResource extends JsonResource
 			'isValide' => (bool)$this->resource->is_valide,
 			'images' => ImageResource::collection($this->whenLoaded('images')),
 			'remainingDays' => $this->getRemainDays(),
-			'status' => $this->resource->status->translated(),
+			'status' => $this->resource->status->translated(LocaleEnum::FR),
 		];
 	}
 

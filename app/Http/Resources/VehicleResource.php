@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources;
 
+use App\Enums\LocaleEnum;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use OpenApi\Attributes as OA;
@@ -100,7 +101,7 @@ class VehicleResource extends JsonResource
 			'color' => $this->resource->color,
 			'type' => $this->resource->type->value,
 			'places' => $this->resource->places,
-			'status' => $this->resource->status->translated(),
+			'status' => $this->resource->status->translated(LocaleEnum::FR),
 			'image' => new ImageResource($this->whenLoaded('image')),
 			'createdAt' => formatDateForApi($this->resource->created_at),
 			'papers' => PaperResource::collection($this->whenLoaded('papers')),
