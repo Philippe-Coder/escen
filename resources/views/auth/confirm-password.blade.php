@@ -1,7 +1,7 @@
 @extends('auth.base', [
 	'title' => __('Confirmation de mot de passe'),
 	'secondLinkUrl' => url()->previous(),
-	'secondLinkText' => __('Revenir en arriere')
+	'secondLinkText' => __('Revenir en arrière')
 ])
 
 @section('content')

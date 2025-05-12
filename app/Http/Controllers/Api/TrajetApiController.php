@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Enums\{DemandeStatutEnum, TripStatutEnum, TypeTrajetEnum, VehicleValidationStatutEnum};
+use App\Enums\{DemandeStatutEnum, TripStatutEnum, TypeTrajetEnum, UserStatutEnum, UserValidationStatutEnum, VehicleValidationStatutEnum};
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\Trips\TrajetApiRequest;
 use App\Http\Resources\TrajetResource;
@@ -152,12 +152,9 @@ class TrajetApiController extends Controller
 
 		$endDatetime = $request->input('activity')->end_datetime ?? $request->input('activity')->date->addDay()->setTime(0, 0);
 
-		if ($time->isAfter($endDatetime->addHour()))
+		if ($request->enum('type', TypeTrajetEnum::class) === TypeTrajetEnum::RETURN && $time->isAfter($endDatetime->addHour()))
 			return __422(
-				__(
-					"La date de départ ne peut être après la fin de l'activité"
-				) . " : "
-				. formatDatetimeBasedOnLocale($endDatetime)
+				__("La date de départ ne peut être après la fin de l'activité", ['date' => formatDatetimeBasedOnLocale($endDatetime)])
 			);
 
 		if ($time->isBefore(now()))
@@ -176,13 +173,18 @@ class TrajetApiController extends Controller
 			return __403(__("Vous ne pouvez faire de proposition de trajet tant que vous n'avez pas fournis au moins une pièce d'identité"));
 		}
 
-		if (!$user->validated_at) {
+		if ($user->status !== UserValidationStatutEnum::ACCEPTED) {
 			return __403(__("Vous ne pouvez faire de proposition de trajet tant que votre identité n'a pas encore été validée"));
 		}
 
+		// On vérifie si l'utilisateur a déjà fait une proposition de trajet pour cette activité,
+		// et que cette proposition n'a pas encore été modifiée (donc updated_at est null)
+		// On vérifie également si c'est un trajet aller-retour, car dans ce cas,
+		// on ne peut pas faire une proposition de trajet aller ou retour si on a déjà fait une proposition
+		// de trajet aller-retour pour cette même activité.
 		if ($user->trajets()
 			->where('activity_id', $request->input('activity')->id)
-			->where('type', $request->input('type'))
+			->whereIn('type', [$request->enum('type', TypeTrajetEnum::class)->value, TypeTrajetEnum::ROUND_TRIP->value])
 			->whereNull("updated_at")
 			->exists()
 		) {
@@ -190,7 +192,7 @@ class TrajetApiController extends Controller
 		}
 
 		if ($user->reservations()->whereRelation('trajet', fn($builder) => $builder->where('activity_id', $request->input('activity')->id))->exists()) {
-			return __422(__('Vous ne pouvez faire de proposition sur un trajet où avez déjà fait des demandes de réservations'));
+			return __422(__('Vous ne pouvez faire de proposition sur un trajet où vous avez déjà fait des demandes de réservations'));
 		}
 
 		try {
@@ -222,7 +224,6 @@ class TrajetApiController extends Controller
 			$box->users()->attach(auth()->id(), [
 				'trajet_user_id' => Str::uuid()->toString()
 			]);
-
 		} catch (Throwable $exception) {
 			return __500($exception->getMessage());
 		}
@@ -283,12 +284,10 @@ class TrajetApiController extends Controller
 
 		$endDatetime = $request->input('activity')->end_datetime ?? $request->input('activity')->date->addDay()->setTime(0, 0);
 
-		if ($time->isAfter($endDatetime->addHour()))
+
+		if ($request->enum('type', TypeTrajetEnum::class) === TypeTrajetEnum::RETURN && $time->isAfter($endDatetime->addHour()))
 			return __422(
-				__(
-					"La date de départ ne peut être après la fin de l'activité"
-				) . ' : '
-				. formatDatetimeBasedOnLocale($endDatetime)
+				__("La date de départ ne peut être après la fin de l'activité", ['date' => formatDatetimeBasedOnLocale($endDatetime)])
 			);
 
 		if ($time->isBefore(now()))
@@ -306,7 +305,7 @@ class TrajetApiController extends Controller
 			return __403(__("Vous ne pouvez faire de proposition de trajet tant que vous n'avez pas fournis au moins une pièce d'identité"));
 		}
 
-		if (!$user->validated_at) {
+		if ($user->status !== UserValidationStatutEnum::ACCEPTED) {
 			return __403(__("Vous ne pouvez faire de proposition de trajet tant que votre identité n'a pas encore été validée"));
 		}
 
@@ -315,11 +314,12 @@ class TrajetApiController extends Controller
 		}
 
 		if (
-			$user->reservations()->whereRelation('trajet', fn($builder) => $builder->where('activity_id', $request->input('activity')->id))->exists()) {
+			$user->reservations()->whereRelation('trajet', fn($builder) => $builder->where('activity_id', $request->input('activity')->id))->exists()
+		) {
 			return __422(__('Vous ne pouvez faire de proposition sur un trajet où avez déjà fait des demandes de réservations'));
 		}
 
-//		try {
+		//		try {
 
 		$locationId = Location::firstOrCreate($request->input('address'), $request->input('coordinates'))->id;
 
