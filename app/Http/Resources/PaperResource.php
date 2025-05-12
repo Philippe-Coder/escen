@@ -38,7 +38,7 @@ class PaperResource extends JsonResource
 			'isValide' => (bool)$this->resource->is_valide,
 			'images' => ImageResource::collection($this->whenLoaded('images')),
 			'remainingDays' => $this->getRemainDays(),
-			'status' => $this->resource->status->name,
+			'status' => $this->resource->status->translated(),
 		];
 	}
 
