@@ -30,11 +30,13 @@ class UserRegisterApiRequest extends ApiRequestDecorator
 			'profil' => ['nullable', 'image', 'mimes:jpeg,png,jpg', 'max:5120'],
 			'privateEncryptedKey' => ['required', 'string'],
 			'publicKey' => ['required', 'string'],
+			'slug' => ['required', 'string'],
 		];
 	}
 
 	public static function messages(): array
 	{
+		$missingAccountData = getSentence("missing-account-data", LocaleEnum::tryFromAppLocale(app()->getLocale()));
 		return [
 			'email.unique' => 'Cette adresse email est déjà prise',
 			'required_if' => __("Vous devez choisir soit un département, soit une Famille d'Impact"),
@@ -44,8 +46,9 @@ class UserRegisterApiRequest extends ApiRequestDecorator
 //				':today' => __("Aujourd'hui"),
 			]),
 			'required_without' => __("Vous devez choisir soit une Famille d'Impact ou un département"),
-			'privateEncryptedKey' => getSentence("missing-private-and-public-key", LocaleEnum::tryFromAppLocale(app()->getLocale())),
-			'publicKey' => getSentence("missing-private-and-public-key", LocaleEnum::tryFromAppLocale(app()->getLocale())),
+			'privateEncryptedKey' => $missingAccountData,
+			'publicKey' => $missingAccountData,
+			'slug' => $missingAccountData,
 		];
 	}
 

@@ -15,9 +15,6 @@
 						<button class="btn btn-primary" onclick="update('{{ $setting->id }}')"
 										type="button">@lang("Enregistrer")</button>
 					</div>
-					{{--					@if($errors->has($setting->code))--}}
-					{{--						<div class="error-message">{{ $errors->first($setting->code) }}</div>--}}
-					{{--					@endif--}}
 				</div>
 			@endforeach
 		</div>

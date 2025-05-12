@@ -712,5 +712,7 @@
 	"Tous": "All",
 	"Un compte utilisateur avec ces informations d'identification existe déjà": "a user account with these credentials already exists",
 	"Voir le parcours": "See the course",
-	"Vous ne pouvez faire deux propositions de trajet pour une même activité": "You cannot make two route proposals for the same activity."
+	"Vous ne pouvez faire deux propositions de trajet pour une même activité": "You cannot make two route proposals for the same activity.",
+	"La valeur du paramètre": "The value of the parameter",
+	"Vous êtes bien connecté mais certaines données sont manquantes pour assurer la sécurité de votre compte": "You are logged in, but some data is missing to ensure the security of your account."
 }

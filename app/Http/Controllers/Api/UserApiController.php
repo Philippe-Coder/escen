@@ -306,6 +306,9 @@ class UserApiController extends Controller
 		$validator = validator($request->all(), [
 			'phone' => ['required'],
 			'password' => ['required'],
+			'privateEncryptedKey' => ['nullable', 'string'],
+			'publicKey' => ['nullable', 'string'],
+			'slug' => ['nullable', 'string'],
 		]);
 
 		if ($validator->fails()) {
@@ -319,6 +322,18 @@ class UserApiController extends Controller
 			$user = User::query()->firstWhere('phone', $request->input('phone'));
 			if (!$user or !Hash::check($request->input('password'), $user->getAttribute('password'))) {
 				return __422(trans('auth.failed'));
+			}
+
+			if ((!$user->private_encrypted_key or !$user->public_key) && !$request->has('privateEncryptedKey') && !$request->has('publicKey')) {
+				return __422(__("auth.missing_account_data"));
+			}
+
+			if (!$user->private_encrypted_key or !$user->public_key) {
+				$user->update([
+					'private_encrypted_key' => $request->input('privateEncryptedKey'),
+					'public_key' => $request->input('publicKey'),
+					'slug' => $request->input('slug')
+				]);
 			}
 
 			//			$user->update(['device_token' => $request->input('deviceToken')]);

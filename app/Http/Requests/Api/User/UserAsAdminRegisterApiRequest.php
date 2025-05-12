@@ -16,6 +16,7 @@ class UserAsAdminRegisterApiRequest extends ApiRequestDecorator
 			'deviceToken' => ['required'],
 			'publicKey' => ['required', 'string'],
 			'privateEncryptedKey' => ['required', 'string'],
+			'slug' => ['required', 'string'],
 		];
 	}
 
@@ -29,9 +30,12 @@ class UserAsAdminRegisterApiRequest extends ApiRequestDecorator
 
 	public static function messages(): array
 	{
+		$missingAccountData = getSentence("missing-account-data", LocaleEnum::tryFromAppLocale(app()->getLocale()));
+		
 		return [
-			'privateEncryptedKey' => getSentence("missing-private-and-public-key", LocaleEnum::tryFromAppLocale(app()->getLocale())),
-			'publicKey' => getSentence("missing-private-and-public-key", LocaleEnum::tryFromAppLocale(app()->getLocale())),
+			'privateEncryptedKey' => $missingAccountData,
+			'publicKey' => $missingAccountData,
+			'slug' => $missingAccountData,
 		];
 	}
 }
