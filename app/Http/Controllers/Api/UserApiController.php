@@ -2,20 +2,24 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Enums\{GenderEnum,
+use App\Enums\{
+	GenderEnum,
 	LogActionTypeEnum,
 	PaperEnum,
 	PaperValidationStatutEnum,
 	TypeImageEnum,
-	UserValidationStatutEnum};
+	UserValidationStatutEnum
+};
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Api\User\{PapersRegisterApiRequest,
+use App\Http\Requests\Api\User\{
+	PapersRegisterApiRequest,
 	PasswordUpdateApiRequest,
 	UserAccountUpdateApiRequest,
 	UserAsAdminRegisterApiRequest,
 	UserDeviceTokenUpdateApiRequest,
 	UserPhoneCheckApiRequest,
-	UserRegisterApiRequest};
+	UserRegisterApiRequest
+};
 use App\Http\Resources\ImageResource;
 use App\Http\Resources\PaperResource;
 use App\Http\Resources\UserResource;
@@ -62,7 +66,9 @@ class UserApiController extends Controller
 					new OA\Property(property: "departmentId", type: "integer", example: "department_id_262484"),
 					new OA\Property(property: "impactFamilyId", type: "integer", example: "impact_family_id_262484"),
 					new OA\Property(property: "deviceToken", type: "string", example: "some-device-token"),
-					new OA\Property(property: "gender", type: "string", example: "Masculin/Féminin")
+					new OA\Property(property: "gender", type: "string", example: "Masculin/Féminin"),
+					new OA\Property(property: "publicKey", type: "string", example: "public-key-123"),
+					new OA\Property(property: "privateEncryptedKey", type: "string", example: "private-encrypted-key-123")
 				),
 				type: "object"
 			)
@@ -100,7 +106,7 @@ class UserApiController extends Controller
 			return __422($validator->errors()->first());
 		}
 
-//		try {
+		//		try {
 		/**
 		 * @var User $user
 		 */
@@ -114,10 +120,12 @@ class UserApiController extends Controller
 			'department_id' => $request->get('department')?->id,
 			'impact_family_id' => $request->get('impactFamily')?->id,
 			'church_id' => $request->get('church')->id,
-//			'device_token' => $request->input('deviceToken'),
 			'status' => UserValidationStatutEnum::PENDING,
-			'gender' => $gender = $request->enum('gender', GenderEnum::class),
+			'gender' => $request->enum('gender', GenderEnum::class),
 			'can_update_profile' => false,
+			'private_encrypted_key' => $request->get('privateEncryptedKey'),
+			'public_key' => $request->get('publicKey'),
+			'slug' => $request->input('slug')
 		]);
 
 		$this->storeProfilPicAndDeviceToken($request, $user);
@@ -125,9 +133,9 @@ class UserApiController extends Controller
 		Mail::to($user)->send(new UserAccountSuccessfullyCreatedMail($user));
 		$user->notify(new AccountSuccessfullyCreatedNotification($user->load(["department", "impactFamily", "church"])));
 
-//		} catch (Throwable $exception) {
-//			return __500($exception->getMessage());
-//		}
+		//		} catch (Throwable $exception) {
+		//			return __500($exception->getMessage());
+		//		}
 
 		return new UserResource($user->load(self::RELATIONS));
 	}
@@ -135,7 +143,7 @@ class UserApiController extends Controller
 	public function storeProfilPicAndDeviceToken(Request $request, User $user): void
 	{
 		$imagePath = "user_profiles/default.png";
-//		$imagePath = "user_profiles/default-{$user->gender->camelLowerName()}.jpg";
+		//		$imagePath = "user_profiles/default-{$user->gender->camelLowerName()}.jpg";
 
 		if ($request->hasFile('profil'))
 			$imagePath = $this->storeFile($request, 'profil', self::PROFILE_PICS_FOLDER, $user->getFullName() . '_');
@@ -165,7 +173,9 @@ class UserApiController extends Controller
 				properties: [
 					new OA\Property(property: 'email', description: 'User email', type: 'string', example: 'user.admin@example.com'),
 					new OA\Property(property: 'password', description: 'User password', type: 'string', example: 'secret123'),
-					new OA\Property(property: 'deviceToken', description: 'Device token for notifications', type: 'string', example: 'device-token-123', nullable: true)
+					new OA\Property(property: 'deviceToken', description: 'Device token for notifications', type: 'string', example: 'device-token-123', nullable: true),
+					new OA\Property(property: 'publicKey', description: 'User public key', type: 'string', example: 'public-key-123'),
+					new OA\Property(property: 'privateEncryptedKey', description: 'User private encrypted key', type: 'string', example: 'private-encrypted-key-123'),
 				]
 			)
 		),
@@ -231,8 +241,11 @@ class UserApiController extends Controller
 			'gender' => $admin->gender,
 			'device_token' => $request->input('deviceToken'),
 			'status' => UserValidationStatutEnum::PENDING,
+			'admin_account_id' => $admin->id,
 			'can_update_profile' => false,
-			'admin_account_id' => $admin->id
+			'private_encrypted_key' => $request->get('privateEncryptedKey'),
+			'public_key' => $request->get('publicKey'),
+			'slug' => $request->input('slug')
 		]);
 
 		$admin->syncUserLinkedAccountData();
@@ -308,7 +321,7 @@ class UserApiController extends Controller
 				return __422(trans('auth.failed'));
 			}
 
-//			$user->update(['device_token' => $request->input('deviceToken')]);
+			//			$user->update(['device_token' => $request->input('deviceToken')]);
 			$user->setAttribute('token', $authToken = $user->createToken('auth-token')->plainTextToken);
 
 			$user->deviceTokens()->create([
@@ -320,7 +333,6 @@ class UserApiController extends Controller
 				$user->load("deviceTokens"),
 				$request->only(["deviceBrand", "deviceModel"])
 			);
-
 		} catch (Throwable $exception) {
 			return __500($exception->getMessage());
 		}
@@ -402,7 +414,6 @@ class UserApiController extends Controller
 			$admin->update(['linked_user_account_id' => $user->id]);
 
 			$admin->syncUserLinkedAccountData();
-
 		} catch (Throwable $exception) {
 			return __500($exception->getMessage());
 		}
@@ -411,7 +422,8 @@ class UserApiController extends Controller
 			LogActionTypeEnum::OTHERS,
 			"Connexion au compte d'administrateur",
 			$user->getFullName(),
-			$admin);
+			$admin
+		);
 		return new UserResource($user->load('department', 'church', 'impactFamily', 'papers.images', 'images'));
 	}
 

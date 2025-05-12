@@ -3,7 +3,7 @@
 namespace App\Http\Requests\Api\User;
 
 use App\Decorators\ApiRequestDecorator;
-use App\Enums\{GenderEnum};
+use App\Enums\{GenderEnum, LocaleEnum};
 use App\Models\{Church, Department, ImpactFamily};
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -28,6 +28,8 @@ class UserRegisterApiRequest extends ApiRequestDecorator
 			'churchId' => ['required', 'exists:' . Church::class . ',slug'],
 
 			'profil' => ['nullable', 'image', 'mimes:jpeg,png,jpg', 'max:5120'],
+			'privateEncryptedKey' => ['required', 'string'],
+			'publicKey' => ['required', 'string'],
 		];
 	}
 
@@ -35,13 +37,15 @@ class UserRegisterApiRequest extends ApiRequestDecorator
 	{
 		return [
 			'email.unique' => 'Cette adresse email est déjà prise',
-			'required_if' => __("vous devez choisir soit un département, soit une Famille d'Impact"),
+			'required_if' => __("Vous devez choisir soit un département, soit une Famille d'Impact"),
 			'date_format' => __(':attribute est mal formatée', ['attribute' => ':attribute']),
 			'before_or_equal' => __(':attribute doit être une date antérieure ou égale à :date.', [
 				':attribute' => ':attribute',
 //				':today' => __("Aujourd'hui"),
 			]),
-			'required_without' => __("Vous devez choisir soit une Famille d'Impact ou un département")
+			'required_without' => __("Vous devez choisir soit une Famille d'Impact ou un département"),
+			'privateEncryptedKey' => getSentence("missing-private-and-public-key", LocaleEnum::tryFromAppLocale(app()->getLocale())),
+			'publicKey' => getSentence("missing-private-and-public-key", LocaleEnum::tryFromAppLocale(app()->getLocale())),
 		];
 	}
 

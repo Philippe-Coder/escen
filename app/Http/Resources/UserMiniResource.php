@@ -21,7 +21,13 @@ use OpenApi\Attributes as OA;
 		new OA\Property(property: "church", ref: "#/components/schemas/ChurchResource"),
 		new OA\Property(property: "department", ref: "#/components/schemas/DepartmentResource"),
 		new OA\Property(property: "idCard", type: "string", format: "url", example: "https://example.com/path/to/idcard.jpg"),
-		new OA\Property(property: "token", type: "string", example: "auth-token")
+		new OA\Property(property: "token", type: "string", example: "auth-token"),
+		new OA\Property(property: "rateSumAsInitiator", type: "double", example: 0),
+		new OA\Property(property: "rateCountAsInitiator", type: "double", example: 0),
+		new OA\Property(property: "rateSumAsAppliquant", type: "double", example: 0),
+		new OA\Property(property: "rateCountAsAppliquant", type: "double", example: 0),
+		new OA\Property(property: "privateEncryptedKey", type: "string", example: "encrypted-private-key"),
+		new OA\Property(property: "publicKey", type: "string", example: "public-key")
 	],
 	type: "object"
 )]
@@ -41,10 +47,16 @@ class UserMiniResource extends JsonResource
 			'church' => $this->resource->church->name,
 			'profile' => $this->getFileUrl($this->resource->getProfilePicture()),
 			'reservations' => TrajetUserResource::collection($this->whenLoaded('reservations')),
+
+			// Section des notes
 			'rateSumAsInitiator' => $this->resource->initiator_score_sum,
 			'rateCountAsInitiator' => $this->resource->initiator_score_count,
 			'rateSumAsAppliquant' => $this->resource->appliquant_score_sum,
 			'rateCountAsAppliquant' => $this->resource->appliquant_score_count,
+
+			// Section des clés pour le chiffrage des messages
+			'privateEncryptedKey' => $this->resource->private_encrypted_key,
+			'publicKey' => $this->resource->public_key
 		];
 	}
 }

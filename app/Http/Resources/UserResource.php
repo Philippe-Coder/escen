@@ -33,7 +33,13 @@ use OpenApi\Attributes as OA;
 		new OA\Property(property: 'role', description: 'Translated role of the linked admin account', type: 'string', example: 'Administrateur', nullable: true),
 		new OA\Property(property: 'impactFamilyLeaded', description: 'Name of the impact family administered by the user', type: 'string', example: 'Family Alpha', nullable: true),
 		new OA\Property(property: 'departmentLeaded', description: 'Name of the department administered by the user', type: 'string', example: 'Department Beta', nullable: true),
-		new OA\Property(property: 'titles', description: 'List of titles associated with the linked admin account', type: 'array', items: new OA\Items(type: 'string', example: 'Manager'), nullable: true)
+		new OA\Property(property: 'titles', description: 'List of titles associated with the linked admin account', type: 'array', items: new OA\Items(type: 'string', example: 'Manager'), nullable: true),
+		new OA\Property(property: 'rateSumAsInitiator', description: 'Sum of initiator scores', type: 'double', example: 0),
+		new OA\Property(property: 'rateCountAsInitiator', description: 'Count of initiator scores', type: 'double', example: 0),
+		new OA\Property(property: 'rateSumAsAppliquant', description: 'Sum of appliquant scores', type: 'double', example: 0),
+		new OA\Property(property: 'rateCountAsAppliquant', description: 'Count of appliquant scores', type: 'double', example: 0),
+		new OA\Property(property: 'privateEncryptedKey', description: 'Encrypted private key for message encryption', type: 'string', example: 'encrypted-private-key'),
+		new OA\Property(property: 'publicKey', description: 'Public key for message encryption', type: 'string', example: 'public-key'),
 	],
 	type: 'object'
 )]
@@ -68,10 +74,16 @@ class UserResource extends JsonResource
 			'titles' => $this->resource->linkedAdminAccount?->title_uuids ?
 				Title::query()->whereIn('id', $this->resource->linkedAdminAccount?->title_uuids)->pluck('name') :
 				null,
+
+			// Section des notes
 			'rateSumAsInitiator' => $this->resource->initiator_score_sum,
 			'rateCountAsInitiator' => $this->resource->initiator_score_count,
 			'rateSumAsAppliquant' => $this->resource->appliquant_score_sum,
 			'rateCountAsAppliquant' => $this->resource->appliquant_score_count,
+
+			// Section des clés pour le chiffrage des messages
+			'privateEncryptedKey' => $this->resource->private_encrypted_key,
+			'publicKey' => $this->resource->public_key	
 		];
 	}
 }

@@ -43,17 +43,26 @@ class User extends Authenticatable implements CanResetPassword
 	public static array $deletableColumns = [
 		'lastname', 'firstname', 'email', 'phone', 'password'
 	];
+
 	/**
 	 * @var mixed|null
 	 */
 	public mixed $getFullName;
 
-	protected $guarded = ['id', 'slug', 'created_at', 'updated_at'];
+	protected $guarded = ['id', 'created_at', 'updated_at'];
 
 	protected $hidden = [
 		'password',
 		'remember_token',
 	];
+
+	protected $attributes = [
+		'initiator_score_sum' => 0,
+		'initiator_score_count' => 0,
+		'appliquant_score_sum' => 0,
+		'appliquant_score_count' => 0,
+	];
+
 	protected $casts = [
 		'email_verified_at' => 'datetime',
 		'can_update_profile' => 'boolean',
@@ -64,7 +73,7 @@ class User extends Authenticatable implements CanResetPassword
 		'initiator_score_sum' => "double",
 		'initiator_score_count' => "double",
 		'appliquant_score_sum' => "double",
-		'appliquant_score_count' => "double",
+		'appliquant_score_count' => "double"
 	];
 
 	public function vehicles(): HasMany
