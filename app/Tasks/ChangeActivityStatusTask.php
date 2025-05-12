@@ -13,7 +13,7 @@ class ChangeActivityStatusTask
 		Activity::query()
 			->with('trajets.box')
 			->where('status', ActivityStatusEnum::COMING)
-			->whereDate('end_datetime', '<=', now()->addHour())
+			->where('end_datetime', '<=', now()->addHour())
 			->get()
 			->each(function (Activity $activity) {
 				$activity->update(['status' => ActivityStatusEnum::PASSED]);
