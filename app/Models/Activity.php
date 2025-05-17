@@ -6,7 +6,7 @@ use App\Enums\ActivityStatusEnum;
 use App\Models\Scopes\UserChurchDataOnly;
 use App\Traits\CountsRelationships;
 use App\Traits\Routing\GenerateUniqueSlugTrait;
-use Illuminate\Database\Eloquent\{Attributes\ScopedBy, Collection};
+use Illuminate\Database\Eloquent\{Attributes\ScopedBy, Builder, Collection};
 use Illuminate\Database\Eloquent\Relations\{BelongsTo, HasMany, MorphOne, MorphToMany};
 use MongoDB\Laravel\Eloquent\Model;
 
@@ -142,5 +142,15 @@ class Activity extends Model
 	public function publishedBy(): BelongsTo
 	{
 		return $this->belongsTo(Admin::class, 'published_by');
+	}
+
+	public function extractDepartments(): Builder
+	{
+		return Department::query()->whereIn('id', $this->departments->pluck('activityable_id'));
+	}
+
+	public function extractImpactFamilies(): Builder
+	{
+		return ImpactFamily::query()->whereIn('id', $this->impactFamilies->pluck('activityable_id'));
 	}
 }

@@ -69,10 +69,10 @@
 				@if($activity->departments->isEmpty() && $activity->impactFamilies->isEmpty())
 					<option value="{{ $activity->church_id }}" selected>{{ $activity->church->name }}</option>
 				@endif
-				@foreach($activity->departments as $department)
+				@foreach($activity->extractDepartments()->get() as $department)
 					<option value="{{ $department->id }}" selected>{{ $department->name }}</option>
 				@endforeach
-				@foreach($activity->impactFamilies as $impactFamily)
+				@foreach($activity->extractImpactFamilies()->get() as $impactFamily)
 					<option value="{{ $impactFamily->id }}" selected>{{ $impactFamily->name }}</option>
 				@endforeach
 			</select>
