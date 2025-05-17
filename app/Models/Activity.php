@@ -101,19 +101,19 @@ class Activity extends Model
 		return str($this->getAttribute('maps_location'))->before(',')->toFloat();
 	}
 
+	public function departments(): HasMany
+	{
+		return $this->activityables()->where("activityable_type", Department::class);
+	}
+
 	public function activityables(): HasMany
 	{
 		return $this->hasMany(Activityable::class);
 	}
 
-	public function departments(): MorphToMany
+	public function impactFamilies(): HasMany
 	{
-		return $this->morphedByMany(Department::class, 'activityable', 'activityable');
-	}
-
-	public function impactFamilies(): MorphToMany
-	{
-		return $this->morphedByMany(ImpactFamily::class, 'activityable', 'activityable');
+		return $this->activityables()->where("activityable_type", ImpactFamily::class);
 	}
 
 	public function churches(): MorphToMany

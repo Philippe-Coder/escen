@@ -3,7 +3,6 @@
 namespace App\Http\Requests\Api;
 
 use App\Decorators\ApiRequestDecorator;
-use Illuminate\Foundation\Http\FormRequest;
 
 class ActivityApiRequest extends ApiRequestDecorator
 {
@@ -15,8 +14,8 @@ class ActivityApiRequest extends ApiRequestDecorator
 			'program' => ['required', 'exists:programs,id'],
 			'content' => ['required'],
 			'location' => ['required'],
-//			'maps_location' => ['required'],
-//			'images' => [$this->routeIs('activities.store') ? 'required' : 'nullable'],
+			'coordinates' => ['required'],
+			'images' => ['nullable', 'image'],
 			'start_datetime' => ['required', 'date'],
 			'end_datetime' => ['required', 'date'],
 			'room' => ['nullable'],
@@ -30,7 +29,7 @@ class ActivityApiRequest extends ApiRequestDecorator
 			'program' => __("Le programme auquel est lié l'activité"),
 			'content' => __("Le contenu de l'activité"),
 			'location' => __("Le lieu de tenu de l'activité"),
-			'maps_location' => __("Les coordonnées de l'activité"),
+			'coordinates' => __("Les coordonnées de l'activité"),
 			'images' => __("Il faut au moins une image à l'activité"),
 			'date' => __("La date de tenue de l'activité"),
 			'end_datetime' => __("L'heure de fin de l'activité")

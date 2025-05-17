@@ -2,6 +2,9 @@
 
 namespace App\Http\Resources;
 
+use App\Models\Department;
+use App\Models\ImpactFamily;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -31,10 +34,22 @@ class ActivityAdminResource extends JsonResource
 			'online' => $this->resource->is_online,
 			'in_person' => $this->resource->is_in_person,
 			'room' => new RoomResource($this->resource->room),
-			'image' => new ImageResource($this->whenLoaded('image')),
+			'image' => new ImageResource($this->resource->image),
 			'trajetCount' => $this->resource->activeTrajets_count ?? $this->resource->activeTrajets()->count(),
 			'start_datetime' => formatDateForApi($this->resource->date),
 			'end_datetime' => formatDateForApi($this->resource->end_datetime),
+			'departments' => DepartmentResource::collection($this->extractDepartments()),
+			'impactFamilies' => ImpactFamilyResource::collection($this->extractImpactFamilies())
 		];
+	}
+
+	private function extractDepartments(): Collection
+	{
+		return Department::query()->whereIn("id", $this->resource->departments->pluck('activityable_id'))->get(["slug", "name"]);
+	}
+
+	private function extractImpactFamilies(): Collection
+	{
+		return ImpactFamily::query()->whereIn("id", $this->resource->impactFamilies->pluck('activityable_id'))->get(['slug', 'name']);
 	}
 }

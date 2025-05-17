@@ -17,6 +17,8 @@ use App\Models\Activity;
 use App\Models\Location;
 use App\Models\Log;
 use App\Models\Room;
+use App\Models\User;
+use App\Notifications\Activities\NewActivityPlannedNotification;
 use App\Traits\File\FileManagementTrait;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
@@ -45,7 +47,6 @@ class ActivityAdminApiController extends Controller
 
 	public function store(Request $request): ActivityAdminResource|Response
 	{
-
 		if (($validator = ActivityApiRequest::validate())->fails()) {
 			return __422($validator->errors()->first());
 		}
@@ -81,8 +82,11 @@ class ActivityAdminApiController extends Controller
 		ActivityController::saveActivityables($departments, $impactFamilies, $activity);
 
 		NotifyConcernedPeopleJob::dispatch(
-			$request->collect(['departments', 'impactFamilies']), // Les publics cibles,
-			$activity
+			$activity->load('activityables'),
+			new NewActivityPlannedNotification(
+				User::query()->first(), // Juste pour simuler un objet de type User. Il est écrasé dans le job
+				$activity
+			)
 		);
 
 		Log::create(
