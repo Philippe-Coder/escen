@@ -1,8 +1,6 @@
 <?php
 
-use App\Enums\LocaleEnum;
-use App\Http\Controllers\{
-	ActivityController,
+use App\Http\Controllers\{ActivityController,
 	AdminController,
 	CalendarController,
 	CGUController,
@@ -26,12 +24,7 @@ use App\Http\Controllers\{
 	TitleController,
 	TrajetController,
 	UserController,
-	VehicleController
-};
-use App\Models\User;
-use App\Notifications\FcmDirectNotification;
-use App\Notifications\FcmNotification;
-use App\Tasks\ComputeUserRateTask;
+	VehicleController};
 use Illuminate\Support\Facades\Route;
 
 
@@ -41,27 +34,7 @@ use Illuminate\Support\Facades\Route;
 // Route::view("test", "test");
 
 Route::get("test", function () {
-
-	User::query()->with("deviceTokens")->get()->each(function (User $user) {
-
-		if ($user->locale === LocaleEnum::FR) {
-			$title = "Mise à jour importante de sécurité";
-			$message = "Déconnexion automatique. Mise à jour requise : vous serez bientôt déconnecté pour des raisons de sécurité. Veuillez mettre à jour l’app ICC TOGO pour vous reconnecter sans problème.";
-			$content = "Mise à jour requise : vous serez bientôt déconnecté pour des raisons de sécurité. Veuillez mettre à jour l'application ICC TOGO pour vous reconnecter sans problème.";
-		} else {
-			$title = "Important security update";
-			$message = "Automatic disconnection. Required update: You will be automatically disconnected for security reasons. Please update the ICC TOGO app to reconnect without any problem.";
-			$content = "Required update: You will be automatically disconnected for security reasons. Please update the ICC TOGO app to reconnect without any problem.";
-		}
-
-		$user->notify(new FcmNotification($title, $message, $content));
-
-		// $user->deviceTokens()->delete();
-	});
-
-
-
-	return "OK";
+//	return collect(["fsffd0,", ""])->contains("*");
 });
 
 

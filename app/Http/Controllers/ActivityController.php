@@ -113,6 +113,20 @@ class ActivityController extends Controller
 	 */
 	public static function saveActivityables(EloquentCollection|Collection $departments, EloquentCollection|Collection $impactFamilies, Activity $activity): void
 	{
+
+		if($departments->doesntContain("*")) {
+			$departments = Department::query()->whereIn("id", $departments->toArray())->pluck("id");
+		} else {
+			$departments = Department::query()->pluck("id");
+		}
+
+
+		if($impactFamilies->doesntContain("*")) {
+			$impactFamilies = ImpactFamily::query()->whereIn("id", $impactFamilies->toArray())->pluck("id");
+		} else {
+			$impactFamilies = ImpactFamily::query()->pluck("id");
+		}
+
 		// Get the church_id from the activity
 		$churchId = $activity->getAttribute('church_id');
 
