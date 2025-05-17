@@ -66,7 +66,7 @@
 		<div class="form-group col-lg-8">
 			<x-forms.label :content="__('Sélectionnez les portés de l\'activité')" for="activity-scopes" :required="0"/>
 			<select class="form-control" name="activity_scopes" id="activity-scopes" multiple>
-				@if($activity->church)
+				@if($activity->departments->isEmpty() && $activity->impactFamilies->isEmpty())
 					<option value="{{ $activity->church_id }}" selected>{{ $activity->church->name }}</option>
 				@endif
 				@foreach($activity->departments as $department)

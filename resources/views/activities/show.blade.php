@@ -117,61 +117,64 @@
 			</div>
 
 			<div class="col-md-6">
+				@if($activity->departments->isNotEmpty() or $activity->impactFamilies->isNotEmpty())
+					<div class="accordion card" id="accordionExample">
+						@foreach($activity->activityables->groupBy('activityable_type') as $key => $type)
+							<div class="accordion-item">
+								<h2 class="accordion-header" id="heading-{{$sluggedKey = str($key)->slug()}}">
+									<button class="accordion-button" type="button" data-bs-toggle="collapse"
+													data-bs-target="#collapse-{{$sluggedKey}}"
+													aria-expanded="{{ $loop->first ? 'true' : 'false'}}" aria-controls="collapse-{{$sluggedKey}}">
+										{{($prettyKey = ActivityScopesEnum::tryFrom($key))->getName()}}
+									</button>
+								</h2>
 
-				<div class="accordion card" id="accordionExample">
-					@foreach($activity->activityables->groupBy('activityable_type') as $key => $type)
-						<div class="accordion-item">
-							<h2 class="accordion-header" id="heading-{{$sluggedKey = str($key)->slug()}}">
-								<button class="accordion-button" type="button" data-bs-toggle="collapse"
-												data-bs-target="#collapse-{{$sluggedKey}}"
-												aria-expanded="{{ $loop->first ? 'true' : 'false'}}" aria-controls="collapse-{{$sluggedKey}}">
-									{{($prettyKey = ActivityScopesEnum::tryFrom($key))->getName()}}
-								</button>
-							</h2>
-
-							<div id="collapse-{{$sluggedKey}}" class="accordion-collapse collapse {{ $loop->first ? 'show' : ''}}"
-									 aria-labelledby="heading-{{$sluggedKey}}"
-									 data-bs-parent="#accordionExample">
-								<div class="accordion-body">
-									<div class="table-responsive table-hover">
-										<table class="table mb-0 border-0">
-											<thead hidden="">
-											<tr>
-												<th>MEMBER</th>
-												<th class="text-end">STATUS</th>
-												<th></th>
-											</tr>
-											</thead>
-											<tbody>
-											@forelse($type as $scope)
-												@php($scope = $scope->activityable)
+								<div id="collapse-{{$sluggedKey}}" class="accordion-collapse collapse {{ $loop->first ? 'show' : ''}}"
+										 aria-labelledby="heading-{{$sluggedKey}}"
+										 data-bs-parent="#accordionExample">
+									<div class="accordion-body">
+										<div class="table-responsive table-hover">
+											<table class="table mb-0 border-0">
+												<thead hidden="">
 												<tr>
-													<td>
-														<div class="row">
-															<div class="col">
-																<h5 class="mb-0">{{ $scope->name }}</h5>
-																<p class="text-muted f-12 mb-0">{{ $scope->leader?->getFullName() }}</p>
-															</div>
-														</div>
-													</td>
-													<td class="text-end">
-														<a href="{{ $prettyKey->asRoute($scope) }}" class="avtar avtar-s btn-link-secondary">
-															<i class="ti ti-external-link f-18"></i>
-														</a>
-													</td>
+													<th>MEMBER</th>
+													<th class="text-end">STATUS</th>
+													<th></th>
 												</tr>
-											@empty
-												<x-empty-table/>
-											@endforelse
-											</tbody>
-										</table>
+												</thead>
+												<tbody>
+												@forelse($type as $scope)
+													@php($scope = $scope->activityable)
+													<tr>
+														<td>
+															<div class="row">
+																<div class="col">
+																	<h5 class="mb-0">{{ $scope->name }}</h5>
+																	<p class="text-muted f-12 mb-0">{{ $scope->leader?->getFullName() }}</p>
+																</div>
+															</div>
+														</td>
+														<td class="text-end">
+															<a href="{{ $prettyKey->asRoute($scope) }}" class="avtar avtar-s btn-link-secondary">
+																<i class="ti ti-external-link f-18"></i>
+															</a>
+														</td>
+													</tr>
+												@empty
+													<x-empty-table/>
+												@endforelse
+												</tbody>
+											</table>
+										</div>
 									</div>
 								</div>
 							</div>
-						</div>
-					@endforeach
-				</div>
-
+						@endforeach
+					</div>
+				@else
+					<x-forms.label :content="__('Portée de l\'activité')" for="scope" required="0"/>
+					<div type="text" id="scope" class="form-control">@lang("Toute le campus"): {{ $activity->church->name }}</div>
+				@endif
 			</div>
 
 			<div class="form-group col-md-6">

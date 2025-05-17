@@ -103,47 +103,68 @@ class ActivityController extends Controller
 	 * @param Activity $activity
 	 * @return void
 	 */
+	/**
+	 * Save the activityables associated with the activity
+	 *
+	 * @param EloquentCollection|Collection $departments
+	 * @param EloquentCollection|Collection $impactFamilies
+	 * @param Activity $activity
+	 * @return void
+	 */
 	public static function saveActivityables(EloquentCollection|Collection $departments, EloquentCollection|Collection $impactFamilies, Activity $activity): void
 	{
+		// Get the church_id from the activity
 		$churchId = $activity->getAttribute('church_id');
 
+		// Create a collection to store the activityables
 		$activityables = collect();
 
+		// If there are departments, add them to the collection
 		if ($departments->isNotEmpty()) {
 			$activityables->add($departments->map(function ($item) use ($churchId) {
+				// If the item is not null
 				if (!is_null($item)) {
+					// Create a new activityable with the department data
 					return new Activityable([
 						'church_id' => $churchId,
 						'activityable_type' => Department::class,
 						'activityable_id' => $item,
 					]);
 				}
+				// Return null if the item is null
 				return null;
 			}));
 		}
 
+		// If there are impact families, add them to the collection
 		if ($impactFamilies->isNotEmpty()) {
 			$activityables->add($impactFamilies->map(function ($item) use ($churchId) {
+				// If the item is not null
 				if (!is_null($item)) {
+					// Create a new activityable with the impact family data
 					return new Activityable([
 						'church_id' => $churchId,
 						'activityable_type' => ImpactFamily::class,
 						'activityable_id' => $item,
 					]);
 				}
+				// Return null if the item is null
 				return null;
 			}));
 		}
 
+		// Get the not null data from the collection
 		$data = [];
 		if (($notNullData = $activityables->where(fn($collection) => $collection->whereNotNull()->isNotEmpty()))->isNotEmpty()) {
-			$data = [...$notNullData];
+			$data = $notNullData->flatten();
 		}
 
+		// Delete the old activityables
 		$activity->activityables()->delete();
 
+		// Save the new activityables
 		if (count($data) > 0)
-			$activity->activityables()->saveMany(...$data);
+			$activity->activityables()->saveMany($data);
 	}
 
 	public function show(Activity $activity): View
