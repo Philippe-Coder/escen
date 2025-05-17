@@ -20,15 +20,13 @@ use MongoDB\Laravel\Eloquent\Model;
  * @property Collection<array-key, TrajetUser> $reservations
  * @property Collection<array-key, TrajetUser> $trajetUsers
  * @property Collection<array-key, Department|ImpactFamily> $activityables
- * @property Collection<array-key, Department> $departments
- * @property Collection<array-key, ImpactFamily> $impactFamilies
+ * @property Collection<array-key, Activityable> $departments
+ * @property Collection<array-key, Activityable> $impactFamilies
  */
 #[ScopedBy(UserChurchDataOnly::class)]
 class Activity extends Model
 {
 	use GenerateUniqueSlugTrait, CountsRelationships;
-
-//	protected $guarded = ['slug', 'created_at', 'updated_at', 'id'];
 
 	protected $fillable = [
 		'status',
@@ -146,11 +144,11 @@ class Activity extends Model
 
 	public function extractDepartments(): Builder
 	{
-		return Department::query()->whereIn('id', $this->departments->pluck('activityable_id'));
+		return Department::query()->whereIn('id', $this->departments()->pluck('activityable_id'));
 	}
 
 	public function extractImpactFamilies(): Builder
 	{
-		return ImpactFamily::query()->whereIn('id', $this->impactFamilies->pluck('activityable_id'));
+		return ImpactFamily::query()->whereIn('id', $this->impactFamilies()->pluck('activityable_id'));
 	}
 }

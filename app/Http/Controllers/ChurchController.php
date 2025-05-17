@@ -112,7 +112,7 @@ class ChurchController extends Controller
 		}
 
 		// Réaffecte le responsable de l'église à l'église de base
-		$church->responsable->update(['church_id' => 1]);
+		$church->responsable->update(['church_id' => Church::query()->firstWhere("is_default", true)->id]);
 
 		Log::create(LogActionTypeEnum::DELETE, "Suppression de campus", $church->name);
 		$church->delete(); // Supprime l'église
