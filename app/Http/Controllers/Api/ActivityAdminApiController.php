@@ -221,7 +221,7 @@ class ActivityAdminApiController extends Controller
 			LogActionTypeEnum::DELETE,
 			"Suppression d'une activité",
 			$activity->name,
-			request()->user()
+			request()->user()->linkedAdminAccount
 		);
 
 		$activity->delete();
