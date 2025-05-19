@@ -8,13 +8,14 @@ use App\Enums\TypeTrajetEnum;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\Trips\{TrajetUserApiRequest, TrajetUserApiUpdateRequest};
 use App\Http\Resources\{HistoricalResource, TrajetUserResource};
-use App\Models\{Activity, Box, BoxUser, TrajetUser, User};
+use App\Models\{Activity, Box, BoxUser, Trajet, TrajetUser, User};
 use App\Notifications\NotifyOtherInitiatorThatAnAppliquantHasBeenAccepted;
 use App\Notifications\Trips\{ReservationCanceledNotification,
 	TripIntegrationRequestNotification,
 	TripIntegrationValidationNotification};
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\{Request, Response};
+use OpenApi\Attributes as OA;
 use Throwable;
 
 class TrajetUserApiController extends Controller
@@ -203,6 +204,70 @@ class TrajetUserApiController extends Controller
 	 * @param string $slug
 	 * @return Response|TrajetUserResource
 	 */
+
+
+	#[OA\Patch(
+		path: '/reservations/{slug}',
+		summary: 'Valider ou refuser une réservation de trajet',
+		requestBody: new OA\RequestBody(
+			required: true,
+			content: new OA\JsonContent(
+				required: [
+					'status',
+					'initiatorIv',
+					'initiatorEncryptedAesKey',
+					'initiatorEncryptedPrivateKey',
+					'appliquantIv',
+					'appliquantEncryptedPrivateKey',
+					'appliquantEncryptedAesKey'
+				],
+				properties: [
+					new OA\Property(
+						property: 'status',
+						type: 'string',
+						enum: ['accepted', 'rejected'],
+						example: 'accepted'
+					),
+					new OA\Property(property: 'reason', type: 'string', example: 'Pas assez de place', nullable: true),
+					new OA\Property(property: 'initiatorIv', type: 'string', example: 'iv-initiator...'),
+					new OA\Property(property: 'initiatorEncryptedAesKey', type: 'string', example: 'key-initiator...'),
+					new OA\Property(property: 'initiatorEncryptedPrivateKey', type: 'string', example: 'private-key-initiator...'),
+					new OA\Property(property: 'appliquantIv', type: 'string', example: 'iv-appliquant...'),
+					new OA\Property(property: 'appliquantEncryptedAesKey', type: 'string', example: 'key-appliquant...'),
+					new OA\Property(property: 'appliquantEncryptedPrivateKey', type: 'string', example: 'private-key-appliquant...')
+				]
+			)
+		),
+		tags: ['Trajets'],
+		parameters: [
+			new OA\Parameter(
+				name: 'slug',
+				description: 'Identifiant unique de la réservation',
+				in: 'path',
+				required: true,
+				schema: new OA\Schema(type: 'string', example: 'd3f1a68b-9a9e-4d7e-b6e8-ef52e5cbd03f')
+			),
+		],
+		responses: [
+			new OA\Response(
+				response: 200,
+				description: 'Réservation mise à jour avec succès',
+				content: new OA\JsonContent(ref: '#/components/schemas/TrajetUserResource')
+			),
+			new OA\Response(
+				response: 404,
+				description: 'La réservation n\'existe pas'
+			),
+			new OA\Response(
+				response: 422,
+				description: 'Erreur de validation ou action interdite'
+			),
+			new OA\Response(
+				response: 500,
+				description: 'Erreur interne du serveur'
+			)
+		]
+	)]
 	public function update(Request $request, string $slug): Response|TrajetUserResource
 	{
 		/**
@@ -224,7 +289,7 @@ class TrajetUserApiController extends Controller
 
 		try {
 			$decision = $request->enum('status', DemandeStatutEnum::class);
-			$reason = $request->str('reason')->toString();
+			$reason = $request->input('reason');
 
 			$appliquant = $reservation->appliquant;
 			if ($decision === DemandeStatutEnum::ACCEPTED) {
@@ -253,59 +318,45 @@ class TrajetUserApiController extends Controller
 						'activity_id' => $activity->getAttribute('id')
 					]);
 
-					BoxUser::query()->firstOrCreate(
-						[
-							'user_id' => auth()->id()
-						],
-						[
-//							'trajet_user_id' => Str::uuid()->toString(),
-							'box_id' => $box->id,
-							'activity_id' => $activity->id,
-						]
-					);
-
+					// Ajout de l'auteur du trajet à la boîte
 					$box->users()->sync([auth()->id()]);
-
-					BoxUser::query()->create([
-						'user_id' => $reservation->getAttribute('user_id'),
-						'trajet_user_id' => $reservation->getAttribute('id'),
-						'box_id' => $box->id,
+					BoxUser::query()->firstOrCreate([
+						'user_id' => auth()->id(),
+						'box_id' => $box->id
+					], [
 						'activity_id' => $activity->id,
+
+						// encryptedPrivateKey: clé privée du box qui a été crypté par la clé AES
+						'user_encrypted_private_key' => $request->input('initiatorEncryptedPrivateKey'),
+
+						//iv : une liste d'entier qui permet juste de mettre de l'ordre lors du déchiffrement en gros qui
+						// agence les choses enfin que le déchiffrement correspondant s'effectue bien
+						'iv' => $request->input('initiatorIv'),
+
+						// encryptedAesKey: une clé générée qui permet de chiffrer la clé privée du
+						// box et qui est crypté par la clé publique de l'utilisateur
+						'encrypted_aes_key' => $request->input('initiatorEncryptedAesKey'),
 					]);
 
+					// Ajouter l'utilisateur qui a fait la demande à la boite
 					$box->users()->attach($reservation->getAttribute('user_id'));
+					BoxUser::query()->firstOrCreate([
+						'box_id' => $box->id,
+						'user_id' => $reservation->getAttribute('user_id')
+					], [
+						'trajet_user_id' => $reservation->getAttribute('id'),
+						'activity_id' => $activity->id,
+						'user_encrypted_private_key' => $request->input('appliquantEncryptedPrivateKey'),
+						'iv' => $request->input('appliquantIv'),
+						'encrypted_aes_key' => $request->input('appliquantEncryptedAesKey'),
+					]);
 
 					$trajet->update(['given_places' => $trajet->getAttribute('given_places') + $reservation->getAttribute('asked_places')]);
 
 					$trajet->users()->attach($reservation->getAttribute('user_id'));
 
-					$activity->reservations()
-						->where('trajet_user.user_id', $appliquant->getAttribute('id'))
-						->where('trajet_user.status', DemandeStatutEnum::PENDING)
-						->whereRelation(
-							'trajet',
-							fn(Builder $builder) => $builder
-								->whereNot('user_id', $trajet->getAttribute('user_id'))
-								->when($trajet->type !== TypeTrajetEnum::ROUND_TRIP, fn($builder) => $builder->whereNot('type', $reservation->trajet->type))
-						)
-						->with('trajet.initiator')
-						->get()
-						->each(function (TrajetUser $reservation) use ($appliquant, $activity) {
-							$initiator = $reservation->getGiver();
-							$initiator->notify(
-								new NotifyOtherInitiatorThatAnAppliquantHasBeenAccepted(
-									$initiator->getFullName(),
-									$appliquant->getFullName(),
-									$activity->getAttribute('name'),
-									$initiator->locale
-								)
-							);
-
-							$reservation->update([
-								'updated_at' => now(),
-								'status' => DemandeStatutEnum::CANCELED,
-							]);
-						});
+					// Notification du demandeur de la réservation
+					$this->notifyOtherInitiators($appliquant, $activity, $trajet);
 				}
 			}
 
@@ -316,8 +367,6 @@ class TrajetUserApiController extends Controller
 				'updated_at' => now()
 			]);
 
-			// Notification du demandeur de la réservation
-
 			$appliquant->notify(new TripIntegrationValidationNotification(
 				$decision,
 				$appliquant->getFullName(),
@@ -326,11 +375,42 @@ class TrajetUserApiController extends Controller
 				$trajet->getAttribute('departure_time'),
 				$request->user()->getFullName(),
 				$appliquant->locale,
-				$reason?->toString(),
+				$reason,
 			));
 		} catch (Throwable $exception) {
 			return __500($exception->getMessage());
 		}
 		return new TrajetUserResource($reservation);
+	}
+
+	private function notifyOtherInitiators(User $appliquant, Activity $activity, Trajet $trajet): void
+	{
+		$activity->reservations()
+			->where('trajet_user.user_id', $appliquant->getAttribute('id'))
+			->where('trajet_user.status', DemandeStatutEnum::PENDING)
+			->whereRelation(
+				'trajet',
+				fn(Builder $builder) => $builder
+					->whereNot('user_id', $trajet->getAttribute('user_id'))
+					->when($trajet->type !== TypeTrajetEnum::ROUND_TRIP, fn($builder) => $builder->whereNot('type', $trajet->type))
+			)
+			->with('trajet.initiator')
+			->get()
+			->each(function (TrajetUser $reservation) use ($appliquant, $activity) {
+				$initiator = $reservation->getGiver();
+				$initiator->notify(
+					new NotifyOtherInitiatorThatAnAppliquantHasBeenAccepted(
+						$initiator->getFullName(),
+						$appliquant->getFullName(),
+						$activity->getAttribute('name'),
+						$initiator->locale
+					)
+				);
+
+				$reservation->update([
+					'updated_at' => now(),
+					'status' => DemandeStatutEnum::CANCELED,
+				]);
+			});
 	}
 }

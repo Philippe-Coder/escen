@@ -5,57 +5,93 @@ namespace App\Http\Resources;
 use App\Models\Activity;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
+use OpenApi\Attributes as OA;
 
-/**
- * @OA\Schema(
- *     schema="TrajetResource",
- *     type="object",
- *     title="Trajet Resource",
- *     description="Resource représentant un trajet",
- *     @OA\Property(
- *         property="slug",
- *         type="string",
- *         description="Identifiant unique du trajet"
- *     ),
- *     @OA\Property(
- *         property="departureLong",
- *         type="string",
- *         description="Longitude du point de départ"
- *     ),
- *     @OA\Property(
- *         property="departureLat",
- *         type="string",
- *         description="Latitude du point de départ"
- *     ),
- *     @OA\Property(
- *         property="departureTime",
- *         type="string",
- *         format="date-time",
- *         description="Heure de départ du trajet"
- *     ),
- *     @OA\Property(
- *         property="places",
- *         type="integer",
- *         description="Nombre de places disponibles"
- *     ),
- *     @OA\Property(
- *         property="type",
- *         type="string",
- *         enum={"short", "long"},
- *         description="Type de trajet (court ou long)"
- *     ),
- *     @OA\Property(
- *         property="vehicle",
- *         ref="#/components/schemas/VehicleResource",
- *         description="Détails du véhicule associé"
- *     ),
- *     @OA\Property(
- *         property="activity",
- *         ref="#/components/schemas/ActivityResource",
- *         description="Détails de l'activité associée"
- *     )
- * )
- */
+#[OA\Schema(
+	schema: 'TrajetResource',
+	title: 'Trajet Resource',
+	description: 'Ressource représentant un trajet',
+	properties: [
+		new OA\Property(
+			property: 'slug',
+			type: 'string',
+			example: '123e4567-e89b-12d3-a456-426614174000'
+		),
+		new OA\Property(
+			property: 'departureTime',
+			type: 'string',
+			format: 'date-time',
+			example: '2024-05-01T14:30:00Z'
+		),
+		new OA\Property(
+			property: 'places',
+			type: 'integer',
+			example: 2
+		),
+		new OA\Property(
+			property: 'type',
+			type: 'string',
+			example: 'Long'
+		),
+		new OA\Property(
+			property: 'endedAt',
+			type: 'string',
+			example: '2024-05-01 18:00'
+		),
+		new OA\Property(
+			property: 'isRated',
+			type: 'boolean',
+			example: true
+		),
+		new OA\Property(
+			property: 'status',
+			type: 'string',
+			example: 'completed'
+		),
+		new OA\Property(
+			property: 'boxSlug',
+			type: 'string',
+			example: 'box-id'
+		),
+		new OA\Property(
+			property: 'boxPrivateEncryptedKey',
+			type: 'string',
+			example: 'encrypted-key-value'
+		),
+		new OA\Property(
+			property: 'canceledAt',
+			type: 'string',
+			example: '2024-05-01 à 17:55'
+		),
+		new OA\Property(
+			property: 'hasReserved',
+			type: 'boolean',
+			example: true
+		),
+		new OA\Property(
+			property: 'vehicle',
+			ref: '#/components/schemas/VehicleResource'
+		),
+		new OA\Property(
+			property: 'activity',
+			ref: '#/components/schemas/ActivityResource'
+		),
+		new OA\Property(
+			property: 'initiator',
+			ref: '#/components/schemas/UserMiniResource'
+		),
+		new OA\Property(
+			property: 'location',
+			ref: '#/components/schemas/LocationResource'
+		),
+		new OA\Property(
+			property: 'reservations',
+			type: 'array',
+			items: new OA\Items(ref: '#/components/schemas/TrajetUserResource')
+		)
+	],
+	type: 'object'
+)]
 class TrajetResource extends JsonResource
 {
 
@@ -69,8 +105,9 @@ class TrajetResource extends JsonResource
 			'endedAt' => formatDatetimeBasedOnLocale($this->resource->ended_at),
 			'isRated' => (bool)$this->resource->rated,
 			'status' => $this->resource->status->camelLowerName(),
-			'boxSlug' => $this->resource->box?->id,
-			'canceledAt' => !is_null($this->resource->updated_at) ? formatDatetimeBasedOnLocale($this->resource->updated_at, join: true) : "",
+			'boxSlug' => $this->resource->box?->slug,
+			'boxPrivateEncryptedKey' => $this->resource->box?->private_encrypted_key,
+			'canceledAt' => formatDatetimeBasedOnLocale($this->resource->updated_at, join: true),
 			'hasReserved' => $this->hasUserAlreadyReservedOnThisTrajet(),
 			'vehicle' => new VehicleResource($this->whenLoaded('vehicle')),
 			'activity' => new ActivityResource($this->whenLoaded('activity')),

@@ -5,7 +5,6 @@ namespace App\Jobs;
 use App\Mappers\MessageMapper;
 use App\Models\Message;
 use App\Notifications\FcmDirectNotification;
-use Google\Exception;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
@@ -21,19 +20,16 @@ class SendNewMessageJob implements ShouldQueue
 		public readonly string   $author,
 		public readonly Message  $message,
 		public readonly string   $activity,
-		public readonly string $boxId
+		public readonly string   $boxId
 	)
 	{
 	}
 
-	/**
-	 * @throws Exception
-	 */
 	public function handle(): void
 	{
 		(new FcmDirectNotification(
 			title: $this->activity,
-			body: $this->author . ': ' . $this->message->content,
+			body: $this->author . ' 📩',
 			deviceTokens: $this->targets,
 			data: [
 				'boxId' => $this->boxId,

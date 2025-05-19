@@ -9,7 +9,7 @@ use App\Http\Resources\TrajetResource;
 use App\Jobs\DeletingOrCancelingTripJob;
 use App\Jobs\NotifyParticipantsAboutTripUpdateJob;
 use App\Jobs\RateTripInitiatorNotificationNotificationJob;
-use App\Models\{Box, Location, Scopes\UserChurchDataOnly, Trajet, TrajetUser, User};
+use App\Models\{Box, BoxUser, Location, Scopes\UserChurchDataOnly, Trajet, TrajetUser, User};
 use Illuminate\Http\{Request, Resources\Json\AnonymousResourceCollection, Response};
 use Illuminate\Support\Str;
 use MongoDB\Laravel\Eloquent\Builder;
@@ -218,12 +218,12 @@ class TrajetApiController extends Controller
 			]);
 
 			$box = $trajet->box()->create([
-				'activity_id' => $request->input('activity')->id
+				'activity_id' => $request->input('activity')->id,
+				'public_key' => $request->input('boxPublicKey'),
+				'private_encrypted_key' => $request->input('boxPrivateEncryptedKey'),
+				'slug' => $request->input('boxSlug')
 			]);
 
-			$box->users()->attach(auth()->id(), [
-				'trajet_user_id' => Str::uuid()->toString()
-			]);
 		} catch (Throwable $exception) {
 			return __500($exception->getMessage());
 		}

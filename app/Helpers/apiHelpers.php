@@ -145,7 +145,7 @@ if (!function_exists('__500')) {
 	 *   schema="500 HTTP Response",
 	 *   title="Modèle d'une réponse HTTP de statut code 500",
 	 *   type="object",
-	 *   description="Cette response indique q'une erreur est inattendue est survenue lors du traiement."
+	 *   description="Cette response indique q'une erreur est inattendue est survenue lors du traitement."
 	 *   @OA\Property(property="message", type="string", example="Oups, une erreur inattendue est survenue")
 	 *   @OA\Property(property="code", type="integer", example="500"),
 	 *   @OA\Property(property="status", type="string", example="failed"),
@@ -161,17 +161,11 @@ if (!function_exists('__500')) {
 	 */
 	function __500(array|string $message = null): Response|ResponseFactory
 	{
-		$content = [
+		return response([
 			'status' => 'failed',
-			'code' => ResponseAlias::HTTP_INTERNAL_SERVER_ERROR
-		];
-
-		if (!$message) {
-			$content['message'] = 'Oups, une erreur inattendue est survenue';
-		} else {
-			$content['message'] = is_array($message) ? Arr::first($message) : $message;
-		}
-		return response($content, ResponseAlias::HTTP_INTERNAL_SERVER_ERROR);
+			'code' => ResponseAlias::HTTP_INTERNAL_SERVER_ERROR,
+			'message' => $message ? (is_array($message) ? Arr::first($message) : $message) : 'Oups, une erreur inattendue est survenue'
+		], ResponseAlias::HTTP_INTERNAL_SERVER_ERROR);
 	}
 }
 

@@ -185,6 +185,66 @@
                 }
             }
         },
+        "/api/messages": {
+            "post": {
+                "tags": [
+                    "Messages"
+                ],
+                "summary": "Envoyer un message dans une boîte de discussion",
+                "operationId": "7a57a9c8129046e6496992bb62c05486",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "content",
+                                    "boxId",
+                                    "identifier"
+                                ],
+                                "properties": {
+                                    "content": {
+                                        "type": "string",
+                                        "example": "Bonjour à tous, le départ est prévu à 9h."
+                                    },
+                                    "boxId": {
+                                        "type": "string",
+                                        "example": "123e4567-e89b-12d3-a456-426614174000"
+                                    },
+                                    "identifier": {
+                                        "type": "string",
+                                        "maxLength": 20,
+                                        "example": "msg-2317"
+                                    },
+                                    "target": {
+                                        "description": "Identifiant du message ciblé, si c’est une réponse",
+                                        "type": "string",
+                                        "example": "1234-1234-1234-123456789",
+                                        "nullable": true
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Message envoyé avec succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/MessageResource"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Erreur de validation"
+                    }
+                }
+            }
+        },
         "/api/trajets/{slug}": {
             "get": {
                 "tags": [
@@ -311,6 +371,107 @@
                                 }
                             }
                         }
+                    }
+                }
+            }
+        },
+        "/reservations/{slug}": {
+            "patch": {
+                "tags": [
+                    "Trajets"
+                ],
+                "summary": "Valider ou refuser une réservation de trajet",
+                "description": "Permet à l'initiateur du trajet de valider ou non les réservations liées à un de ses trajets",
+                "operationId": "11cd36949147c62aa340e00660f14d9c",
+                "parameters": [
+                    {
+                        "name": "slug",
+                        "in": "path",
+                        "description": "Identifiant unique de la réservation",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "example": "d3f1a68b-9a9e-4d7e-b6e8-ef52e5cbd03f"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "status",
+                                    "initiatorIv",
+                                    "initiatorEncryptedAesKey",
+                                    "initiatorEncryptedPrivateKey",
+                                    "appliquantIv",
+                                    "appliquantEncryptedPrivateKey",
+                                    "appliquantEncryptedAesKey"
+                                ],
+                                "properties": {
+                                    "status": {
+                                        "type": "string",
+                                        "enum": [
+                                            "accepted",
+                                            "rejected"
+                                        ],
+                                        "example": "accepted"
+                                    },
+                                    "reason": {
+                                        "type": "string",
+                                        "example": "Pas assez de place",
+                                        "nullable": true
+                                    },
+                                    "initiatorIv": {
+                                        "type": "string",
+                                        "example": "iv-initiator..."
+                                    },
+                                    "initiatorEncryptedAesKey": {
+                                        "type": "string",
+                                        "example": "key-initiator..."
+                                    },
+                                    "initiatorEncryptedPrivateKey": {
+                                        "type": "string",
+                                        "example": "private-key-initiator..."
+                                    },
+                                    "appliquantIv": {
+                                        "type": "string",
+                                        "example": "iv-appliquant..."
+                                    },
+                                    "appliquantEncryptedAesKey": {
+                                        "type": "string",
+                                        "example": "key-appliquant..."
+                                    },
+                                    "appliquantEncryptedPrivateKey": {
+                                        "type": "string",
+                                        "example": "private-key-appliquant..."
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Réservation mise à jour avec succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/TrajetUserResource"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "La réservation n'existe pas"
+                    },
+                    "422": {
+                        "description": "Erreur de validation ou action interdite"
+                    },
+                    "500": {
+                        "description": "Erreur interne du serveur"
                     }
                 }
             }
@@ -1657,7 +1818,7 @@
                 },
                 "type": "object"
             },
-            "Location": {
+            "LocationResource": {
                 "$ref": "Location"
             },
             "MessageResource": {
@@ -1784,42 +1945,70 @@
             },
             "TrajetResource": {
                 "title": "Trajet Resource",
-                "description": "Resource représentant un trajet",
+                "description": "Ressource représentant un trajet",
                 "properties": {
                     "slug": {
-                        "description": "Identifiant unique du trajet",
-                        "type": "string"
-                    },
-                    "departureLong": {
-                        "description": "Longitude du point de départ",
-                        "type": "string"
-                    },
-                    "departureLat": {
-                        "description": "Latitude du point de départ",
-                        "type": "string"
+                        "type": "string",
+                        "example": "123e4567-e89b-12d3-a456-426614174000"
                     },
                     "departureTime": {
-                        "description": "Heure de départ du trajet",
                         "type": "string",
-                        "format": "date-time"
+                        "format": "date-time",
+                        "example": "2024-05-01T14:30:00Z"
                     },
                     "places": {
-                        "description": "Nombre de places disponibles",
-                        "type": "integer"
+                        "type": "integer",
+                        "example": 2
                     },
                     "type": {
-                        "description": "Type de trajet (court ou long)",
                         "type": "string",
-                        "enum": [
-                            "short",
-                            "long"
-                        ]
+                        "example": "Long"
+                    },
+                    "endedAt": {
+                        "type": "string",
+                        "example": "2024-05-01 18:00"
+                    },
+                    "isRated": {
+                        "type": "boolean",
+                        "example": true
+                    },
+                    "status": {
+                        "type": "string",
+                        "example": "completed"
+                    },
+                    "boxSlug": {
+                        "type": "string",
+                        "example": "box-id"
+                    },
+                    "boxPrivateEncryptedKey": {
+                        "type": "string",
+                        "example": "encrypted-key-value"
+                    },
+                    "canceledAt": {
+                        "type": "string",
+                        "example": "2024-05-01 à 17:55"
+                    },
+                    "hasReserved": {
+                        "type": "boolean",
+                        "example": true
                     },
                     "vehicle": {
                         "$ref": "#/components/schemas/VehicleResource"
                     },
                     "activity": {
                         "$ref": "#/components/schemas/ActivityResource"
+                    },
+                    "initiator": {
+                        "$ref": "#/components/schemas/UserMiniResource"
+                    },
+                    "location": {
+                        "$ref": "#/components/schemas/LocationResource"
+                    },
+                    "reservations": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/TrajetUserResource"
+                        }
                     }
                 },
                 "type": "object"
@@ -1827,29 +2016,40 @@
             "TrajetUserResource": {
                 "title": "Modèle d'une demande de réservation de trajet",
                 "properties": {
-                    "name": {
+                    "slug": {
                         "type": "string",
-                        "example": "Réservation pour le trajet de l'église"
-                    },
-                    "activity": {
-                        "type": "array",
-                        "items": {
-                            "$ref": "#/components/schemas/ActivityResource"
-                        }
+                        "example": "123e4567-e89b-12d3-a456-426614174000"
                     },
                     "status": {
                         "type": "string",
-                        "example": "PENDING"
+                        "example": "Acceptée"
                     },
                     "places": {
                         "type": "integer",
                         "example": 3
                     },
-                    "image": {
-                        "type": "array",
-                        "items": {
-                            "$ref": "#/components/schemas/ImageResource"
-                        }
+                    "date": {
+                        "type": "string",
+                        "example": "14/05/2025"
+                    },
+                    "time": {
+                        "type": "string",
+                        "example": "14:30"
+                    },
+                    "giver": {
+                        "$ref": "#/components/schemas/UserMiniResource"
+                    },
+                    "vehicle": {
+                        "$ref": "#/components/schemas/VehicleResource"
+                    },
+                    "trajet": {
+                        "$ref": "#/components/schemas/TrajetResource"
+                    },
+                    "appliquant": {
+                        "$ref": "#/components/schemas/UserMiniResource"
+                    },
+                    "activity": {
+                        "$ref": "#/components/schemas/ActivityResource"
                     }
                 },
                 "type": "object"
@@ -1858,6 +2058,10 @@
                 "title": "Modèle d'utilisateur",
                 "description": "Modèle représentant un utilisateur dans l'application",
                 "properties": {
+                    "slug": {
+                        "type": "string",
+                        "example": "user-slug"
+                    },
                     "lastName": {
                         "type": "string",
                         "example": "Dupont"
@@ -1874,28 +2078,17 @@
                         "type": "string",
                         "example": "1234567890"
                     },
-                    "locale": {
+                    "gender": {
                         "type": "string",
-                        "example": "fr"
-                    },
-                    "deviceToken": {
-                        "type": "string",
-                        "example": "some-device-token"
+                        "example": "Masculin/Féminin"
                     },
                     "church": {
                         "$ref": "#/components/schemas/ChurchResource"
                     },
-                    "department": {
-                        "$ref": "#/components/schemas/DepartmentResource"
-                    },
-                    "idCard": {
+                    "profile": {
                         "type": "string",
                         "format": "url",
                         "example": "https://example.com/path/to/idcard.jpg"
-                    },
-                    "token": {
-                        "type": "string",
-                        "example": "auth-token"
                     },
                     "rateSumAsInitiator": {
                         "type": "number",
@@ -2302,12 +2495,20 @@
             "description": "Liste des églises"
         },
         {
+            "name": "Messages",
+            "description": "Messages"
+        },
+        {
             "name": "Trajet",
             "description": "Trajet"
         },
         {
             "name": "Réservations",
             "description": "Réservations"
+        },
+        {
+            "name": "Trajets",
+            "description": "Trajets"
         },
         {
             "name": "Authentication",

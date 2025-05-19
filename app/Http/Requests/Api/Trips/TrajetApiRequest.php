@@ -19,6 +19,10 @@ class TrajetApiRequest extends ApiRequestDecorator
 			'type' => ['required', Rule::enum(TypeTrajetEnum::class)],
 			'vehicleId' => ['required', 'exists:' . Vehicle::class . ',slug'],
 			'address' => ['required'],
+			'boxSlug' => ['required', 'string'],
+			'boxPrivateEncryptedKey' => ['required', 'string'],
+			'boxPublicKey' => ['required', 'string'],
+//			'encryptedPrivateKeyByUser' => ['required', 'string'],
 		];
 	}
 
@@ -41,6 +45,10 @@ class TrajetApiRequest extends ApiRequestDecorator
 			'departureDate.required' => __("La date et l'heure de départ sont obligatoires"),
 			'departureDate.date_format' => __("La date et/ou l'heure de départ sont mal formatées"),
 			'places.min' => __("Le nombre de place doit être supérieur ou égale à 1"),
+			'boxPrivateEncryptedKey' => __("Certaines données pour la sécurisation de vos données sont manquantes"),
+			'boxPublicKey' => __("Certaines données pour la sécurisation de vos données sont manquantes"),
+			'encryptedPrivateKeyByUser' => __("Certaines données pour la sécurisation de vos données sont manquantes"),
+			'boxSlug' => __("Certaines données pour la sécurisation de vos données sont manquantes"),
 		];
 	}
 

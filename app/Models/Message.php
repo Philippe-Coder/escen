@@ -25,7 +25,7 @@ class Message extends Model
 
 	protected $casts = [
 		'created_at' => 'datetime',
-		'content' => MessageEncryptedContentCast::class,
+//		'content' => MessageEncryptedContentCast::class,
 	];
 
 	protected static function booted(): void

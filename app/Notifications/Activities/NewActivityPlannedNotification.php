@@ -3,20 +3,16 @@
 namespace App\Notifications\Activities;
 
 use App\Jobs\NotifyConcernedPeopleJob;
-use App\Models\{Activity, User};
+use App\Models\{Activity};
 use App\Notifications\FcmNotification;
 
 class NewActivityPlannedNotification extends FcmNotification
 {
 
 	public string $content = "";
-	public function setContentText(): void
-	{
-		$this->content = $this->getContent();
-	}
 
 	public function __construct(
-		public User     $user,
+		public                    $user,
 		private readonly Activity $activity,
 	)
 	{
@@ -27,6 +23,11 @@ class NewActivityPlannedNotification extends FcmNotification
 			__("Une nouvelle activité vient d'être programmée", locale: $this->locale),
 			$this->content
 		);
+	}
+
+	public function setContentText(): void
+	{
+		$this->content = $this->getContent();
 	}
 
 	private function getContent(): string
@@ -46,8 +47,7 @@ class NewActivityPlannedNotification extends FcmNotification
 
 	private function getSource(): string
 	{
-		$source = $this->user->getAttribute('source');
-		return match ($source) {
+		return match ($this->user->getAttribute('source')) {
 			NotifyConcernedPeopleJob::DEPARTMENT => __("département", locale: $this->locale),
 			NotifyConcernedPeopleJob::CHURCH => __("église", locale: $this->locale),
 			NotifyConcernedPeopleJob::IMPACT_FAMILY => __("famille d'impact", locale: $this->locale),

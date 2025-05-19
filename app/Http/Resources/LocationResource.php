@@ -10,7 +10,7 @@ class LocationResource extends JsonResource
 {
 	#[OA\Schema(
 		ref: "Location",
-		schema: "Location",
+		schema: "LocationResource",
 		description: "Modèle représentant un lieux",
 		properties: [
 			new OA\Property(

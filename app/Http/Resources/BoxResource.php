@@ -57,6 +57,13 @@ class BoxResource extends JsonResource
 				$this->resource->users,
 				[]
 			)),
+			'privateEncryptedKey' => $this->resource->private_encrypted_key,
+			'publicKey' => $this->resource->public_key,
+			'usersPrivateKey' => BoxUserEncryptionKeyData::collection($this->resource->boxUsers()->select([
+				'user_encrypted_private_key',
+				'iv',
+				'encrypted_aes_key'
+			])->get()),
 		];
 	}
 }
