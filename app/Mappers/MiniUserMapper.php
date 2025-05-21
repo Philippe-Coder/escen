@@ -2,20 +2,23 @@
 
 namespace App\Mappers;
 
-use App\Traits\File\FileManagementTrait;
-
-class MiniUserMapper
+readonly class MiniUserMapper
 {
-	use FileManagementTrait;
 
-	public readonly string $slug;
-	public readonly string $lastName;
-	public readonly string $firstName;
-	public readonly string $email;
-	public readonly string $phone;
-	public readonly string $gender;
-	public readonly string $church;
-	public readonly string $profile;
+	public string $slug;
+	public string $lastName;
+	public string $firstName;
+	public string $email;
+	public string $phone;
+	public string $gender;
+	public string $church;
+	public string $profile;
+	public string $publicKey;
+	public string $privateEncryptedKey;
+	public int $rateSumAsInitiator;
+	public int $rateCountAsInitiator;
+	public int $rateSumAsAppliquant;
+	public int $rateCountAsAppliquant;
 
 	public function __construct($user)
 	{
@@ -26,6 +29,13 @@ class MiniUserMapper
 		$this->phone = $user->phone;
 		$this->gender = $user->gender->value;
 		$this->church = $user->church->name;
-		$this->profile = $this->getFileUrl($user->getProfilePicture());
+		$this->profile = get_file_url($user->getProfilePicture());
+		$this->publicKey = $user->public_key;
+		$this->privateEncryptedKey = $user->private_encrypted_key;
+
+		$this->rateSumAsInitiator = $user->initiator_score_sum;
+		$this->rateCountAsInitiator = $user->initiator_score_count;
+		$this->rateSumAsAppliquant = $user->appliquant_score_sum;
+		$this->rateCountAsAppliquant = $user->appliquant_score_count;
 	}
 }
