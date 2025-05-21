@@ -43,18 +43,13 @@ class UpdateStatisticsTask
 				Vehicle::query()->whereDate('created_at', today())->count()
 			);
 
-		Statistic::query()
-			->where('code', Statistic::IMPACT_FAMILIES)
-			->increment(
-				'value',
-				ImpactFamily::query()->whereDate('created_at', today())->count()
-			);
 
 		Statistic::query()
-			->where('code', Statistic::DEPARTMENTS)
+			->where('code', Statistic::DEPARTMENTS_IMPACT_FAMILIES)
 			->increment(
 				'value',
-				Department::query()->count()
+				Department::query()->whereDate('created_at', today())->count() +
+				ImpactFamily::query()->whereDate('created_at', today())->count()
 			);
 	}
 }
