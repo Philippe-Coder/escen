@@ -1,5 +1,4 @@
 @php use Illuminate\Support\Facades\Storage; @endphp
-@php  @endphp
 @extends('base', [
     'title' => __('Mes validations'),
     'page_name' => __('Mes validations'),
