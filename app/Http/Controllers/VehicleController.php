@@ -63,11 +63,11 @@ class VehicleController extends Controller
 	{
 		return view('vehicles.verified')
 			->with(
-				'vehicle',
+				'vehicles',
 				Vehicle::query()
 					->where('status', VehicleValidationStatutEnum::ACCEPTED) // Filtre les véhicules validés.
 					->with('image', 'user') // Charge les images et l'utilisateur associé.
-					->get()
+					->paginate()
 			);
 	}
 

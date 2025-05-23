@@ -12,9 +12,8 @@ class Statistic extends Model
 	public const TRIPS = "TRIPS";
 	public const VEHICLES = "VEHICLES";
 	public const ACTIVITIES = "ACTIVITIES";
-	public const IMPACT_FAMILIES = "IMPACT_FAMILIES";
 	public const DEPARTMENTS_IMPACT_FAMILIES = "DEPARTMENTS_IMPACT_FAMILIES";
-	public const DEPARTMENTS = "DEPARTMENTS";
+	public const CHURCHES = "CHURCHES";
 
 	protected $guarded = ['id'];
 

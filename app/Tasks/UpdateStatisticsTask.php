@@ -3,6 +3,7 @@
 namespace App\Tasks;
 
 use App\Models\Activity;
+use App\Models\Church;
 use App\Models\Department;
 use App\Models\ImpactFamily;
 use App\Models\Statistic;
@@ -43,7 +44,6 @@ class UpdateStatisticsTask
 				Vehicle::query()->whereDate('created_at', today())->count()
 			);
 
-
 		Statistic::query()
 			->where('code', Statistic::DEPARTMENTS_IMPACT_FAMILIES)
 			->increment(
@@ -51,5 +51,11 @@ class UpdateStatisticsTask
 				Department::query()->whereDate('created_at', today())->count() +
 				ImpactFamily::query()->whereDate('created_at', today())->count()
 			);
+
+		Statistic::query()
+			->where('code', Statistic::CHURCHES)
+			->update([
+				'value' => Church::count()
+			]);
 	}
 }
