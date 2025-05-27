@@ -25,6 +25,7 @@ use App\Http\Controllers\{ActivityController,
 	TrajetController,
 	UserController,
 	VehicleController};
+use App\Tasks\ChangeActivityStatusTask;
 use Illuminate\Support\Facades\Route;
 
 
@@ -34,7 +35,7 @@ use Illuminate\Support\Facades\Route;
 // Route::view("test", "test");
 
 Route::get("test", function () {
-//	return collect(["fsffd0,", ""])->contains("*");
+//	app()->call(ChangeActivityStatusTask::class);
 });
 
 

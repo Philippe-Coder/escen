@@ -95,11 +95,11 @@ class TrajetApiController extends Controller
 		$user = auth()->user();
 
 		if ($user->papers()->doesntExist()) {
-			return __403(__("Vous ne pouvez faire de proposition de trajet tant que vous n'avez pas fournis au moins une pièce d'identité"));
+			return __422(__("Vous ne pouvez faire de proposition de trajet tant que vous n'avez pas fournis au moins une pièce d'identité"));
 		}
 
 		if ($user->status !== UserValidationStatutEnum::ACCEPTED) {
-			return __403(__("Vous ne pouvez faire de proposition de trajet tant que votre identité n'a pas encore été validée"));
+			return __422(__("Vous ne pouvez faire de proposition de trajet tant que votre identité n'a pas encore été validée"));
 		}
 
 		// On vérifie si l'utilisateur a déjà fait une proposition de trajet pour cette activité,

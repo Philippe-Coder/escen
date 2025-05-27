@@ -33,7 +33,7 @@ class ActivityController extends Controller
 			->get()
 		)->with('start', 0)
 			->with('end', 0)
-			->with('type', '*')
+			->with('type', )
 			->with('status', ActivityStatusEnum::all())
 			->with('defaultStatus', '*')
 			->with('direction', 'asc');
