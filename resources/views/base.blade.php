@@ -11,8 +11,6 @@
 
 <body data-pc-preset="preset-1" data-pc-sidebar-caption="true" data-pc-direction="ltr" data-pc-theme="light">
 
-@include('partials._loader')
-
 @include('partials._side-bar')
 
 @include('partials._header')
