@@ -39,8 +39,8 @@
 								</span>
 							</td>
 							<td class="text-wrap">
-								<b>{{ __('Date de validation') }}</b>: {{ $user->validated_at->translatedFormat('d-m-Y ') }} <br>
-								<b>{{ __('Heure de validation') }}</b>: {{ $user->validated_at->translatedFormat(' H:i') }} <br>
+								<b>{{ __('Date de validation') }}</b>: {{ $user->validated_at?->translatedFormat('d-m-Y ') }} <br>
+								<b>{{ __('Heure de validation') }}</b>: {{ $user->validated_at?->translatedFormat(' H:i') }} <br>
 							<td class="text-center">
 								<a href="{{ route('users.show-verification', $user) }}" class="btn btn-primary">
 									{{ __('Détails') }}
