@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Enums\LogActionTypeEnum;
 use App\Models\Admin;
 use App\Models\Log;
+use App\Models\Scopes\UserChurchDataOnly;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -12,13 +13,13 @@ class LogController extends Controller
 {
 	public function index(Request $request): View
 	{
-		$query = Log::query();
-
+		$query = Log::query()->withoutGlobalScope(UserChurchDataOnly::class);
+//		dd($request->integer('per_page', 20));
 		$query->when(
 			$action = $request->enum('action', LogActionTypeEnum::class),
 			fn($query) => $query->where('action', $action)
 		)->when(
-			$request->input('user_id'),
+			$request->input('user_id') !== 'all',
 			fn($query) => $query->where('admin_id', $request->input('user_id'))
 		)->when(
 			$request->input('start'),
