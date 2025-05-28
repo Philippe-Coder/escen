@@ -7,6 +7,7 @@
 				<div class="pc-component">
 					<div class="card mb-3">
 						<img class="img-fluid card-img-top" src="{{ Storage::url($trajet->activity?->image->image_path ?? "") }}"
+								 onerror="this.src='{{ asset("assets/images/empty-image.png") }}'"
 								 alt="Card image cap">
 						<div class="card-body">
 							<h5 class="card-title">@lang('Initiateur'): {{ $trajet->initiator->getFullName() }}</h5>
