@@ -24,20 +24,15 @@ use App\Http\Controllers\{ActivityController,
 	TitleController,
 	TrajetController,
 	UserController,
-	VehicleController};
-use App\Tasks\ChangeActivityStatusTask;
+	VehicleController
+};
+use App\Exports\UsersExport;
 use Illuminate\Support\Facades\Route;
-
-
-//Route::get('test', function () {
-//});
-
-// Route::view("test", "test");
+use Maatwebsite\Excel\Facades\Excel;
 
 Route::get("test", function () {
-//	app()->call(ChangeActivityStatusTask::class);
+	return Excel::download(new UsersExport(), "test.xlsx");
 });
-
 
 Route::get('', fn() => to_route('login'));
 
