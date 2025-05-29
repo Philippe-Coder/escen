@@ -13,9 +13,9 @@
 		<x-empty-list/>
 	@else
 		<div class="card">
-			<div class="card-header text-end row">
-				<div class="my-auto col-2">
-					<ul class="nav nav-pills nav-files" id="pills-tab" role="tablist">
+			<div class="card-header d-flex justify-content-between align-items-center">
+				<div>
+					<ul class="nav nav-pills nav-files mb-0" id="pills-tab" role="tablist">
 						<li class="nav-item" role="presentation">
 							<button type="button" class="nav-link active" id="pills-home-tab" data-bs-toggle="pill"
 											data-bs-target="#pills-home"
@@ -32,7 +32,7 @@
 						</li>
 					</ul>
 				</div>
-				<input type="search" class="form-control col-3">
+				<input type="search" class="form-control" id="search" style="width: 250px;">
 			</div>
 			<div class="card-body">
 				<div class="tab-content" id="pills-tabContent">
@@ -50,14 +50,51 @@
 @section('script')
 	@include('partials._dt-scripts')
 	<script>
-		new DataTable('#myTable', {
-			layout: {
-				bottomStart: {
-					paging: {
-						type: 'simple'
+		document.addEventListener('DOMContentLoaded', function() {
+			// Initialisation de DataTable
+			const dataTable = new DataTable('#myTable', {
+				layout: {
+					bottomStart: {
+						paging: {
+							type: 'simple'
+						}
+					}
+				},
+				searching: false // On désactive la recherche intégrée pour utiliser la nôtre
+			});
+
+			// Gestion de la recherche personnalisée
+			const searchInput = document.getElementById('search');
+			
+			searchInput.addEventListener('input', function() {
+				const searchTerm = this.value.toLowerCase();
+				const rows = document.querySelectorAll('#myTable tbody tr');
+
+				rows.forEach(row => {
+					const rowText = row.textContent.toLowerCase();
+					if (rowText.includes(searchTerm)) {
+						row.style.display = '';
+					} else {
+						row.style.display = 'none';
+					}
+				});
+
+				// Mise à jour de la pagination si nécessaire
+				if (dataTable) {
+					dataTable.draw();
+				}
+			});
+
+			// Réinitialisation de la recherche si l'utilisateur efface le champ
+			searchInput.addEventListener('search', function() {
+				if (this.value === '') {
+					const rows = document.querySelectorAll('#myTable tbody tr');
+					rows.forEach(row => row.style.display = '');
+					if (dataTable) {
+						dataTable.draw();
 					}
 				}
-			},
+			});
 		});
 	</script>
 @endsection
