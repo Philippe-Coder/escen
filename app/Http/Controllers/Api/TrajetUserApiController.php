@@ -339,7 +339,8 @@ class TrajetUserApiController extends Controller
 					]);
 
 					// Ajouter l'utilisateur qui a fait la demande à la boite
-					$box->users()->attach($reservation->getAttribute('user_id'));
+					$box->users()->attach([$reservation->getAttribute('user_id')]);
+
 					BoxUser::query()->firstOrCreate([
 						'box_id' => $box->id,
 						'user_id' => $reservation->getAttribute('user_id')

@@ -15,7 +15,7 @@ use App\Http\Controllers\Api\{ActivityAdminApiController,
 	OtherResourcesApiController,
 	PaperApiController,
 	ProgramApiController,
-	SettingController,
+	SettingApiController,
 	StatisticApiController,
 	TrajetApiController,
 	TrajetUserApiController,
@@ -33,7 +33,7 @@ Route::middleware('api.key')->group(function () {
 		Route::get('top', 'top');
 	});
 
-	Route::get('settings', SettingController::class);
+	Route::get('settings', SettingApiController::class);
 	Route::get('statistics', StatisticApiController::class);
 	Route::post('contact', ContactApiController::class);
 	Route::post('news-letter', NewsLetterApiController::class);
