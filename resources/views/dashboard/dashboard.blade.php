@@ -5,15 +5,16 @@
 ])
 
 @section('content')
-	{{--	<div class="row col-12 ">--}}
 	<div class="row">
-		@include('dashboard._trajets')
-		@include('dashboard._vehicles')
-		@include('dashboard._vehicles-repartition')
+		<div class="col-md-6 d-block">
+			@include('dashboard._trajets')
+			@include('dashboard._vehicles-repartition')
+		</div>
+		<div class="col-md-6 d-block">
+			@include('dashboard._vehicles')
+		</div>
 	</div>
-	{{--	</div>--}}
 @endsection
-
 
 @section('script')
 	<script src="{{ asset("assets/js/plugins/apexcharts.min.js") }}"></script>
@@ -41,10 +42,12 @@
                             <h6 class="mb-0">${trajet.initiator}</h6>
                             <p class="text-muted mb-0"><small>${trajet.activityName}</small></p>
                         </div>
-                        <div class="col-6 text-end">
+                        <div class="col-4 text-end">
                             <h6 class="mb-1">${trajet.date}</h6>
                             <p class="mb-0"><b>Status</b>: <span class="text-${trajet.status.color}">${trajet.status.label}</span></p>
-                            <a href="${trajet.url}" class="btn btn-sm btn-primary mt-2 text-white">Détails</a>
+                        </div>
+                        <div class=col-2>
+                        <a href="${trajet.url}" class="btn btn-sm btn-primary mt-2 text-white">Détails</a>
                         </div>
                     </div>
                 </div>
@@ -115,8 +118,8 @@
 						labels: labels,
 						series: series,
 						colors: colors,
-						fill:{
-							opacity : [0.4, 0.6, 0.8, 1]
+						fill: {
+							opacity: [0.4, 0.6, 0.8, 1]
 						},
 						legend: {
 							show: false

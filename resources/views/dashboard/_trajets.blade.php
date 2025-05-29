@@ -1,7 +1,6 @@
 @php use App\Enums\TypeTrajetEnum; @endphp
 @php  @endphp
-<div class="col-md-6">
-	<div class="card">
+	<div class="card col-12">
 		<div class="card-body border-bottom pb-0">
 			<div class="d-flex align-items-center justify-content-between">
 				<h5 class="mb-0">{{__("Trajets du jour")}}</h5>
@@ -129,4 +128,4 @@
 			</div>
 		</div>
 	</div>
-</div>
+

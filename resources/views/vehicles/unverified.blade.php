@@ -69,7 +69,7 @@
 											<img src="{{ Storage::url($vehicle->getImage()?->image_path ?? "") }}"
 													 alt="{{ $vehicle->brand . ' ' . $vehicle->immatriculation }}"
 													 onerror="this.src = '{{asset('assets/images/empty-image.png')}}'"
-													 class="img-prod img-fluid lazyload"
+													 class="img-prod img-fluid"
 													 style="width: 100%; height: 280px; object-fit: cover"/>
 										</a>
 
