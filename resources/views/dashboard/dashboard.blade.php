@@ -92,12 +92,13 @@
 
 					const labels = Object.keys(vehicles.data);
 					const series = Object.values(vehicles.data);
+					const colors = ['#4680FF', '#2CA87F', '#DC2626', '#E58A00'];
 
 					let legendElement = document.getElementById('vehicles-repartition-legend');
 					legendElement.innerHTML = '';
 					for (let i = 0; i < series.length; i++) {
 						legendElement.innerHTML += `<div class="col-6">
-							<div class="card mb-2">
+							<div class="card mb-2 border-2 border-md-0" style="border-color: ${colors[i]};">
 								<div class="card-body text-dark">
 									<span>${labels[i]}: ${series[i]}</span>
 								</div>
@@ -112,7 +113,7 @@
 						},
 						labels: labels,
 						series: series,
-						colors: ['#4680FF', '#2CA87F', '#DC2626', '#E58A00', '#13c2c2'],
+						colors: colors,
 						fill:{
 							opacity : [0.4, 0.6, 0.8, 1]
 						},
