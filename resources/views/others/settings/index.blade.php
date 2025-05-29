@@ -15,6 +15,7 @@
 						<button class="btn btn-primary" onclick="update('{{ $setting->id }}')"
 										type="button">@lang("Enregistrer")</button>
 					</div>
+					<small class="form-text text-muted">@lang("Date de mise à jour"): {{ formatDatetimeBasedOnLocale($setting->updated_at, join: true) }}</small>
 				</div>
 			@endforeach
 		</div>
