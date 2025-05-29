@@ -217,7 +217,7 @@ class User extends Authenticatable implements CanResetPassword
 
 	public function boxes(): BelongsToMany
 	{
-		return $this->belongsToMany(Box::class)->using(BoxUser::class);
+		return $this->belongsToMany(Box::class);
 	}
 
 	public function boxUsers(): HasMany

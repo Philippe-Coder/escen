@@ -64,10 +64,7 @@
 				</div>
 
 				<div id="loader-1" class="col-12 text-center my-5">
-					<button class="btn btn-primary lh-1" type="button" disabled>
-						<span class="spinner-border spinner-border-sm" role="status"></span>
-						{{ __("Loading") }}...
-					</button>
+					<x-spinner/>
 				</div>
 
 				<!-- Data Section -->
@@ -88,10 +85,7 @@
 				</div>
 
 				<div id="loader-2" class="col-12 text-center my-5">
-					<button class="btn btn-primary lh-1" type="button" disabled>
-						<span class="spinner-border spinner-border-sm" role="status"></span>
-						{{ __("Loading") }}...
-					</button>
+					<x-spinner/>
 				</div>
 
 				<!-- Data Section -->
@@ -112,10 +106,7 @@
 				</div>
 
 				<div id="loader-3" class="col-12 text-center my-5">
-					<button class="btn btn-primary lh-1" type="button" disabled>
-						<span class="spinner-border spinner-border-sm" role="status"></span>
-						{{ __("Loading") }}...
-					</button>
+					<x-spinner/>
 				</div>
 
 				<!-- Data Section -->

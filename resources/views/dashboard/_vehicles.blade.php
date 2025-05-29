@@ -53,10 +53,7 @@
 					 tabindex="0">
 				<!-- Loader Section -->
 				<div id="loader" class="col-12 text-center my-5">
-					<button class="btn btn-primary lh-1" type="button" disabled>
-						<span class="spinner-border spinner-border-sm" role="status"></span>
-						{{ __("Loading") }}...
-					</button>
+					<x-spinner/>
 				</div>
 {{--				@dd($vehicles)--}}
 				<!-- Data Section -->

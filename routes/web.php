@@ -31,7 +31,7 @@ use Illuminate\Support\Facades\Route;
 use Maatwebsite\Excel\Facades\Excel;
 
 Route::get("test", function () {
-	return Excel::download(new UsersExport(), "test.xlsx");
+//	return Excel::download(new UsersExport(), "test.xlsx");
 });
 
 Route::get('', fn() => to_route('login'));
@@ -48,6 +48,7 @@ Route::middleware('set-locale')->group(function () {
 			Route::get('', 'index');
 			Route::name(".")->group(function () {
 				Route::get('trajets/{type?}', 'trajets')->name('trajets');
+				Route::get('vehicles-repartition', 'vehiclesRepartition')->name('vehicles-repartition');
 			});
 		});
 

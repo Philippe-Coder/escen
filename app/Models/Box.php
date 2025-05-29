@@ -37,7 +37,7 @@ class Box extends Model
 
 	public function users(): BelongsToMany
 	{
-		return $this->belongsToMany(User::class)->using(BoxUser::class);
+		return $this->belongsToMany(User::class);
 	}
 
 	public function lastMessage(): HasOne

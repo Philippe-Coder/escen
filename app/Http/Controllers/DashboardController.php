@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Enums\TypeTrajetEnum;
+use App\Enums\TypeVehicleEnum;
 use App\Enums\VehicleValidationStatutEnum;
 use App\Models\Scopes\UserChurchDataOnly;
 use App\Models\Trajet;
@@ -10,7 +11,6 @@ use App\Models\Vehicle;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
-use MongoDB\Laravel\Eloquent\Builder;
 use stdClass;
 use Throwable;
 
@@ -77,5 +77,31 @@ class DashboardController extends Controller
 			return __500($e->getMessage()); // Retourne une réponse d'erreur 500 en cas d'exception
 		}
 		return __200(data: [$data]); // Retourne une réponse 200 avec les données des trajets
+	}
+
+	public function vehiclesRepartition(): Response
+	{
+		return __200(data: [
+			TypeVehicleEnum::VOITURE->translated() => Vehicle::query()
+				->where('type', TypeVehicleEnum::VOITURE)
+				->where('status', VehicleValidationStatutEnum::ACCEPTED)
+				->count(),
+
+			TypeVehicleEnum::MOTO->translated() => Vehicle::query()
+				->where('type', TypeVehicleEnum::MOTO)
+				->where('status', VehicleValidationStatutEnum::ACCEPTED)
+				->count(),
+
+			TypeVehicleEnum::BUS->translated() => Vehicle::query()
+				->where('type', TypeVehicleEnum::BUS)
+				->where('status', VehicleValidationStatutEnum::ACCEPTED)
+				->count(),
+
+			TypeVehicleEnum::TRICYCLE->translated() => Vehicle::query()
+				->where('type', TypeVehicleEnum::TRICYCLE)
+				->where('status', VehicleValidationStatutEnum::ACCEPTED)
+				->count(),
+
+		], spread: false);
 	}
 }

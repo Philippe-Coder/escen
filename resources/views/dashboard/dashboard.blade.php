@@ -9,12 +9,14 @@
 	<div class="row">
 		@include('dashboard._trajets')
 		@include('dashboard._vehicles')
+		@include('dashboard._vehicles-repartition')
 	</div>
 	{{--	</div>--}}
 @endsection
 
 
 @section('script')
+	<script src="{{ asset("assets/js/plugins/apexcharts.min.js") }}"></script>
 	<script>
 		function renderTrajets(trajets, position) {
 			// return;
@@ -22,7 +24,6 @@
 			listGroup.innerHTML = ''; // Clear existing list items
 
 			trajets.forEach(trajet => {
-			console.log("Trajet: ", trajet)
 				const listItem = document.createElement('li');
 				listItem.classList.add('list-group-item');
 
@@ -31,7 +32,7 @@
                 <div class="flex-shrink-0">
                     <div class="avtar avtar-s border" data-bs-toggle="tooltip" data-bs-title="143 Posts" style="object-fit: cover">
                         <img style="width: inherit; height: inherit" alt="${trajet.image}"
-                             src="${trajet.image}">
+                             src="${trajet.image}" onerror="this.src='{{ asset('assets/images/empty-image.png') }}'">
                     </div>
                 </div>
                 <div class="flex-grow-1 ms-3">
@@ -59,6 +60,7 @@
 
 		document.addEventListener('DOMContentLoaded', function () {
 			getTrajets('Aller', 1);
+			getVehiclesRepartition();
 		});
 
 		function getTrajets(type, position) {
@@ -69,12 +71,76 @@
 					document.getElementById(`loader-${position}`).classList.add('d-none');
 					document.getElementById(`trajets-data-${position}`).classList.remove('d-none');
 
-					if(trajets[0].length === 0) {
+					if (trajets[0].length === 0) {
 						document.getElementById(`trajet-data-not-found-${position}`).classList.remove('d-none');
 					} else {
 						document.getElementById(`trajet-data-not-found-${position}`).classList.add('d-none');
 						renderTrajets(trajets[0], position);
 					}
+				})
+				.catch(error => {
+					console.log('error: ', error);
+					notify('{{ __('Oups!') }}', '{{ __("Désolé, une erreur inattendue est survenue") }}', 'danger', '{{ asset("assets/images/notification/danger.png") }}')
+				});
+		}
+
+		function getVehiclesRepartition() {
+			$.get('{{ route('dashboard.vehicles-repartition') }}')
+				.then(vehicles => {
+
+					document.getElementById('vehicles-repartition-loader').classList.add('d-none');
+
+					const labels = Object.keys(vehicles.data);
+					const series = Object.values(vehicles.data);
+
+					let legendElement = document.getElementById('vehicles-repartition-legend');
+					legendElement.innerHTML = '';
+					for (let i = 0; i < series.length; i++) {
+						legendElement.innerHTML += `<div class="col-6">
+							<div class="card mb-2">
+								<div class="card-body text-dark">
+									<span>${labels[i]}: ${series[i]}</span>
+								</div>
+							</div>
+						</div>`
+					}
+
+					let options8 = {
+						chart: {
+							height: 350,
+							type: 'pie'
+						},
+						labels: labels,
+						series: series,
+						colors: ['#4680FF', '#2CA87F', '#DC2626', '#E58A00', '#13c2c2'],
+						fill:{
+							opacity : [0.4, 0.6, 0.8, 1]
+						},
+						legend: {
+							show: false
+						},
+						dataLabels: {
+							enabled: true,
+							dropShadow: {
+								enabled: false
+							}
+						},
+						responsive: [
+							{
+								breakpoint: 575,
+								options: {
+									chart: {
+										height: 250,
+									},
+									dataLabels: {
+										enabled: false,
+									}
+								}
+							}
+						]
+					};
+					(new ApexCharts(document.querySelector('#vehicles-repartition'), options8)).render();
+
 				})
 				.catch(error => {
 					console.log('error: ', error);
