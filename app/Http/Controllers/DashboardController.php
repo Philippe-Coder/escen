@@ -63,13 +63,19 @@ class DashboardController extends Controller
 				->get()
 				->map(function (Trajet $trajet) { // Pour chaque trajet récupéré
 					$data = new stdClass();
+					$status = new stdClass();
+
+					$status->color = $trajet->status->getColor(); // Récupère la couleur du statut du trajet
+					$status->label = $trajet->status->translated(); // Récupère le libellé du statut du trajet
+
 					// Récupère l'URL de l'image associée à l'activité
 					$data->image = $trajet->activity->image?->getAttribute('image_path') ? Storage::url($trajet->activity->image->getAttribute('image_path')) : '';
 					$data->initiator = $trajet->initiator->getFullName(); // Récupère le nom complet de l'initiateur
 					$data->activityName = $trajet->activity->getAttribute('name'); // Récupère le nom de l'activité
 					$data->date = formatDateBasedOnLocale($trajet->getAttribute('created_at')); // Formate la date selon la locale
 					$data->places = $trajet->getAttribute('places'); // Récupère le nombre de places disponibles
-					$data->reservations = $trajet->reservations()->count(); // Compte le nombre de réservations
+					$data->url = route('trips.show', $trajet); // Récupère l'URL du trajet
+					$data->status = $status; // Récupère le statut du trajet
 					return $data; // Retourne les données formatées
 				})
 				->toArray(); // Convertit la collection en tableau

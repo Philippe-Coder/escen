@@ -43,7 +43,8 @@
                         </div>
                         <div class="col-6 text-end">
                             <h6 class="mb-1">${trajet.date}</h6>
-                            <p class="text-success mb-0">Demandes: ${trajet.reservations}</p>
+                            <p class="mb-0"><b>Status</b>: <span class="text-${trajet.status.color}">${trajet.status.label}</span></p>
+                            <a href="${trajet.url}" class="btn btn-sm btn-primary mt-2 text-white">Détails</a>
                         </div>
                     </div>
                 </div>

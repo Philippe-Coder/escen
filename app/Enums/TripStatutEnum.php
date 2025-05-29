@@ -15,4 +15,14 @@ enum TripStatutEnum: string
 	case ENDED = 'Terminé'; //2
 
 	case CANCELED = "Annulé"; //3
+
+	public function getColor(): string
+	{
+		return match ($this) {
+			self::PENDING => 'warning',
+			self::STARTED => 'info',
+			self::ENDED => 'success',
+			self::CANCELED => 'danger',
+		};
+	}
 }

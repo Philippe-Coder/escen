@@ -35,7 +35,7 @@
 					>{{TypeTrajetEnum::RETURN->translated()}}
 					</button>
 				</li>
-				<li class="nav-item" role="presentation">
+				{{--<li class="nav-item" role="presentation">
 					<button
 						class="nav-link"
 						id="analytics-tab-3"
@@ -48,7 +48,7 @@
 						onclick="getTrajets('{{TypeTrajetEnum::ROUND_TRIP->value}}', 3)"
 					>{{TypeTrajetEnum::ROUND_TRIP->translated()}}
 					</button>
-				</li>
+				</li>--}}
 			</ul>
 		</div>
 		<div class="tab-content" id="myTabContent">

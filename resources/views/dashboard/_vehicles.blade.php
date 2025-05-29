@@ -74,7 +74,7 @@
 											<div class="row g-1">
 												<div class="col-6">
 													<h6 class="mb-0">{{ $vehicle->user->getFullName() }}</h6>
-													<a href="" class="text-black">{{ formatDateBasedOnLocale($vehicle->created_at) }}</a>
+													<a href="javascript:void(0);" >{{ formatDateBasedOnLocale($vehicle->created_at) }}</a>
 												</div>
 												<div class="col-6 text-end">
 													<div class="row">
@@ -118,7 +118,7 @@
 										<div class="row g-1">
 											<div class="col-6">
 												<h6 class="mb-0">{{ $vehicle->user?->getFullName() }}</h6>
-												<a href="" class="text-black">{{ formatDateBasedOnLocale($vehicle->created_at) }}</a>
+												<a href="javascript:void(0);" >{{ formatDateBasedOnLocale($vehicle->created_at) }}</a>
 											</div>
 											<div class="col-6 text-end">
 												<div class="row">
@@ -161,7 +161,7 @@
 										<div class="row g-1">
 											<div class="col-6">
 												<h6 class="mb-0">{{ $vehicle->user?->getFullName() }}</h6>
-												<a href="" class="text-black">{{ formatDateBasedOnLocale($vehicle->created_at) }}</a>
+												<a href="javascript:void(0);" >{{ formatDateBasedOnLocale($vehicle->created_at) }}</a>
 											</div>
 											<div class="col-6 text-end">
 												<div class="row">
