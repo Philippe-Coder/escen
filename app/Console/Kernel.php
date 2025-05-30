@@ -9,7 +9,8 @@ use App\Tasks\{AutoLaunchTripTask,
 	DisablingExpiredPapersVehicle,
 	RemoveUnusedLocation,
 	UpdateStatisticsTask,
-	WarnInitiatorToLaunchTripTask};
+	WarnInitiatorToLaunchTripTask
+};
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Console\Kernel as ConsoleKernel;
 
@@ -29,6 +30,9 @@ class Kernel extends ConsoleKernel
 
 		$schedule->call(WarnInitiatorToLaunchTripTask::class)->everyFiveMinutes();
 		$schedule->call(AutoLaunchTripTask::class)->everyFiveMinutes();
+
+		// Rotation des logs le dernier jour du mois à minuit
+		$schedule->command('app:rotate-logs')->monthly()->when(fn() => now()->endOfMonth()->isToday());
 	}
 
 	protected function commands(): void
