@@ -33,7 +33,7 @@ class ActivityController extends Controller
 			->get()
 		)->with('start', 0)
 			->with('end', 0)
-			->with('type', )
+			->with('type')
 			->with('status', ActivityStatusEnum::all())
 			->with('defaultStatus', '*')
 			->with('direction', 'asc');
@@ -114,14 +114,14 @@ class ActivityController extends Controller
 	public static function saveActivityables(EloquentCollection|Collection $departments, EloquentCollection|Collection $impactFamilies, Activity $activity): void
 	{
 
-		if($departments->doesntContain("*")) {
+		if ($departments->doesntContain("*")) {
 			$departments = Department::query()->whereIn("id", $departments->toArray())->pluck("id");
 		} else {
 			$departments = Department::query()->pluck("id");
 		}
 
 
-		if($impactFamilies->doesntContain("*")) {
+		if ($impactFamilies->doesntContain("*")) {
 			$impactFamilies = ImpactFamily::query()->whereIn("id", $impactFamilies->toArray())->pluck("id");
 		} else {
 			$impactFamilies = ImpactFamily::query()->pluck("id");
@@ -360,12 +360,19 @@ class ActivityController extends Controller
 	{
 		$location = Location::query()->firstOrCreate(['name' => $request->input('location')]);
 
+		$status = $activity->status;
+
+		if ($request->date("date")->isAfter($activity->date)) {
+			$status = ActivityStatusEnum::COMING;
+		}
+
 		$activity->update([
 			...$request->all(),
 			'location_id' => $location->getAttribute('id'),
 			'room_uuid' => $request->input('room') ? Room::firstOrCreate($request->input('room'))->getAttribute('uuid') : null,
 			'is_online' => $request->collect('types')->contains('online'),
 			'is_in_person' => $request->collect('types')->contains('in_person'),
+			'status' => $status
 		]);
 
 		if ($request->hasFile('image')) {
@@ -378,6 +385,7 @@ class ActivityController extends Controller
 				'type' => TypeImageEnum::IMAGE
 			]);
 		}
+
 		$departments = $request->collect('departments');
 		$impactFamilies = $request->collect('impactFamilies');
 
