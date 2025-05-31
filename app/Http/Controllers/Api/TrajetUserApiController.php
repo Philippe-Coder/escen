@@ -319,7 +319,7 @@ class TrajetUserApiController extends Controller
 					]);
 
 					// Ajout de l'auteur du trajet à la boîte
-					$box->users()->sync([auth()->id()]);
+					$box->users()->syncWithoutDetaching([auth()->id()]);
 					BoxUser::query()->firstOrCreate([
 						'user_id' => auth()->id(),
 						'box_id' => $box->id
