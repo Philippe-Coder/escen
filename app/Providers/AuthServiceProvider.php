@@ -3,8 +3,8 @@
 namespace App\Providers;
 
 // use Illuminate\Support\Facades\Gate;
-use App\Models\{Admin, Department, ImpactFamily, Program, Title};
-use App\Policies\{AdminPolicy, DepartmentPolicy, ImpactFamilyPolicy, ProgramPolicy, TitlePolicy};
+use App\Models\{Admin, Department, ImpactFamily, Program, Title, Trajet};
+use App\Policies\{AdminPolicy, DepartmentPolicy, ImpactFamilyPolicy, ProgramPolicy, TitlePolicy, TrajetPolicy};
 use Illuminate\Foundation\Support\Providers\AuthServiceProvider as ServiceProvider;
 
 class AuthServiceProvider extends ServiceProvider
@@ -15,6 +15,7 @@ class AuthServiceProvider extends ServiceProvider
 		ImpactFamily::class => ImpactFamilyPolicy::class,
 		Title::class => TitlePolicy::class,
 		Admin::class => AdminPolicy::class,
+		Trajet::class => TrajetPolicy::class,
 	];
 
 	public function boot(): void

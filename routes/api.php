@@ -23,9 +23,32 @@ use App\Http\Controllers\Api\{ActivityAdminApiController,
 	UserNotificationApiController,
 	VehicleApiController};
 use App\Http\Controllers\Api\FaqApiController;
+use App\Http\Controllers\Api\TrajetStatusApiController;
+use App\Http\Controllers\TrajetStatusController;
 use Illuminate\Support\Facades\Route;
 
 
+// Routes pour la gestion des statuts de trajet
+Route::middleware(['auth:sanctum', 'api.key'])->prefix('trajets/{trajet}')->group(function () {
+    Route::prefix('status')->group(function () {
+        // Démarrer un trajet
+        Route::post('/demarrer', [TrajetStatusApiController::class, 'demarrer'])->name('api.trajets.status.demarrer');
+        
+        // Mettre en pause un trajet
+        Route::post('/pause', [TrajetStatusApiController::class, 'pause'])->name('api.trajets.status.pause');
+        
+        // Reprendre un trajet après une pause
+        Route::post('/reprendre', [TrajetStatusApiController::class, 'reprendre'])->name('api.trajets.status.reprendre');
+        
+        // Terminer un trajet
+        Route::post('/terminer', [TrajetStatusApiController::class, 'terminer'])->name('api.trajets.status.terminer');
+        
+        // Obtenir l'état actuel d'un trajet
+        Route::get('/etat', [TrajetStatusApiController::class, 'etat'])->name('api.trajets.status.etat');
+    });
+});
+
+// Autres routes API
 Route::middleware('api.key')->group(function () {
 	Route::controller(FaqApiController::class)->prefix("faqs")->group(function () {
 		Route::get('', 'index');
@@ -47,6 +70,17 @@ Route::middleware('api.key')->group(function () {
 });
 
 Route::get('google-maps-keys', GoogleApiKeysApiController::class);
+
+// Routes pour la gestion des états de trajet
+Route::middleware('auth:sanctum')->group(function () {
+    Route::prefix('trajets/{trajet}/status')->group(function () {
+        Route::post('/demarrer', [TrajetStatusController::class, 'demarrer']);
+        Route::post('/pause', [TrajetStatusController::class, 'pause']);
+        Route::post('/reprendre', [TrajetStatusController::class, 'reprendre']);
+        Route::post('/terminer', [TrajetStatusController::class, 'terminer']);
+        Route::get('/etat', [TrajetStatusController::class, 'etat']);
+    });
+});
 
 
 Route::middleware('set-api-locale')->group(function () {

@@ -84,18 +84,18 @@ return [
 		],
 
 		'mongodb' => [
-			'driver' => env("DB_CONNECTION"),
-			'dsn' => env("DB_DNS"),
-			'database' => env("DB_DATABASE"),
+			'driver' => 'mongodb',
+			'host' => env('DB_HOST', '127.0.0.1'),
+			'port' => env('DB_PORT', 27017),
+			'database' => env('DB_DATABASE', 'icc_covoiturage_test'),
+			'username' => env('DB_USERNAME', ''),
+			'password' => env('DB_PASSWORD', ''),
 			'options' => [
 				'maxPoolSize' => 20,
 				'w' => 'majority',
-				'username' => env('DB_USERNAME'),
-				'password' => env('DB_PASSWORD'),
-//				'authSource' => env("DB_AUTH_SOURCE", "admin"),
 			],
 			'driver_options' => [
-				'serverApi' =>  new ServerApi(ServerApi::V1),
+				'serverApi' => new ServerApi(ServerApi::V1),
 			],
 		],
 

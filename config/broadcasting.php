@@ -15,7 +15,7 @@ return [
     |
     */
 
-    'default' => env('BROADCAST_DRIVER', 'null'),
+    'default' => env('BROADCAST_DRIVER', 'log'),
 
     /*
     |--------------------------------------------------------------------------
@@ -36,11 +36,12 @@ return [
             'secret' => env('PUSHER_APP_SECRET'),
             'app_id' => env('PUSHER_APP_ID'),
             'options' => [
+                'cluster' => env('PUSHER_APP_CLUSTER', 'mt1'),
+                'useTLS' => true,
+                'encrypted' => true,
                 'host' => env('PUSHER_HOST') ?: 'api-'.env('PUSHER_APP_CLUSTER', 'mt1').'.pusher.com',
                 'port' => env('PUSHER_PORT', 443),
                 'scheme' => env('PUSHER_SCHEME', 'https'),
-                'encrypted' => true,
-                'useTLS' => env('PUSHER_SCHEME', 'https') === 'https',
             ],
             'client_options' => [
                 // Guzzle client options: https://docs.guzzlephp.org/en/stable/request-options.html
@@ -65,6 +66,27 @@ return [
             'driver' => 'null',
         ],
 
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Broadcast Event Configuration
+    |--------------------------------------------------------------------------
+    |
+    | Here you may configure how broadcast events are handled by the application.
+    |
+    */
+
+    'events' => [
+        // Événement de mise à jour du statut du trajet
+        'trajet.status.updated' => [
+            'channels' => [
+                // Canal privé pour le conducteur
+                'trajet.{trajet}.driver',
+                // Canal public pour les passagers
+                'trajet.{trajet}.passengers',
+            ],
+        ],
     ],
 
 ];

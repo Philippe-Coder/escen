@@ -1,5 +1,38 @@
 <?php
 
+use Illuminate\Support\Facades\Route;
+use App\Models\TestModel;
+
+// Route de test MongoDB
+Route::get('/test-mongodb', function() {
+    try {
+        // Test d'écriture
+        $test = TestModel::create(['name' => 'Test MongoDB']);
+        
+        // Test de lecture
+        $count = TestModel::count();
+        
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Connexion et opérations MongoDB réussies !',
+            'test_id' => (string)$test->_id,
+            'total_records' => $count,
+            'current_database' => config('database.connections.mongodb.database')
+        ]);
+    } catch (\Exception $e) {
+        return response()->json([
+            'status' => 'error',
+            'message' => 'Erreur de connexion à MongoDB',
+            'error' => $e->getMessage(),
+            'config' => [
+                'host' => config('database.connections.mongodb.host'),
+                'port' => config('database.connections.mongodb.port'),
+                'database' => config('database.connections.mongodb.database')
+            ]
+        ], 500);
+    }
+});
+
 use App\Http\Controllers\{ActivityController,
 	AdminController,
 	CalendarController,
@@ -27,7 +60,6 @@ use App\Http\Controllers\{ActivityController,
 	VehicleController
 };
 use App\Exports\UsersExport;
-use Illuminate\Support\Facades\Route;
 use Maatwebsite\Excel\Facades\Excel;
 
 Route::get("test", function () {
