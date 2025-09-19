@@ -10,7 +10,8 @@ enum TripStatutEnum: string
 
 	case PENDING = 'En attente'; //0
 
-	case STARTED = 'En cours'; //1
+	case IN_PROGRESS = 'En cours'; //1bis
+	case PAUSED = 'En pause'; //1ter
 
 	case ENDED = 'Terminé'; //2
 
@@ -20,7 +21,8 @@ enum TripStatutEnum: string
 	{
 		return match ($this) {
 			self::PENDING => 'warning',
-			self::STARTED => 'info',
+			self::IN_PROGRESS => 'info',
+			self::PAUSED => 'info',
 			self::ENDED => 'success',
 			self::CANCELED => 'danger',
 		};

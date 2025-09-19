@@ -185,7 +185,7 @@ class Trajet extends Model
 		}
 
 		$this->update([
-			'status' => TripStatutEnum::COMPLETED,
+			'status' => TripStatutEnum::ENDED,
 			'ended_at' => now()
 		]);
 	}
@@ -211,7 +211,7 @@ class Trajet extends Model
 	 */
 	public function estTermine(): bool
 	{
-		return $this->status === TripStatutEnum::COMPLETED;
+		return $this->status === TripStatutEnum::ENDED;
 	}
 
 	/**

@@ -46,7 +46,7 @@ use OpenApi\Attributes as OA;
 		new OA\Property(
 			property: 'status',
 			type: 'string',
-			example: 'completed'
+			example: 'ended'
 		),
 		new OA\Property(
 			property: 'boxSlug',
