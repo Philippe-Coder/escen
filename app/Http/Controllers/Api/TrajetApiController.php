@@ -425,4 +425,28 @@ class TrajetApiController extends Controller
 
 		return TrajetResource::collection($tripInProgress);
 	}
+    /**
+     * Récupérer la liste des passagers acceptés d'un trajet
+     * GET /api/trajets/{slug}/passengers
+     */
+    public function passengers(string $slug)
+    {
+        $trajet = Trajet::query()->firstWhere('slug', $slug);
+        if (!$trajet) {
+            return response()->json(['success' => false, 'message' => 'Trajet non trouvé'], 404);
+        }
+        $passengers = $trajet->reservations()
+            ->where('status', DemandeStatutEnum::ACCEPTED)
+            ->with('appliquant')
+            ->get()
+            ->map(function ($reservation) {
+                $user = $reservation->appliquant;
+                return [
+                    'id' => $user->id,
+                    'name' => $user->full_name ?? ($user->firstname . ' ' . $user->lastname),
+                    'avatar' => $user->avatar_url,
+                ];
+            })->values();
+        return response()->json(['success' => true, 'data' => $passengers]);
+    }
 }

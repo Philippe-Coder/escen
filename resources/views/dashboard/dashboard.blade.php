@@ -1,19 +1,119 @@
 @extends('base', [
-	'title' => __("Tableau de bord"),
-	'page_name' => __("Tableau de bord"),
-	'breadcrumbs' => [__('Tableau de bord')]
+    'title' => __("Tableau de bord"),
+    'page_name' => __("Tableau de bord"),
+    'breadcrumbs' => [__('Tableau de bord')]
 ])
 
+@push('styles')
+    <link rel="stylesheet" href="{{ asset('assets/css/plugins/apexcharts.css') }}">
+    <style>
+        .card {
+            border: none;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 24px;
+            border-radius: 10px;
+        }
+        .card-header {
+            background-color: #fff;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            padding: 1.25rem 1.5rem;
+        }
+        .card-title {
+            font-weight: 600;
+            margin-bottom: 0;
+        }
+        .avatar {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            font-size: 1rem;
+        }
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+        .badge {
+            font-weight: 500;
+            padding: 0.35em 0.65em;
+            font-size: 0.75em;
+        }
+        .table > :not(caption) > * > * {
+            padding: 1rem 1.25rem;
+        }
+        .table th {
+            font-weight: 600;
+            color: #495057;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.5px;
+        }
+    </style>
+@endpush
+
 @section('content')
-	<div class="row">
-		<div class="col-md-6 d-block">
-			@include('dashboard._trajets')
-			@include('dashboard._vehicles-repartition')
-		</div>
-		<div class="col-md-6 d-block">
-			@include('dashboard._vehicles')
-		</div>
-	</div>
+    <!-- Statistiques principales -->
+    @include('dashboard._stats')
+
+    <!-- Activités -->
+    @include('dashboard._activities')
+
+    <div class="row">
+        
+        
+            
+            <!-- Répartition des véhicules -->
+            @include('dashboard._vehicles-repartition')
+            
+            <!-- Statut des trajets -->
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">Statut des trajets</h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-flex justify-content-between mb-3">
+                        <div class="text-center">
+                            <h2 class="mb-0">{{ $stats['active_trips'] }}</h2>
+                            <small class="text-muted">En cours</small>
+                        </div>
+                        <div class="text-center">
+                            <h2 class="mb-0">{{ $stats['completed_trips'] }}</h2>
+                            <small class="text-muted">Terminés</small>
+                        </div>
+                        <div class="text-center">
+                            <h2 class="mb-0">{{ $stats['trips_today'] }}</h2>
+                            <small class="text-muted">Aujourd'hui</small>
+                        </div>
+                    </div>
+                    <div class="progress" style="height: 10px;">
+                        @php
+                            $total = $stats['active_trips'] + $stats['completed_trips'];
+                            $activePercent = $total > 0 ? ($stats['active_trips'] / $total) * 100 : 0;
+                            $completedPercent = $total > 0 ? ($stats['completed_trips'] / $total) * 100 : 0;
+                        @endphp
+                        <div class="progress-bar bg-success" role="progressbar" 
+                             style="width: {{ $activePercent }}%" 
+                             aria-valuenow="{{ $activePercent }}" 
+                             aria-valuemin="0" 
+                             aria-valuemax="100"
+                             title="{{ $stats['active_trips'] }} trajets en cours">
+                        </div>
+                        <div class="progress-bar bg-info" 
+                             role="progressbar" 
+                             style="width: {{ $completedPercent }}%" 
+                             aria-valuenow="{{ $completedPercent }}" 
+                             aria-valuemin="0" 
+                             aria-valuemax="100"
+                             title="{{ $stats['completed_trips'] }} trajets terminés">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 @endsection
 
 @section('script')

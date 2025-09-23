@@ -10,7 +10,11 @@ use App\Traits\CountsRelationships;
 use App\Traits\Routing\GenerateUniqueSlugTrait;
 use Illuminate\Database\Eloquent\Attributes\ScopedBy;
 use Illuminate\Database\Eloquent\{Collection, SoftDeletes};
-use Illuminate\Database\Eloquent\Relations\{BelongsTo, BelongsToMany, HasMany, HasManyThrough, HasOne};
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasManyThrough;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use MongoDB\Laravel\Eloquent\Model;
 use Carbon\Carbon;
 
@@ -102,6 +106,14 @@ class Trajet extends Model
 		return $this->hasMany(TrajetUser::class);
 	}
 
+    /**
+     * Relation avec les positions GPS du trajet
+     */
+    public function positions(): HasMany
+    {
+        return $this->hasMany(TrajetPosition::class);
+    }
+
 	public function location(): BelongsTo
 	{
 		return $this->belongsTo(Location::class);
@@ -153,27 +165,31 @@ class Trajet extends Model
 		]);
 	}
 
-	/**
-	 * Reprendre le trajet après une pause
-	 */
-	public function reprendre(): void
-	{
-		if ($this->status !== TripStatutEnum::PAUSED) {
-			throw new \Exception('Le trajet doit être en pause pour être repris');
-		}
+    /**
+     * Reprendre le trajet après une pause (manuel ou automatique)
+     * @param Carbon|string|null $resumedAt
+     * @param int|null $pauseDuration
+     */
+    public function reprendre($resumedAt = null, ?int $pauseDuration = null): void
+    {
+        if ($this->status !== TripStatutEnum::PAUSED) {
+            throw new \Exception('Le trajet doit être en pause pour être repris');
+        }
 
-		$now = now();
-		$pausedAt = $this->paused_at ?? $now;
-		$pauseDuration = $now->diffInSeconds($pausedAt);
+        $resumedAt = $resumedAt ? (is_string($resumedAt) ? Carbon::parse($resumedAt) : $resumedAt) : now();
+        $pausedAt = $this->paused_at ?? $resumedAt;
+        $pauseDuration = $pauseDuration ?? $resumedAt->diffInSeconds($pausedAt);
 
-		$this->update([
-			'status' => TripStatutEnum::IN_PROGRESS,
-			'resumed_at' => $now,
-			'total_pause_duration' => ($this->total_pause_duration ?? 0) + $pauseDuration,
-			'paused_reason' => null,
-			'paused_passengers' => null
-		]);
-	}
+        $this->update([
+            'status' => TripStatutEnum::IN_PROGRESS,
+            'resumed_at' => $resumedAt,
+            'total_pause_duration' => ($this->total_pause_duration ?? 0) + $pauseDuration,
+            'paused_reason' => null,
+            'paused_passengers' => null,
+            'paused_by' => null,
+            'paused_at' => null
+        ]);
+    }
 
 	/**
 	 * Terminer le trajet

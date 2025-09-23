@@ -5,9 +5,14 @@ namespace App\Http\Controllers;
 use App\Enums\TypeTrajetEnum;
 use App\Enums\TypeVehicleEnum;
 use App\Enums\VehicleValidationStatutEnum;
+use App\Enums\TripStatutEnum;
+use App\Enums\UserValidationStatutEnum;
 use App\Models\Scopes\UserChurchDataOnly;
 use App\Models\Trajet;
 use App\Models\Vehicle;
+use App\Models\User;
+use App\Models\Activity;
+use Carbon\Carbon;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
@@ -19,95 +24,338 @@ use Throwable;
  */
 class DashboardController extends Controller
 {
-	/**
-	 * Affiche le tableau de bord avec une liste de véhicules en attente de validation.
-	 *
-	 * @return View La vue du tableau de bord avec les véhicules.
-	 */
-	public function index(): View
-	{
-		// Récupère les véhicules avec leur image et utilisateur, en filtrant ceux dont le statut est 'PENDING'
-		$vehicles = Vehicle::query()
-			->whereRelation("user", "church_id", auth()->user()->church_id)
-			->with('image') // Charge l'image associée à chaque véhicule
-//			->with('user') // Charge l'utilisateur associé à chaque véhicule
-			->with('user', fn($builder) => $builder->withoutGlobalScope(UserChurchDataOnly::class)) // Charge l'utilisateur associé à chaque véhicule
-			->where('status', VehicleValidationStatutEnum::PENDING) // Filtre les véhicules en attente de validation
-			->orderByDesc('validated_at') // Trie par date de validation, de la plus récente à la plus ancienne
-			->limit(5) // Limite les résultats aux 5 premiers
-			->get(['brand', 'immatriculation', 'validated_at', 'user_id', 'created_at', 'slug', 'id', 'type']) // Sélectionne les champs nécessaires
-			->groupBy('type'); // Groupe les véhicules par type
+    /**
+     * Affiche le tableau de bord avec les statistiques et les listes récentes.
+     *
+     * @return View La vue du tableau de bord avec les statistiques et les listes.
+     */
+    public function index(): View
+    {
+        // Récupération des véhicules avec une approche compatible MongoDB
+        $vehicles = collect();
+        
+        try {
+            $vehiclesData = Vehicle::raw(function($collection) {
+                return $collection->aggregate([
+                    [
+                        '$lookup' => [
+                            'from' => 'users',
+                            'localField' => 'user_id',
+                            'foreignField' => '_id',
+                            'as' => 'user'
+                        ]
+                    ],
+                    [
+                        '$match' => [
+                            'user.church_id' => auth()->user()->church_id,
+                            'status' => VehicleValidationStatutEnum::PENDING->value
+                        ]
+                    ],
+                    [
+                        '$sort' => ['validated_at' => -1]
+                    ],
+                    [
+                        '$limit' => 5
+                    ]
+                ]);
+            });
+            
+            $vehicles = collect($vehiclesData)->groupBy('type');
+        } catch (\Exception $e) {
+            \Log::error('Erreur lors de la récupération des véhicules: ' . $e->getMessage());
+        }
 
-//		dd($vehicles->get('Bus'));
+        // Statistiques compatibles MongoDB
+        $startOfDay = today()->startOfDay()->toDateTimeString();
+        $endOfDay = today()->endOfDay()->toDateTimeString();
+        
+        // Utilisation de la collection MongoDB directement
+        $userCollection = app('db')->getCollection('users');
+        $trajetCollection = app('db')->getCollection('trajets');
+        $activityCollection = app('db')->getCollection('activities');
+        $vehicleCollection = app('db')->getCollection('vehicles');
 
-		return view('dashboard.dashboard')->with('vehicles', $vehicles); // Retourne la vue du tableau de bord avec les véhicules
-	}
+        // Récupération des statistiques des utilisateurs
+        $usersToday = $userCollection->count([
+            'created_at' => [
+                '$gte' => new \MongoDB\BSON\UTCDateTime(strtotime($startOfDay) * 1000),
+                '$lte' => new \MongoDB\BSON\UTCDateTime(strtotime($endOfDay) * 1000)
+            ]
+        ]);
 
-	/**
-	 * Récupère les trajets en fonction de leur type.
-	 *
-	 * @param TypeTrajetEnum $type Le type de trajet (par défaut : ONEWAY).
-	 * @return Response La réponse avec les trajets récupérés ou une erreur.
-	 */
-	public function trajets(TypeTrajetEnum $type = TypeTrajetEnum::ONEWAY): Response
-	{
-		try {
-			// Récupère les trajets avec des réservations comptées et les données associées
-			$data = Trajet::query()
-				->with('initiator:id,lastname,firstname') // Charge l'initiateur du trajet
-				->with('activity:id,name', 'activity.image:image_path') // Charge l'activité et son image
-				->orderByDesc('created_at') // Trie par date de création, de la plus récente à la plus ancienne
-				->where('type', $type) // Filtre par type de trajet
-				->whereDate('departure_time', today())
-				->limit(5) // Limite les résultats aux 5 premiers
-				->get()
-				->map(function (Trajet $trajet) { // Pour chaque trajet récupéré
-					$data = new stdClass();
-					$status = new stdClass();
+        $pendingUsers = $userCollection->count([
+            'validation_status' => UserValidationStatutEnum::PENDING->value
+        ]);
 
-					$status->color = $trajet->status->getColor(); // Récupère la couleur du statut du trajet
-					$status->label = $trajet->status->translated(); // Récupère le libellé du statut du trajet
+        $activeUsers = $userCollection->count([
+            'validation_status' => UserValidationStatutEnum::ACCEPTED->value,
+            'is_active' => true
+        ]);
 
-					// Récupère l'URL de l'image associée à l'activité
-					$data->image = $trajet->activity->image?->getAttribute('image_path') ? Storage::url($trajet->activity->image->getAttribute('image_path')) : '';
-					$data->initiator = $trajet->initiator->getFullName(); // Récupère le nom complet de l'initiateur
-					$data->activityName = $trajet->activity->getAttribute('name'); // Récupère le nom de l'activité
-					$data->date = formatDatetimeBasedOnLocale($trajet->getAttribute('created_at')); // Formate la date selon la locale
-					$data->places = $trajet->getAttribute('places'); // Récupère le nombre de places disponibles
-					$data->url = route('trips.show', $trajet); // Récupère l'URL du trajet
-					$data->status = $status; // Récupère le statut du trajet
-					return $data; // Retourne les données formatées
-				})
-				->toArray(); // Convertit la collection en tableau
-		} catch (Throwable $e) {
-			return __500($e->getMessage()); // Retourne une réponse d'erreur 500 en cas d'exception
-		}
-		return __200(data: [$data]); // Retourne une réponse 200 avec les données des trajets
-	}
+        $lastUsers = $userCollection->find(
+            [],
+            [
+                'sort' => ['created_at' => -1],
+                'limit' => 5
+            ]
+        )->toArray();
+        $lastUsers = User::hydrate($lastUsers);
 
-	public function vehiclesRepartition(): Response
-	{
-		return __200(data: [
-			TypeVehicleEnum::VOITURE->translated() => Vehicle::query()
-				->where('type', TypeVehicleEnum::VOITURE)
-				->where('status', VehicleValidationStatutEnum::ACCEPTED)
-				->count(),
+        // Récupération des statistiques des trajets
+        $tripsToday = $trajetCollection->count([
+            'created_at' => [
+                '$gte' => new \MongoDB\BSON\UTCDateTime(strtotime($startOfDay) * 1000),
+                '$lte' => new \MongoDB\BSON\UTCDateTime(strtotime($endOfDay) * 1000)
+            ]
+        ]);
 
-			TypeVehicleEnum::MOTO->translated() => Vehicle::query()
-				->where('type', TypeVehicleEnum::MOTO)
-				->where('status', VehicleValidationStatutEnum::ACCEPTED)
-				->count(),
+        $activeTrips = $trajetCollection->count([
+            'status' => [
+                '$in' => [
+                    TripStatutEnum::IN_PROGRESS->value,
+                    TripStatutEnum::PAUSED->value
+                ]
+            ]
+        ]);
 
-			TypeVehicleEnum::BUS->translated() => Vehicle::query()
-				->where('type', TypeVehicleEnum::BUS)
-				->where('status', VehicleValidationStatutEnum::ACCEPTED)
-				->count(),
+        $completedTrips = $trajetCollection->count([
+            'status' => TripStatutEnum::ENDED->value
+        ]);
 
-			TypeVehicleEnum::TRICYCLE->translated() => Vehicle::query()
-				->where('type', TypeVehicleEnum::TRICYCLE)
-				->where('status', VehicleValidationStatutEnum::ACCEPTED)
-				->count(),
+        // Récupération des statistiques des activités
+        $activitiesToday = $activityCollection->count([
+            'created_at' => [
+                '$gte' => new \MongoDB\BSON\UTCDateTime(strtotime($startOfDay) * 1000),
+                '$lte' => new \MongoDB\BSON\UTCDateTime(strtotime($endOfDay) * 1000)
+            ]
+        ]);
 
-		], spread: false);
-	}
+        // Récupération des activités récentes
+        $recentActivitiesData = Activity::raw(function($collection) {
+            return $collection->aggregate([
+                [
+                    '$lookup' => [
+                        'from' => 'trajets',
+                        'localField' => '_id',
+                        'foreignField' => 'activity_id',
+                        'as' => 'trajets'
+                    ]
+                ],
+                [
+                    '$lookup' => [
+                        'from' => 'images',
+                        'localField' => 'image_id',
+                        'foreignField' => '_id',
+                        'as' => 'image'
+                    ]
+                ],
+                [
+                    '$addFields' => [
+                        'trajets_count' => ['$size' => '$trajets'],
+                        'image' => ['$arrayElemAt' => ['$image', 0]]
+                    ]
+                ],
+                [
+                    '$sort' => ['created_at' => -1]
+                ],
+                [
+                    '$limit' => 5
+                ]
+            ]);
+        });
+
+        // Récupération des activités populaires avec la date du dernier trajet
+        $popularActivitiesData = Activity::raw(function($collection) {
+            return $collection->aggregate([
+                [
+                    '$lookup' => [
+                        'from' => 'trajets',
+                        'localField' => '_id',
+                        'foreignField' => 'activity_id',
+                        'as' => 'trajets'
+                    ]
+                ],
+                [
+                    '$lookup' => [
+                        'from' => 'images',
+                        'localField' => 'image_id',
+                        'foreignField' => '_id',
+                        'as' => 'image'
+                    ]
+                ],
+                [
+                    '$addFields' => [
+                        'trajets_count' => ['$size' => '$trajets'],
+                        'image' => ['$arrayElemAt' => ['$image', 0]],
+                        'last_trip_at' => [
+                            '$max' => '$trajets.created_at'
+                        ]
+                    ]
+                ],
+                [
+                    '$sort' => ['trajets_count' => -1]
+                ],
+                [
+                    '$limit' => 5
+                ]
+            ]);
+        });
+
+        // Conversion des résultats en collections et formatage des données
+        $recentActivities = collect($recentActivitiesData)->map(function($activity) {
+            return [
+                '_id' => $activity['_id'],
+                'name' => $activity['name'] ?? 'Activité sans nom',
+                'created_at' => $activity['created_at'] ?? null,
+                'trajets_count' => $activity['trajets_count'] ?? 0,
+                'image' => !empty($activity['image']) ? [
+                    'image_path' => $activity['image']['image_path'] ?? null
+                ] : null
+            ];
+        });
+
+        $popularActivities = collect($popularActivitiesData)->map(function($activity) {
+            return [
+                '_id' => $activity['_id'],
+                'name' => $activity['name'] ?? 'Activité sans nom',
+                'created_at' => $activity['created_at'] ?? null,
+                'trajets_count' => $activity['trajets_count'] ?? 0,
+                'last_trip_at' => isset($activity['last_trip_at']) ? $activity['last_trip_at']->toDateTime() : null,
+                'image' => !empty($activity['image']) ? [
+                    'image_path' => $activity['image']['image_path'] ?? null
+                ] : null
+            ];
+        });
+
+        $stats = [
+            'total_users' => $userCollection->count(),
+            'users_today' => $usersToday,
+            'pending_users' => $pendingUsers,
+            'active_users' => $activeUsers,
+            'last_users' => $lastUsers,
+            
+            // Statistiques des trajets
+            'total_trips' => $trajetCollection->count(),
+            'trips_today' => $tripsToday,
+            'active_trips' => $activeTrips,
+            'completed_trips' => $completedTrips,
+            
+            // Statistiques des activités
+            'total_activities' => $activityCollection->count(),
+            'activities_today' => $activitiesToday,
+            'recent_activities' => $recentActivities,
+            'popular_activities' => $popularActivities,
+                
+            // Statistiques des véhicules
+            'pending_vehicles' => $vehicleCollection->count([
+                'status' => VehicleValidationStatutEnum::PENDING->value
+            ]),
+            'total_vehicles' => $vehicleCollection->count(),
+            'active_vehicles' => $vehicleCollection->count([
+                'status' => VehicleValidationStatutEnum::ACCEPTED->value
+            ]),
+        ];
+
+        return view('dashboard.dashboard', [
+            'vehicles' => $vehicles,
+            'stats' => $stats,
+            'recentActivities' => $recentActivities,
+            'popularActivities' => $popularActivities
+        ]);
+    }
+
+    /**
+     * Récupère les trajets en fonction de leur type.
+     *
+     * @param TypeTrajetEnum|null $type Le type de trajet (par défaut : ONEWAY).
+     * @return Response La réponse avec les trajets récupérés ou une erreur.
+     */
+    public function trajets(TypeTrajetEnum $type = null): Response
+    {
+        try {
+            // Définit le type par défaut si non spécifié
+            $type = $type ?? TypeTrajetEnum::ONEWAY;
+
+            // Requête pour récupérer les trajets
+            $query = Trajet::query()
+                ->with([
+                    'initiator:id,lastname,firstname',
+                    'activity:id,name',
+                    'activity.image:image_path'
+                ])
+                ->orderByDesc('created_at')
+                ->where('type', $type)
+                ->whereDate('departure_time', today())
+                ->limit(5);
+
+            $result = [];
+            
+            // Parcours des trajets pour formater les données
+            foreach ($query->get() as $trajet) {
+                $status = (object) [
+                    'color' => $trajet->status->getColor(),
+                    'label' => $trajet->status->translated()
+                ];
+
+                $activity = $trajet->activity;
+                $imagePath = optional($activity)->image ? $activity->image->image_path : null;
+
+                $result[] = (object) [
+                    'image' => $imagePath ? Storage::url($imagePath) : '',
+                    'initiator' => optional($trajet->initiator)->getFullName() ?? '',
+                    'activityName' => optional($activity)->name ?? '',
+                    'date' => formatDatetimeBasedOnLocale($trajet->created_at),
+                    'places' => $trajet->places,
+                    'url' => route('trips.show', $trajet),
+                    'status' => $status
+                ];
+            }
+
+            return response()->json([
+                'success' => true,
+                'data' => $result
+            ]);
+            
+        } catch (Throwable $e) {
+            return response()->json([
+                'success' => false,
+                'message' => $e->getMessage()
+            ], 500);
+        }
+    }
+
+    /**
+     * Récupère la répartition des véhicules par type.
+     *
+     * @return Response La réponse JSON contenant le nombre de véhicules par type.
+     */
+    public function vehiclesRepartition(): Response
+    {
+        $data = [
+            TypeVehicleEnum::VOITURE->translated() => Vehicle::query()
+                ->where('type', TypeVehicleEnum::VOITURE)
+                ->where('status', VehicleValidationStatutEnum::ACCEPTED)
+                ->count(),
+
+            TypeVehicleEnum::MOTO->translated() => Vehicle::query()
+                ->where('type', TypeVehicleEnum::MOTO)
+                ->where('status', VehicleValidationStatutEnum::ACCEPTED)
+                ->count(),
+
+            TypeVehicleEnum::BUS->translated() => Vehicle::query()
+                ->where('type', TypeVehicleEnum::BUS)
+                ->where('status', VehicleValidationStatutEnum::ACCEPTED)
+                ->count(),
+
+            TypeVehicleEnum::TRICYCLE->translated() => Vehicle::query()
+                ->where('type', TypeVehicleEnum::TRICYCLE)
+                ->where('status', VehicleValidationStatutEnum::ACCEPTED)
+                ->count(),
+        ];
+
+        return response()->json([
+            'success' => true,
+            'data' => $data
+        ]);
+    }
 }

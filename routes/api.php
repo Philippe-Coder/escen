@@ -24,6 +24,7 @@ use App\Http\Controllers\Api\{ActivityAdminApiController,
 	VehicleApiController};
 use App\Http\Controllers\Api\FaqApiController;
 use App\Http\Controllers\Api\TrajetStatusApiController;
+use App\Http\Controllers\Api\TrajetPositionApiController;
 use App\Http\Controllers\TrajetStatusController;
 use Illuminate\Support\Facades\Route;
 
@@ -45,6 +46,15 @@ Route::middleware(['auth:sanctum', 'api.key'])->prefix('trajets/{trajet}')->grou
         
         // Obtenir l'état actuel d'un trajet
         Route::get('/etat', [TrajetStatusApiController::class, 'etat'])->name('api.trajets.status.etat');
+    });
+    
+    // Routes pour la gestion des positions GPS des trajets
+    Route::prefix('positions')->group(function () {
+        // Enregistrer une nouvelle position
+        Route::post('/', [TrajetPositionApiController::class, 'store'])->name('api.trajets.positions.store');
+        
+        // Récupérer l'historique des positions
+        Route::get('/', [TrajetPositionApiController::class, 'index'])->name('api.trajets.positions.index');
     });
 });
 
@@ -161,6 +171,7 @@ Route::middleware('set-api-locale')->group(function () {
 				Route::get('', 'index');
 				Route::get('has-trip-in-progress', 'hasTripInProgress');
 				Route::get('{slug}', 'get');
+				Route::get('{slug}/passengers', 'passengers');
 				Route::patch('{slug}/end', 'end');
 				Route::patch('{slug}/initiator-rate', 'initiatorRate');
 				Route::patch('{slug}/appliquant-rate', 'appliquantRate');
