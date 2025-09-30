@@ -7,19 +7,19 @@ use App\Enums\TypeVehicleEnum;
 use App\Enums\VehicleValidationStatutEnum;
 use App\Enums\TripStatutEnum;
 use App\Enums\UserValidationStatutEnum;
-use App\Models\Scopes\UserChurchDataOnly;
 use App\Models\Trajet;
 use App\Models\Vehicle;
 use App\Models\User;
 use App\Models\Activity;
 use Carbon\Carbon;
-use Illuminate\Http\Response;
-use Illuminate\Support\Facades\Storage;
+use Illuminate\Http\{JsonResponse, RedirectResponse, Request, Response};
+use Illuminate\Support\Facades\{Log, Storage};
 use Illuminate\View\View;
 use stdClass;
 use Throwable;
 
 /**
+{{ ... }}
  * Contrôleur responsable de la gestion du tableau de bord.
  */
 class DashboardController extends Controller
@@ -368,18 +368,22 @@ class DashboardController extends Controller
     /**
      * Récupère la répartition des véhicules par type.
      *
-     * @return Response La réponse JSON contenant le nombre de véhicules par type.
+     * @return JsonResponse La réponse JSON contenant le nombre de véhicules par type.
      */
-    public function vehiclesRepartition(): Response
+    public function vehiclesRepartition(): JsonResponse
     {
         try {
-            // Optimisation : Une seule requête avec groupBy au lieu de 4 requêtes séparées
             $vehicleCollection = app('db')->getCollection('vehicles');
             
+            // Requête principale : véhicules acceptés par type
+            // Utiliser une regex pour gérer les valeurs corrompues
             $results = $vehicleCollection->aggregate([
                 [
                     '$match' => [
-                        'status' => VehicleValidationStatutEnum::ACCEPTED->value
+                        'status' => [
+                            '$regex' => '^Acceptée',
+                            '$options' => 'i'
+                        ]
                     ]
                 ],
                 [
@@ -426,7 +430,7 @@ class DashboardController extends Controller
             ]);
             
         } catch (\Exception $e) {
-            \Log::error('Erreur lors de la récupération de la répartition des véhicules: ' . $e->getMessage());
+            Log::error('Erreur lors de la récupération de la répartition des véhicules: ' . $e->getMessage());
             
             // Fallback avec des données par défaut
             return response()->json([

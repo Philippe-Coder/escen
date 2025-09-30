@@ -572,26 +572,50 @@ function initMap() {
 
 					let legendElement = document.getElementById('vehicles-repartition-legend');
 					legendElement.innerHTML = '';
+					
+					// Debug: Afficher toutes les données reçues
+					console.log('Labels reçus:', labels);
+					console.log('Series reçues:', series);
+					console.log('Données complètes:', vehicles.data);
+					
 					for (let i = 0; i < series.length; i++) {
-						if (series[i] > 0) { // Afficher seulement les types avec des véhicules
-							legendElement.innerHTML += `<div class="col-6">
-								<div class="card mb-2 border-2 border-md-0" style="border-color: ${colors[i]};">
-									<div class="card-body text-dark">
-										<span>${labels[i]}: ${series[i]}</span>
-									</div>
+						// Temporairement afficher tous les types pour debug
+						legendElement.innerHTML += `<div class="col-6">
+							<div class="card mb-2 border-2 border-md-0" style="border-color: ${colors[i]};">
+								<div class="card-body text-dark">
+									<span>${labels[i]}: ${series[i]}</span>
 								</div>
-							</div>`
+							</div>
+						</div>`
+					}
+
+					// Filtrer les données pour le graphique (enlever les 0)
+					const filteredData = [];
+					const filteredLabels = [];
+					const filteredColors = [];
+					
+					for (let i = 0; i < series.length; i++) {
+						if (series[i] > 0) {
+							filteredData.push(series[i]);
+							filteredLabels.push(labels[i]);
+							filteredColors.push(colors[i]);
 						}
 					}
+					
+					console.log('Données filtrées pour graphique:', {
+						labels: filteredLabels,
+						series: filteredData,
+						colors: filteredColors
+					});
 
 					let options8 = {
 						chart: {
 							height: 350,
 							type: 'pie'
 						},
-						labels: labels,
-						series: series,
-						colors: colors,
+						labels: filteredLabels,
+						series: filteredData,
+						colors: filteredColors,
 						fill: {
 							opacity: [0.4, 0.6, 0.8, 1]
 						},
