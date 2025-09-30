@@ -20,23 +20,29 @@
                         </div>
                         <!-- Détails des statuts -->
                         <div class="mt-2">
-                            <div class="row text-center">
-                                <div class="col-4">
-                                    <small class="text-success d-block"><strong>{{ $stats['accepted_users'] ?? 0 }}</strong></small>
-                                    <small class="text-muted">Acceptés</small>
+                            <div class="d-flex justify-content-around align-items-center">
+                                <div class="text-center" data-bs-toggle="tooltip" data-bs-placement="top" title="Acceptés">
+                                    <div class="d-flex align-items-center justify-content-center mb-1">
+                                        <i class="ti ti-check text-success me-1" style="font-size: 16px;"></i>
+                                        <strong class="text-success">{{ $stats['accepted_users'] ?? 0 }}</strong>
+                                    </div>
                                 </div>
-                                <div class="col-4">
-                                    <small class="text-warning d-block"><strong>{{ $stats['pending_users'] ?? 0 }}</strong></small>
-                                    <small class="text-muted">En attente</small>
+                                <div class="text-center" data-bs-toggle="tooltip" data-bs-placement="top" title="En attente">
+                                    <div class="d-flex align-items-center justify-content-center mb-1">
+                                        <i class="ti ti-clock text-warning me-1" style="font-size: 16px;"></i>
+                                        <strong class="text-warning">{{ $stats['pending_users'] ?? 0 }}</strong>
+                                    </div>
                                 </div>
-                                <div class="col-4">
-                                    <small class="text-danger d-block"><strong>{{ $stats['rejected_users'] ?? 0 }}</strong></small>
-                                    <small class="text-muted">Rejetés</small>
+                                <div class="text-center" data-bs-toggle="tooltip" data-bs-placement="top" title="Rejetés">
+                                    <div class="d-flex align-items-center justify-content-center mb-1">
+                                        <i class="ti ti-x text-danger me-1" style="font-size: 16px;"></i>
+                                        <strong class="text-danger">{{ $stats['rejected_users'] ?? 0 }}</strong>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                         <div class="mt-3">
-                            <a href="{{ route('users.verified') }}" class="btn btn-sm btn-outline-primary">Voir tout</a>
+                            <a href="{{ route('users.index') }}" class="btn btn-sm btn-outline-primary">Voir tout</a>
                         </div>
                     </div>
                 </div>
@@ -100,18 +106,24 @@
                         </div>
                         <!-- Détails des statuts -->
                         <div class="mt-2">
-                            <div class="row text-center">
-                                <div class="col-4">
-                                    <small class="text-success d-block"><strong>{{ $stats['verified_vehicles'] ?? 0 }}</strong></small>
-                                    <small class="text-muted">Validés</small>
+                            <div class="d-flex justify-content-around align-items-center">
+                                <div class="text-center" data-bs-toggle="tooltip" data-bs-placement="top" title="Validés">
+                                    <div class="d-flex align-items-center justify-content-center mb-1">
+                                        <i class="ti ti-check text-success me-1" style="font-size: 16px;"></i>
+                                        <strong class="text-success">{{ $stats['verified_vehicles'] ?? 0 }}</strong>
+                                    </div>
                                 </div>
-                                <div class="col-4">
-                                    <small class="text-warning d-block"><strong>{{ $stats['pending_vehicles'] ?? 0 }}</strong></small>
-                                    <small class="text-muted">En attente</small>
+                                <div class="text-center" data-bs-toggle="tooltip" data-bs-placement="top" title="En attente">
+                                    <div class="d-flex align-items-center justify-content-center mb-1">
+                                        <i class="ti ti-clock text-warning me-1" style="font-size: 16px;"></i>
+                                        <strong class="text-warning">{{ $stats['pending_vehicles'] ?? 0 }}</strong>
+                                    </div>
                                 </div>
-                                <div class="col-4">
-                                    <small class="text-danger d-block"><strong>{{ $stats['rejected_vehicles'] ?? 0 }}</strong></small>
-                                    <small class="text-muted">Rejetés</small>
+                                <div class="text-center" data-bs-toggle="tooltip" data-bs-placement="top" title="Rejetés">
+                                    <div class="d-flex align-items-center justify-content-center mb-1">
+                                        <i class="ti ti-x text-danger me-1" style="font-size: 16px;"></i>
+                                        <strong class="text-danger">{{ $stats['rejected_vehicles'] ?? 0 }}</strong>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -124,4 +136,16 @@
         </div>
     </div>
 </div>
+
+@push('scripts')
+<script>
+    // Initialiser les tooltips Bootstrap
+    document.addEventListener('DOMContentLoaded', function() {
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl);
+        });
+    });
+</script>
+@endpush
 

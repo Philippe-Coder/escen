@@ -92,14 +92,12 @@ class DashboardController extends Controller
             'is_active' => true
         ]);
 
-        $lastUsers = $userCollection->find(
-            [],
-            [
-                'sort' => ['created_at' => -1],
-                'limit' => 5
-            ]
-        )->toArray();
-        $lastUsers = User::hydrate($lastUsers);
+        // Récupération des derniers utilisateurs avec Eloquent pour avoir les casts corrects
+        $lastUsers = User::query()
+            ->with('images') // Charger les images
+            ->latest()
+            ->limit(5)
+            ->get();
 
         // Récupération des statistiques des trajets
         $tripsToday = $trajetCollection->count([

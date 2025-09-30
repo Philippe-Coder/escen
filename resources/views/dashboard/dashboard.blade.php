@@ -4,6 +4,10 @@
     'breadcrumbs' => [__('Tableau de bord')]
 ])
 
+@php
+    use Illuminate\Support\Facades\Storage;
+@endphp
+
 @push('styles')
     <link rel="stylesheet" href="{{ asset('assets/css/plugins/apexcharts.css') }}">
     <style>
@@ -333,7 +337,7 @@ function initMap() {
     <div class="card mb-4">
         <div class="card-header d-flex justify-content-between align-items-center">
             <h5 class="card-title mb-0">Derniers utilisateurs inscrits</h5>
-            <a href="{{ route('users.verified') }}" class="btn btn-sm btn-outline-primary">Voir tout</a>
+            <a href="{{ route('users.index') }}" class="btn btn-sm btn-outline-primary">Voir tout</a>
         </div>
         <div class="card-body">
             <div class="table-responsive">
@@ -352,23 +356,45 @@ function initMap() {
                                 <td>
                                     <div class="d-flex align-items-center">
                                         <div class="avatar avatar-sm me-2">
-                                            <img src="{{ $user->avatar_url ?? asset('assets/images/avatar.png') }}" 
-                                                 alt="{{ $user->full_name }}" 
-                                                 class="rounded-circle"
-                                                 onerror="this.src='{{ asset('assets/images/avatar.png') }}'">
+                                            @if($user->images && $user->images->isNotEmpty())
+                                                <img src="{{ Storage::url($user->images->first()->image_path) }}" 
+                                                     alt="{{ $user->getFullName() }}" 
+                                                     class="rounded-circle"
+                                                     onerror="this.src='{{ asset('assets/images/avatar.png') }}'">
+                                            @else
+                                                <img src="{{ asset('assets/images/avatar.png') }}" 
+                                                     alt="{{ $user->getFullName() }}" 
+                                                     class="rounded-circle">
+                                            @endif
                                         </div>
-                                        <span>{{ $user->full_name }}</span>
+                                        <span>{{ $user->getFullName() }}</span>
                                     </div>
                                 </td>
                                 <td>{{ $user->email }}</td>
                                 <td>{{ $user->created_at->format('d/m/Y H:i') }}</td>
                                 <td>
-                                    @if($user->validation_status === \App\Enums\UserValidationStatutEnum::PENDING->value)
-                                        <span class="badge bg-warning">En attente</span>
-                                    @elseif($user->validation_status === \App\Enums\UserValidationStatutEnum::ACCEPTED->value)
-                                        <span class="badge bg-success">Actif</span>
+                                    @if($user->status)
+                                        @switch($user->status->value)
+                                            @case('Acceptée')
+                                                <span class="badge bg-success">Accepté</span>
+                                                @break
+                                            @case('En attente')
+                                                <span class="badge bg-warning">En attente</span>
+                                                @break
+                                            @case('Catégoriquement Refusée')
+                                                <span class="badge bg-danger">Rejeté</span>
+                                                @break
+                                            @case('En attente de corrections')
+                                                <span class="badge bg-info">Corrections</span>
+                                                @break
+                                            @case('Bani')
+                                                <span class="badge bg-dark">Banni</span>
+                                                @break
+                                            @default
+                                                <span class="badge bg-secondary">{{ $user->status->value }}</span>
+                                        @endswitch
                                     @else
-                                        <span class="badge bg-danger">Rejeté</span>
+                                        <span class="badge bg-success">Accepté</span>
                                     @endif
                                 </td>
                             </tr>

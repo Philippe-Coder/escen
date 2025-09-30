@@ -18,6 +18,21 @@ use Illuminate\View\View;
 class UserController extends Controller
 {
 	/**
+	 * Affiche la liste de tous les utilisateurs.
+	 *
+	 * @return View
+	 */
+	public function index(): View
+	{
+		return view('users.index')
+			->with('users', User::query()
+				->with('images', 'department', 'impactFamily') // Charge les relations
+				->latest()
+				->get()
+			);
+	}
+
+	/**
 	 * Affiche la liste des utilisateurs dont l'identité n'a pas encore été validée.
 	 *
 	 * @return View

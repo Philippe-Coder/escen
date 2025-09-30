@@ -76,7 +76,7 @@
 				</li>
 
 				<li class="pc-item">
-					<a href="{{ route('app-users.index') }}" class="pc-link">
+					<a href="{{ route('users.index') }}" class="pc-link">
 						<span class="pc-micon">
 							<i class="ph-duotone ph-users"></i>
 						</span>
@@ -323,8 +323,13 @@
 								</a>
 							</li>
 							<li class="pc-item">
-								<a class="pc-link" href="{{ route('users.verified') }}">
+								<a class="pc-link" href="{{ route('users.index') }}">
 									{{ __('Liste des utilisateurs') }}
+								</a>
+							</li>
+							<li class="pc-item">
+								<a class="pc-link" href="{{ route('users.verified') }}">
+									{{ __('Rejets catégoriques') }}
 								</a>
 							</li>
 						</ul>

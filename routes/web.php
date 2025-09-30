@@ -175,8 +175,9 @@ Route::middleware('set-locale')->group(function () {
 		Route::resource('faqs', FaqController::class)->only(['index', 'destroy', 'show']);
 
 		Route::controller(UserController::class)->prefix('utilisateurs')->name('users.')->group(function () {
+			Route::get('', 'index')->name('index');
 			Route::get('nouvelles-demandes', 'unverified')->name('unverified');
-			Route::get('', 'verified')->name('verified');
+			Route::get('valides', 'verified')->name('verified');
 			Route::get('{user}/valider', 'showValidation')->name('show-verification');
 			Route::patch('{user}/valider', 'storeValidation')->name('store-verification');
 			Route::get('{user}/details', 'show')->name('show');
