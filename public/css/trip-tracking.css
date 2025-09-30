@@ -1,0 +1,617 @@
+/* Styles pour la page de suivi en temps réel des trajets */
+
+/* Style de base pour la carte */
+#map {
+    height: 500px;
+    width: 100%;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    margin-bottom: 1.5rem;
+}
+
+/* En-tête de la carte */
+.card-header {
+    background-color: #f8f9fa;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.125);
+    padding: 0.75rem 1.25rem;
+}
+
+/* Informations sur le trajet */
+.trip-info {
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 1.25rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid rgba(0, 0, 0, 0.125);
+}
+
+.trip-info h4 {
+    color: #333;
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+/* Informations sur la position actuelle */
+.driver-position-info {
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 1rem;
+    margin-top: 1.5rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.driver-position-info h5 {
+    color: #2c3e50;
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+.position-meta {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 0.5rem;
+    color: #6c757d;
+    font-size: 0.9em;
+}
+
+/* Dernière mise à jour */
+.last-updated {
+    font-style: italic;
+    color: #6c757d;
+    padding: 0.5rem 1rem;
+    text-align: right;
+    font-size: 0.85em;
+    background-color: #f8f9fa;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;
+}
+
+/* Liste des passagers */
+#passengers-list {
+    max-height: 300px;
+    overflow-y: auto;
+    margin-bottom: 1.5rem;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    border-radius: 8px;
+}
+
+.passenger-item {
+    display: flex;
+    align-items: center;
+    padding: 0.75rem 1.25rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    transition: background-color 0.2s;
+}
+
+.passenger-item:last-child {
+    border-bottom: none;
+}
+
+.passenger-item:hover {
+    background-color: #f8f9fa;
+}
+
+.passenger-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin-right: 1rem;
+    object-fit: cover;
+}
+
+.passenger-info h6 {
+    margin-bottom: 0.25rem;
+    font-weight: 600;
+}
+
+.passenger-info small {
+    color: #6c757d;
+    font-size: 0.8em;
+}
+
+/* Boutons d'action */
+.btn-action {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.btn-action i {
+    margin-right: 0.5rem;
+}
+
+/* Statut de connexion */
+#connection-status {
+    font-size: 0.85em;
+    font-weight: 500;
+    padding: 0.35em 0.65em;
+}
+
+/* Styles pour les écrans mobiles */
+@media (max-width: 768px) {
+    #map {
+        height: 350px;
+    }
+    
+    .trip-info, .driver-position-info {
+        padding: 1rem;
+    }
+    
+    .position-meta {
+        flex-direction: column;
+    }
+    
+    .position-meta span {
+        margin-bottom: 0.25rem;
+    }
+    
+    .position-meta span:last-child {
+        margin-bottom: 0;
+    }
+}
+
+/* Animation de pulsation pour le statut de connexion */
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+
+.connection-pulse {
+    animation: pulse 2s infinite;
+}
+
+/* Style pour le marqueur du conducteur sur la carte */
+.driver-marker {
+    width: 20px;
+    height: 20px;
+    background-color: #1a73e8;
+    border-radius: 50%;
+    border: 3px solid #ffffff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+/* Style pour les marqueurs de points d'arrêt */
+.waypoint-marker {
+    width: 12px;
+    height: 12px;
+    background-color: #34a853;
+    border-radius: 50%;
+    border: 2px solid #ffffff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+/* Style pour le point de départ */
+.start-marker {
+    width: 14px;
+    height: 14px;
+    background-color: #34a853;
+    border-radius: 50%;
+    border: 2px solid #ffffff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+/* Style pour le point d'arrivée */
+.end-marker {
+    width: 14px;
+    height: 14px;
+    background-color: #ea4335;
+    border-radius: 50%;
+    border: 2px solid #ffffff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+/* Style pour la fenêtre d'info du marqueur */
+.gm-style .gm-style-iw {
+    padding: 10px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+.gm-style .gm-style-iw-d {
+    overflow: hidden !important;
+}
+
+.gm-style .gm-style-iw-c {
+    padding: 0;
+    border-radius: 8px;
+}
+
+.gm-ui-hover-effect {
+    top: 8px !important;
+    right: 8px !important;
+}
+
+/* Style pour les boutons d'action en bas de la carte */
+.map-actions {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.map-action-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.map-action-btn:hover {
+    background-color: #f8f9fa;
+    transform: scale(1.05);
+}
+
+.map-action-btn i {
+    font-size: 1.2em;
+    color: #5f6368;
+}
+
+/* Style pour le sélecteur de type de carte */
+.map-type-selector {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 1000;
+    background-color: #ffffff;
+    border-radius: 4px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+.map-type-btn {
+    padding: 8px 12px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 0.9em;
+    color: #5f6368;
+    transition: background-color 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.map-type-btn:hover {
+    background-color: #f8f9fa;
+}
+
+.map-type-btn.active {
+    background-color: #e8f0fe;
+    color: #1a73e8;
+    font-weight: 500;
+}
+
+.map-type-btn i {
+    font-size: 1.1em;
+}
+
+/* Style pour le panneau d'informations du trajet */
+.trip-stats {
+    display: flex;
+    justify-content: space-between;
+    margin: 1rem 0;
+    padding: 1rem 0;
+    border-top: 1px solid #e9ecef;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.stat-item {
+    text-align: center;
+    flex: 1;
+}
+
+.stat-value {
+    font-size: 1.5em;
+    font-weight: 600;
+    color: #2c3e50;
+    line-height: 1.2;
+}
+
+.stat-label {
+    font-size: 0.8em;
+    color: #6c757d;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* Style pour le sélecteur de vue */
+.view-selector {
+    display: flex;
+    margin-bottom: 1.5rem;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.view-option {
+    flex: 1;
+    text-align: center;
+    padding: 0.75rem;
+    background-color: #f8f9fa;
+    border: 1px solid #e9ecef;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: 500;
+    color: #495057;
+}
+
+.view-option:first-child {
+    border-top-left-radius: 8px;
+    border-bottom-left-radius: 8px;
+}
+
+.view-option:last-child {
+    border-top-right-radius: 8px;
+    border-bottom-right-radius: 8px;
+}
+
+.view-option.active {
+    background-color: #1a73e8;
+    color: #ffffff;
+    border-color: #1a73e8;
+}
+
+.view-option i {
+    margin-right: 0.5rem;
+}
+
+/* Style pour les onglets de vue détaillée */
+.detail-tabs {
+    margin-top: 1.5rem;
+}
+
+.detail-tab-content {
+    display: none;
+    padding: 1.5rem 0;
+}
+
+.detail-tab-content.active {
+    display: block;
+}
+
+/* Style pour la liste des positions récentes */
+.position-list {
+    max-height: 300px;
+    overflow-y: auto;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+}
+
+.position-item {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid #e9ecef;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background-color 0.2s;
+}
+
+.position-item:last-child {
+    border-bottom: none;
+}
+
+.position-item:hover {
+    background-color: #f8f9fa;
+}
+
+.position-time {
+    font-weight: 500;
+    color: #2c3e50;
+}
+
+.position-coords {
+    font-family: monospace;
+    color: #6c757d;
+    font-size: 0.9em;
+}
+
+/* Style pour le bouton de partage */
+.share-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.5rem 1rem;
+    background-color: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 6px;
+    color: #2c3e50;
+    font-weight: 500;
+    transition: all 0.2s;
+    text-decoration: none;
+}
+
+.share-btn:hover {
+    background-color: #e9ecef;
+    color: #1a73e8;
+    text-decoration: none;
+}
+
+.share-btn i {
+    margin-right: 0.5rem;
+}
+
+/* Style pour le modal de partage */
+.share-modal .modal-content {
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.share-modal .modal-header {
+    border-bottom: 1px solid #e9ecef;
+    background-color: #f8f9fa;
+}
+
+.share-modal .modal-title {
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+.share-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin: 1.5rem 0;
+}
+
+.share-option {
+    flex: 1;
+    min-width: 120px;
+    text-align: center;
+    padding: 1rem;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.share-option:hover {
+    background-color: #f8f9fa;
+    border-color: #dee2e6;
+    transform: translateY(-2px);
+}
+
+.share-option i {
+    font-size: 2em;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+.share-option span {
+    display: block;
+    font-weight: 500;
+    color: #2c3e50;
+}
+
+.share-link {
+    margin-top: 1.5rem;
+}
+
+.share-link-label {
+    font-size: 0.9em;
+    color: #6c757d;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+.share-link-input {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.share-link-input input {
+    flex: 1;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    font-size: 0.9em;
+}
+
+.share-link-btn {
+    padding: 0.5rem 1rem;
+    background-color: #1a73e8;
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.share-link-btn:hover {
+    background-color: #1557b0;
+}
+
+/* Animation de chargement */
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.loading-spinner {
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(0, 0, 0, 0.1);
+    border-top-color: #1a73e8;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 0.5rem;
+}
+
+/* Style pour les messages d'erreur */
+.alert-message {
+    padding: 0.75rem 1.25rem;
+    margin-bottom: 1rem;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    font-size: 0.9em;
+}
+
+.alert-error {
+    color: #721c24;
+    background-color: #f8d7da;
+    border-color: #f5c6cb;
+}
+
+.alert-success {
+    color: #155724;
+    background-color: #d4edda;
+    border-color: #c3e6cb;
+}
+
+.alert-warning {
+    color: #856404;
+    background-color: #fff3cd;
+    border-color: #ffeeba;
+}
+
+/* Style pour le bouton de localisation */
+.btn-location {
+    position: absolute;
+    bottom: 80px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+    transition: all 0.2s;
+}
+
+.btn-location:hover {
+    background-color: #f8f9fa;
+    transform: scale(1.05);
+}
+
+.btn-location i {
+    font-size: 1.2em;
+    color: #5f6368;
+}
+
+.btn-location.active {
+    background-color: #e8f0fe;
+    border-color: #d2e3fc;
+}
+
+.btn-location.active i {
+    color: #1a73e8;
+}

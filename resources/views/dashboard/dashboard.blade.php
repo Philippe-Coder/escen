@@ -51,16 +51,350 @@
             font-size: 0.75rem;
             letter-spacing: 0.5px;
         }
-    </style>
 @endpush
-
 @section('content')
     <!-- Statistiques principales -->
     @include('dashboard._stats')
+    
+    <!-- Carte Google Maps : Trajets en cours -->
+<div class="card mb-4" style="box-shadow: 0 4px 24px rgba(66,133,244,0.12); border: 2px solid #4285F4;">
+    <div class="card-header bg-primary text-white">
+        <h4 class="card-title mb-0"> Carte interactive des trajets en cours</h4>
+    </div>
+    <div class="card-body position-relative" style="padding:0;">
+        <div id="dashboard-map" style="height: 600px; width: 100%; border-radius: 0 0 8px 8px;"></div>
+        <div id="trip-info-panel" style="display:none;position:absolute;top:20px;right:20px;width:380px;max-width:90vw;background:#fff;border-radius:8px;box-shadow:0 4px 24px rgba(66,133,244,0.15);z-index:10;padding:24px;overflow-y:auto;max-height:90%;">
+            <button id="close-trip-panel" class="btn btn-sm btn-outline-danger mb-3 float-end">Fermer</button>
+            <div id="trip-panel-content"></div>
+        </div>
+    </div>
+</div>
+<script>
+let map;
+let vehicleMarkers = {};
+let tripPolylines = {};
+let eventMarkers = {};
+let infoPanel = document.getElementById('trip-info-panel');
+let infoPanelContent = document.getElementById('trip-panel-content');
+
+function fetchActiveTripsAndDisplay() {
+    fetch("/api/trips/active")
+        .then(response => response.json())
+        .then(data => {
+            if (!map) return;
+            Object.values(vehicleMarkers).forEach(marker => marker.setMap(null));
+            Object.values(tripPolylines).forEach(polyline => polyline.setMap(null));
+            Object.values(eventMarkers).forEach(markerArr => markerArr.forEach(m => m.setMap(null)));
+            vehicleMarkers = {};
+            tripPolylines = {};
+            eventMarkers = {};
+            data.forEach(trip => {
+                // Marqueur véhicule
+                if(trip.driver_latitude && trip.driver_longitude) {
+                    const marker = new google.maps.Marker({
+                        position: { lat: parseFloat(trip.driver_latitude), lng: parseFloat(trip.driver_longitude) },
+                        map,
+                        icon: {
+                            url: '/assets/images/vehicle.svg',
+                            scaledSize: new google.maps.Size(36, 36)
+                        },
+                        title: `Trajet #${trip.id}`
+                    });
+                    marker.addListener('click', () => {
+                        showTripPanel(trip);
+                    });
+                    vehicleMarkers[trip.id] = marker;
+                }
+                // Polyligne historique du trajet
+                if(Array.isArray(trip.positions) && trip.positions.length > 1) {
+                    const path = trip.positions.map(pos => ({lat: parseFloat(pos.latitude), lng: parseFloat(pos.longitude)}));
+                    const polyline = new google.maps.Polyline({
+                        path,
+                        geodesic: true,
+                        strokeColor: '#4285F4',
+                        strokeOpacity: 0.7,
+                        strokeWeight: 4,
+                        map: map
+                    });
+                    tripPolylines[trip.id] = polyline;
+                }
+                // Marqueurs événements (pause, reprise, arrivée...)
+                if(Array.isArray(trip.events) && trip.events.length > 0) {
+                    eventMarkers[trip.id] = trip.events.map(ev => {
+                        const evMarker = new google.maps.Marker({
+                            position: {lat: parseFloat(ev.latitude), lng: parseFloat(ev.longitude)},
+                            map,
+                            icon: {
+                                url: ev.type === 'pause' ? 'https://maps.google.com/mapfiles/ms/icons/yellow-dot.png' : ev.type === 'resume' ? 'https://maps.google.com/mapfiles/ms/icons/green-dot.png' : 'https://maps.google.com/mapfiles/ms/icons/red-dot.png',
+                                scaledSize: new google.maps.Size(28,28)
+                            },
+                            title: `${ev.type} à ${ev.date}`
+                        });
+                        evMarker.addListener('click', () => {
+                            new google.maps.InfoWindow({content: `<b>${ev.type.toUpperCase()}</b><br>${ev.date}<br>${ev.description||''}`}).open(map, evMarker);
+                        });
+                        return evMarker;
+                    });
+                }
+            });
+        });
+}
+
+function showTripPanel(trip) {
+    if(!infoPanel) infoPanel = document.getElementById('trip-info-panel');
+    if(!infoPanelContent) infoPanelContent = document.getElementById('trip-panel-content');
+    infoPanel.style.display = 'block';
+    infoPanelContent.innerHTML = `
+        <h4>Trajet #${trip.id}</h4>
+        <p><b>Départ :</b> ${trip.departure_location || 'N/A'}</p>
+        <p><b>Arrivée :</b> ${trip.arrival_location || 'N/A'}</p>
+        <p><b>Date/Heure :</b> ${trip.departure_time || 'N/A'}</p>
+        <p><b>Statut :</b> <span class=\"badge bg-info\">${trip.status_label || 'En cours'}</span></p>
+        <p><b>Conducteur :</b> ${trip.driver_name || 'N/A'}</p>
+        <p><b>Véhicule :</b> ${trip.vehicle || 'N/A'}</p>
+        <hr>
+        <h5>Passagers</h5>
+        <ul>${(trip.passengers||[]).map(p=>`<li>${p.name} (${p.email})</li>`).join('')||'<li>Aucun</li>'}</ul>
+        <hr>
+        <h5>Historique / Événements</h5>
+        <ul>${(trip.events||[]).map(e=>`<li><b>${e.type}</b> à ${e.date} : ${e.description}</li>`).join('')||'<li>Aucun événement</li>'}</ul>
+        <hr>
+        <a href=\"/trajets/${trip.id}\" class=\"btn btn-primary\">Voir la fiche complète</a>
+    `;
+}
+
+function initMap() {
+    map = new google.maps.Map(document.getElementById("dashboard-map"), {
+        zoom: 12,
+        center: { lat: 6.1319, lng: 1.2228 },
+        mapTypeId: google.maps.MapTypeId.ROADMAP,
+        styles: [
+                            {
+                                "featureType": "all",
+                                "elementType": "labels.text.fill",
+                                "stylers": [
+                                    {
+                                        "color": "#746855"
+                                    }
+                                ]
+                            },
+                            {
+                                "featureType": "all",
+                                "elementType": "labels.text.stroke",
+                                "stylers": [
+                                    {
+                                        "color": "#fff"
+                                    }
+                                ]
+                            },
+                            {
+                                "featureType": "all",
+                                "elementType": "labels.icon",
+                                "stylers": [
+                                    {
+                                        "visibility": "off"
+                                    }
+                                ]
+                            },
+                            {
+                                "featureType": "administrative",
+                                "elementType": "geometry",
+                                "stylers": [
+                                    {
+                                        "color": "#a7b2b7"
+                                    }
+                                ]
+                            },
+                            {
+                                "featureType": "administrative.country",
+                                "elementType": "labels.text.fill",
+                                "stylers": [
+                                    {
+                                        "color": "#e5e5e5"
+                                    }
+                                ]
+                            },
+                            {
+                                "featureType": "landscape",
+                                "elementType": "geometry",
+                                "stylers": [
+                                    {
+                                        "color": "#f5f5f5"
+                                    }
+                                ]
+                            },
+                            {
+                                "featureType": "poi",
+                                "elementType": "labels.text.fill",
+                                "stylers": [
+                                    {
+                                        "color": "#757575"
+                                    }
+                                ]
+                            },
+                            {
+                                "featureType": "poi.park",
+                                "elementType": "geometry",
+                                "stylers": [
+                                    {
+                                        "color": "#e5e5e5"
+                                    }
+                                ]
+                            },
+                            {
+                                "featureType": "road",
+                                "elementType": "geometry",
+                                "stylers": [
+                                    {
+                                        "color": "#ffffff"
+                                    }
+                                ]
+                            },
+                            {
+                                "featureType": "road.arterial",
+                                "elementType": "labels.text.fill",
+                                "stylers": [
+                                    {
+                                        "color": "#757575"
+                                    }
+                                ]
+                            },
+                            {
+                                "featureType": "road.local",
+                                "elementType": "labels.text.fill",
+                                "stylers": [
+                                    {
+                                        "color": "#616161"
+                                    }
+                                ]
+                            },
+                            {
+                                "featureType": "transit",
+                                "elementType": "labels.text.fill",
+                                "stylers": [
+                                    {
+                                        "color": "#455a64"
+                                    }
+                                ]
+                            },
+                            {
+                                "featureType": "transit.line",
+                                "elementType": "geometry",
+                                "stylers": [
+                                    {
+                                        "color": "#dda0dd"
+                                    }
+                                ]
+                            },
+                            {
+                                "featureType": "transit.station",
+                                "elementType": "geometry",
+                                "stylers": [
+                                    {
+                                        "color": "#ddd"
+                                    }
+                                ]
+                            },
+                            {
+                                "featureType": "water",
+                                "elementType": "geometry",
+                                "stylers": [
+                                    {
+                                        "color": "#c9c9c9"
+                                    }
+                                ]
+                            }
+                        ]
+                    });
+                    const markers = {};
+                    const infoWindow = new google.maps.InfoWindow();
+                    const url = '{{ route('dashboard.trajets') }}';
+                    fetch(url)
+                        .then(response => response.json())
+                        .then(trajets => {
+                            trajets.forEach(trajet => {
+                                const marker = new google.maps.Marker({
+                                    position: { lat: parseFloat(trajet.latitude), lng: parseFloat(trajet.longitude) },
+                                    map: map,
+                                    icon: {
+                                        url: '/assets/images/vehicle.svg',
+                                        scaledSize: new google.maps.Size(36, 36)
+                                    },
+                                    title: `Trajet #${trajet.id}`
+                                });
+                                marker.addListener('click', () => {
+                                    showTripPanel(trajet);
+                                });
+                                markers[trajet.id] = marker;
+                            });
+                        })
+                        .catch(error => {
+                            console.log('error: ', error);
+                            notify('{{ __('Oups!') }}', '{{ __("Désolé, une erreur inattendue est survenue") }}', 'danger', '{{ asset("assets/images/notification/danger.png") }}')
+                        });
+                }
+            </script>
+            <script async defer src="https://maps.googleapis.com/maps/api/js?key={{ env('GOOGLE_MAPS_API_KEY') }}&callback=initMap"></script>
+        </div>
+    </div>
+
+    <!-- Derniers utilisateurs inscrits -->
+    <div class="card mb-4">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h5 class="card-title mb-0">Derniers utilisateurs inscrits</h5>
+            <a href="{{ route('users.verified') }}" class="btn btn-sm btn-outline-primary">Voir tout</a>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Nom</th>
+                            <th>Email</th>
+                            <th>Inscrit le</th>
+                            <th>Statut</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @forelse($stats['last_users'] as $user)
+                            <tr>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <div class="avatar avatar-sm me-2">
+                                            <img src="{{ $user->avatar_url ?? asset('assets/images/avatar.png') }}" 
+                                                 alt="{{ $user->full_name }}" 
+                                                 class="rounded-circle"
+                                                 onerror="this.src='{{ asset('assets/images/avatar.png') }}'">
+                                        </div>
+                                        <span>{{ $user->full_name }}</span>
+                                    </div>
+                                </td>
+                                <td>{{ $user->email }}</td>
+                                <td>{{ $user->created_at->format('d/m/Y H:i') }}</td>
+                                <td>
+                                    @if($user->validation_status === \App\Enums\UserValidationStatutEnum::PENDING->value)
+                                        <span class="badge bg-warning">En attente</span>
+                                    @elseif($user->validation_status === \App\Enums\UserValidationStatutEnum::ACCEPTED->value)
+                                        <span class="badge bg-success">Actif</span>
+                                    @else
+                                        <span class="badge bg-danger">Rejeté</span>
+                                    @endif
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="4" class="text-center">Aucun utilisateur trouvé</td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
 
     <!-- Activités -->
     @include('dashboard._activities')
-
+    
     <div class="row">
         
         

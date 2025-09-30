@@ -13,8 +13,43 @@
 
 @section("content")
 	<div class="col-sm-12">
+		<div class="card mb-4">
+			<div class="card-body d-flex justify-content-between align-items-center">
+				<div>
+					<h3 class="mb-2">{{$company->name}}</h3>
+					<ul class="list-unstyled mb-0">
+						@if($company->address)
+							<li><strong>@lang('Adresse') :</strong> {{$company->address}}</li>
+						@endif
+						@if($company->phone)
+							<li><strong>@lang('Téléphone') :</strong> {{$company->phone}}</li>
+						@endif
+						@if($company->email)
+							<li><strong>@lang('Email') :</strong> {{$company->email}}</li>
+						@endif
+						@if($company->contact_person)
+							<li><strong>@lang('Personne de contact') :</strong> {{$company->contact_person}}</li>
+						@endif
+						@if($company->notes)
+							<li><strong>@lang('Notes') :</strong> {{$company->notes}}</li>
+						@endif
+					</ul>
+				</div>
+				<div class="d-flex gap-2">
+					<a href="{{ route('insurance-companies.edit', $company) }}" class="btn btn-primary">
+						<i class="ph-duotone ph-pencil"></i> @lang('Modifier')
+					</a>
+					<form action="{{ route('insurance-companies.destroy', $company) }}" method="POST" onsubmit="return confirm('@lang('Confirmer la suppression ?')');">
+						@csrf
+						@method('DELETE')
+						<button type="submit" class="btn btn-danger">
+							<i class="ph-duotone ph-trash"></i> @lang('Supprimer')
+						</button>
+					</form>
+				</div>
+			</div>
+		</div>
 		<div class="card">
-
 			<div class="card-body">
 				<div class="table-responsive">
 					<table class="table table-hover" id="vehicles-list">

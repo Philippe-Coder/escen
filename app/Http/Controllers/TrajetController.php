@@ -7,6 +7,8 @@ use App\Http\Requests\SearchInDateIntervalRequest;
 use App\Models\Scopes\UserChurchDataOnly;
 use App\Models\Trajet;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
 
 /**
@@ -39,7 +41,6 @@ class TrajetController extends Controller
 			->with('end', today())  // Date de fin par défaut pour la recherche
 			->with('direction', 'asc');  // Direction de tri par défaut
 	}
-
 	/**
 	 * Affiche les détails d'un trajet spécifique, y compris les passagers acceptés.
 	 *
@@ -59,6 +60,55 @@ class TrajetController extends Controller
 			'trajet' => $trajet,
 			'passagersAcceptes' => $passagersAcceptes,
 		]);
+	}
+	
+	/**
+	 * Affiche la page de suivi en temps réel d'un trajet.
+	 *
+	 * @param Trajet $trajet Le trajet à suivre.
+	 * @return View La vue de suivi en temps réel.
+	 */
+	public function tracking(Trajet $trajet): View
+	{
+		// Vérifier que l'utilisateur est autorisé à voir ce trajet
+		$user = Auth::user();
+		$isDriver = $user->id === $trajet->user_id;
+		$isPassenger = $trajet->passengers()->where('user_id', $user->id)->exists();
+		
+		if (!$isDriver && !$isPassenger && !$user->hasRole('admin')) {
+			abort(403, 'Vous n\'êtes pas autorisé à suivre ce trajet.');
+		}
+		
+		// Charger les relations nécessaires
+		$trajet->load([
+			'initiator:id,firstname,lastname,phone,email,avatar_url',
+			'vehicle:id,brand,model,color,license_plate,seats',
+			'passengers' => function($query) {
+				$query->select(['users.id', 'firstname', 'lastname', 'phone', 'avatar_url']);
+			},
+			'passengers.pivot' => function($query) {
+				$query->select(['trajet_user.id', 'trajet_id', 'user_id', 'pickup_location', 'status']);
+			},
+			'waypoints' => function($query) {
+				$query->orderBy('order');
+			},
+			'waypoints.location',
+			'startLocation',
+			'endLocation'
+		]);
+		
+		// Ajouter l'URL de l'avatar par défaut si nécessaire
+		if ($trajet->initiator && !$trajet->initiator->avatar_url) {
+			$trajet->initiator->avatar_url = asset('images/default-avatar.png');
+		}
+		
+		$trajet->passengers->each(function($passenger) {
+			if (!$passenger->avatar_url) {
+				$passenger->avatar_url = asset('images/default-avatar.png');
+			}
+		});
+		
+		return view('trips.tracking', compact('trajet', 'isDriver'));
 	}
 
 	/**

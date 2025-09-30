@@ -86,7 +86,7 @@ class Activity extends Model
 
 	public function image(): MorphOne
 	{
-		return $this->morphOne(Image::class, 'imageable');
+		return $this->morphOne(Image::class, 'imageable')->latestOfMany();
 	}
 
 	public function getLongitude(): float

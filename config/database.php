@@ -84,20 +84,22 @@ return [
 		],
 
 		'mongodb' => [
-			'driver' => 'mongodb',
-			'host' => env('DB_HOST', '127.0.0.1'),
-			'port' => env('DB_PORT', 27017),
-			'database' => env('DB_DATABASE', 'icc_covoiturage_test'),
-			'username' => env('DB_USERNAME', ''),
-			'password' => env('DB_PASSWORD', ''),
-			'options' => [
-				'maxPoolSize' => 20,
-				'w' => 'majority',
-			],
-			'driver_options' => [
-				'serverApi' => new ServerApi(ServerApi::V1),
-			],
-		],
+            'driver' => 'mongodb',
+            'host' => env('DB_HOST', '127.0.0.1'),
+            'port' => env('DB_PORT', 27017),
+            'database' => env('DB_DATABASE', 'icc_covoiturage_test'),
+            'username' => env('DB_USERNAME', ''),
+            'password' => env('DB_PASSWORD', ''),
+            'options' => [
+                'authSource' => 'admin',
+                'maxPoolSize' => 20,
+                'w' => 'majority',
+                'retryWrites' => true,
+                'connectTimeoutMS' => 10000,
+                'socketTimeoutMS' => 30000,
+                'serverSelectionTimeoutMS' => 30000,
+            ]
+        ],
 
 	],
 

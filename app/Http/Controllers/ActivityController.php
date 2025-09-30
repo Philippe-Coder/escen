@@ -188,7 +188,8 @@ class ActivityController extends Controller
 
 	public function edit(Activity $activity): View
 	{
-		$defaultProgram = $activity->program;
+		$activity->load(['location', 'image', 'room', 'program']);
+    	$defaultProgram = $activity->program;
 		return view('activities.edit')
 			->with('defaultProgram', $defaultProgram?->getAttribute('id'))
 			->with('defaultRoom', $activity->room?->name ?? $defaultProgram?->room?->name)

@@ -73,6 +73,13 @@ Route::post('set-locale', SetLocaleController::class)->name('set-locale');
 Route::middleware('set-locale')->group(function () {
 
 	Route::view('politique-de-suppression-de-compte', 'others.account-deleting-policies');
+	
+	// Routes pour le suivi des trajets
+	Route::middleware(['auth'])->group(function () {
+		// Suivi en temps réel d'un trajet
+		Route::get('/trajets/{trajet}/tracking', [TrajetController::class, 'tracking'])
+			->name('trips.tracking');
+	});
 
 	Route::middleware(['auth', 'admin-has-church'])->group(function () {
 
@@ -113,6 +120,11 @@ Route::middleware('set-locale')->group(function () {
 			Route::get('', 'index')->name("index");
 			Route::get('{insuranceCompany}/details', 'show')->name("show");
 		});
+		// CRUD complet compagnies d'assurance (hors show personnalisé)
+		Route::resource('compagnies-d-assurance', InsuranceCompanyController::class)
+			->parameters(['compagnies-d-assurance' => 'insuranceCompany'])
+			->names('insurance-companies')
+			->except(['index', 'show']);
 
 		Route::controller(ProfileController::class)->prefix('compte-de-star')->name('stars.profile.')->group(function () {
 			Route::get('{star?}', 'show')->name('show');

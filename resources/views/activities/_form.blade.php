@@ -149,29 +149,28 @@
 		<div class="form-group col-md-4">
 			<x-forms.label :content="__('Lien Instagram de l\'activité')" for="instagram" required="0"/>
 			<div class="input-group">
-				<input type="text" name="instagram" id="instagram" class="form-control" aria-label="instagram"
-							 aria-describedby="instagram" value="{{ $link = $activity->instagram }}">
 				@if($link)
 					<span class="input-group-text cursor-pointer" id="instagram">
 							<x-blank-link :route="$link" blank class="ph-duotone ph-instagram-logo"/>
 						</span>
 				@endif
-			</div>
-		</div>
-{{--		@dump(Storage::url($activity->image?->image_path ?? ''))--}}
-		<div class="form-group col-md-12">
-			<x-forms.label :content="__('Image')" for="image" required="0"/>
+				<div class="form-group col-md-12">
+				<x-forms.label :content="__('Image')" for="image" required="0"/>
+				@if($activity->image && $activity->image->image_path)
+					<div class="mb-2">
+						<img src="{{ Storage::url($activity->image->image_path) }}" alt="Image actuelle" style="max-width: 200px; border-radius: 6px; box-shadow: 0 2px 8px #0001;">
+					</div>
+				@endif
 			<div class="input-group">
 				<div class="input-group">
 					<input type="file" name="image" id="image" class="form-control" accept="image/*">
 					<span class="input-group-text" id="image-preview-button"
-								data-lightbox="{{ Storage::url($activity->image?->image_path ?? '') }}"
+							data-lightbox="{{ Storage::url($activity->image?->image_path ?? '') }}"
 					>
 						<i class="fa fa-eye" id="light-box-icon" data-lightbox="{{ Storage::url($activity->image?->image_path ?? '') }}"></i>
 					</span>
 				</div>
 			</div>
-		</div>
 
 	</div>
 	<div class="card-footer text-end">

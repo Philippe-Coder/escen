@@ -85,44 +85,72 @@
 @endsection
 
 @section('script')
-	<script>
-		try {
-			const latitude = {{ $trajet->location->getLatitude() }};
-			const longitude = {{ $trajet->location->getLongitude() }};
-
-			let map = L.map('map').setView([latitude, longitude], 13);
-
-			L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-				maxZoom: 19,
-				attribution: '© OpenStreetMap'
-			}).addTo(map);
-
-			L.marker([latitude, longitude], {
-				icon: L.icon({
-					iconUrl: '{{ asset('assets/images/location-icon.png') }}',
-					iconSize: [50, 50],
-					iconAnchor: [22, 50],
-					popupAnchor: [-3, -50]
-				})
-			}).addTo(map)
-				.bindPopup('@lang("Lieu de départ")')
-				.openPopup();
-
-			@php($location = $trajet->activity->location)
-
-			L.marker([{{$location->getLatitude()}}, {{$location->getLongitude()}}]).addTo(map)
-				.bindPopup('{{ $location->name }}')
-				.openPopup();
-
-		} catch (e) {
-			let errorMessage = '@lang("Une erreur est survenue lors du chargement de la carte")';
-			notify('Oups', errorMessage, 'danger', '{{asset("assets/images/notification/danger.png")}}', 0);
-		}
-	</script>
-
+    <script>
+        // Passer la clé API Google Maps au JavaScript
+        window.googleMapsApiKey = '{{ config('services.google.maps.key') }}';
+        
+        // Données du trajet pour la carte
+        window.tripData = {
+            start_lat: {{ $trajet->start_location->getLatitude() }},
+            start_lng: {{ $trajet->start_location->getLongitude() }},
+            end_lat: {{ $trajet->end_location->getLatitude() }},
+            end_lng: {{ $trajet->end_location->getLongitude() }},
+            @if($trajet->driver_position)
+            driver_position: {
+                lat: {{ $trajet->driver_position->getLat() }},
+                lng: {{ $trajet->driver_position->getLng() }}
+            }
+            @endif
+        };
+        
+        // Initialiser le suivi en temps réel
+        function startRealTimeTracking() {
+            // Utiliser Echo ou WebSockets pour les mises à jour en temps réel
+            // Exemple avec Echo (Laravel WebSockets)
+            if (typeof Echo !== 'undefined') {
+                Echo.private(`trip.{{ $trajet->id }}`)
+                    .listen('DriverLocationUpdated', (e) => {
+                        if (window.driverMarker) {
+                            window.driverMarker.setPosition({
+                                lat: parseFloat(e.position.lat),
+                                lng: parseFloat(e.position.lng)
+                            });
+                        }
+                    });
+            }
+        }
+        
+        // Démarrer le suivi lorsque la page est chargée
+        document.addEventListener('DOMContentLoaded', function() {
+            startRealTimeTracking();
+        });
+    </script>
 @endsection
 
 @section('style')
-	<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.3/dist/leaflet.css"/>
-	<script src="https://unpkg.com/leaflet@1.9.3/dist/leaflet.js"></script>
+    <style>
+        #map {
+            height: 400px;
+            width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .gm-style-iw {
+            padding: 10px;
+        }
+        .gm-style-iw h3 {
+            margin-top: 0;
+            color: #1a365d;
+        }
+        .trip-info {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+    </style>
 @endsection
+
+@push('scripts')
+    <script src="{{ asset('js/google-maps.js') }}"></script>
+@endpush

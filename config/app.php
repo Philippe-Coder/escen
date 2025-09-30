@@ -182,7 +182,9 @@ return [
 		Illuminate\Translation\TranslationServiceProvider::class,
 		Illuminate\Validation\ValidationServiceProvider::class,
 		Illuminate\View\ViewServiceProvider::class,
-		MongoDB\Laravel\MongoDBServiceProvider::class,
+        
+        // MongoDB Service Provider
+        MongoDB\Laravel\MongoDBServiceProvider::class,
 
 		/*
 		 * Package Service Providers...

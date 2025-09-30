@@ -26,8 +26,46 @@ use App\Http\Controllers\Api\FaqApiController;
 use App\Http\Controllers\Api\TrajetStatusApiController;
 use App\Http\Controllers\Api\TrajetPositionApiController;
 use App\Http\Controllers\TrajetStatusController;
+use App\Http\Controllers\Api\TripTrackingController;
+use App\Http\Controllers\Api\RealTimeTrackingController;
 use Illuminate\Support\Facades\Route;
 
+
+// Routes pour l'authentification des canaux de diffusion en temps réel
+Route::middleware(['auth:sanctum', 'api.key'])->group(function () {
+    // Authentification pour les canaux privés de suivi en temps réel
+    Route::post('/broadcasting/auth', [RealTimeTrackingController::class, 'authenticateChannel'])
+        ->name('api.broadcasting.auth');
+});
+
+// Routes pour le suivi des positions des trajets
+Route::middleware(['auth:sanctum', 'api.key'])->prefix('trajets/{trajet}')->group(function () {
+    // Mettre à jour la position du conducteur (version 1 - à déprécier)
+    Route::post('/position', [TripTrackingController::class, 'updateDriverPosition'])->name('api.trajets.position.update');
+    
+    // Obtenir la position actuelle du conducteur (version 1 - à déprécier)
+    Route::get('/position', [TripTrackingController::class, 'getDriverPosition'])->name('api.trajets.position.get');
+    
+    // Obtenir l'historique des positions (version 1 - à déprécier)
+    Route::get('/positions/history', [TripTrackingController::class, 'getPositionHistory'])->name('api.trajets.positions.history');
+    
+    // Routes pour la gestion des positions (version 2)
+    Route::prefix('positions')->name('api.trajets.positions.')->group(function () {
+        // Enregistrer une nouvelle position
+        Route::post('', [TrajetPositionController::class, 'store'])->name('store');
+        
+        // Récupérer l'historique des positions
+        Route::get('', [TrajetPositionController::class, 'index'])->name('index');
+        
+        // Récupérer la dernière position enregistrée
+        Route::get('latest', [TrajetPositionController::class, 'latest'])->name('latest');
+        
+        // Supprimer toutes les positions (admin/conducteur uniquement)
+        Route::delete('', [TrajetPositionController::class, 'destroyAll'])
+            ->middleware('can:delete,trajet')
+            ->name('destroy-all');
+    });
+});
 
 // Routes pour la gestion des statuts de trajet
 Route::middleware(['auth:sanctum', 'api.key'])->prefix('trajets/{trajet}')->group(function () {
@@ -46,6 +84,12 @@ Route::middleware(['auth:sanctum', 'api.key'])->prefix('trajets/{trajet}')->grou
         
         // Obtenir l'état actuel d'un trajet
         Route::get('/etat', [TrajetStatusApiController::class, 'etat'])->name('api.trajets.status.etat');
+        
+        // Mettre à jour la position du conducteur
+        Route::post('/position', [TripTrackingController::class, 'updateDriverPosition'])->name('api.trajets.position.update');
+        
+        // Obtenir la position actuelle du conducteur
+        Route::get('/position', [TripTrackingController::class, 'getDriverPosition'])->name('api.trajets.position.get');
     });
     
     // Routes pour la gestion des positions GPS des trajets
