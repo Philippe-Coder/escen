@@ -540,25 +540,48 @@ function initMap() {
 		}
 
 		function getVehiclesRepartition() {
-			$.get('{{ route('dashboard.vehicles-repartition') }}')
-				.then(vehicles => {
+			// Ajouter un timeout pour éviter les chargements infinis
+			const timeout = setTimeout(() => {
+				hideVehiclesLoader();
+				showVehiclesError('Timeout: Le chargement a pris trop de temps');
+			}, 10000); // 10 secondes
 
-					document.getElementById('vehicles-repartition-loader').classList.add('d-none');
+			$.ajax({
+				url: '{{ route('dashboard.vehicles-repartition') }}',
+				method: 'GET',
+				timeout: 8000, // 8 secondes de timeout
+				success: function(vehicles) {
+					clearTimeout(timeout);
+					hideVehiclesLoader();
+
+					if (!vehicles.success || !vehicles.data) {
+						showVehiclesError('Données invalides reçues');
+						return;
+					}
 
 					const labels = Object.keys(vehicles.data);
 					const series = Object.values(vehicles.data);
 					const colors = ['#4680FF', '#2CA87F', '#DC2626', '#E58A00'];
 
+					// Vérifier s'il y a des données à afficher
+					const totalVehicles = series.reduce((sum, count) => sum + count, 0);
+					if (totalVehicles === 0) {
+						showVehiclesEmpty();
+						return;
+					}
+
 					let legendElement = document.getElementById('vehicles-repartition-legend');
 					legendElement.innerHTML = '';
 					for (let i = 0; i < series.length; i++) {
-						legendElement.innerHTML += `<div class="col-6">
-							<div class="card mb-2 border-2 border-md-0" style="border-color: ${colors[i]};">
-								<div class="card-body text-dark">
-									<span>${labels[i]}: ${series[i]}</span>
+						if (series[i] > 0) { // Afficher seulement les types avec des véhicules
+							legendElement.innerHTML += `<div class="col-6">
+								<div class="card mb-2 border-2 border-md-0" style="border-color: ${colors[i]};">
+									<div class="card-body text-dark">
+										<span>${labels[i]}: ${series[i]}</span>
+									</div>
 								</div>
-							</div>
-						</div>`
+							</div>`
+						}
 					}
 
 					let options8 = {
@@ -596,12 +619,58 @@ function initMap() {
 						]
 					};
 					(new ApexCharts(document.querySelector('#vehicles-repartition'), options8)).render();
+				},
+				error: function(xhr, status, error) {
+					clearTimeout(timeout);
+					hideVehiclesLoader();
+					
+					let errorMessage = 'Erreur de connexion';
+					if (status === 'timeout') {
+						errorMessage = 'Timeout: Le serveur met trop de temps à répondre';
+					} else if (xhr.status === 404) {
+						errorMessage = 'Route non trouvée';
+					} else if (xhr.status === 500) {
+						errorMessage = 'Erreur serveur interne';
+					}
+					
+					showVehiclesError(errorMessage);
+					console.error('Erreur vehicles-repartition:', error, xhr);
+				}
+			});
+		}
 
-				})
-				.catch(error => {
-					console.log('error: ', error);
-					notify('{{ __('Oups!') }}', '{{ __("Désolé, une erreur inattendue est survenue") }}', 'danger', '{{ asset("assets/images/notification/danger.png") }}')
-				});
+		function hideVehiclesLoader() {
+			const loader = document.getElementById('vehicles-repartition-loader');
+			if (loader) {
+				loader.classList.add('d-none');
+			}
+		}
+
+		function showVehiclesError(message) {
+			const container = document.getElementById('vehicles-repartition');
+			if (container) {
+				container.innerHTML = `
+					<div class="text-center py-4">
+						<i class="ti ti-exclamation-triangle text-warning" style="font-size: 48px;"></i>
+						<p class="text-muted mt-2">${message}</p>
+						<button class="btn btn-sm btn-outline-primary" onclick="getVehiclesRepartition()">
+							<i class="ti ti-refresh"></i> Réessayer
+						</button>
+					</div>
+				`;
+			}
+		}
+
+		function showVehiclesEmpty() {
+			const container = document.getElementById('vehicles-repartition');
+			if (container) {
+				container.innerHTML = `
+					<div class="text-center py-4">
+						<i class="ti ti-car-off text-muted" style="font-size: 48px;"></i>
+						<p class="text-muted mt-2">Aucun véhicule validé trouvé</p>
+					</div>
+				`;
+			}
 		}
 	</script>
 	<script>

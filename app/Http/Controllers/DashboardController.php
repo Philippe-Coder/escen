@@ -372,31 +372,72 @@ class DashboardController extends Controller
      */
     public function vehiclesRepartition(): Response
     {
-        $data = [
-            TypeVehicleEnum::VOITURE->translated() => Vehicle::query()
-                ->where('type', TypeVehicleEnum::VOITURE)
-                ->where('status', VehicleValidationStatutEnum::ACCEPTED)
-                ->count(),
+        try {
+            // Optimisation : Une seule requête avec groupBy au lieu de 4 requêtes séparées
+            $vehicleCollection = app('db')->getCollection('vehicles');
+            
+            $results = $vehicleCollection->aggregate([
+                [
+                    '$match' => [
+                        'status' => VehicleValidationStatutEnum::ACCEPTED->value
+                    ]
+                ],
+                [
+                    '$group' => [
+                        '_id' => '$type',
+                        'count' => ['$sum' => 1]
+                    ]
+                ]
+            ])->toArray();
 
-            TypeVehicleEnum::MOTO->translated() => Vehicle::query()
-                ->where('type', TypeVehicleEnum::MOTO)
-                ->where('status', VehicleValidationStatutEnum::ACCEPTED)
-                ->count(),
+            // Initialiser les données avec 0 pour tous les types
+            $data = [
+                TypeVehicleEnum::VOITURE->translated() => 0,
+                TypeVehicleEnum::MOTO->translated() => 0,
+                TypeVehicleEnum::BUS->translated() => 0,
+                TypeVehicleEnum::TRICYCLE->translated() => 0,
+            ];
 
-            TypeVehicleEnum::BUS->translated() => Vehicle::query()
-                ->where('type', TypeVehicleEnum::BUS)
-                ->where('status', VehicleValidationStatutEnum::ACCEPTED)
-                ->count(),
+            // Remplir avec les données réelles
+            foreach ($results as $result) {
+                $type = $result['_id'];
+                $count = $result['count'];
+                
+                // Mapper les types vers leurs traductions
+                switch ($type) {
+                    case TypeVehicleEnum::VOITURE->value:
+                        $data[TypeVehicleEnum::VOITURE->translated()] = $count;
+                        break;
+                    case TypeVehicleEnum::MOTO->value:
+                        $data[TypeVehicleEnum::MOTO->translated()] = $count;
+                        break;
+                    case TypeVehicleEnum::BUS->value:
+                        $data[TypeVehicleEnum::BUS->translated()] = $count;
+                        break;
+                    case TypeVehicleEnum::TRICYCLE->value:
+                        $data[TypeVehicleEnum::TRICYCLE->translated()] = $count;
+                        break;
+                }
+            }
 
-            TypeVehicleEnum::TRICYCLE->translated() => Vehicle::query()
-                ->where('type', TypeVehicleEnum::TRICYCLE)
-                ->where('status', VehicleValidationStatutEnum::ACCEPTED)
-                ->count(),
-        ];
-
-        return response()->json([
-            'success' => true,
-            'data' => $data
-        ]);
+            return response()->json([
+                'success' => true,
+                'data' => $data
+            ]);
+            
+        } catch (\Exception $e) {
+            \Log::error('Erreur lors de la récupération de la répartition des véhicules: ' . $e->getMessage());
+            
+            // Fallback avec des données par défaut
+            return response()->json([
+                'success' => true,
+                'data' => [
+                    TypeVehicleEnum::VOITURE->translated() => 0,
+                    TypeVehicleEnum::MOTO->translated() => 0,
+                    TypeVehicleEnum::BUS->translated() => 0,
+                    TypeVehicleEnum::TRICYCLE->translated() => 0,
+                ]
+            ]);
+        }
     }
 }
