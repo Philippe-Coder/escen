@@ -1,3 +1,7 @@
+@php
+    use Illuminate\Support\Facades\Storage;
+@endphp
+
 <!-- Activités -->
 <div class="row">
     <!-- Activités récentes -->

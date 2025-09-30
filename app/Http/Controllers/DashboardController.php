@@ -132,10 +132,26 @@ class DashboardController extends Controller
         $recentActivitiesData = Activity::raw(function($collection) {
             return $collection->aggregate([
                 [
+                    '$addFields' => [
+                        'id_string' => ['$toString' => '$_id']
+                    ]
+                ],
+                [
                     '$lookup' => [
                         'from' => 'trajets',
-                        'localField' => '_id',
-                        'foreignField' => 'activity_id',
+                        'let' => ['activity_id' => '$_id', 'activity_id_string' => '$id_string'],
+                        'pipeline' => [
+                            [
+                                '$match' => [
+                                    '$expr' => [
+                                        '$or' => [
+                                            ['$eq' => ['$activity_id', '$$activity_id']],
+                                            ['$eq' => ['$activity_id', '$$activity_id_string']]
+                                        ]
+                                    ]
+                                ]
+                            ]
+                        ],
                         'as' => 'trajets'
                     ]
                 ],
@@ -161,15 +177,37 @@ class DashboardController extends Controller
                 ]
             ]);
         });
+        
+        // Debug: Log des activités récentes
+        Log::info('Activités récentes récupérées: ' . count($recentActivitiesData));
+        foreach($recentActivitiesData as $activity) {
+            Log::info('Activité: ' . ($activity['name'] ?? 'Sans nom') . ' - Trajets: ' . ($activity['trajets_count'] ?? 0));
+        }
 
         // Récupération des activités populaires avec la date du dernier trajet
         $popularActivitiesData = Activity::raw(function($collection) {
             return $collection->aggregate([
                 [
+                    '$addFields' => [
+                        'id_string' => ['$toString' => '$_id']
+                    ]
+                ],
+                [
                     '$lookup' => [
                         'from' => 'trajets',
-                        'localField' => '_id',
-                        'foreignField' => 'activity_id',
+                        'let' => ['activity_id' => '$_id', 'activity_id_string' => '$id_string'],
+                        'pipeline' => [
+                            [
+                                '$match' => [
+                                    '$expr' => [
+                                        '$or' => [
+                                            ['$eq' => ['$activity_id', '$$activity_id']],
+                                            ['$eq' => ['$activity_id', '$$activity_id_string']]
+                                        ]
+                                    ]
+                                ]
+                            ]
+                        ],
                         'as' => 'trajets'
                     ]
                 ],
@@ -198,6 +236,12 @@ class DashboardController extends Controller
                 ]
             ]);
         });
+        
+        // Debug: Log des activités populaires
+        Log::info('Activités populaires récupérées: ' . count($popularActivitiesData));
+        foreach($popularActivitiesData as $activity) {
+            Log::info('Activité populaire: ' . ($activity['name'] ?? 'Sans nom') . ' - Trajets: ' . ($activity['trajets_count'] ?? 0));
+        }
 
         // Conversion des résultats en collections et formatage des données
         $recentActivities = collect($recentActivitiesData)->map(function($activity) {
