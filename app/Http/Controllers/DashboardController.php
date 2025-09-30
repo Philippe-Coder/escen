@@ -84,11 +84,11 @@ class DashboardController extends Controller
         ]);
 
         $pendingUsers = $userCollection->count([
-            'validation_status' => UserValidationStatutEnum::PENDING->value
+            'status' => UserValidationStatutEnum::PENDING->value
         ]);
 
         $activeUsers = $userCollection->count([
-            'validation_status' => UserValidationStatutEnum::ACCEPTED->value,
+            'status' => UserValidationStatutEnum::ACCEPTED->value,
             'is_active' => true
         ]);
 
@@ -229,12 +229,32 @@ class DashboardController extends Controller
 
         // Statistiques détaillées des utilisateurs
         $acceptedUsers = $userCollection->count([
-            'validation_status' => UserValidationStatutEnum::ACCEPTED->value
+            'status' => UserValidationStatutEnum::ACCEPTED->value
         ]);
         
         $rejectedUsers = $userCollection->count([
-            'validation_status' => UserValidationStatutEnum::REFUSED->value
+            'status' => UserValidationStatutEnum::REFUSED->value
         ]);
+
+        // Compter les utilisateurs sans statut (probablement acceptés par défaut)
+        $usersWithoutStatus = $userCollection->count([
+            '$or' => [
+                ['status' => ['$exists' => false]],
+                ['status' => null]
+            ]
+        ]);
+
+        // Debug : voir les différents statuts présents
+        $statusDistribution = $userCollection->aggregate([
+            [
+                '$group' => [
+                    '_id' => '$status',
+                    'count' => ['$sum' => 1]
+                ]
+            ]
+        ])->toArray();
+        
+        \Log::info('Distribution des statuts utilisateurs:', $statusDistribution);
 
         // Statistiques détaillées des véhicules
         $verifiedVehicles = $vehicleCollection->count([
@@ -250,7 +270,7 @@ class DashboardController extends Controller
             'total_users' => $userCollection->count(),
             'users_today' => $usersToday,
             'pending_users' => $pendingUsers,
-            'accepted_users' => $acceptedUsers,
+            'accepted_users' => $acceptedUsers + $usersWithoutStatus, // Inclure les utilisateurs sans statut comme acceptés
             'rejected_users' => $rejectedUsers,
             'active_users' => $activeUsers,
             'last_users' => $lastUsers,
