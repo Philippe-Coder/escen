@@ -227,10 +227,31 @@ class DashboardController extends Controller
             ];
         });
 
+        // Statistiques détaillées des utilisateurs
+        $acceptedUsers = $userCollection->count([
+            'validation_status' => UserValidationStatutEnum::ACCEPTED->value
+        ]);
+        
+        $rejectedUsers = $userCollection->count([
+            'validation_status' => UserValidationStatutEnum::REFUSED->value
+        ]);
+
+        // Statistiques détaillées des véhicules
+        $verifiedVehicles = $vehicleCollection->count([
+            'status' => VehicleValidationStatutEnum::ACCEPTED->value
+        ]);
+        
+        $rejectedVehicles = $vehicleCollection->count([
+            'status' => VehicleValidationStatutEnum::REFUSED->value
+        ]);
+
         $stats = [
+            // Statistiques des utilisateurs
             'total_users' => $userCollection->count(),
             'users_today' => $usersToday,
             'pending_users' => $pendingUsers,
+            'accepted_users' => $acceptedUsers,
+            'rejected_users' => $rejectedUsers,
             'active_users' => $activeUsers,
             'last_users' => $lastUsers,
             
@@ -247,10 +268,12 @@ class DashboardController extends Controller
             'popular_activities' => $popularActivities,
                 
             // Statistiques des véhicules
+            'total_vehicles' => $vehicleCollection->count(),
             'pending_vehicles' => $vehicleCollection->count([
                 'status' => VehicleValidationStatutEnum::PENDING->value
             ]),
-            'total_vehicles' => $vehicleCollection->count(),
+            'verified_vehicles' => $verifiedVehicles,
+            'rejected_vehicles' => $rejectedVehicles,
             'active_vehicles' => $vehicleCollection->count([
                 'status' => VehicleValidationStatutEnum::ACCEPTED->value
             ]),

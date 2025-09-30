@@ -18,6 +18,23 @@
                                 <i class="ti ti-users fs-5"></i>
                             </div>
                         </div>
+                        <!-- Détails des statuts -->
+                        <div class="mt-2">
+                            <div class="row text-center">
+                                <div class="col-4">
+                                    <small class="text-success d-block"><strong>{{ $stats['accepted_users'] ?? 0 }}</strong></small>
+                                    <small class="text-muted">Acceptés</small>
+                                </div>
+                                <div class="col-4">
+                                    <small class="text-warning d-block"><strong>{{ $stats['pending_users'] ?? 0 }}</strong></small>
+                                    <small class="text-muted">En attente</small>
+                                </div>
+                                <div class="col-4">
+                                    <small class="text-danger d-block"><strong>{{ $stats['rejected_users'] ?? 0 }}</strong></small>
+                                    <small class="text-muted">Rejetés</small>
+                                </div>
+                            </div>
+                        </div>
                         <div class="mt-3">
                             <a href="{{ route('users.verified') }}" class="btn btn-sm btn-outline-primary">Voir tout</a>
                         </div>
@@ -79,6 +96,23 @@
                             </div>
                             <div class="avatar bg-warning text-white rounded-circle p-3">
                                 <i class="ti ti-car fs-5"></i>
+                            </div>
+                        </div>
+                        <!-- Détails des statuts -->
+                        <div class="mt-2">
+                            <div class="row text-center">
+                                <div class="col-4">
+                                    <small class="text-success d-block"><strong>{{ $stats['verified_vehicles'] ?? 0 }}</strong></small>
+                                    <small class="text-muted">Validés</small>
+                                </div>
+                                <div class="col-4">
+                                    <small class="text-warning d-block"><strong>{{ $stats['pending_vehicles'] ?? 0 }}</strong></small>
+                                    <small class="text-muted">En attente</small>
+                                </div>
+                                <div class="col-4">
+                                    <small class="text-danger d-block"><strong>{{ $stats['rejected_vehicles'] ?? 0 }}</strong></small>
+                                    <small class="text-muted">Rejetés</small>
+                                </div>
                             </div>
                         </div>
                         <div class="mt-3">
