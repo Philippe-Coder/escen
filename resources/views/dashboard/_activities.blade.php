@@ -15,7 +15,9 @@
                 <div class="list-group list-group-flush">
                     @if(isset($recentActivities) && $recentActivities->count() > 0)
                         @foreach($recentActivities as $activity)
-                            <a href="{{ route('activities.show', $activity['_id']) }}" class="list-group-item list-group-item-action">
+                            <a href="{{ route('activities.show', $activity['_id']) }}" class="list-group-item list-group-item-action" 
+                               title="Voir les détails de {{ $activity['name'] ?? 'cette activité' }}"
+                               data-activity-id="{{ $activity['_id'] }}">
                                 <div class="d-flex align-items-center">
                                     @if(isset($activity['image']) && isset($activity['image']['image_path']))
                                         <div class="avatar avatar-sm me-3">
@@ -64,7 +66,9 @@
                             $maxTrips = $popularActivities->max('trajets_count') ?? 1;
                         @endphp
                         @foreach($popularActivities as $activity)
-                            <a href="{{ route('activities.show', $activity['_id']) }}" class="list-group-item list-group-item-action">
+                            <a href="{{ route('activities.show', $activity['_id']) }}" class="list-group-item list-group-item-action"
+                               title="Voir les détails de {{ $activity['name'] ?? 'cette activité' }}"
+                               data-activity-id="{{ $activity['_id'] }}">
                                 <div class="d-flex align-items-center">
                                     @if(isset($activity['image']) && isset($activity['image']['image_path']))
                                         <div class="avatar avatar-sm me-3">
@@ -107,3 +111,28 @@
         </div>
     </div>
 </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Debug des clics sur les activités
+    const activityLinks = document.querySelectorAll('a[data-activity-id]');
+    activityLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            const activityId = this.getAttribute('data-activity-id');
+            const href = this.getAttribute('href');
+            console.log('Clic sur activité:', {
+                id: activityId,
+                href: href,
+                name: this.querySelector('h6')?.textContent || 'Nom non trouvé'
+            });
+            
+            // Vérifier si le lien est valide
+            if (!href || href === '#') {
+                e.preventDefault();
+                alert('Erreur: Lien non valide pour cette activité');
+                return false;
+            }
+        });
+    });
+});
+</script>

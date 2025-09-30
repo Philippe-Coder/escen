@@ -177,12 +177,6 @@ class DashboardController extends Controller
                 ]
             ]);
         });
-        
-        // Debug: Log des activités récentes
-        Log::info('Activités récentes récupérées: ' . count($recentActivitiesData));
-        foreach($recentActivitiesData as $activity) {
-            Log::info('Activité: ' . ($activity['name'] ?? 'Sans nom') . ' - Trajets: ' . ($activity['trajets_count'] ?? 0));
-        }
 
         // Récupération des activités populaires avec la date du dernier trajet
         $popularActivitiesData = Activity::raw(function($collection) {
@@ -236,12 +230,6 @@ class DashboardController extends Controller
                 ]
             ]);
         });
-        
-        // Debug: Log des activités populaires
-        Log::info('Activités populaires récupérées: ' . count($popularActivitiesData));
-        foreach($popularActivitiesData as $activity) {
-            Log::info('Activité populaire: ' . ($activity['name'] ?? 'Sans nom') . ' - Trajets: ' . ($activity['trajets_count'] ?? 0));
-        }
 
         // Conversion des résultats en collections et formatage des données
         $recentActivities = collect($recentActivitiesData)->map(function($activity) {
