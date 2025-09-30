@@ -174,7 +174,7 @@ function initMap() {
                                 "elementType": "labels.text.fill",
                                 "stylers": [
                                     {
-                                        "color": "#746855"
+                                        "color": "#333333"
                                     }
                                 ]
                             },
@@ -183,16 +183,7 @@ function initMap() {
                                 "elementType": "labels.text.stroke",
                                 "stylers": [
                                     {
-                                        "color": "#fff"
-                                    }
-                                ]
-                            },
-                            {
-                                "featureType": "all",
-                                "elementType": "labels.icon",
-                                "stylers": [
-                                    {
-                                        "visibility": "off"
+                                        "color": "#ffffff"
                                     }
                                 ]
                             },
@@ -201,7 +192,7 @@ function initMap() {
                                 "elementType": "geometry",
                                 "stylers": [
                                     {
-                                        "color": "#a7b2b7"
+                                        "color": "#e0e0e0"
                                     }
                                 ]
                             },
@@ -210,7 +201,7 @@ function initMap() {
                                 "elementType": "labels.text.fill",
                                 "stylers": [
                                     {
-                                        "color": "#e5e5e5"
+                                        "color": "#2c3e50"
                                     }
                                 ]
                             },
@@ -219,7 +210,7 @@ function initMap() {
                                 "elementType": "geometry",
                                 "stylers": [
                                     {
-                                        "color": "#f5f5f5"
+                                        "color": "#ffffff"
                                     }
                                 ]
                             },
@@ -228,7 +219,7 @@ function initMap() {
                                 "elementType": "labels.text.fill",
                                 "stylers": [
                                     {
-                                        "color": "#757575"
+                                        "color": "#34495e"
                                     }
                                 ]
                             },
@@ -237,7 +228,7 @@ function initMap() {
                                 "elementType": "geometry",
                                 "stylers": [
                                     {
-                                        "color": "#e5e5e5"
+                                        "color": "#a8e6a3"
                                     }
                                 ]
                             },
@@ -255,7 +246,7 @@ function initMap() {
                                 "elementType": "labels.text.fill",
                                 "stylers": [
                                     {
-                                        "color": "#757575"
+                                        "color": "#2c3e50"
                                     }
                                 ]
                             },
@@ -264,7 +255,7 @@ function initMap() {
                                 "elementType": "labels.text.fill",
                                 "stylers": [
                                     {
-                                        "color": "#616161"
+                                        "color": "#34495e"
                                     }
                                 ]
                             },
@@ -273,7 +264,7 @@ function initMap() {
                                 "elementType": "labels.text.fill",
                                 "stylers": [
                                     {
-                                        "color": "#455a64"
+                                        "color": "#2980b9"
                                     }
                                 ]
                             },
@@ -282,7 +273,7 @@ function initMap() {
                                 "elementType": "geometry",
                                 "stylers": [
                                     {
-                                        "color": "#dda0dd"
+                                        "color": "#3498db"
                                     }
                                 ]
                             },
@@ -291,7 +282,7 @@ function initMap() {
                                 "elementType": "geometry",
                                 "stylers": [
                                     {
-                                        "color": "#ddd"
+                                        "color": "#ecf0f1"
                                     }
                                 ]
                             },
@@ -300,7 +291,7 @@ function initMap() {
                                 "elementType": "geometry",
                                 "stylers": [
                                     {
-                                        "color": "#c9c9c9"
+                                        "color": "#74b9ff"
                                     }
                                 ]
                             }
