@@ -181,13 +181,15 @@ class ActivityController extends Controller
 			$activity->activityables()->saveMany($data);
 	}
 
-	public function show(Activity $activity): View
+	public function show($id): View
 	{
+		$activity = Activity::findOrFail($id);
 		return view('activities.show')->with('activity', $activity);
 	}
 
-	public function edit(Activity $activity): View
+	public function edit($id): View
 	{
+		$activity = Activity::findOrFail($id);
 		$activity->load(['location', 'image', 'room', 'program']);
     	$defaultProgram = $activity->program;
 		return view('activities.edit')

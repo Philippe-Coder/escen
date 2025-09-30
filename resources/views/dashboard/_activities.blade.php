@@ -15,7 +15,7 @@
                 <div class="list-group list-group-flush">
                     @if(isset($recentActivities) && $recentActivities->count() > 0)
                         @foreach($recentActivities as $activity)
-                            <a href="{{ route('activities.show', $activity['_id']) }}" class="list-group-item list-group-item-action" 
+                            <a href="{{ route('activities.show', (string) $activity['_id']) }}" class="list-group-item list-group-item-action" 
                                title="Voir les détails de {{ $activity['name'] ?? 'cette activité' }}"
                                data-activity-id="{{ $activity['_id'] }}">
                                 <div class="d-flex align-items-center">
@@ -66,7 +66,7 @@
                             $maxTrips = $popularActivities->max('trajets_count') ?? 1;
                         @endphp
                         @foreach($popularActivities as $activity)
-                            <a href="{{ route('activities.show', $activity['_id']) }}" class="list-group-item list-group-item-action"
+                            <a href="{{ route('activities.show', (string) $activity['_id']) }}" class="list-group-item list-group-item-action"
                                title="Voir les détails de {{ $activity['name'] ?? 'cette activité' }}"
                                data-activity-id="{{ $activity['_id'] }}">
                                 <div class="d-flex align-items-center">
@@ -116,10 +116,18 @@
 document.addEventListener('DOMContentLoaded', function() {
     // Debug des clics sur les activités
     const activityLinks = document.querySelectorAll('a[data-activity-id]');
-    activityLinks.forEach(link => {
+    console.log('Liens d\'activités trouvés:', activityLinks.length);
+    
+    activityLinks.forEach((link, index) => {
+        const href = link.getAttribute('href');
+        const activityId = link.getAttribute('data-activity-id');
+        console.log(`Lien ${index + 1}:`, {
+            href: href,
+            id: activityId,
+            element: link
+        });
+        
         link.addEventListener('click', function(e) {
-            const activityId = this.getAttribute('data-activity-id');
-            const href = this.getAttribute('href');
             console.log('Clic sur activité:', {
                 id: activityId,
                 href: href,
@@ -127,11 +135,14 @@ document.addEventListener('DOMContentLoaded', function() {
             });
             
             // Vérifier si le lien est valide
-            if (!href || href === '#') {
+            if (!href || href === '#' || href === '') {
                 e.preventDefault();
-                alert('Erreur: Lien non valide pour cette activité');
+                alert('Erreur: Lien non valide pour cette activité (href: ' + href + ')');
                 return false;
             }
+            
+            // Test de navigation
+            console.log('Navigation vers:', href);
         });
     });
 });

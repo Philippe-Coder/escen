@@ -160,6 +160,19 @@ Route::middleware('set-locale')->group(function () {
 		Route::resource('activites', ActivityController::class)
 			->parameter('activites', 'activity')
 			->names('activities');
+			
+		// Route de test pour debug
+		Route::get('test-activity/{id}', function($id) {
+			$activity = App\Models\Activity::findOrFail($id);
+			return response()->json([
+				'success' => true,
+				'activity' => [
+					'id' => $activity->_id,
+					'name' => $activity->name,
+					'url' => route('activities.show', $id)
+				]
+			]);
+		})->name('test-activity');
 
 		Route::resource('departements', DepartmentController::class)
 			->parameter('departements', 'department')
