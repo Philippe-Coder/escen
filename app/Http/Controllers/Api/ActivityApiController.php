@@ -104,6 +104,7 @@ class ActivityApiController extends Controller
 			->with('initiator')
 			->with('vehicle')
 			->with('activity')
+			->with('reservations.appliquant')
 			->whereNull('ended_at')
 			->whereNull('updated_at')
 			->whereRaw(['$expr' => ['$gt' => ['$places', '$given_places']]]) // Ne pas afficher les trajets déjà pleins

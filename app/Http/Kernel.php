@@ -76,6 +76,7 @@
 			'verified-user' => EnsureUserHasVerifiedAccount::class,
 			'api.key' => ApiKeyMiddleware::class,
 			'has-admin-access' => HasUserAdminAccountMiddleware::class,
-			'admin-has-church' => AdminHasChurchMiddleWare::class
+			'admin-has-church' => AdminHasChurchMiddleWare::class,
+			'active-user' => \App\Http\Middleware\CheckActiveUser::class
 		];
 	}

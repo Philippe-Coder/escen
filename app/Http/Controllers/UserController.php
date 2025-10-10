@@ -7,6 +7,8 @@ use App\Enums\UserValidationStatutEnum;
 use App\Mail\UserAccountSuccessfullyCertifiedMail;
 use App\Models\Scopes\UserChurchDataOnly;
 use App\Models\User;
+use App\Notifications\AccountActivatedNotification;
+use App\Notifications\AccountDeactivatedNotification;
 use App\Notifications\Validations\Users\AccountVerificationSuspendedNotification;
 use App\Notifications\Validations\Users\AccountVerifiedNotification;
 use Illuminate\Database\Eloquent\Builder;
@@ -190,5 +192,66 @@ class UserController extends Controller
 	public function myValidations(): View
 	{
 		return view('users.my-verifications')->with('users', request()->user()->validated()->with('images')->get()); // Charge les validations de l'utilisateur.
+	}
+
+	/**
+	 * Activer un compte utilisateur.
+	 *
+	 * @param User $user
+	 * @return RedirectResponse
+	 */
+	public function activate(User $user): RedirectResponse
+	{
+		if ($user->activate()) {
+			// Envoyer une notification à l'utilisateur
+			$user->notify(new AccountActivatedNotification());
+			
+			return redirect()->back()->with('success', 'Le compte de ' . $user->getFullName . ' a été activé avec succès.');
+		}
+
+		return redirect()->back()->with('error', 'Erreur lors de l\'activation du compte.');
+	}
+
+	/**
+	 * Désactiver un compte utilisateur.
+	 *
+	 * @param User $user
+	 * @return RedirectResponse
+	 */
+	public function deactivate(User $user): RedirectResponse
+	{
+		if ($user->deactivate()) {
+			// Envoyer une notification à l'utilisateur
+			$user->notify(new AccountDeactivatedNotification());
+			
+			return redirect()->back()->with('success', 'Le compte de ' . $user->getFullName . ' a été désactivé avec succès.');
+		}
+
+		return redirect()->back()->with('error', 'Erreur lors de la désactivation du compte.');
+	}
+
+	/**
+	 * Basculer l'état d'activation d'un compte utilisateur.
+	 *
+	 * @param User $user
+	 * @return RedirectResponse
+	 */
+	public function toggleActive(User $user): RedirectResponse
+	{
+		$wasActive = $user->active;
+		$action = $wasActive ? 'désactivé' : 'activé';
+		
+		if ($user->toggleActive()) {
+			// Envoyer la notification appropriée
+			if ($wasActive) {
+				$user->notify(new AccountDeactivatedNotification());
+			} else {
+				$user->notify(new AccountActivatedNotification());
+			}
+			
+			return redirect()->back()->with('success', 'Le compte de ' . $user->getFullName . ' a été ' . $action . ' avec succès.');
+		}
+
+		return redirect()->back()->with('error', 'Erreur lors de la modification du statut du compte.');
 	}
 }

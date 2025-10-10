@@ -43,18 +43,18 @@ class UserMiniResource extends JsonResource
 			'phone' => $this->resource->phone,
 			'gender' => $this->resource->gender,
 			'church' => $this->resource->church->name,
-			'profile' => $this->getFileUrl($this->resource->getProfilePicture()),
+			'profile' => $this->getFileUrl($this->resource->getProfilePicture()) ?? '',
 			'reservations' => TrajetUserResource::collection($this->whenLoaded('reservations')),
 
 			// Section des notes
-			'rateSumAsInitiator' => $this->resource->initiator_score_sum,
-			'rateCountAsInitiator' => $this->resource->initiator_score_count,
-			'rateSumAsAppliquant' => $this->resource->appliquant_score_sum,
-			'rateCountAsAppliquant' => $this->resource->appliquant_score_count,
+			'rateSumAsInitiator' => $this->resource->initiator_score_sum ?? 0,
+			'rateCountAsInitiator' => $this->resource->initiator_score_count ?? 0,
+			'rateSumAsAppliquant' => $this->resource->appliquant_score_sum ?? 0,
+			'rateCountAsAppliquant' => $this->resource->appliquant_score_count ?? 0,
 
 			// Section des clés pour le chiffrage des messages
-			'privateEncryptedKey' => $this->resource->private_encrypted_key,
-			'publicKey' => $this->resource->public_key
+			'privateEncryptedKey' => $this->resource->private_encrypted_key ?? '',
+			'publicKey' => $this->resource->public_key ?? ''
 		];
 	}
 }

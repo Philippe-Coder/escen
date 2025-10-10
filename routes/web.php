@@ -75,26 +75,24 @@ Route::middleware('set-locale')->group(function () {
 	Route::view('politique-de-suppression-de-compte', 'others.account-deleting-policies');
 	
 	// Routes pour le suivi des trajets
-	Route::middleware(['auth'])->group(function () {
+	Route::middleware(['auth', 'active-user'])->group(function () {
 		// Suivi en temps réel d'un trajet
 		Route::get('/trajets/{trajet}/tracking', [TrajetController::class, 'tracking'])
 			->name('trips.tracking');
 	});
 
-	Route::middleware(['auth', 'admin-has-church'])->group(function () {
+	Route::middleware(['auth', 'active-user', 'admin-has-church'])->group(function () {
 
 		Route::controller(DashboardController::class)->prefix('dashboard')->name('dashboard')->group(function () {
 			Route::get('', 'index');
-			Route::name(".")->group(function () {
-				Route::get('trajets/{type?}', 'trajets')->name('trajets');
-				Route::get('vehicles-repartition', 'vehiclesRepartition')->name('vehicles-repartition');
-			});
+			Route::get('trajets/{type?}', 'trajets')->name('.trajets');
+			Route::get('vehicules-repartition', 'vehiclesRepartition')->name('.vehicles-repartition');
+			Route::get('active-trips-positions', 'activeTripsWithPositions')->name('.active-trips-positions');
 		});
 
 		Route::controller(ProfileController::class)->prefix("profile")->name("profile.")->group(function () {
 			Route::middleware('auth')->group(function () {
 				Route::get('profile', 'edit')->name('edit');
-				Route::patch('profile', 'update')->name('update');
 				Route::delete('profile', 'destroy')->name('destroy');
 			});
 		});
@@ -197,6 +195,11 @@ Route::middleware('set-locale')->group(function () {
 			Route::get('mes-validations', 'myValidations')->name('my-verifications');
 			Route::get('en-attente-de-correction', 'temporallyRejected')->name('temporally-rejected');
 			Route::get('categoriquement-rejette', 'categoricallyRejected')->name('categorically-rejected');
+			
+			// Routes pour l'activation/désactivation des comptes
+			Route::patch('{user}/activer', 'activate')->name('activate');
+			Route::patch('{user}/desactiver', 'deactivate')->name('deactivate');
+			Route::patch('{user}/basculer-statut', 'toggleActive')->name('toggle-active');
 		});
 
 		Route::controller(VehicleController::class)->prefix('vehicles')->name('vehicles.')->group(function () {

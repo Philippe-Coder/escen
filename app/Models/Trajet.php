@@ -92,6 +92,7 @@ class Trajet extends Model
         'ended_at' => 'datetime',
         'total_pause_duration' => 'integer', // en secondes
         'status' => TripStatutEnum::class,
+        'type' => TypeTrajetEnum::class,
         'rated' => 'bool',
         'paused_by' => 'array',
         'paused_reason' => 'string',

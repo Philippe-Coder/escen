@@ -61,12 +61,14 @@ class User extends Authenticatable implements CanResetPassword
 		'initiator_score_count' => 0,
 		'appliquant_score_sum' => 0,
 		'appliquant_score_count' => 0,
+		'active' => true,
 	];
 
 	protected $casts = [
 		'email_verified_at' => 'datetime',
 		'can_update_profile' => 'boolean',
 		'validated_at' => 'datetime',
+		'active' => 'boolean',
 		'locale' => LocaleEnum::class,
 		'gender' => GenderEnum::class,
 		'status' => UserValidationStatutEnum::class,
@@ -248,5 +250,37 @@ class User extends Authenticatable implements CanResetPassword
 	public function receivedPropositions(): HasManyThrough
 	{
 		return $this->hasManyThrough(TrajetUser::class, Trajet::class);
+	}
+
+	/**
+	 * Vérifier si l'utilisateur est actif
+	 */
+	public function isActive(): bool
+	{
+		return $this->active === true;
+	}
+
+	/**
+	 * Activer le compte utilisateur
+	 */
+	public function activate(): bool
+	{
+		return $this->update(['active' => true]);
+	}
+
+	/**
+	 * Désactiver le compte utilisateur
+	 */
+	public function deactivate(): bool
+	{
+		return $this->update(['active' => false]);
+	}
+
+	/**
+	 * Basculer l'état d'activation du compte
+	 */
+	public function toggleActive(): bool
+	{
+		return $this->update(['active' => !$this->active]);
 	}
 }

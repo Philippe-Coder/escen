@@ -91,14 +91,14 @@
         
         // Données du trajet pour la carte
         window.tripData = {
-            start_lat: {{ $trajet->start_location->getLatitude() }},
-            start_lng: {{ $trajet->start_location->getLongitude() }},
-            end_lat: {{ $trajet->end_location->getLatitude() }},
-            end_lng: {{ $trajet->end_location->getLongitude() }},
-            @if($trajet->driver_position)
+            start_lat: {{ $trajet->location ? $trajet->location->getLatitude() : 0 }},
+            start_lng: {{ $trajet->location ? $trajet->location->getLongitude() : 0 }},
+            end_lat: {{ ($trajet->activity && $trajet->activity->location) ? $trajet->activity->location->getLatitude() : 0 }},
+            end_lng: {{ ($trajet->activity && $trajet->activity->location) ? $trajet->activity->location->getLongitude() : 0 }},
+            @if(!is_null($trajet->driver_latitude) && !is_null($trajet->driver_longitude))
             driver_position: {
-                lat: {{ $trajet->driver_position->getLat() }},
-                lng: {{ $trajet->driver_position->getLng() }}
+                lat: {{ $trajet->driver_latitude }},
+                lng: {{ $trajet->driver_longitude }}
             }
             @endif
         };

@@ -12,9 +12,8 @@ use Illuminate\Support\Facades\Log;
 class TrajetStatusApiController extends Controller
 {
     /**
-     * Démarrer un trajet
+     * DÃ©marrer un trajet
      *
-     * @param Trajet $trajet
      * @return JsonResponse
      */
     public function demarrer(Trajet $trajet)
@@ -32,7 +31,12 @@ class TrajetStatusApiController extends Controller
             return response()->json([
                 'success' => true,
                 'message' => 'Trajet démarré avec succès',
-                'data' => $trajet->fresh()
+                'data' => $trajet->fresh(),
+                'instructions' => [
+                    'next_step' => 'Veuillez commencer à envoyer votre position GPS via l\'API /api/trajets/{trajet}/status/position',
+                    'position_endpoint' => '/api/trajets/' . $trajet->id . '/status/position',
+                    'required_fields' => ['latitude', 'longitude', 'heading', 'speed', 'accuracy']
+                ]
             ]);
             
         } catch (\Exception $e) {
@@ -56,10 +60,10 @@ class TrajetStatusApiController extends Controller
     public function pause(Request $request, Trajet $trajet)
     {
         try {
-            // Vérifier les autorisations
+            // VÃ©rifier les autorisations
             $this->authorize('pause', $trajet);
             
-            // Valider la requête
+            // Valider la requÃªte
             $data = $request->validate([
                 'raison' => 'required|string|max:255',
                 'passagers_ids' => 'nullable|array',
@@ -72,12 +76,12 @@ class TrajetStatusApiController extends Controller
                 $data['passagers_ids'] ?? null
             );
             
-            // Émettre un événement de mise à jour du statut
+            // Ã‰mettre un Ã©vÃ©nement de mise Ã  jour du statut
             event(new TrajetStatusUpdated($trajet, 'Le trajet est en pause: ' . $data['raison']));
             
             return response()->json([
                 'success' => true,
-                'message' => 'Trajet mis en pause avec succès',
+                'message' => 'Trajet mis en pause avec succÃ¨s',
                 'data' => $trajet->fresh()
             ]);
             
@@ -93,7 +97,7 @@ class TrajetStatusApiController extends Controller
     }
     
     /**
-     * Reprendre un trajet après une pause
+     * Reprendre un trajet aprÃ¨s une pause
      *
      * @param Trajet $trajet
      * @return JsonResponse
@@ -117,7 +121,7 @@ class TrajetStatusApiController extends Controller
 
             return response()->json([
                 'success' => true,
-                'message' => 'Trajet repris avec succès',
+                'message' => 'Trajet repris avec succÃ¨s',
                 'data' => $trajet->fresh()
             ]);
         } catch (\Exception $e) {
@@ -140,18 +144,18 @@ class TrajetStatusApiController extends Controller
     public function terminer(Trajet $trajet)
     {
         try {
-            // Vérifier les autorisations
+            // VÃ©rifier les autorisations
             $this->authorize('terminer', $trajet);
             
             // Terminer le trajet
             $trajet->terminer();
             
-            // Émettre un événement de mise à jour du statut
-            event(new TrajetStatusUpdated($trajet, 'Le trajet est terminé'));
+            // Ã‰mettre un Ã©vÃ©nement de mise Ã  jour du statut
+            event(new TrajetStatusUpdated($trajet, 'Le trajet est terminÃ©'));
             
             return response()->json([
                 'success' => true,
-                'message' => 'Trajet terminé avec succès',
+                'message' => 'Trajet terminÃ© avec succÃ¨s',
                 'data' => $trajet->fresh()
             ]);
             
@@ -161,14 +165,8 @@ class TrajetStatusApiController extends Controller
             return response()->json([
                 'success' => false,
                 'message' => 'Impossible de terminer le trajet',
-                'error' => $e->getMessage()
-            ], 400);
-        }
-    }
-    
-    /**
-     * Obtenir l'état actuel d'un trajet
-     *
+     
+            
      * @param Trajet $trajet
      * @return JsonResponse
      */
@@ -176,71 +174,42 @@ class TrajetStatusApiController extends Controller
     {
         try {
             $this->authorize('view', $trajet);
+            
+            // Charger explicitement la relation location
+            $trajet->load('location');
+            
+            $isInitiator = $trajet->user_id === auth()->id();
+            
+            $response = [
+                'statut' => $trajet->status?->value,
+                'duree_totale' => $trajet->dureeTotale(),
+                'est_en_cours' => $trajet->estEnCours(),
+                'est_en_pause' => $trajet->estEnPause(),
+                'est_termine' => $trajet->estTermine(),
+                'est_annule' => $trajet->status === \App\Enums\TripStatutEnum::CANCELED,
+                'date_debut' => $trajet->started_at?->toIso8601String(),
+                'date_derniere_maj' => $trajet->updated_at?->toIso8601String(),
+                'trajet_slug' => $trajet->slug ?? 'trajet-' . $trajet->id,
+                'adresse_depart' => $trajet->location?->start_address ?? 'Adresse non spécifiée',
+                'adresse_arrivee' => $trajet->location?->end_address ?? 'Adresse non spécifiée',
+                'date_depart' => $trajet->departure_time?->toIso8601String(),
+                'date_fin' => $trajet->ended_at?->toIso8601String(),
+                'raison_pause' => $trajet->paused_reason ?? null,
+                'is_initiator' => $isInitiator,
+                'location' => [
+                    'start_address' => $trajet->location?->start_address ?? null,
+                    'end_address' => $trajet->location?->end_address ?? null,
+                ],
+            ];
 
-            // Charger les relations nécessaires
-            $trajet->loadMissing(['initiator', 'driver']);
-
-            // INITIATOR
-            $initiator = $trajet->initiator ? [
-                'id' => $trajet->initiator->id,
-                'name' => $trajet->initiator->full_name ?? ($trajet->initiator->firstname . ' ' . $trajet->initiator->lastname),
-                'avatar' => $trajet->initiator->avatar_url ?? null
-            ] : null;
-
-            // DRIVER
-            $driver = $trajet->driver ? [
-                'id' => $trajet->driver->id,
-                'name' => $trajet->driver->full_name ?? ($trajet->driver->firstname . ' ' . $trajet->driver->lastname),
-                'avatar' => $trajet->driver->avatar_url ?? null
-            ] : null;
-
-            // PAUSED_BY
-            $pausedBy = null;
-            if (is_array($trajet->paused_by) && isset($trajet->paused_by['user_id'])) {
-                $pausedUser = \App\Models\User::find($trajet->paused_by['user_id']);
-                $pausedBy = [
-                    'id' => $trajet->paused_by['user_id'],
-                    'name' => $trajet->paused_by['user_name'] ?? ($pausedUser ? ($pausedUser->full_name ?? ($pausedUser->firstname . ' ' . $pausedUser->lastname)) : null),
-                    'avatar' => $pausedUser ? $pausedUser->avatar_url : null
-                ];
-            }
-
-            // PAUSED_PASSENGERS
-            $pausedPassengers = [];
-            if (is_array($trajet->paused_passengers) && count($trajet->paused_passengers) > 0) {
-                $users = \App\Models\User::whereIn('_id', $trajet->paused_passengers)->get();
-                foreach ($users as $u) {
-                    $pausedPassengers[] = [
-                        'id' => $u->id,
-                        'name' => $u->full_name ?? ($u->firstname . ' ' . $u->lastname),
-                        'avatar' => $u->avatar_url
-                    ];
-                }
-            }
-
-            return response()->json([
-                'success' => true,
-                'data' => [
-                    'id' => $trajet->id,
-                    'status' => $trajet->status->value,
-                    'status_label' => $trajet->status->label(),
-                    'started_at' => $trajet->started_at?->toIso8601String(),
-                    'paused_at' => $trajet->paused_at?->toIso8601String(),
-                    'resumed_at' => $trajet->resumed_at?->toIso8601String(),
-                    'ended_at' => $trajet->ended_at?->toIso8601String(),
-                    'total_pause_duration' => $trajet->total_pause_duration ?? 0,
-                    'duree_totale' => $trajet->dureeTotale(),
-                    'paused_reason' => $trajet->paused_reason,
-                    'paused_by' => $pausedBy,
-                    'paused_passengers' => $pausedPassengers,
-                    'can_start' => auth()->user()->can('demarrer', $trajet),
-                    'can_pause' => auth()->user()->can('pause', $trajet),
-                    'can_resume' => auth()->user()->can('reprendre', $trajet),
-                    'can_end' => auth()->user()->can('terminer', $trajet),
-                    'initiator' => $initiator,
-                    'driver' => $driver
-                ]
+            // Log de débogage
+            \Log::info('Réponse API - État du trajet:', [
+                'trajet_id' => $trajet->id,
+                'is_initiator' => $isInitiator,
+                'response' => $response
             ]);
+
+            return response()->json($response);
         } catch (\Exception $e) {
             Log::error('Erreur lors de la récupération de l\'état du trajet: ' . $e->getMessage());
             return response()->json([
@@ -251,3 +220,5 @@ class TrajetStatusApiController extends Controller
         }
     }
 }
+
+    

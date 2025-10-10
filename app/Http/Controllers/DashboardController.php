@@ -338,6 +338,75 @@ class DashboardController extends Controller
     }
 
     /**
+     * Récupère les trajets actifs avec leurs positions GPS pour la carte du dashboard
+     *
+     * @return JsonResponse
+     */
+    public function activeTripsWithPositions(): JsonResponse
+    {
+        try {
+            $activeTrips = Trajet::whereIn('status', [
+                TripStatutEnum::IN_PROGRESS,
+                TripStatutEnum::PAUSED
+            ])
+            ->whereNotNull('driver_latitude')
+            ->whereNotNull('driver_longitude')
+            ->with([
+                'initiator:_id,firstname,lastname,avatar',
+                'activity:_id,name',
+                'vehicle:_id,brand,model,color,type'
+            ])
+            ->get()
+            ->map(function ($trajet) {
+                return [
+                    'id' => $trajet->id,
+                    'status' => $trajet->status->value,
+                    'status_label' => $trajet->status->translated(),
+                    'position' => [
+                        'lat' => (float) $trajet->driver_latitude,
+                        'lng' => (float) $trajet->driver_longitude,
+                        'heading' => $trajet->driver_heading ? (float) $trajet->driver_heading : null,
+                        'speed' => $trajet->driver_speed ? (float) $trajet->driver_speed : null,
+                        'updated_at' => $trajet->driver_location_updated_at ? 
+                            $trajet->driver_location_updated_at->toIso8601String() : null,
+                    ],
+                    'driver' => [
+                        'name' => $trajet->initiator ? $trajet->initiator->firstname . ' ' . $trajet->initiator->lastname : 'Conducteur inconnu',
+                        'avatar' => $trajet->initiator && $trajet->initiator->avatar ? 
+                            Storage::url($trajet->initiator->avatar) : null,
+                    ],
+                    'activity' => [
+                        'name' => $trajet->activity ? $trajet->activity->name : 'Activité inconnue',
+                    ],
+                    'vehicle' => $trajet->vehicle ? [
+                        'brand' => $trajet->vehicle->brand,
+                        'model' => $trajet->vehicle->model,
+                        'color' => $trajet->vehicle->color,
+                        'type' => $trajet->vehicle->type,
+                    ] : null,
+                    'started_at' => $trajet->started_at ? $trajet->started_at->toIso8601String() : null,
+                    'paused_at' => $trajet->paused_at ? $trajet->paused_at->toIso8601String() : null,
+                ];
+            });
+
+            return response()->json([
+                'success' => true,
+                'data' => $activeTrips,
+                'count' => $activeTrips->count(),
+            ]);
+
+        } catch (\Exception $e) {
+            Log::error('Erreur lors de la récupération des trajets actifs: ' . $e->getMessage());
+            
+            return response()->json([
+                'success' => false,
+                'message' => 'Erreur lors de la récupération des trajets actifs',
+                'error' => config('app.debug') ? $e->getMessage() : null,
+            ], 500);
+        }
+    }
+
+    /**
      * Récupère les trajets en fonction de leur type.
      *
      * @param TypeTrajetEnum|null $type Le type de trajet (par défaut : ONEWAY).

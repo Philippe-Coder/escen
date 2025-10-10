@@ -50,7 +50,10 @@ class DriverLocationUpdated implements ShouldBroadcast
      */
     public function broadcastOn()
     {
-        return new PrivateChannel('trip.' . $this->trajet->id);
+        return [
+            new PrivateChannel('trip.' . $this->trajet->id),
+            new PrivateChannel('trip-' . $this->trajet->slug), // Compatibilité frontend Flutter
+        ];
     }
 
     /**
@@ -72,7 +75,7 @@ class DriverLocationUpdated implements ShouldBroadcast
     {
         return [
             'position' => $this->position,
-            'trip_id' => $this->trip->id,
+            'trip_id' => $this->trajet->id,
         ];
     }
 }

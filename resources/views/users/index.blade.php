@@ -25,6 +25,7 @@
 						<th>{{ __('Identité') }}</th>
 						<th>{{ __('Informations') }}</th>
 						<th>{{ __('Statut') }}</th>
+						<th>{{ __('État du compte') }}</th>
 						<th>{{ __('Actions') }}</th>
 					</tr>
 					</thead>
@@ -82,6 +83,17 @@
 									<span class="badge bg-success">Accepté</span>
 								@endif
 							</td>
+							<td class="text-center">
+								@if($user->active ?? true)
+									<span class="badge bg-success">
+										<i class="ti ti-check"></i> Actif
+									</span>
+								@else
+									<span class="badge bg-danger">
+										<i class="ti ti-x"></i> Désactivé
+									</span>
+								@endif
+							</td>
 							<td>
 								<div class="btn-group" role="group">
 									@if($user->status && $user->status->value === 'En attente')
@@ -94,6 +106,26 @@
 										   class="btn btn-sm btn-outline-info">
 											<i class="ti ti-eye"></i> {{ __('Voir') }}
 										</a>
+									@endif
+									
+									<!-- Bouton d'activation/désactivation -->
+									@if($user->active ?? true)
+										<form method="POST" action="{{ route('users.deactivate', $user) }}" class="d-inline">
+											@csrf
+											@method('PATCH')
+											<button type="submit" class="btn btn-sm btn-outline-warning" 
+													onclick="return confirm('Êtes-vous sûr de vouloir désactiver ce compte ?')">
+												<i class="ti ti-ban"></i> {{ __('Désactiver') }}
+											</button>
+										</form>
+									@else
+										<form method="POST" action="{{ route('users.activate', $user) }}" class="d-inline">
+											@csrf
+											@method('PATCH')
+											<button type="submit" class="btn btn-sm btn-outline-success">
+												<i class="ti ti-check"></i> {{ __('Activer') }}
+											</button>
+										</form>
 									@endif
 								</div>
 							</td>

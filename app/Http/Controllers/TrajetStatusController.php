@@ -142,8 +142,19 @@ class TrajetStatusController extends Controller
     {
         $this->authorize('view', $trajet);
 
+        // Vérifier si le statut est déjà un objet enum, sinon le convertir
+        $statut = $trajet->status;
+        if (!($statut instanceof \App\Enums\TripStatutEnum)) {
+            try {
+                $statut = \App\Enums\TripStatutEnum::from($statut);
+            } catch (\ValueError $e) {
+                // En cas d'échec de conversion, utiliser une valeur par défaut
+                $statut = \App\Enums\TripStatutEnum::PENDING;
+            }
+        }
+
         $donnees = [
-            'statut' => $trajet->status->value,
+            'statut' => $statut->value,
             'duree_totale' => $trajet->dureeTotale(),
             'est_en_cours' => $trajet->estEnCours(),
             'est_en_pause' => $trajet->estEnPause(),

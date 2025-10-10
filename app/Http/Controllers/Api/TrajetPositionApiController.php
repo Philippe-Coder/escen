@@ -77,13 +77,74 @@ class TrajetPositionApiController extends Controller
             ], 403);
         }
 
+        // Récupérer les positions du trajet
         $positions = $trajet->positions()
-            ->orderBy('timestamp', 'asc')
+            ->orderBy('recorded_at', 'asc')
             ->get();
+
+        // Formater les données de réponse
+        $formattedPositions = $positions->map(function ($position) {
+            $positionData = $position->toArray();
+            
+            // Gérer la date en fonction de son type
+            if (isset($positionData['recorded_at']) && $positionData['recorded_at'] instanceof \MongoDB\BSON\UTCDateTime) {
+                $recordedAt = $positionData['recorded_at']->toDateTime();
+                $positionData['recorded_at'] = $recordedAt->format('c');
+                $positionData['timestamp'] = (int) ($recordedAt->getTimestamp() * 1000);
+            } elseif (isset($positionData['recorded_at']) && $positionData['recorded_at'] instanceof \Carbon\Carbon) {
+                $positionData['recorded_at'] = $positionData['recorded_at']->toIso8601String();
+                $positionData['timestamp'] = $positionData['recorded_at']->getPreciseTimestamp(3);
+            }
+
+            return $positionData;
+        });
+
+        // Préparer les métadonnées de réponse
+        $responseData = [
+            'trajet_id' => (string) $trajet->_id,
+            'positions' => $formattedPositions,
+            'count' => $formattedPositions->count(),
+        ];
+
+        // Ajouter les dates de début et de fin si des positions existent
+        if ($positions->isNotEmpty()) {
+            $firstPosition = $positions->first();
+            $lastPosition = $positions->last();
+            
+            if (isset($firstPosition->recorded_at)) {
+                if ($firstPosition->recorded_at instanceof \MongoDB\BSON\UTCDateTime) {
+                    $responseData['first_recorded_at'] = $firstPosition->recorded_at->toDateTime()->format('c');
+                } elseif ($firstPosition->recorded_at instanceof \Carbon\Carbon) {
+                    $responseData['first_recorded_at'] = $firstPosition->recorded_at->toIso8601String();
+                }
+            }
+            
+            if (isset($lastPosition->recorded_at)) {
+                if ($lastPosition->recorded_at instanceof \MongoDB\BSON\UTCDateTime) {
+                    $responseData['last_recorded_at'] = $lastPosition->recorded_at->toDateTime()->format('c');
+                } elseif ($lastPosition->recorded_at instanceof \Carbon\Carbon) {
+                    $responseData['last_recorded_at'] = $lastPosition->recorded_at->toIso8601String();
+                }
+            }
+        } else {
+            $responseData['first_recorded_at'] = null;
+            $responseData['last_recorded_at'] = null;
+        }
+
+        // Ajouter les informations sur le statut du trajet
+        $responseData['status'] = [
+            'statut' => $trajet->status instanceof \App\Enums\TripStatutEnum 
+                ? $trajet->status->value 
+                : $trajet->status,
+            'est_en_cours' => $trajet->estEnCours(),
+            'est_en_pause' => $trajet->estEnPause(),
+            'est_termine' => $trajet->estTermine(),
+            'date_derniere_maj' => $trajet->updated_at?->toIso8601String(),
+        ];
 
         return response()->json([
             'success' => true,
-            'data' => $positions
+            'data' => $responseData
         ]);
     }
 }

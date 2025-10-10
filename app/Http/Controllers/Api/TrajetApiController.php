@@ -47,8 +47,7 @@ class TrajetApiController extends Controller
 		return new TrajetResource(
 			$trajet
 				->load('activity', 'vehicle', 'initiator')
-				->load(['reservations' => fn($builder) => $builder->without('trajet')])
-				->load('reservations.appliquant')
+				->load(['reservations' => fn($builder) => $builder->with('appliquant')])
 		);
 	}
 

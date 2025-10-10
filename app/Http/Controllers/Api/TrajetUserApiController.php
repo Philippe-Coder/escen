@@ -20,6 +20,25 @@ use Throwable;
 
 class TrajetUserApiController extends Controller
 {
+    /**
+     * Retourne toutes les demandes de réservation reçues par l'initiateur (statut pending ou accepted)
+     */
+    public function received(Request $request)
+    {
+        $user = $request->user();
+        $reservations = \App\Models\TrajetUser::whereHas('trajet', function($q) use ($user) {
+            $q->where('user_id', $user->id);
+        })
+        ->whereIn('status', [
+            \App\Enums\DemandeStatutEnum::PENDING,
+            \App\Enums\DemandeStatutEnum::ACCEPTED
+        ])
+        ->with(['trajet', 'appliquant'])
+        ->latest()
+        ->get();
+        return \App\Http\Resources\TrajetUserResource::collection($reservations);
+    }
+
 
 	/**
 	 * Retourne la liste des réservations faites par un utilisateur
@@ -129,7 +148,7 @@ class TrajetUserApiController extends Controller
 					$request->input('places'),
 					$user->getFullName(),
 					$request->get('trajet')->activity,
-					$request->get('trajet')->type,
+					TypeTrajetEnum::from($request->get('trajet')->type),
 					$initiator->locale
 				));
 		} catch (Throwable $exception) {

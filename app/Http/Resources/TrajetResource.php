@@ -3,6 +3,7 @@
 namespace App\Http\Resources;
 
 use App\Models\Activity;
+use App\Enums\TypeTrajetEnum;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use OpenApi\Attributes as OA;
@@ -101,7 +102,10 @@ class TrajetResource extends JsonResource
 			'slug' => $this->resource->slug,
 			'departureTime' => formatDateForApi($this->resource->departure_time),
 			'places' => $this->resource->places - $this->resource->given_places,
-			'type' => $this->resource->type->translated(),
+			'type' => ($this->resource->type instanceof TypeTrajetEnum
+    ? $this->resource->type
+    : TypeTrajetEnum::from($this->resource->type)
+)->translated(),
 			'endedAt' => formatDatetimeBasedOnLocale($this->resource->ended_at),
 			'isRated' => (bool)$this->resource->rated,
 			'status' => $this->resource->status->camelLowerName(),
@@ -109,6 +113,7 @@ class TrajetResource extends JsonResource
 			'boxPrivateEncryptedKey' => $this->resource->box?->private_encrypted_key,
 			'canceledAt' => formatDatetimeBasedOnLocale($this->resource->updated_at, join: true),
 			'hasReserved' => $this->hasUserAlreadyReservedOnThisTrajet(),
+			'isInitiator' => $this->resource->user_id === auth()->id(),
 			'vehicle' => new VehicleResource($this->whenLoaded('vehicle')),
 			'activity' => new ActivityResource($this->whenLoaded('activity')),
 			'initiator' => new UserMiniResource($this->whenLoaded('initiator')),
