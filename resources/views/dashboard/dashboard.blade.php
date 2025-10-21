@@ -55,6 +55,7 @@
             font-size: 0.75rem;
             letter-spacing: 0.5px;
         }
+    </style>
 @endpush
 @section('content')
     <!-- Statistiques principales -->
@@ -167,12 +168,25 @@ function showTripPanel(trip) {
     `;
 }
 
-function initMap() {
-    map = new google.maps.Map(document.getElementById("dashboard-map"), {
-        zoom: 12,
-        center: { lat: 6.1319, lng: 1.2228 },
-        mapTypeId: google.maps.MapTypeId.ROADMAP,
-        styles: [
+// Expose initMap globally for Google Maps callback
+window.initMap = function() {
+    try {
+        // Vérifier si Google Maps est disponible
+        if (typeof google === 'undefined' || !google.maps) {
+            console.warn('Google Maps API non disponible - clé API invalide ou manquante');
+            const el = document.getElementById('dashboard-map');
+            if (el) {
+                el.innerHTML = '<div class="text-center p-4"><i class="fas fa-map-marked-alt fa-3x text-muted mb-3"></i><br>' +
+                    '<p class="text-muted">Carte non disponible<br><small>Veuillez configurer une clé API Google Maps valide</small></p></div>';
+            }
+            return;
+        }
+
+        map = new google.maps.Map(document.getElementById('dashboard-map'), {
+            zoom: 12,
+            center: { lat: 6.1319, lng: 1.2228 },
+            mapTypeId: google.maps.MapTypeId.ROADMAP,
+            styles: [
                             {
                                 "featureType": "all",
                                 "elementType": "labels.text.fill",
@@ -300,36 +314,101 @@ function initMap() {
                                 ]
                             }
                         ]
-                    });
-                    const markers = {};
-                    const infoWindow = new google.maps.InfoWindow();
-                    const url = '{{ route('dashboard.trajets') }}';
-                    fetch(url)
-                        .then(response => response.json())
-                        .then(trajets => {
-                            trajets.forEach(trajet => {
-                                const marker = new google.maps.Marker({
-                                    position: { lat: parseFloat(trajet.latitude), lng: parseFloat(trajet.longitude) },
-                                    map: map,
-                                    icon: {
-                                        url: '/assets/images/vehicle.svg',
-                                        scaledSize: new google.maps.Size(36, 36)
-                                    },
-                                    title: `Trajet #${trajet.id}`
-                                });
-                                marker.addListener('click', () => {
-                                    showTripPanel(trajet);
-                                });
-                                markers[trajet.id] = marker;
-                            });
-                        })
-                        .catch(error => {
-                            console.log('error: ', error);
-                            notify('{{ __('Oups!') }}', '{{ __("Désolé, une erreur inattendue est survenue") }}', 'danger', '{{ asset("assets/images/notification/danger.png") }}')
+            });
+
+        const markers = {};
+        const infoWindow = new google.maps.InfoWindow();
+    const urlActiveTrips = "{{ route('dashboard.active-trips-positions') }}";
+        fetch(urlActiveTrips)
+            .then(response => response.json())
+            .then(resp => {
+                const trips = Array.isArray(resp) ? resp : (resp.data || []);
+                trips.forEach(trip => {
+                    const pos = trip.position || {};
+                    if (typeof pos.lat === 'number' && typeof pos.lng === 'number') {
+                        const marker = new google.maps.Marker({
+                            position: { lat: pos.lat, lng: pos.lng },
+                            map,
+                            icon: {
+                                url: '/assets/images/vehicle.svg',
+                                scaledSize: new google.maps.Size(36, 36)
+                            },
+                            title: `Trajet #${trip.id}`
                         });
+                        marker.addListener('click', () => showTripPanel(trip));
+                        markers[trip.id] = marker;
+                    }
+                });
+            })
+            .catch(error => {
+                console.error('Erreur de chargement des trajets actifs:', error);
+                if (typeof notify === 'function') {
+                    const TITLE_OUPS = "{{ __('Oups!') }}";
+                    const MSG_ERR = "{{ __('Désolé, une erreur inattendue est survenue') }}";
+                    const IMG_ERR = "{{ asset('assets/images/notification/danger.png') }}";
+                    notify(TITLE_OUPS, MSG_ERR, 'danger', IMG_ERR);
                 }
+            });
+    } catch (error) {
+        console.error('Erreur lors de l\'initialisation de Google Maps:', error);
+        const el = document.getElementById('dashboard-map');
+        if (el) {
+            el.innerHTML = '<div class="text-center p-4"><i class="fas fa-exclamation-triangle fa-3x text-warning mb-3"></i><br>' +
+                '<p class="text-muted">Erreur de chargement de la carte<br><small>Veuillez vérifier la configuration Google Maps</small></p></div>';
+        }
+    }
+}
             </script>
-            <script async defer src="https://maps.googleapis.com/maps/api/js?key={{ env('GOOGLE_MAPS_API_KEY') }}&callback=initMap"></script>
+            
+            <!-- Google Maps Error Handler -->
+            <script>
+                // Fonction appelée en cas d'erreur Google Maps
+                window.gm_authFailure = function() {
+                    console.error('Échec d\'authentification Google Maps - Clé API invalide');
+                    const mapElement = document.getElementById('dashboard-map');
+                    if (mapElement) {
+                        mapElement.innerHTML = 
+                            '<div class="text-center p-4"><i class="fas fa-key fa-3x text-danger mb-3"></i><br>' +
+                            '<p class="text-danger">Clé API Google Maps invalide</p>' +
+                            '<small class="text-muted">Veuillez configurer une clé API valide dans vos paramètres</small></div>';
+                    }
+                }
+                
+                // Vérifier si Google Maps API existe avant de charger
+                window.addEventListener('error', function(e) {
+                    if (e.message && e.message.includes('Google Maps')) {
+                        console.error('Erreur Google Maps détectée:', e.message);
+                        const mapElement = document.getElementById("dashboard-map");
+                        if (mapElement && mapElement.innerHTML.trim() === '') {
+                            mapElement.innerHTML = 
+                                '<div class="text-center p-4"><i class="fas fa-exclamation-triangle fa-3x text-warning mb-3"></i><br>' +
+                                '<p class="text-warning">Carte non disponible</p>' +
+                                '<small class="text-muted">Erreur de chargement de l\'API Google Maps</small></div>';
+                        }
+                    }
+                });
+            </script>
+            
+            @php 
+                // Priorité à la clé transmise par le contrôleur (base Setting), sinon config, sinon env
+                $gmKeyFinal = ($gmKey ?? null) ?: (config('services.google.maps.key') ?: env('GOOGLE_MAPS_API_KEY'));
+            @endphp
+            @if(!empty($gmKeyFinal))
+            <script async defer src="https://maps.googleapis.com/maps/api/js?key={{ $gmKeyFinal }}&callback=initMap" onerror="gm_authFailure()"></script>
+            @else
+            <script>
+                // Afficher un message si aucune clé API n'est configurée (via config/services.php)
+                document.addEventListener('DOMContentLoaded', function() {
+                    const mapElement = document.getElementById('dashboard-map');
+                    if (mapElement) {
+                        mapElement.innerHTML = 
+                            '<div class="text-center p-4"><i class="fas fa-cog fa-3x text-info mb-3"></i><br>' +
+                            '<p class="text-info">Configuration requise</p>' +
+                            '<small class="text-muted">Veuillez ajouter une clé API Google Maps dans vos paramètres</small></div>';
+                    }
+                });
+            </script>
+            @endif
         </div>
     </div>
 
@@ -357,12 +436,12 @@ function initMap() {
                                     <div class="d-flex align-items-center">
                                         <div class="avatar avatar-sm me-2">
                                             @if($user->images && $user->images->isNotEmpty())
-                                                <img src="{{ Storage::url($user->images->first()->image_path) }}" 
-                                                     alt="{{ $user->getFullName() }}" 
-                                                     class="rounded-circle"
-                                                     onerror="this.src='{{ asset('assets/images/avatar.png') }}'">
+                                       <img src="{{ Storage::url($user->images->first()->image_path) }}" 
+                                           alt="{{ $user->getFullName() }}" 
+                                           class="rounded-circle"
+                                           onerror="this.src='{{ asset('assets/images/user/avatar-1.jpg') }}'">
                                             @else
-                                                <img src="{{ asset('assets/images/avatar.png') }}" 
+                                                <img src="{{ asset("assets/images/user/avatar-1.jpg") }}" 
                                                      alt="{{ $user->getFullName() }}" 
                                                      class="rounded-circle">
                                             @endif
@@ -454,7 +533,7 @@ function initMap() {
                         </div>
                         <div class="progress-bar bg-info" 
                              role="progressbar" 
-                             style="width: {{ $completedPercent }}%" 
+                             style="width: {{ $completedPercent }}%;" 
                              aria-valuenow="{{ $completedPercent }}" 
                              aria-valuemin="0" 
                              aria-valuemax="100"
@@ -511,7 +590,7 @@ function initMap() {
 
 	</script>
 	<script>
-		const trajetUrl = '{{ route('dashboard.trajets') }}';
+        const trajetUrl = "{{ route('dashboard.trajets') }}";
 
 		document.addEventListener('DOMContentLoaded', function () {
 			getTrajets('Aller', 1);
@@ -521,21 +600,28 @@ function initMap() {
 		function getTrajets(type, position) {
 			$.get(`${trajetUrl}/${type}`)
 				.then(trajets => {
-					document.getElementById(`trajet-stats-tab-${position}-pane`).classList.add('fade');
-					document.getElementById(`trajet-stats-tab-${position}-pane`).classList.add('show');
-					document.getElementById(`loader-${position}`).classList.add('d-none');
-					document.getElementById(`trajets-data-${position}`).classList.remove('d-none');
+					const tabPane = document.getElementById(`trajet-stats-tab-${position}-pane`);
+					const loader = document.getElementById(`loader-${position}`);
+					const trajetsData = document.getElementById(`trajets-data-${position}`);
+					const dataNotFound = document.getElementById(`trajet-data-not-found-${position}`);
+					
+					if (tabPane) {
+						tabPane.classList.add('fade');
+						tabPane.classList.add('show');
+					}
+					if (loader) loader.classList.add('d-none');
+					if (trajetsData) trajetsData.classList.remove('d-none');
 
 					if (trajets[0].length === 0) {
-						document.getElementById(`trajet-data-not-found-${position}`).classList.remove('d-none');
+						if (dataNotFound) dataNotFound.classList.remove('d-none');
 					} else {
-						document.getElementById(`trajet-data-not-found-${position}`).classList.add('d-none');
+						if (dataNotFound) dataNotFound.classList.add('d-none');
 						renderTrajets(trajets[0], position);
 					}
 				})
 				.catch(error => {
 					console.log('error: ', error);
-					notify('{{ __('Oups!') }}', '{{ __("Désolé, une erreur inattendue est survenue") }}', 'danger', '{{ asset("assets/images/notification/danger.png") }}')
+                    requireNotifyError();
 				});
 		}
 
@@ -549,7 +635,7 @@ function initMap() {
 			$.ajax({
 				url: '{{ route('dashboard.vehicles-repartition') }}',
 				method: 'GET',
-				timeout: 8000, // 8 secondes de timeout
+				timeout: 15000, // 15 secondes de timeout
 				success: function(vehicles) {
 					clearTimeout(timeout);
 					hideVehiclesLoader();
@@ -571,7 +657,9 @@ function initMap() {
 					}
 
 					let legendElement = document.getElementById('vehicles-repartition-legend');
-					legendElement.innerHTML = '';
+					if (legendElement) {
+						legendElement.innerHTML = '';
+					}
 					
 					// Debug: Afficher toutes les données reçues
 					console.log('Labels reçus:', labels);
@@ -701,9 +789,11 @@ function initMap() {
 		document.addEventListener('DOMContentLoaded', function () {
 			setTimeout(function () {
 				// Hide the loader
-				document.getElementById('loader').classList.add('d-none');
+				const loader = document.getElementById('loader');
+				if (loader) loader.classList.add('d-none');
 				// Show the data
-				document.getElementById('vehicles-data').classList.remove('d-none');
+				const vehiclesData = document.getElementById('vehicles-data');
+				if (vehiclesData) vehiclesData.classList.remove('d-none');
 			}, 2000);
 		});
 	</script>

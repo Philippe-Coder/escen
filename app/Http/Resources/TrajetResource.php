@@ -6,6 +6,7 @@ use App\Models\Activity;
 use App\Enums\TypeTrajetEnum;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Support\Facades\Auth;
 use OpenApi\Attributes as OA;
 
 #[OA\Schema(
@@ -113,7 +114,7 @@ class TrajetResource extends JsonResource
 			'boxPrivateEncryptedKey' => $this->resource->box?->private_encrypted_key,
 			'canceledAt' => formatDatetimeBasedOnLocale($this->resource->updated_at, join: true),
 			'hasReserved' => $this->hasUserAlreadyReservedOnThisTrajet(),
-			'isInitiator' => $this->resource->user_id === auth()->id(),
+			'isInitiator' => $this->resource->user_id === Auth::id(),
 			'vehicle' => new VehicleResource($this->whenLoaded('vehicle')),
 			'activity' => new ActivityResource($this->whenLoaded('activity')),
 			'initiator' => new UserMiniResource($this->whenLoaded('initiator')),
@@ -134,6 +135,6 @@ class TrajetResource extends JsonResource
 
 		$activity = $this->resource->activity;
 
-		return $activity->reservations()->where('trajet_user.user_id', auth()->id())->exists();
+		return $activity->reservations()->where('trajet_user.user_id', Auth::id())->exists();
 	}
 }

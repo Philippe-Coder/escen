@@ -7,7 +7,10 @@ document.addEventListener('DOMContentLoaded', function () {
   
   // remove pre-loader start
   setTimeout(function () {
-    document.querySelector('.loader-bg').remove();
+    const loaderBg = document.querySelector('.loader-bg');
+    if (loaderBg) {
+      loaderBg.remove();
+    }
   }, 400);
 
   // remove pre-loader end

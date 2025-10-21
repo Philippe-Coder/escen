@@ -11,9 +11,11 @@ use App\Models\Trajet;
 use App\Models\Vehicle;
 use App\Models\User;
 use App\Models\Activity;
+use App\Models\Setting;
 use Carbon\Carbon;
+use MongoDB\BSON\UTCDateTime;
 use Illuminate\Http\{JsonResponse, RedirectResponse, Request, Response};
-use Illuminate\Support\Facades\{Log, Storage};
+use Illuminate\Support\Facades\{Auth, Log, Storage};
 use Illuminate\View\View;
 use stdClass;
 use Throwable;
@@ -47,7 +49,7 @@ class DashboardController extends Controller
                     ],
                     [
                         '$match' => [
-                            'user.church_id' => auth()->user()->church_id,
+                            'user.church_id' => Auth::user()?->church_id,
                             'status' => VehicleValidationStatutEnum::PENDING->value
                         ]
                     ],
@@ -62,7 +64,7 @@ class DashboardController extends Controller
             
             $vehicles = collect($vehiclesData)->groupBy('type');
         } catch (\Exception $e) {
-            \Log::error('Erreur lors de la récupération des véhicules: ' . $e->getMessage());
+            Log::error('Erreur lors de la récupération des véhicules: ' . $e->getMessage());
         }
 
         // Statistiques compatibles MongoDB
@@ -78,8 +80,8 @@ class DashboardController extends Controller
         // Récupération des statistiques des utilisateurs
         $usersToday = $userCollection->count([
             'created_at' => [
-                '$gte' => new \MongoDB\BSON\UTCDateTime(strtotime($startOfDay) * 1000),
-                '$lte' => new \MongoDB\BSON\UTCDateTime(strtotime($endOfDay) * 1000)
+                '$gte' => new UTCDateTime(strtotime($startOfDay) * 1000),
+                '$lte' => new UTCDateTime(strtotime($endOfDay) * 1000)
             ]
         ]);
 
@@ -102,8 +104,8 @@ class DashboardController extends Controller
         // Récupération des statistiques des trajets
         $tripsToday = $trajetCollection->count([
             'created_at' => [
-                '$gte' => new \MongoDB\BSON\UTCDateTime(strtotime($startOfDay) * 1000),
-                '$lte' => new \MongoDB\BSON\UTCDateTime(strtotime($endOfDay) * 1000)
+                '$gte' => new UTCDateTime(strtotime($startOfDay) * 1000),
+                '$lte' => new UTCDateTime(strtotime($endOfDay) * 1000)
             ]
         ]);
 
@@ -123,8 +125,8 @@ class DashboardController extends Controller
         // Récupération des statistiques des activités
         $activitiesToday = $activityCollection->count([
             'created_at' => [
-                '$gte' => new \MongoDB\BSON\UTCDateTime(strtotime($startOfDay) * 1000),
-                '$lte' => new \MongoDB\BSON\UTCDateTime(strtotime($endOfDay) * 1000)
+                '$gte' => new UTCDateTime(strtotime($startOfDay) * 1000),
+                '$lte' => new UTCDateTime(strtotime($endOfDay) * 1000)
             ]
         ]);
 
@@ -284,7 +286,7 @@ class DashboardController extends Controller
             ]
         ])->toArray();
         
-        \Log::info('Distribution des statuts utilisateurs:', $statusDistribution);
+        Log::info('Distribution des statuts utilisateurs:', $statusDistribution);
 
         // Statistiques détaillées des véhicules
         $verifiedVehicles = $vehicleCollection->count([
@@ -329,11 +331,18 @@ class DashboardController extends Controller
             ]),
         ];
 
+        // Récupérer la clé Google Maps depuis la configuration en base si disponible (par name ou code)
+        $settingModel = Setting::query()->firstWhere('name', Setting::GOOGLE_MAPS_API_KEY)
+            ?: Setting::query()->firstWhere('code', 'GOOGLE_MAPS_API_KEY');
+        $gmKeyFromSetting = optional($settingModel)->value;
+        $gmKey = $gmKeyFromSetting ?: (config('services.google.maps.key') ?: env('GOOGLE_MAPS_API_KEY'));
+
         return view('dashboard.dashboard', [
             'vehicles' => $vehicles,
             'stats' => $stats,
             'recentActivities' => $recentActivities,
-            'popularActivities' => $popularActivities
+            'popularActivities' => $popularActivities,
+            'gmKey' => $gmKey,
         ]);
     }
 
@@ -412,9 +421,14 @@ class DashboardController extends Controller
      * @param TypeTrajetEnum|null $type Le type de trajet (par défaut : ONEWAY).
      * @return Response La réponse avec les trajets récupérés ou une erreur.
      */
-    public function trajets(TypeTrajetEnum $type = null): Response
+    public function trajets($type = null): JsonResponse
     {
         try {
+            // Conversion du type en enum si c'est une chaîne
+            if (is_string($type)) {
+                $type = TypeTrajetEnum::tryFrom($type) ?? TypeTrajetEnum::ONEWAY;
+            }
+            
             // Définit le type par défaut si non spécifié
             $type = $type ?? TypeTrajetEnum::ONEWAY;
 
@@ -474,28 +488,7 @@ class DashboardController extends Controller
     public function vehiclesRepartition(): JsonResponse
     {
         try {
-            $vehicleCollection = app('db')->getCollection('vehicles');
-            
-            // Requête principale : véhicules acceptés par type
-            // Utiliser une regex pour gérer les valeurs corrompues
-            $results = $vehicleCollection->aggregate([
-                [
-                    '$match' => [
-                        'status' => [
-                            '$regex' => '^Acceptée',
-                            '$options' => 'i'
-                        ]
-                    ]
-                ],
-                [
-                    '$group' => [
-                        '_id' => '$type',
-                        'count' => ['$sum' => 1]
-                    ]
-                ]
-            ])->toArray();
-
-            // Initialiser les données avec 0 pour tous les types
+            // Utiliser une approche plus simple et rapide
             $data = [
                 TypeVehicleEnum::VOITURE->translated() => 0,
                 TypeVehicleEnum::MOTO->translated() => 0,
@@ -503,10 +496,15 @@ class DashboardController extends Controller
                 TypeVehicleEnum::TRICYCLE->translated() => 0,
             ];
 
-            // Remplir avec les données réelles
-            foreach ($results as $result) {
-                $type = $result['_id'];
-                $count = $result['count'];
+            // Requête simplifiée avec Eloquent
+            $vehicles = Vehicle::where('status', 'like', 'Acceptée%')
+                ->select('type')
+                ->get()
+                ->groupBy('type');
+
+            // Compter par type
+            foreach ($vehicles as $type => $vehicleGroup) {
+                $count = $vehicleGroup->count();
                 
                 // Mapper les types vers leurs traductions
                 switch ($type) {

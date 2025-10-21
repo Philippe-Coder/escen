@@ -86,7 +86,7 @@ Route::middleware('set-locale')->group(function () {
 		Route::controller(DashboardController::class)->prefix('dashboard')->name('dashboard')->group(function () {
 			Route::get('', 'index');
 			Route::get('trajets/{type?}', 'trajets')->name('.trajets');
-			Route::get('vehicules-repartition', 'vehiclesRepartition')->name('.vehicles-repartition');
+			Route::get('vehicles-repartition', 'vehiclesRepartition')->name('.vehicles-repartition');
 			Route::get('active-trips-positions', 'activeTripsWithPositions')->name('.active-trips-positions');
 		});
 

@@ -9,6 +9,30 @@
 <script src="{{ asset('assets/js/plugins/ckeditor/classic/ckeditor.js') }}"></script>
 <script src="{{ asset('assets/js/plugins/choices.min.js') }}"></script>
 <script src="{{ asset('assets/js/plugins/type-ahead.min.js') }}"></script>
+
+<!-- Gestion globale des erreurs d'images -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Gérer les erreurs d'images de manière globale
+    document.addEventListener('error', function(e) {
+        if (e.target.tagName === 'IMG') {
+            // Remplacer par une image par défaut selon le contexte
+            const src = e.target.src;
+            if (src.includes('vehicles_images')) {
+                e.target.src = '{{ asset('assets/images/vehicle.svg') }}';
+            } else if (src.includes('user_profiles') || src.includes('users_id_cards')) {
+                e.target.src = '{{ asset('assets/images/user/avatar-1.jpg') }}';
+            } else if (src.includes('activities')) {
+                e.target.src = '{{ asset('assets/images/empty-image.png') }}';
+            } else {
+                e.target.src = '{{ asset('assets/images/empty-image.png') }}';
+            }
+            // Éviter les boucles infinies
+            e.target.onerror = null;
+        }
+    }, true);
+});
+</script>
 {{--<script src="{{ asset('assets/js/plugins/sweetalert2.all.min.js') }}"></script>--}}
 
 

@@ -7,7 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Trajet;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\{Auth, Log};
 
 class TrajetStatusApiController extends Controller
 {
@@ -165,8 +165,12 @@ class TrajetStatusApiController extends Controller
             return response()->json([
                 'success' => false,
                 'message' => 'Impossible de terminer le trajet',
-     
-            
+                'error' => $e->getMessage()
+            ], 400);
+        }
+    }
+    
+    /**
      * @param Trajet $trajet
      * @return JsonResponse
      */
@@ -178,7 +182,7 @@ class TrajetStatusApiController extends Controller
             // Charger explicitement la relation location
             $trajet->load('location');
             
-            $isInitiator = $trajet->user_id === auth()->id();
+        $isInitiator = $trajet->user_id === Auth::id();
             
             $response = [
                 'statut' => $trajet->status?->value,
@@ -201,9 +205,8 @@ class TrajetStatusApiController extends Controller
                     'end_address' => $trajet->location?->end_address ?? null,
                 ],
             ];
-
             // Log de débogage
-            \Log::info('Réponse API - État du trajet:', [
+            Log::info('Réponse API - État du trajet:', [
                 'trajet_id' => $trajet->id,
                 'is_initiator' => $isInitiator,
                 'response' => $response
